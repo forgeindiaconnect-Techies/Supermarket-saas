@@ -57,40 +57,37 @@ body {
    1. COMPACT DARK NAVY SIDEBAR (~210px wide, Matching Image 2)
    =================================================================== */
 .admin-sidebar {
-  width: 210px;
+  width: 220px;
   flex-shrink: 0;
-  background-color: #04163c;
-  background-image: url("/sidebar-waves-bg.jpg");
-  background-repeat: no-repeat;
-  background-position: center bottom;
-  background-size: cover;
+  background: linear-gradient(180deg, #04163c 0%, #071e4f 60%, #092561 100%);
   color: #ffffff;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  bottom: 0;
   height: 100vh;
   z-index: 100;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 12px 10px 8px 10px;
+  padding: 10px 10px 8px 10px;
   box-sizing: border-box;
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow: hidden;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 4px 0 24px rgba(4, 20, 56, 0.25);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Ambient Blue Curve Glow in Sidebar matching Reference */
+/* Subtle Ambient Glow in Sidebar */
 .admin-sidebar::before {
   content: "";
   position: absolute;
-  bottom: -30px;
-  left: -30px;
-  width: 200px;
-  height: 200px;
+  bottom: -40px;
+  left: -40px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(20, 85, 217, 0.4) 0%, rgba(37, 99, 235, 0.15) 50%, transparent 75%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, transparent 70%);
   pointer-events: none;
   z-index: 1;
 }
@@ -361,6 +358,8 @@ body {
 .admin-main-wrapper {
   flex: 1;
   min-width: 0;
+  margin-left: 220px;
+  width: calc(100% - 220px);
   height: 100vh;
   max-height: 100vh;
   display: flex;
@@ -1789,25 +1788,26 @@ html, body {
   overflow: hidden !important;
 }
 
-/* 2. Fixed Sidebar: Stays completely locked on screen, no internal scroll */
+/* 2. Strictly Fixed Non-Scrolling Sidebar on Desktop */
 .admin-sidebar {
-  width: 225px !important;
+  width: 220px !important;
   height: 100vh !important;
   max-height: 100vh !important;
-  position: sticky !important;
+  position: fixed !important;
   top: 0 !important;
   left: 0 !important;
+  bottom: 0 !important;
   flex-shrink: 0 !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
+  overflow: hidden !important;
 }
 
-/* 3. Main Content: Only the dashboard content scrolls up and down */
+/* 3. Main Content: Offset by Fixed Sidebar; Header fixed, Canvas scrolls */
 .admin-main-wrapper {
   flex: 1 !important;
+  margin-left: 220px !important;
+  width: calc(100% - 220px) !important;
   height: 100vh !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
+  overflow: hidden !important;
 }
 
 /* 4. Larger, clear, readable sidebar text */
@@ -1890,25 +1890,25 @@ body,
   background-color: #c4daf5 !important;
 }
 
-/* Sidebar Nav Spacing for 9 items */
+/* Compact Sidebar Nav Spacing for all items */
 .sidebar-nav {
   display: flex !important;
   flex-direction: column !important;
-  gap: 7px !important;
-  margin-top: 6px !important;
+  gap: 2px !important;
+  margin-top: 2px !important;
   flex: none !important;
 }
 
 .nav-item {
-  padding: 8.5px 12px !important;
+  padding: 6px 10px !important;
   gap: 10px !important;
-  border-radius: 12px !important;
+  border-radius: 10px !important;
   display: flex !important;
   align-items: center !important;
 }
 
 .nav-label {
-  font-size: 13.5px !important;
+  font-size: 13px !important;
   font-weight: 600 !important;
 }
 
@@ -1916,18 +1916,18 @@ body,
 .nav-item.active {
   background: #1455d9 !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 16px rgba(20, 85, 217, 0.45) !important;
+  box-shadow: 0 4px 14px rgba(20, 85, 217, 0.45) !important;
 }
 
 .nav-item.active .nav-icon-wrap {
-  width: 28px !important;
-  height: 28px !important;
+  width: 24px !important;
+  height: 24px !important;
   border-radius: 50% !important;
   background: #ffffff !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  margin-right: 8px !important;
+  margin-right: 4px !important;
   flex-shrink: 0 !important;
 }
 
@@ -1935,10 +1935,11 @@ body,
   stroke: #1455d9 !important;
 }
 
-/* Vertical 3D Showcase Promo Card (Fills Gap) */
+/* Compact Text-Only Store Card (No Image) */
 .sidebar-promo-wrap {
   margin-top: auto !important;
-  padding-bottom: 6px !important;
+  padding-top: 8px !important;
+  padding-bottom: 2px !important;
 }
 
 .sidebar-store-card {
@@ -1946,46 +1947,41 @@ body,
   flex-direction: column !important;
   align-items: center !important;
   text-align: center !important;
-  padding: 12px 10px 10px 10px !important;
-  background: rgba(9, 32, 78, 0.9) !important;
-  backdrop-filter: blur(12px) !important;
-  border: 1px solid rgba(59, 130, 246, 0.35) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  padding: 9px 10px !important;
+  background: rgba(10, 34, 84, 0.85) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(96, 165, 250, 0.28) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
 }
 
-.store-basket-art {
-  width: 100% !important;
+.store-card-text {
   display: flex !important;
-  justify-content: center !important;
-  margin-bottom: 4px !important;
-}
-
-.store-basket-art-img {
-  width: 95px !important;
-  height: 95px !important;
-  object-fit: contain !important;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35)) !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 2px !important;
+  width: 100% !important;
 }
 
 .store-card-heading {
-  font-size: 13.5px !important;
+  font-size: 13px !important;
   font-weight: 800 !important;
   color: #ffffff !important;
-  margin: 4px 0 1px 0 !important;
+  margin: 0 !important;
 }
 
 .store-card-sub {
-  font-size: 11.5px !important;
+  font-size: 11px !important;
   color: #93c5fd !important;
-  margin: 0 0 2px 0 !important;
-  font-weight: 500 !important;
+  margin: 0 !important;
+  font-weight: 600 !important;
 }
 
 .store-card-script {
   font-family: "Brush Script MT", "Segoe Script", cursive, sans-serif !important;
-  font-size: 13px !important;
+  font-size: 11.5px !important;
   color: #fbbf24 !important;
+  line-height: 1.25 !important;
 }
 
 /* Hero Seamless 3D Bag (Removes White Box) */
@@ -2247,8 +2243,8 @@ body,
    ULTRA-BRIGHT SIDEBAR NAVIGATION TABS & ENHANCED CONTRAST
    =================================================================== */
 .admin-sidebar {
-  background-color: #031336 !important;
-  border-right: 1.5px solid rgba(59, 130, 246, 0.3) !important;
+  background: linear-gradient(180deg, #04163c 0%, #071e4f 60%, #092561 100%) !important;
+  border-right: 1.5px solid rgba(59, 130, 246, 0.28) !important;
 }
 
 .sidebar-brand-title {
@@ -2261,15 +2257,41 @@ body,
   font-weight: 600 !important;
 }
 
+.sidebar-brand-header {
+  padding: 2px 4px 8px 4px !important;
+  margin-bottom: 4px !important;
+}
+
 /* Bright Inactive Nav Tabs */
 .nav-item {
   color: #E2E8F0 !important;
   font-weight: 600 !important;
-  font-size: 13px !important;
-  padding: 8px 12px !important;
+  font-size: 12.5px !important;
+  padding: 5.5px 10px !important;
   border-radius: 10px !important;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
   text-transform: capitalize !important;
+}
+
+@media (max-height: 720px) and (min-width: 1025px) {
+  .admin-sidebar {
+    padding: 8px 9px 6px 9px !important;
+  }
+  .sidebar-brand-header {
+    padding: 0 4px 6px 4px !important;
+    margin-bottom: 2px !important;
+  }
+  .nav-item {
+    padding: 4.5px 9px !important;
+    font-size: 12px !important;
+  }
+  .sidebar-store-card {
+    padding: 6px 8px !important;
+  }
+  .sidebar-logout-btn {
+    padding: 6px 12px !important;
+    margin-top: 4px !important;
+  }
 }
 
 .nav-item:hover {
@@ -2985,6 +3007,7 @@ body,
   }
 
   .admin-main-wrapper {
+    margin-left: 0 !important;
     height: 100% !important;
     min-height: 100vh !important;
     overflow-y: visible !important;
