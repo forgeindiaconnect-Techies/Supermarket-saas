@@ -154,3 +154,39 @@
     display: none !important;
   }
 }
+
+/* Dark Sapphire Blue Theme — Store Chat */
+.admin-app-container[data-theme="dark"] .store-chat-box {
+  background: #0b1b3a;
+  border-color: rgba(59, 130, 246, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.admin-app-container[data-theme="dark"] .store-chat-top-bar {
+  background: #06122a;
+  border-bottom-color: rgba(59, 130, 246, 0.22);
+}
+
+.admin-app-container[data-theme="dark"] .store-chat-messages-area {
+  background: #050e21;
+}
+
+.admin-app-container[data-theme="dark"] .store-chat-input-form {
+  background: #091836;
+  border-top-color: rgba(59, 130, 246, 0.22);
+}
+
+.admin-app-container[data-theme="dark"] .store-chat-input {
+  background: #050e21;
+  border-color: rgba(59, 130, 246, 0.28);
+  color: #eff6ff;
+}
+
+.admin-app-container[data-theme="dark"] .store-chat-input::placeholder {
+  color: rgba(147, 197, 253, 0.5);
+}
+
+.admin-app-container[data-theme="dark"] .store-chat-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}

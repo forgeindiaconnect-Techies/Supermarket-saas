@@ -34,7 +34,7 @@ const navItems = [
   { path: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
-export default function Sidebar({ isOpen, onClose }) {
+export default function Sidebar({ isOpen, isCollapsed, onClose }) {
   const location = useLocation();
   const { user, isSuperAdmin, currentSupermarket, logout } = useAuth();
 
@@ -86,7 +86,7 @@ export default function Sidebar({ isOpen, onClose }) {
   });
 
   return (
-    <aside className={`admin-sidebar ${isOpen ? "open" : ""}`}>
+    <aside className={`admin-sidebar ${isOpen ? "open" : ""} ${isCollapsed ? "collapsed" : ""}`}>
       {/* 1. Dynamic Supermarket Brand Header */}
       <div className="sidebar-brand-header">
         <Link to="/admin" className="sidebar-brand-link" onClick={onClose} title={`${storeName} (${storeSub})`}>

@@ -18,6 +18,7 @@ async function ensureSuperAdminUser() {
         username: "admin",
         email: "admin",
         password: "admin",
+        phone: "+91 9876543210",
         role: "SUPER_ADMIN",
         status: "Active",
       });
@@ -28,6 +29,10 @@ async function ensureSuperAdminUser() {
       superAdmin.role = "SUPER_ADMIN";
       superAdmin.email = "admin";
       superAdmin.password = "admin";
+      const existingPhone10 = String(superAdmin.phone || "").replace(/\D/g, "").slice(-10);
+      if (!/^[6-9]\d{9}$/.test(existingPhone10)) {
+        superAdmin.phone = "+91 9876543210";
+      }
       await superAdmin.save();
       console.log("✓ Verified Platform Super Admin: admin / admin");
     }

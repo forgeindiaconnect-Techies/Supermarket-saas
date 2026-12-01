@@ -4640,3 +4640,291 @@
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ===================================================================
+   STORE ADMIN ERP PAGES — DARK SAPPHIRE BLUE THEME
+   Covers: Products, Inventory, Barcodes, Orders, Customers, Reports
+   =================================================================== */
+.admin-app-container[data-theme="dark"] .pm-hero-section {
+  background: linear-gradient(135deg, #091b3e 0%, #0d2658 55%, #11306b 100%) !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.34) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-main-title {
+  color: #eff6ff !important;
+  text-shadow: none !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-main-subtitle {
+  color: rgba(191, 219, 254, 0.85) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-hero-badge,
+.admin-app-container[data-theme="dark"] .pm-hero-action-pill {
+  background: rgba(37, 99, 235, 0.22) !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+  color: #bfdbfe !important;
+  box-shadow: none !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-hero-action-pill:hover {
+  background: rgba(37, 99, 235, 0.35) !important;
+  color: #ffffff !important;
+}
+
+/* KPI Cards, Catalog Cards, Charts, Receipt Containers & Sticker Cards */
+.admin-app-container[data-theme="dark"] .pm-kpi-card,
+.admin-app-container[data-theme="dark"] .pm-catalog-card,
+.admin-app-container[data-theme="dark"] .bc-tester-card,
+.admin-app-container[data-theme="dark"] .bc-sticker-card,
+.admin-app-container[data-theme="dark"] .om-sales-banner,
+.admin-app-container[data-theme="dark"] .rm-chart-card,
+.admin-app-container[data-theme="dark"] .om-receipt-container,
+.admin-app-container[data-theme="dark"] .db-card {
+  background: #0b1b3a !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38) !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-kpi-number,
+.admin-app-container[data-theme="dark"] .pm-catalog-heading,
+.admin-app-container[data-theme="dark"] .pm-name-main,
+.admin-app-container[data-theme="dark"] .pm-price-bold,
+.admin-app-container[data-theme="dark"] .pm-step-count,
+.admin-app-container[data-theme="dark"] .bc-product-title,
+.admin-app-container[data-theme="dark"] .bc-price-bold,
+.admin-app-container[data-theme="dark"] .om-sales-title,
+.admin-app-container[data-theme="dark"] .rm-chart-title,
+.admin-app-container[data-theme="dark"] .rm-bar-val,
+.admin-app-container[data-theme="dark"] .rm-stat-box .num,
+.admin-app-container[data-theme="dark"] .cm-profile-stat-box .num,
+.admin-app-container[data-theme="dark"] .om-metric-box .val,
+.admin-app-container[data-theme="dark"] .om-receipt-header h3,
+.admin-app-container[data-theme="dark"] .om-receipt-row strong,
+.admin-app-container[data-theme="dark"] .om-receipt-grand-total,
+.admin-app-container[data-theme="dark"] .db-card-title {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-kpi-label,
+.admin-app-container[data-theme="dark"] .pm-name-sub,
+.admin-app-container[data-theme="dark"] .pm-price-grey,
+.admin-app-container[data-theme="dark"] .pm-pagination-info,
+.admin-app-container[data-theme="dark"] .pm-goto-wrap,
+.admin-app-container[data-theme="dark"] .inv-threshold-text,
+.admin-app-container[data-theme="dark"] .inv-val-total,
+.admin-app-container[data-theme="dark"] .bc-product-sub,
+.admin-app-container[data-theme="dark"] .rm-bar-label,
+.admin-app-container[data-theme="dark"] .rm-stat-box .title,
+.admin-app-container[data-theme="dark"] .cm-profile-stat-box .lbl,
+.admin-app-container[data-theme="dark"] .om-metric-box .label,
+.admin-app-container[data-theme="dark"] .om-receipt-header p,
+.admin-app-container[data-theme="dark"] .om-receipt-row,
+.admin-app-container[data-theme="dark"] .db-card-subtitle {
+  color: rgba(147, 197, 253, 0.8) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-category-text,
+.admin-app-container[data-theme="dark"] .db-dept-row,
+.admin-app-container[data-theme="dark"] .db-iot-name {
+  color: #dbeafe !important;
+}
+
+/* Search Pills, Select Pills, Tabs, Toggle Groups & Stat Boxes */
+.admin-app-container[data-theme="dark"] .pm-toolbar-search,
+.admin-app-container[data-theme="dark"] .pm-select-pill,
+.admin-app-container[data-theme="dark"] .bc-view-toggle,
+.admin-app-container[data-theme="dark"] .bc-tester-input,
+.admin-app-container[data-theme="dark"] .rm-tab-btn,
+.admin-app-container[data-theme="dark"] .rm-date-filter-btn,
+.admin-app-container[data-theme="dark"] .pm-page-chevron,
+.admin-app-container[data-theme="dark"] .pm-page-num,
+.admin-app-container[data-theme="dark"] .pm-goto-box,
+.admin-app-container[data-theme="dark"] .cm-page-btn,
+.admin-app-container[data-theme="dark"] .om-action-btn.details,
+.admin-app-container[data-theme="dark"] .db-btn-cancel {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.28) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-toolbar-search input,
+.admin-app-container[data-theme="dark"] .bc-tester-input {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-toolbar-search input::placeholder,
+.admin-app-container[data-theme="dark"] .bc-tester-input::placeholder {
+  color: rgba(147, 197, 253, 0.5) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-select-pill option {
+  background: #0b1b3a;
+  color: #eff6ff;
+}
+
+.admin-app-container[data-theme="dark"] .pm-stock-stepper,
+.admin-app-container[data-theme="dark"] .pm-thumb-box,
+.admin-app-container[data-theme="dark"] .om-metric-box,
+.admin-app-container[data-theme="dark"] .inv-summary-box,
+.admin-app-container[data-theme="dark"] .inv-preset-pill,
+.admin-app-container[data-theme="dark"] .rm-stat-box,
+.admin-app-container[data-theme="dark"] .cm-profile-stat-box,
+.admin-app-container[data-theme="dark"] .db-iot-item,
+.admin-app-container[data-theme="dark"] .bc-action-btn {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.24) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .om-metric-box:hover,
+.admin-app-container[data-theme="dark"] .inv-preset-pill:hover,
+.admin-app-container[data-theme="dark"] .inv-preset-pill.active,
+.admin-app-container[data-theme="dark"] .bc-action-btn:hover {
+  background: rgba(37, 99, 235, 0.22) !important;
+  border-color: #3b82f6 !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-catalog-header,
+.admin-app-container[data-theme="dark"] .pm-pagination-bar,
+.admin-app-container[data-theme="dark"] .om-sales-header,
+.admin-app-container[data-theme="dark"] .bc-price-row,
+.admin-app-container[data-theme="dark"] .om-receipt-header,
+.admin-app-container[data-theme="dark"] .om-receipt-total-box {
+  border-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Tables across Products, Inventory, Barcodes, Orders, Customers, Reports */
+.admin-app-container[data-theme="dark"] .pm-products-table th,
+.admin-app-container[data-theme="dark"] .om-receipt-table th {
+  background: #06122a !important;
+  color: #93c5fd !important;
+  border-bottom: 1.5px solid rgba(59, 130, 246, 0.24) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-products-table td,
+.admin-app-container[data-theme="dark"] .om-receipt-table td {
+  border-bottom-color: rgba(59, 130, 246, 0.14) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-products-table tbody tr:hover td {
+  background: rgba(37, 99, 235, 0.14) !important;
+}
+
+/* Pills, Badges & Action Buttons */
+.admin-app-container[data-theme="dark"] .pm-view-all-btn,
+.admin-app-container[data-theme="dark"] .pm-barcode-badge,
+.admin-app-container[data-theme="dark"] .inv-restock-btn,
+.admin-app-container[data-theme="dark"] .inv-valuation-badge,
+.admin-app-container[data-theme="dark"] .bc-type-badge.internal,
+.admin-app-container[data-theme="dark"] .db-quick-pill,
+.admin-app-container[data-theme="dark"] .pm-action-circle.blue {
+  background: rgba(37, 99, 235, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-barcode-code,
+.admin-app-container[data-theme="dark"] .pm-barcode-stripes,
+.admin-app-container[data-theme="dark"] .bc-store-tag {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-action-circle.red,
+.admin-app-container[data-theme="dark"] .pm-status-pill.low {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-status-pill.in-stock,
+.admin-app-container[data-theme="dark"] .om-sales-tag,
+.admin-app-container[data-theme="dark"] .db-iot-status {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.32) !important;
+}
+
+.admin-app-container[data-theme="dark"] .inv-progress-track,
+.admin-app-container[data-theme="dark"] .rm-progress-track,
+.admin-app-container[data-theme="dark"] .db-dept-track {
+  background: rgba(59, 130, 246, 0.16) !important;
+}
+
+/* Preserve Scannable Optical White Background Inside Barcode Boxes */
+.admin-app-container[data-theme="dark"] .bc-svg-container,
+.admin-app-container[data-theme="dark"] .om-barcode-box {
+  background: #ffffff !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+  color: #0f172a !important;
+}
+
+.admin-app-container[data-theme="dark"] .bc-table-btn.print,
+.admin-app-container[data-theme="dark"] .bc-icon-btn.print,
+.admin-app-container[data-theme="dark"] .bc-table-btn:not(.download):not(.edit):first-child {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .bc-table-btn.download,
+.admin-app-container[data-theme="dark"] .bc-icon-btn.download,
+.admin-app-container[data-theme="dark"] .bc-action-btn.download {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .bc-table-btn.edit,
+.admin-app-container[data-theme="dark"] .bc-icon-btn.edit,
+.admin-app-container[data-theme="dark"] .bc-table-btn:last-child,
+.admin-app-container[data-theme="dark"] .bc-action-btn.edit {
+  background: rgba(139, 92, 246, 0.2) !important;
+  color: #ddd6fe !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
+}
+
+/* Unified Modals — Dark Sapphire Blue */
+.admin-app-container[data-theme="dark"] .modal-backdrop,
+.admin-app-container[data-theme="dark"] .pm-modal-backdrop,
+.admin-app-container[data-theme="dark"] .pm-modal-overlay {
+  background: rgba(3, 10, 26, 0.78) !important;
+}
+
+.admin-app-container[data-theme="dark"] .modal-card,
+.admin-app-container[data-theme="dark"] .pm-modal-card {
+  background: #091836 !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.32) !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65) !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .modal-header,
+.admin-app-container[data-theme="dark"] .pm-modal-header,
+.admin-app-container[data-theme="dark"] .pm-modal-actions {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.22) !important;
+}
+
+.admin-app-container[data-theme="dark"] .modal-header h3,
+.admin-app-container[data-theme="dark"] .pm-modal-title,
+.admin-app-container[data-theme="dark"] .pm-modal-card label {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-modal-card input,
+.admin-app-container[data-theme="dark"] .pm-modal-card select,
+.admin-app-container[data-theme="dark"] .pm-modal-card textarea {
+  background: #050e21 !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-btn-cancel {
+  background: #0b1b3a !important;
+  border-color: rgba(59, 130, 246, 0.32) !important;
+  color: #bfdbfe !important;
+}

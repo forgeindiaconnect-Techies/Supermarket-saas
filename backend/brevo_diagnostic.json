@@ -1,15 +1,15 @@
 {
-  "timestamp": "2026-11-30T06:26:00.655Z",
-  "sendersStatus": 401,
-  "sendersError": "We have detected you are using an unrecognised IP address 152.57.205.5. If you performed this action make sure to add the new IP address in this link: https://app.brevo.com/security/authorised_ips",
-  "accountStatus": 401,
-  "accountError": "We have detected you are using an unrecognised IP address 152.57.205.5. If you performed this action make sure to add the new IP address in this link: https://app.brevo.com/security/authorised_ips",
+  "timestamp": "2026-12-01T07:24:02.043Z",
+  "sendersStatus": null,
+  "sendersError": null,
+  "accountStatus": null,
+  "accountError": null,
   "smtpRelayStatus": "FAILED",
   "smtpLoginsTest": [
     {
       "user": "b5786a001@smtp-brevo.com",
       "status": "FAILED",
-      "error": "Invalid login: 535 5.7.8 Authentication failed"
+      "error": "getaddrinfo ENOTFOUND smtp-relay.brevo.com"
     },
     {
       "user": "forgeindiaconnectfic@gmail.com",
@@ -25,6 +25,6 @@
   "sendersCount": 0,
   "senders": [],
   "accountEmail": null,
-  "accountName": "",
+  "accountName": null,
   "resolvedSender": null
 }

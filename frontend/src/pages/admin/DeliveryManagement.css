@@ -2080,3 +2080,102 @@
   position: relative;
   z-index: 10;
 }
+
+/* =========================================================================
+   DARK SAPPHIRE BLUE THEME — DELIVERY MANAGEMENT
+   ========================================================================= */
+.admin-app-container[data-theme="dark"] .del-toolbar-card,
+.admin-app-container[data-theme="dark"] .del-search-card,
+.admin-app-container[data-theme="dark"] .del-loading-box,
+.admin-app-container[data-theme="dark"] .del-empty-card,
+.admin-app-container[data-theme="dark"] .del-table-card,
+.admin-app-container[data-theme="dark"] .del-driver-card,
+.admin-app-container[data-theme="dark"] .del-driver-section-card,
+.admin-app-container[data-theme="dark"] .del-modal-card,
+.admin-app-container[data-theme="dark"] .del-modal-box {
+  background: #0b1b3a !important;
+  border-color: rgba(59, 130, 246, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38) !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-switch-pills,
+.admin-app-container[data-theme="dark"] .del-status-chip,
+.admin-app-container[data-theme="dark"] .del-secondary-btn,
+.admin-app-container[data-theme="dark"] .del-search-count-pill,
+.admin-app-container[data-theme="dark"] .del-modal-view-footer,
+.admin-app-container[data-theme="dark"] .del-modal-header,
+.admin-app-container[data-theme="dark"] .del-modal-footer {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.24) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-primary-btn {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-primary-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-switch-pill {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-switch-pill.active,
+.admin-app-container[data-theme="dark"] .del-status-chip.active {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-switch-count,
+.admin-app-container[data-theme="dark"] .del-status-badge {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-search-box input {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-search-box input::placeholder {
+  color: rgba(147, 197, 253, 0.52) !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-page-container table th {
+  background: #06122a !important;
+  color: #93c5fd !important;
+  border-bottom-color: rgba(59, 130, 246, 0.24) !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-page-container table td {
+  color: #dbeafe !important;
+  border-bottom-color: rgba(59, 130, 246, 0.14) !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-page-container table tbody tr:hover td {
+  background: rgba(37, 99, 235, 0.14) !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-page-container h2,
+.admin-app-container[data-theme="dark"] .del-page-container h3,
+.admin-app-container[data-theme="dark"] .del-page-container h4,
+.admin-app-container[data-theme="dark"] .del-page-container strong {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-page-container input,
+.admin-app-container[data-theme="dark"] .del-page-container select,
+.admin-app-container[data-theme="dark"] .del-page-container textarea {
+  background: #050e21;
+  border-color: rgba(59, 130, 246, 0.28);
+  color: #eff6ff;
+}
+
+.admin-app-container[data-theme="dark"] .del-page-container select option {
+  background: #0b1b3a;
+  color: #eff6ff;
+}

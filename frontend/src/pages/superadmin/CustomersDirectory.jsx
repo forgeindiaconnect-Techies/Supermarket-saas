@@ -16,10 +16,13 @@ import {
 } from "lucide-react";
 import API from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import "./SuperAdmin.css";
 
 export default function CustomersDirectory() {
   const { supermarkets } = useAuth();
+  const { superAdminTheme } = useTheme();
+  const isDark = superAdminTheme === "dark";
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
@@ -86,7 +89,7 @@ export default function CustomersDirectory() {
         <div className="sa-page-header-content">
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
             <span className="sa-badge active">Shopper Intelligence</span>
-            <span style={{ fontSize: "12px", color: "#64748b" }}>Multi-Tenant Customer Directory</span>
+            <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>Multi-Tenant Customer Directory</span>
           </div>
           <h1>Centralized Customer Directory</h1>
           <p>
@@ -142,7 +145,7 @@ export default function CustomersDirectory() {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: "center", padding: "2.5rem", color: "#64748b" }}>
+                  <td colSpan={7} style={{ textAlign: "center", padding: "2.5rem", color: isDark ? "#94b5a6" : "#64748b" }}>
                     No customer records found matching your search.
                   </td>
                 </tr>
@@ -167,38 +170,45 @@ export default function CustomersDirectory() {
                         >
                           {c.name[0]}
                         </div>
-                        <strong style={{ color: "#0f172a" }}>{c.name}</strong>
+                        <strong style={{ color: isDark ? "#ecfdf5" : "#0f172a" }}>{c.name}</strong>
                       </div>
                     </td>
                     <td>
-                      <span style={{ fontFamily: "monospace", color: "#475569", fontWeight: 600 }}>
+                      <span style={{ fontFamily: "monospace", color: isDark ? "#94b5a6" : "#475569", fontWeight: 600 }}>
                         {c.phone}
                       </span>
                     </td>
                     <td>
                       <div>
-                        <strong style={{ fontSize: "13px", color: "#0f172a" }}>{c.supermarketName}</strong>
-                        <span style={{ display: "block", fontSize: "11px", color: "#64748b" }}>
+                        <strong style={{ fontSize: "13px", color: isDark ? "#ecfdf5" : "#0f172a" }}>{c.supermarketName}</strong>
+                        <span style={{ display: "block", fontSize: "11px", color: isDark ? "#94b5a6" : "#64748b" }}>
                           {c.supermarketCode}
                         </span>
                       </div>
                     </td>
                     <td>
-                      <strong style={{ color: "#0f172a", fontSize: "14px" }}>
+                      <strong style={{ color: isDark ? "#ecfdf5" : "#0f172a", fontSize: "14px" }}>
                         ₹{Number(c.totalSpend).toLocaleString("en-IN")}
                       </strong>
                     </td>
                     <td>
-                      <span style={{ fontWeight: 700, color: "#0f172a" }}>{c.totalOrders}</span>
-                      <span style={{ fontSize: "12px", color: "#64748b", marginLeft: "4px" }}>orders</span>
+                      <span style={{ fontWeight: 700, color: isDark ? "#ecfdf5" : "#0f172a" }}>{c.totalOrders}</span>
+                      <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b", marginLeft: "4px" }}>orders</span>
                     </td>
                     <td>
-                      <span className="sa-badge plan" style={{ background: "#fef3c7", color: "#b45309", border: "1px solid #fde68a" }}>
+                      <span
+                        className="sa-badge plan"
+                        style={{
+                          background: isDark ? "rgba(245, 158, 11, 0.18)" : "#fef3c7",
+                          color: isDark ? "#fcd34d" : "#b45309",
+                          border: isDark ? "1px solid rgba(251, 191, 36, 0.35)" : "1px solid #fde68a",
+                        }}
+                      >
                         ★ {c.loyaltyTier}
                       </span>
                     </td>
                     <td>
-                      <span style={{ fontSize: "12px", color: "#64748b" }}>{c.lastVisit}</span>
+                      <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>{c.lastVisit}</span>
                     </td>
                   </tr>
                 ))

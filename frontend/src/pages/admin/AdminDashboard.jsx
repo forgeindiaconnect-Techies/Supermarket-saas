@@ -766,7 +766,7 @@ export default function AdminDashboard() {
                   <p className="db-card-subtitle">Your business performance at a glance</p>
                 </div>
               </div>
-              <div className="db-period-pills" style={{ display: "flex", background: "#f1f5f9", padding: "3px", borderRadius: "8px", gap: "3px" }}>
+              <div className="db-period-pills" style={{ display: "flex", background: "rgba(15, 39, 86, 0.85)", padding: "3px", borderRadius: "8px", gap: "3px", border: "1px solid rgba(59, 130, 246, 0.22)" }}>
                 {["7D", "1M", "3M", "6M", "1Y"].map((period) => {
                   const isActive = chartPeriod === period;
                   return (
@@ -783,9 +783,9 @@ export default function AdminDashboard() {
                         border: "none",
                         cursor: "pointer",
                         transition: "all 0.15s ease",
-                        background: isActive ? "#1455d9" : "transparent",
-                        color: isActive ? "#ffffff" : "#64748b",
-                        boxShadow: isActive ? "0 2px 6px rgba(20, 85, 217, 0.35)" : "none",
+                        background: isActive ? "#2563eb" : "transparent",
+                        color: isActive ? "#ffffff" : "#93c5fd",
+                        boxShadow: isActive ? "0 2px 6px rgba(37, 99, 235, 0.45)" : "none",
                       }}
                     >
                       {period}
@@ -802,8 +802,8 @@ export default function AdminDashboard() {
               <svg viewBox="0 0 480 170" className="db-chart-svg" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="salesSplineGrad" x1="0" y1="0" x2="0" y2="100%">
-                    <stop offset="0%" stopColor="#1455D9" stopOpacity="0.22" />
-                    <stop offset="60%" stopColor="#2563EB" stopOpacity="0.06" />
+                    <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.35" />
+                    <stop offset="60%" stopColor="#2563EB" stopOpacity="0.1" />
                     <stop offset="100%" stopColor="#1455D9" stopOpacity="0.00" />
                   </linearGradient>
                 </defs>
@@ -811,7 +811,7 @@ export default function AdminDashboard() {
                 <line x1="35" y1="65" x2="455" y2="65" className="db-chart-grid-line" />
                 <line x1="35" y1="95" x2="455" y2="95" className="db-chart-grid-line" />
                 <line x1="35" y1="125" x2="455" y2="125" className="db-chart-grid-line" />
-                <line x1="35" y1="155" x2="455" y2="155" stroke="#E2E8F0" strokeWidth="1" />
+                <line x1="35" y1="155" x2="455" y2="155" stroke="rgba(59, 130, 246, 0.25)" strokeWidth="1" />
                 <text x="28" y="38" textAnchor="end" fontSize="10" fill="#94A3B8" fontWeight="600" fontFamily="sans-serif">
                   {splineChartData.yLabels?.[0] || "1K"}
                 </text>
@@ -1106,9 +1106,9 @@ export default function AdminDashboard() {
             </div>
 
             {lowStockItems.length === 0 ? (
-              <div style={{ padding: "12px 14px", background: "#ECFDF5", borderRadius: "10px", border: "1px solid #A7F3D0", display: "flex", alignItems: "center", gap: "8px" }}>
-                <span style={{ fontSize: "14px", color: "#10B981" }}>✓</span>
-                <span style={{ fontSize: "12px", color: "#065F46", fontWeight: 600 }}>All inventory levels are healthy! No low stock alerts.</span>
+              <div style={{ padding: "12px 14px", background: "rgba(16, 185, 129, 0.14)", borderRadius: "10px", border: "1px solid rgba(52, 211, 153, 0.3)", display: "flex", alignItems: "center", gap: "8px" }}>
+                <span style={{ fontSize: "14px", color: "#34d399" }}>✓</span>
+                <span style={{ fontSize: "12px", color: "#a7f3d0", fontWeight: 600 }}>All inventory levels are healthy! No low stock alerts.</span>
               </div>
             ) : (
               lowStockItems.map((item, idx) => {
@@ -1127,8 +1127,8 @@ export default function AdminDashboard() {
                             borderRadius: "10px",
                             objectFit: "cover",
                             flexShrink: 0,
-                            border: "1.5px solid #E2E8F0",
-                            boxShadow: "0 2px 6px rgba(0,0,0,0.06)"
+                            border: "1.5px solid rgba(59, 130, 246, 0.3)",
+                            boxShadow: "0 2px 6px rgba(0,0,0,0.25)"
                           }}
                           onError={(e) => {
                             e.currentTarget.style.display = "none";
@@ -1143,22 +1143,22 @@ export default function AdminDashboard() {
                           width: "42px",
                           height: "42px",
                           borderRadius: "10px",
-                          background: stockQty === 0 ? "#FEF2F2" : "#FFFBEB",
+                          background: stockQty === 0 ? "rgba(239, 68, 68, 0.18)" : "rgba(245, 158, 11, 0.18)",
                           display: (item.imageUrl || item.image) ? "none" : "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          color: stockQty === 0 ? "#DC2626" : "#D97706",
+                          color: stockQty === 0 ? "#fca5a5" : "#fcd34d",
                           flexShrink: 0,
                           fontWeight: 800,
                           fontSize: "15px",
-                          border: `1.5px solid ${stockQty === 0 ? "#FECACA" : "#FDE68A"}`
+                          border: `1.5px solid ${stockQty === 0 ? "rgba(248, 113, 113, 0.35)" : "rgba(251, 191, 36, 0.35)"}`
                         }}
                       >
                         {item.name ? item.name.charAt(0).toUpperCase() : "P"}
                       </div>
                       <div className="db-alert-details">
-                        <h4 style={{ margin: 0, fontSize: "12.5px", fontWeight: 700, color: "#1E293B" }}>{item.name}</h4>
-                        <p style={{ margin: "2px 0 0 0", fontSize: "11px", color: stockQty === 0 ? "#DC2626" : "#D97706", fontWeight: 700 }}>
+                        <h4 style={{ margin: 0, fontSize: "12.5px", fontWeight: 700, color: "#eff6ff" }}>{item.name}</h4>
+                        <p style={{ margin: "2px 0 0 0", fontSize: "11px", color: stockQty === 0 ? "#f87171" : "#fbbf24", fontWeight: 700 }}>
                           {stockQty === 0 ? "Out of stock!" : `Only ${stockQty} left in stock!`}
                         </p>
                       </div>
@@ -1167,7 +1167,7 @@ export default function AdminDashboard() {
                     <button
                       type="button"
                       className="db-restock-pill-btn"
-                      style={{ background: stockQty === 0 ? "#FEE2E2" : "#FEF3C7", color: stockQty === 0 ? "#DC2626" : "#B45309", border: `1px solid ${stockQty === 0 ? "#FCA5A5" : "#FCD34D"}` }}
+                      style={{ background: stockQty === 0 ? "rgba(239, 68, 68, 0.2)" : "rgba(245, 158, 11, 0.2)", color: stockQty === 0 ? "#fca5a5" : "#fcd34d", border: `1px solid ${stockQty === 0 ? "rgba(248, 113, 113, 0.38)" : "rgba(251, 191, 36, 0.38)"}` }}
                       onClick={() => navigate("/admin/inventory")}
                     >
                       {stockQty === 0 ? "Out of Stock" : "Low Stock"}
@@ -1292,7 +1292,7 @@ export default function AdminDashboard() {
             </div>
 
             {registeredCustomers.length === 0 ? (
-              <div style={{ padding: "16px", background: "#F8FAFC", borderRadius: "10px", textAlign: "center", color: "#64748B", fontSize: "12px" }}>
+              <div style={{ padding: "16px", background: "#06122a", border: "1px solid rgba(59, 130, 246, 0.2)", borderRadius: "10px", textAlign: "center", color: "#93c5fd", fontSize: "12px" }}>
                 No registered customers yet. Customer names & mobile numbers entered on checkout will appear here instantly.
               </div>
             ) : (
@@ -1305,9 +1305,9 @@ export default function AdminDashboard() {
                       alignItems: "center",
                       justifyContent: "space-between",
                       padding: "10px 12px",
-                      background: "#F8FAFC",
+                      background: "#07142e",
                       borderRadius: "10px",
-                      border: "1px solid #E2E8F0",
+                      border: "1px solid rgba(59, 130, 246, 0.22)",
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -1316,31 +1316,31 @@ export default function AdminDashboard() {
                           width: "36px",
                           height: "36px",
                           borderRadius: "18px",
-                          background: "#EFF6FF",
-                          color: "#1D4ED8",
+                          background: "rgba(37, 99, 235, 0.24)",
+                          color: "#93c5fd",
                           fontWeight: 800,
                           fontSize: "13px",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          border: "1px solid #BFDBFE",
+                          border: "1px solid rgba(96, 165, 250, 0.35)",
                         }}
                       >
                         {cust.name ? cust.name.charAt(0).toUpperCase() : "C"}
                       </div>
                       <div>
-                        <span style={{ fontSize: "13px", fontWeight: 700, color: "#0F172A", display: "block" }}>
+                        <span style={{ fontSize: "13px", fontWeight: 700, color: "#eff6ff", display: "block" }}>
                           {cust.name}
                         </span>
                         {cust.phone ? (
-                          <span style={{ fontSize: "11.5px", color: "#2563EB", fontWeight: 700, display: "flex", alignItems: "center", gap: "3px" }}>
+                          <span style={{ fontSize: "11.5px", color: "#60a5fa", fontWeight: 700, display: "flex", alignItems: "center", gap: "3px" }}>
                             📱 {formatPhone(cust.phone)}
                           </span>
                         ) : (
-                          <span style={{ fontSize: "11px", color: "#94A3B8" }}>No mobile</span>
+                          <span style={{ fontSize: "11px", color: "#64748b" }}>No mobile</span>
                         )}
                         {cust.address ? (
-                          <span style={{ fontSize: "10px", color: "#64748B", display: "block", marginTop: "1px" }} title={cust.address}>
+                          <span style={{ fontSize: "10px", color: "#93c5fd", opacity: 0.78, display: "block", marginTop: "1px" }} title={cust.address}>
                             📍 {cust.address}
                           </span>
                         ) : null}
@@ -1348,10 +1348,10 @@ export default function AdminDashboard() {
                     </div>
 
                     <div style={{ textAlign: "right" }}>
-                      <span style={{ fontSize: "12px", fontWeight: 800, color: "#0F172A", display: "block" }}>
+                      <span style={{ fontSize: "12px", fontWeight: 800, color: "#eff6ff", display: "block" }}>
                         ₹{Number(cust.totalSpent).toFixed(2)}
                       </span>
-                      <span style={{ fontSize: "10.5px", color: "#059669", fontWeight: 700 }}>
+                      <span style={{ fontSize: "10.5px", color: "#34d399", fontWeight: 700 }}>
                         {cust.totalOrders} {cust.totalOrders === 1 ? "order" : "orders"}
                       </span>
                     </div>
@@ -1388,14 +1388,14 @@ export default function AdminDashboard() {
             className="db-modal-card"
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: "#FFFFFF",
+              background: "#091836",
               borderRadius: "18px",
               width: "92%",
               maxWidth: "560px",
               maxHeight: "92vh",
               overflowY: "auto",
-              boxShadow: "0 20px 40px rgba(0, 0, 0, 0.25)",
-              border: "1.5px solid #E2E8F0",
+              boxShadow: "0 24px 48px rgba(0, 0, 0, 0.6)",
+              border: "1.5px solid rgba(59, 130, 246, 0.32)",
               display: "flex",
               flexDirection: "column",
             }}
@@ -1407,8 +1407,8 @@ export default function AdminDashboard() {
                 justifyContent: "space-between",
                 alignItems: "center",
                 padding: "16px 22px",
-                borderBottom: "1.5px solid #F1F5F9",
-                background: "linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%)",
+                borderBottom: "1.5px solid rgba(59, 130, 246, 0.22)",
+                background: "linear-gradient(135deg, #06122a 0%, #091836 100%)",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
@@ -1422,7 +1422,7 @@ export default function AdminDashboard() {
                     alignItems: "center",
                     justifyContent: "center",
                     color: "#FFFFFF",
-                    boxShadow: "0 3px 8px rgba(37, 99, 235, 0.35)",
+                    boxShadow: "0 3px 8px rgba(37, 99, 235, 0.45)",
                     flexShrink: 0,
                   }}
                 >
@@ -1430,15 +1430,15 @@ export default function AdminDashboard() {
                 </div>
                 <div>
                   <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                    <h3 style={{ margin: 0, fontSize: "15px", fontWeight: "800", color: "#0F172A" }}>
+                    <h3 style={{ margin: 0, fontSize: "15px", fontWeight: "800", color: "#eff6ff" }}>
                       GrocerEase Supermarket
                     </h3>
                     <span
                       style={{
                         fontSize: "10px",
                         fontWeight: "800",
-                        background: "#DBEAFE",
-                        color: "#1D4ED8",
+                        background: "rgba(37, 99, 235, 0.25)",
+                        color: "#93c5fd",
                         padding: "2px 8px",
                         borderRadius: "9999px",
                         letterSpacing: "0.5px",
@@ -1447,7 +1447,7 @@ export default function AdminDashboard() {
                       TAX INVOICE
                     </span>
                   </div>
-                  <p style={{ margin: "2px 0 0 0", fontSize: "11px", color: "#64748B" }}>
+                  <p style={{ margin: "2px 0 0 0", fontSize: "11px", color: "#93c5fd", opacity: 0.8 }}>
                     Verified Digital Self-Checkout Receipt • Lane 02
                   </p>
                 </div>
@@ -1457,15 +1457,15 @@ export default function AdminDashboard() {
                 type="button"
                 onClick={() => setSelectedOrder(null)}
                 style={{
-                  background: "#F1F5F9",
-                  border: "none",
+                  background: "rgba(59, 130, 246, 0.16)",
+                  border: "1px solid rgba(96, 165, 250, 0.28)",
                   width: "30px",
                   height: "30px",
                   borderRadius: "50%",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#64748B",
+                  color: "#93c5fd",
                   cursor: "pointer",
                   transition: "all 0.15s ease",
                 }}
@@ -1482,18 +1482,18 @@ export default function AdminDashboard() {
                   display: "grid",
                   gridTemplateColumns: "repeat(2, 1fr)",
                   gap: "12px",
-                  background: "#F8FAFC",
+                  background: "#06122a",
                   padding: "14px 16px",
                   borderRadius: "12px",
                   marginBottom: "16px",
-                  border: "1px solid #E2E8F0",
+                  border: "1px solid rgba(59, 130, 246, 0.22)",
                 }}
               >
                 <div>
-                  <span style={{ fontSize: "10px", fontWeight: "700", color: "#64748B", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "10px", fontWeight: "700", color: "#93c5fd", opacity: 0.78, textTransform: "uppercase" }}>
                     INVOICE NO & CHANNEL
                   </span>
-                  <span style={{ fontSize: "12.5px", fontWeight: "800", color: "#0F172A", display: "block", marginTop: "2px" }}>
+                  <span style={{ fontSize: "12.5px", fontWeight: "800", color: "#eff6ff", display: "block", marginTop: "2px" }}>
                     #{selectedOrder.orderId}
                   </span>
                   <span
@@ -1504,24 +1504,24 @@ export default function AdminDashboard() {
                       borderRadius: "4px",
                       display: "inline-block",
                       marginTop: "3px",
-                      background: selectedOrder.purchaseMode === "OFFLINE" ? "#FEF3C7" : "#EFF6FF",
-                      color: selectedOrder.purchaseMode === "OFFLINE" ? "#B45309" : "#1D4ED8",
-                      border: `1px solid ${selectedOrder.purchaseMode === "OFFLINE" ? "#FCD34D" : "#BFDBFE"}`,
+                      background: selectedOrder.purchaseMode === "OFFLINE" ? "rgba(245, 158, 11, 0.18)" : "rgba(37, 99, 235, 0.22)",
+                      color: selectedOrder.purchaseMode === "OFFLINE" ? "#fcd34d" : "#93c5fd",
+                      border: `1px solid ${selectedOrder.purchaseMode === "OFFLINE" ? "rgba(251, 191, 36, 0.35)" : "rgba(96, 165, 250, 0.35)"}`,
                     }}
                   >
                     {selectedOrder.purchaseMode === "OFFLINE" ? "⚡ OFFLINE (In-Store Barcode Scan)" : "🌐 ONLINE (App Checkout)"}
                   </span>
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", fontWeight: "700", color: "#64748B", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "10px", fontWeight: "700", color: "#93c5fd", opacity: 0.78, textTransform: "uppercase" }}>
                     ORDER STATUS
                   </span>
                   <span
                     style={{
                       fontSize: "11px",
                       fontWeight: "700",
-                      color: selectedOrder.status === "Completed" ? "#15803D" : "#D97706",
-                      background: selectedOrder.status === "Completed" ? "#DCFCE7" : "#FEF3C7",
+                      color: selectedOrder.status === "Completed" ? "#6ee7b7" : "#fcd34d",
+                      background: selectedOrder.status === "Completed" ? "rgba(16, 185, 129, 0.18)" : "rgba(245, 158, 11, 0.18)",
                       padding: "2px 8px",
                       borderRadius: "6px",
                       display: "inline-block",
@@ -1532,33 +1532,33 @@ export default function AdminDashboard() {
                   </span>
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", fontWeight: "700", color: "#64748B", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "10px", fontWeight: "700", color: "#93c5fd", opacity: 0.78, textTransform: "uppercase" }}>
                     CUSTOMER & CONTACT
                   </span>
-                  <span style={{ fontSize: "13px", fontWeight: "800", color: "#0F172A", display: "block", marginTop: "2px" }}>
+                  <span style={{ fontSize: "13px", fontWeight: "800", color: "#eff6ff", display: "block", marginTop: "2px" }}>
                     👤 {selectedOrder.customerName}
                   </span>
                   {selectedOrder.customerPhone ? (
-                    <span style={{ fontSize: "11.5px", fontWeight: "700", color: "#1D4ED8", display: "block", marginTop: "2px" }}>
+                    <span style={{ fontSize: "11.5px", fontWeight: "700", color: "#60a5fa", display: "block", marginTop: "2px" }}>
                       📱 {formatPhone(selectedOrder.customerPhone)}
                     </span>
                   ) : null}
                   {selectedOrder.customerAddress ? (
-                    <span style={{ fontSize: "11px", color: "#64748B", display: "block", marginTop: "2px" }}>
+                    <span style={{ fontSize: "11px", color: "#93c5fd", opacity: 0.78, display: "block", marginTop: "2px" }}>
                       📍 {selectedOrder.customerAddress}
                     </span>
                   ) : null}
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", fontWeight: "700", color: "#64748B", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "10px", fontWeight: "700", color: "#93c5fd", opacity: 0.78, textTransform: "uppercase" }}>
                     PAYMENT METHOD
                   </span>
                   <span
                     style={{
                       fontSize: "11px",
                       fontWeight: "700",
-                      color: "#1D4ED8",
-                      background: "#DBEAFE",
+                      color: "#93c5fd",
+                      background: "rgba(37, 99, 235, 0.22)",
                       padding: "2px 8px",
                       borderRadius: "6px",
                       display: "inline-block",
@@ -1572,23 +1572,23 @@ export default function AdminDashboard() {
 
               {/* Items Purchased Table */}
               <div style={{ marginBottom: "16px" }}>
-                <h4 style={{ margin: "0 0 8px 0", fontSize: "12.5px", fontWeight: "800", color: "#0F172A" }}>
+                <h4 style={{ margin: "0 0 8px 0", fontSize: "12.5px", fontWeight: "800", color: "#eff6ff" }}>
                   Items Purchased
                 </h4>
-                <div style={{ border: "1.5px solid #E2E8F0", borderRadius: "10px", overflow: "hidden" }}>
+                <div style={{ border: "1.5px solid rgba(59, 130, 246, 0.24)", borderRadius: "10px", overflow: "hidden" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "12px" }}>
                     <thead>
-                      <tr style={{ background: "#F1F5F9", borderBottom: "1.5px solid #E2E8F0" }}>
-                        <th style={{ padding: "8px 12px", textAlign: "left", color: "#475569", fontWeight: "700" }}>
+                      <tr style={{ background: "#06122a", borderBottom: "1.5px solid rgba(59, 130, 246, 0.24)" }}>
+                        <th style={{ padding: "8px 12px", textAlign: "left", color: "#93c5fd", fontWeight: "700" }}>
                           Product Name
                         </th>
-                        <th style={{ padding: "8px 12px", textAlign: "center", color: "#475569", fontWeight: "700", width: "60px" }}>
+                        <th style={{ padding: "8px 12px", textAlign: "center", color: "#93c5fd", fontWeight: "700", width: "60px" }}>
                           Qty
                         </th>
-                        <th style={{ padding: "8px 12px", textAlign: "right", color: "#475569", fontWeight: "700", width: "85px" }}>
+                        <th style={{ padding: "8px 12px", textAlign: "right", color: "#93c5fd", fontWeight: "700", width: "85px" }}>
                           Price
                         </th>
-                        <th style={{ padding: "8px 12px", textAlign: "right", color: "#475569", fontWeight: "700", width: "95px" }}>
+                        <th style={{ padding: "8px 12px", textAlign: "right", color: "#93c5fd", fontWeight: "700", width: "95px" }}>
                           Total
                         </th>
                       </tr>
@@ -1599,28 +1599,28 @@ export default function AdminDashboard() {
                           const itemPrice = Number(item.price || item.totalPrice || 10);
                           const itemQty = Number(item.quantity || item.qty || 1);
                           return (
-                            <tr key={idx} style={{ borderBottom: "1px solid #F1F5F9", background: idx % 2 === 0 ? "#FFFFFF" : "#F8FAFC" }}>
-                              <td style={{ padding: "9px 12px", fontWeight: "600", color: "#0F172A" }}>
+                            <tr key={idx} style={{ borderBottom: "1px solid rgba(59, 130, 246, 0.14)", background: idx % 2 === 0 ? "#091836" : "#07142e" }}>
+                              <td style={{ padding: "9px 12px", fontWeight: "600", color: "#eff6ff" }}>
                                 {item.name || item.title || "Supermarket Item"}
                               </td>
-                              <td style={{ padding: "9px 12px", textAlign: "center", fontWeight: "700", color: "#475569" }}>
+                              <td style={{ padding: "9px 12px", textAlign: "center", fontWeight: "700", color: "#bfdbfe" }}>
                                 {itemQty}
                               </td>
-                              <td style={{ padding: "9px 12px", textAlign: "right", color: "#64748B" }}>
+                              <td style={{ padding: "9px 12px", textAlign: "right", color: "#93c5fd" }}>
                                 ₹{itemPrice.toFixed(2)}
                               </td>
-                              <td style={{ padding: "9px 12px", textAlign: "right", fontWeight: "800", color: "#0F172A" }}>
+                              <td style={{ padding: "9px 12px", textAlign: "right", fontWeight: "800", color: "#eff6ff" }}>
                                 ₹{(itemPrice * itemQty).toFixed(2)}
                               </td>
                             </tr>
                           );
                         })
                       ) : (
-                        <tr>
-                          <td style={{ padding: "9px 12px", fontWeight: "600", color: "#0F172A" }}>Grocery Order Items</td>
-                          <td style={{ padding: "9px 12px", textAlign: "center", fontWeight: "700", color: "#475569" }}>1</td>
-                          <td style={{ padding: "9px 12px", textAlign: "right", color: "#64748B" }}>₹{Number(selectedOrder.amount).toFixed(2)}</td>
-                          <td style={{ padding: "9px 12px", textAlign: "right", fontWeight: "800", color: "#0F172A" }}>₹{Number(selectedOrder.amount).toFixed(2)}</td>
+                        <tr style={{ background: "#091836" }}>
+                          <td style={{ padding: "9px 12px", fontWeight: "600", color: "#eff6ff" }}>Grocery Order Items</td>
+                          <td style={{ padding: "9px 12px", textAlign: "center", fontWeight: "700", color: "#bfdbfe" }}>1</td>
+                          <td style={{ padding: "9px 12px", textAlign: "right", color: "#93c5fd" }}>₹{Number(selectedOrder.amount).toFixed(2)}</td>
+                          <td style={{ padding: "9px 12px", textAlign: "right", fontWeight: "800", color: "#eff6ff" }}>₹{Number(selectedOrder.amount).toFixed(2)}</td>
                         </tr>
                       )}
                     </tbody>
@@ -1635,21 +1635,21 @@ export default function AdminDashboard() {
                   justifyContent: "space-between",
                   alignItems: "center",
                   padding: "12px 18px",
-                  background: "linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%)",
+                  background: "linear-gradient(135deg, rgba(37, 99, 235, 0.24) 0%, rgba(29, 78, 216, 0.15) 100%)",
                   borderRadius: "12px",
-                  border: "1.5px solid #93C5FD",
+                  border: "1.5px solid rgba(96, 165, 250, 0.42)",
                 }}
               >
                 <div>
-                  <span style={{ fontSize: "11px", fontWeight: "800", color: "#1D4ED8", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                  <span style={{ fontSize: "11px", fontWeight: "800", color: "#93c5fd", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                     Grand Total Paid (Incl. Taxes)
                   </span>
-                  <span style={{ display: "block", fontSize: "11px", color: "#475569", marginTop: "2px" }}>
+                  <span style={{ display: "block", fontSize: "11px", color: "#bfdbfe", marginTop: "2px" }}>
                     GSTIN: 33AAAAA0000A1Z5 • Thank you for shopping!
                   </span>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <span style={{ fontSize: "20px", fontWeight: "900", color: "#1E3A8A" }}>
+                  <span style={{ fontSize: "20px", fontWeight: "900", color: "#eff6ff" }}>
                     ₹{Number(selectedOrder.amount).toFixed(2)}
                   </span>
                 </div>
@@ -1664,8 +1664,8 @@ export default function AdminDashboard() {
                 alignItems: "center",
                 gap: "10px",
                 padding: "14px 22px",
-                borderTop: "1.5px solid #F1F5F9",
-                background: "#F8FAFC",
+                borderTop: "1.5px solid rgba(59, 130, 246, 0.22)",
+                background: "#06122a",
                 borderBottomLeftRadius: "18px",
                 borderBottomRightRadius: "18px",
               }}
@@ -1674,13 +1674,13 @@ export default function AdminDashboard() {
                 type="button"
                 onClick={() => setSelectedOrder(null)}
                 style={{
-                  background: "#FFFFFF",
-                  border: "1.5px solid #CBD5E1",
+                  background: "#0b1b3a",
+                  border: "1.5px solid rgba(59, 130, 246, 0.35)",
                   borderRadius: "9px",
                   padding: "7px 18px",
                   fontSize: "12px",
                   fontWeight: "700",
-                  color: "#475569",
+                  color: "#bfdbfe",
                   cursor: "pointer",
                 }}
               >

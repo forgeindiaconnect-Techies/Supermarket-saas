@@ -151,3 +151,815 @@
     width: 100% !important;
   }
 }
+
+/* ================= Store Admin Light Blue Theme Tokens (Default) ================= */
+.admin-app-container .store-settings-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-app-container .store-settings-header-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+  border: 1.5px solid #bfdbfe;
+  flex-shrink: 0;
+}
+
+.admin-app-container .store-settings-header-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.admin-app-container .store-settings-header-subtitle {
+  margin: 2px 0 0 0;
+  font-size: 0.86rem;
+  color: #475569;
+}
+
+.admin-app-container .store-settings-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #475569;
+  background: #f8fafc;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #dbeafe;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.admin-app-container .store-settings-breadcrumb-icon {
+  color: #2563eb;
+}
+
+.admin-app-container .store-settings-breadcrumb-sep {
+  color: #94a3b8;
+}
+
+.admin-app-container .store-settings-breadcrumb-current {
+  color: #0f172a;
+}
+
+.admin-app-container .store-settings-avatar-wrap {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.admin-app-container .store-settings-avatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.24);
+  border: 4px solid #eff6ff;
+  overflow: hidden;
+}
+
+.admin-app-container .store-settings-avatar-btn {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  border: 2.5px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+.admin-app-container .store-settings-store-name {
+  margin: 0 0 4px 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.admin-app-container .store-settings-admin-sub {
+  font-size: 0.85rem;
+  color: #2563eb;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.admin-app-container .store-settings-badges-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.admin-app-container .store-settings-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 12px;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.admin-app-container .store-settings-badge-role {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.admin-app-container .store-settings-badge-plan {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+.admin-app-container .store-settings-details-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.admin-app-container .store-settings-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-app-container .store-settings-detail-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.admin-app-container .store-settings-detail-text {
+  font-size: 0.85rem;
+  color: #334155;
+  font-weight: 600;
+}
+
+.admin-app-container .store-settings-detail-strong {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.admin-app-container .store-settings-isolation-box {
+  width: 100%;
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.admin-app-container .store-settings-isolation-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-app-container .store-settings-isolation-text {
+  font-size: 0.8rem;
+  color: #1e40af;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Appearance Mode Theme Switcher Card */
+.admin-app-container .store-settings-theme-box {
+  width: 100%;
+  margin-top: 12px;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.admin-app-container .store-settings-theme-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-app-container .store-settings-theme-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.admin-app-container .store-settings-theme-current {
+  font-size: 0.72rem;
+  font-weight: 750;
+  color: #1d4ed8;
+  background: #dbeafe;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.admin-app-container .store-settings-theme-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.admin-app-container .store-settings-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.admin-app-container .store-settings-theme-btn:hover {
+  border-color: #3b82f6;
+  color: #1d4ed8;
+}
+
+.admin-app-container .store-settings-theme-btn.active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+}
+
+.admin-app-container .store-settings-channels-box {
+  width: 100%;
+  margin-top: 12px;
+  background: #f8fafc;
+  border: 1.5px solid #dbeafe;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.admin-app-container .store-settings-channels-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-app-container .store-settings-channels-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.admin-app-container .store-settings-fixed-badge {
+  font-size: 0.72rem;
+  color: #1d4ed8;
+  background: #dbeafe;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.admin-app-container .store-settings-channel-pill {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.admin-app-container .store-settings-channel-pill.is-yes {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.admin-app-container .store-settings-channel-pill.is-no {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.admin-app-container .store-settings-channel-pill.is-unset {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.admin-app-container .store-settings-channels-note {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.admin-app-container .store-settings-form-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-app-container .store-settings-form-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bfdbfe;
+}
+
+.admin-app-container .store-settings-form-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.admin-app-container .store-settings-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.admin-app-container .store-settings-required {
+  color: #ef4444;
+}
+
+.admin-app-container .store-settings-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+.admin-app-container .store-settings-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.admin-app-container .store-settings-input-with-icon {
+  padding-left: 40px;
+}
+
+.admin-app-container .store-settings-input-phone {
+  padding-left: 80px;
+  letter-spacing: 0.5px;
+}
+
+.admin-app-container .store-settings-input-pass {
+  padding-right: 42px;
+  font-size: 0.88rem;
+}
+
+.admin-app-container .store-settings-input-disabled {
+  background: #f1f5f9;
+  color: #475569;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+.admin-app-container .store-settings-input-code {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+  font-weight: 700;
+  cursor: not-allowed;
+}
+
+.admin-app-container .store-settings-input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+}
+
+.admin-app-container .store-settings-phone-prefix {
+  position: absolute;
+  left: 38px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1e40af;
+  border-right: 1.5px solid #cbd5e1;
+  padding-right: 8px;
+  line-height: 18px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.admin-app-container .store-settings-help {
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 4px;
+  display: block;
+}
+
+.admin-app-container .store-settings-password-box {
+  border: 1.5px solid #dbeafe;
+  border-radius: 16px;
+  padding: 20px 22px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.admin-app-container .store-settings-password-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-app-container .store-settings-password-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #bfdbfe;
+}
+
+.admin-app-container .store-settings-password-title {
+  font-size: 0.98rem;
+  color: #0f172a;
+  display: block;
+}
+
+.admin-app-container .store-settings-password-subtitle {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.admin-app-container .store-settings-bcrypt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.76rem;
+  font-weight: 750;
+}
+
+.admin-app-container .store-settings-eye-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+}
+
+.admin-app-container .store-settings-pass-hint {
+  font-size: 0.74rem;
+  color: #64748b;
+  margin-top: 3px;
+  display: block;
+}
+
+.admin-app-container .store-settings-password-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.admin-app-container .store-settings-update-pass-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  padding: 9px 22px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+  transition: all 0.15s ease;
+}
+
+.admin-app-container .store-settings-update-pass-btn:disabled {
+  background: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.admin-app-container .store-settings-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  padding: 11px 28px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  min-width: 160px;
+}
+
+.admin-app-container .store-settings-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #334155;
+  border: 1.5px solid #cbd5e1;
+  padding: 11px 28px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 750;
+  cursor: pointer;
+  min-width: 130px;
+}
+
+/* ================= Store Admin Dark Sapphire Theme Overrides ================= */
+.admin-app-container[data-theme="dark"] .settings-page-wrapper {
+  background-color: #050e21;
+  border-color: rgba(59, 130, 246, 0.25);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+}
+
+.admin-app-container[data-theme="dark"] .settings-header-box,
+.admin-app-container[data-theme="dark"] .settings-left-card,
+.admin-app-container[data-theme="dark"] .settings-right-card {
+  background: #0b1b3a;
+  border-color: rgba(59, 130, 246, 0.28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-header-icon,
+.admin-app-container[data-theme="dark"] .store-settings-form-icon,
+.admin-app-container[data-theme="dark"] .store-settings-password-icon {
+  background: rgba(37, 99, 235, 0.22);
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.38);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-header-title,
+.admin-app-container[data-theme="dark"] .store-settings-store-name,
+.admin-app-container[data-theme="dark"] .store-settings-form-title,
+.admin-app-container[data-theme="dark"] .store-settings-password-title,
+.admin-app-container[data-theme="dark"] .store-settings-breadcrumb-current {
+  color: #eff6ff;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-header-subtitle,
+.admin-app-container[data-theme="dark"] .store-settings-admin-sub,
+.admin-app-container[data-theme="dark"] .store-settings-help,
+.admin-app-container[data-theme="dark"] .store-settings-pass-hint,
+.admin-app-container[data-theme="dark"] .store-settings-password-subtitle,
+.admin-app-container[data-theme="dark"] .store-settings-channels-note {
+  color: #93c5fd;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-breadcrumb {
+  background: #06122a;
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.32);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-breadcrumb-icon,
+.admin-app-container[data-theme="dark"] .store-settings-input-icon {
+  color: #60a5fa;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-avatar {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+  border-color: #0b1b3a;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-avatar-btn {
+  border-color: #0b1b3a;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-badge-role,
+.admin-app-container[data-theme="dark"] .store-settings-badge-plan,
+.admin-app-container[data-theme="dark"] .store-settings-bcrypt-badge,
+.admin-app-container[data-theme="dark"] .store-settings-fixed-badge {
+  background: rgba(37, 99, 235, 0.22);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-details-list,
+.admin-app-container[data-theme="dark"] .store-settings-form-header {
+  border-color: rgba(59, 130, 246, 0.22);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-detail-icon {
+  background: rgba(37, 99, 235, 0.18);
+  border-color: rgba(96, 165, 250, 0.3);
+  color: #60a5fa;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-detail-text {
+  color: #dbeafe;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-detail-strong,
+.admin-app-container[data-theme="dark"] .store-settings-theme-title,
+.admin-app-container[data-theme="dark"] .store-settings-channels-title {
+  color: #eff6ff;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-isolation-box {
+  background: rgba(37, 99, 235, 0.16);
+  border-color: rgba(96, 165, 250, 0.32);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-isolation-text {
+  color: #bfdbfe;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-theme-box,
+.admin-app-container[data-theme="dark"] .store-settings-channels-box,
+.admin-app-container[data-theme="dark"] .store-settings-password-box {
+  background: #06122a;
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-theme-current {
+  background: rgba(37, 99, 235, 0.25);
+  color: #93c5fd;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-theme-btn {
+  background: #0b1b3a;
+  border-color: rgba(59, 130, 246, 0.28);
+  color: #bfdbfe;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-theme-btn:hover {
+  border-color: #60a5fa;
+  color: #eff6ff;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-theme-btn.active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-channel-pill.is-yes {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-channel-pill.is-no {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-channel-pill.is-unset {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.32);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-label {
+  color: #bfdbfe;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-input {
+  border-color: rgba(59, 130, 246, 0.28);
+  background: #050e21;
+  color: #eff6ff;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.24);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-input-disabled {
+  background: rgba(6, 18, 42, 0.75);
+  color: #93c5fd;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-input-code {
+  background: rgba(37, 99, 235, 0.16);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93c5fd;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-phone-prefix {
+  color: #93c5fd;
+  border-right-color: rgba(59, 130, 246, 0.3);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-eye-btn {
+  color: #93c5fd;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-password-footer {
+  border-top-color: rgba(59, 130, 246, 0.28);
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-update-pass-btn:disabled {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+}
+
+.admin-app-container[data-theme="dark"] .store-settings-cancel-btn {
+  background: #06122a;
+  color: #bfdbfe;
+  border-color: rgba(59, 130, 246, 0.32);
+}

@@ -1132,3 +1132,98 @@
     padding: 2px 6px !important;
   }
 }
+
+/* Dark Sapphire Blue Theme — Add Product */
+.admin-app-container[data-theme="dark"] .ap-card {
+  background: #0b1b3a !important;
+  border-color: rgba(59, 130, 246, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-card-title {
+  border-bottom-color: rgba(59, 130, 246, 0.18) !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-card-title h3,
+.admin-app-container[data-theme="dark"] .ap-input-group label,
+.admin-app-container[data-theme="dark"] .ap-instant-title {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-title-icon-box {
+  background: rgba(37, 99, 235, 0.2) !important;
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-input-box {
+  background: #050e21 !important;
+  border-color: rgba(59, 130, 246, 0.28) !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-input-box input,
+.admin-app-container[data-theme="dark"] .ap-input-box select,
+.admin-app-container[data-theme="dark"] .ap-input-box textarea {
+  background: transparent !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-input-box select option {
+  background: #0b1b3a;
+  color: #eff6ff;
+}
+
+.admin-app-container[data-theme="dark"] .ap-input-box input::placeholder,
+.admin-app-container[data-theme="dark"] .ap-input-box textarea::placeholder {
+  color: rgba(147, 197, 253, 0.48) !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-prefix-icon,
+.admin-app-container[data-theme="dark"] .ap-prefix-text,
+.admin-app-container[data-theme="dark"] .ap-input-hint {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-chip-btn,
+.admin-app-container[data-theme="dark"] .ap-barcode-mode-btn,
+.admin-app-container[data-theme="dark"] .ap-img-action-btn,
+.admin-app-container[data-theme="dark"] .ap-btn-cancel-main {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.28) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-chip-btn.active,
+.admin-app-container[data-theme="dark"] .ap-barcode-mode-btn.active {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-preview-box,
+.admin-app-container[data-theme="dark"] .ap-instant-card {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.25) !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-barcode-preview-box {
+  background: #ffffff !important;
+  border: 2px solid rgba(59, 130, 246, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-banner-notice.info {
+  background: rgba(37, 99, 235, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.38) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-banner-notice.success {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.38) !important;
+  color: #6ee7b7 !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-banner-notice.error {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border-color: rgba(248, 113, 113, 0.38) !important;
+  color: #fca5a5 !important;
+}

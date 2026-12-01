@@ -1616,3 +1616,244 @@ input[type="password"]::-ms-clear,
     justify-content: space-between;
   }
 }
+
+/* =========================================================================
+   Dark Emerald Green Theme Overrides — Add Supermarket Wizard
+   ========================================================================= */
+.super-admin-container[data-theme="dark"] .asm-page-header,
+.super-admin-container[data-theme="dark"] .asm-stepper-card,
+.super-admin-container[data-theme="dark"] .asm-form-main-card,
+.super-admin-container[data-theme="dark"] .asm-review-card,
+.super-admin-container[data-theme="dark"] .asm-success-card {
+  background: #092017;
+  border-color: rgba(52, 211, 153, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.super-admin-container[data-theme="dark"] .asm-header-titles h1,
+.super-admin-container[data-theme="dark"] .asm-step-header-left h2,
+.super-admin-container[data-theme="dark"] .asm-section-title,
+.super-admin-container[data-theme="dark"] .asm-review-hero-title h3,
+.super-admin-container[data-theme="dark"] .asm-review-card-title,
+.super-admin-container[data-theme="dark"] .asm-plan-name,
+.super-admin-container[data-theme="dark"] .asm-plan-price .amount,
+.super-admin-container[data-theme="dark"] .asm-toggle-title,
+.super-admin-container[data-theme="dark"] .asm-success-title,
+.super-admin-container[data-theme="dark"] .asm-cred-header strong,
+.super-admin-container[data-theme="dark"] .asm-cred-value,
+.super-admin-container[data-theme="dark"] .asm-step-pct,
+.super-admin-container[data-theme="dark"] .asm-step-item.completed .asm-step-label {
+  color: #ecfdf5;
+}
+
+.super-admin-container[data-theme="dark"] .asm-header-titles p,
+.super-admin-container[data-theme="dark"] .asm-step-header-left p,
+.super-admin-container[data-theme="dark"] .asm-stepper-meta,
+.super-admin-container[data-theme="dark"] .asm-step-label,
+.super-admin-container[data-theme="dark"] .asm-hint,
+.super-admin-container[data-theme="dark"] .asm-hint-inline,
+.super-admin-container[data-theme="dark"] .asm-field-help,
+.super-admin-container[data-theme="dark"] .asm-toggle-desc,
+.super-admin-container[data-theme="dark"] .asm-plan-price .period,
+.super-admin-container[data-theme="dark"] .asm-review-key,
+.super-admin-container[data-theme="dark"] .asm-cred-label,
+.super-admin-container[data-theme="dark"] .asm-success-subtitle {
+  color: rgba(167, 243, 208, 0.76);
+}
+
+.super-admin-container[data-theme="dark"] .asm-label,
+.super-admin-container[data-theme="dark"] .asm-plan-feature-item,
+.super-admin-container[data-theme="dark"] .asm-review-val {
+  color: #d1fae5;
+}
+
+.super-admin-container[data-theme="dark"] .asm-back-btn,
+.super-admin-container[data-theme="dark"] .asm-badge-tenant,
+.super-admin-container[data-theme="dark"] .asm-form-section,
+.super-admin-container[data-theme="dark"] .asm-toggle-box,
+.super-admin-container[data-theme="dark"] .asm-plan-card,
+.super-admin-container[data-theme="dark"] .asm-credentials-box,
+.super-admin-container[data-theme="dark"] .asm-cred-value-wrap,
+.super-admin-container[data-theme="dark"] .asm-logo-preview,
+.super-admin-container[data-theme="dark"] .asm-btn-prev,
+.super-admin-container[data-theme="dark"] .asm-btn-manage,
+.super-admin-container[data-theme="dark"] .asm-btn-another,
+.super-admin-container[data-theme="dark"] .asm-edit-btn {
+  background: #062117;
+  border-color: rgba(52, 211, 153, 0.22);
+  color: #d1fae5;
+}
+
+.super-admin-container[data-theme="dark"] .asm-back-btn:hover,
+.super-admin-container[data-theme="dark"] .asm-toggle-box:hover,
+.super-admin-container[data-theme="dark"] .asm-review-row:hover,
+.super-admin-container[data-theme="dark"] .asm-btn-prev:hover,
+.super-admin-container[data-theme="dark"] .asm-btn-manage:hover,
+.super-admin-container[data-theme="dark"] .asm-btn-another:hover {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.42);
+  color: #ecfdf5;
+}
+
+.super-admin-container[data-theme="dark"] .asm-input-box {
+  background: #04120d;
+  border-color: rgba(52, 211, 153, 0.25);
+}
+
+.super-admin-container[data-theme="dark"] .asm-input-box:focus-within {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.super-admin-container[data-theme="dark"] .asm-input,
+.super-admin-container[data-theme="dark"] .asm-select {
+  color: #ecfdf5;
+}
+
+.super-admin-container[data-theme="dark"] .asm-select option {
+  background: #092017;
+  color: #ecfdf5;
+}
+
+.super-admin-container[data-theme="dark"] .asm-input::placeholder {
+  color: rgba(134, 239, 172, 0.42);
+}
+
+.super-admin-container[data-theme="dark"] .asm-badge-icon,
+.super-admin-container[data-theme="dark"] .asm-phone-prefix,
+.super-admin-container[data-theme="dark"] .asm-btn-inline,
+.super-admin-container[data-theme="dark"] .asm-step-circle,
+.super-admin-container[data-theme="dark"] .asm-cycle-bar,
+.super-admin-container[data-theme="dark"] .asm-plan-select-indicator {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.28);
+  color: #6ee7b7;
+}
+
+.super-admin-container[data-theme="dark"] .asm-cycle-btn {
+  color: #86efac;
+}
+
+.super-admin-container[data-theme="dark"] .asm-cycle-btn.active {
+  background: #059669;
+  color: #ffffff;
+}
+
+.super-admin-container[data-theme="dark"] .asm-progress-track,
+.super-admin-container[data-theme="dark"] .asm-pwd-meter-track,
+.super-admin-container[data-theme="dark"] .asm-step-connector {
+  background: rgba(52, 211, 153, 0.18);
+}
+
+.super-admin-container[data-theme="dark"] .asm-step-header,
+.super-admin-container[data-theme="dark"] .asm-section-title,
+.super-admin-container[data-theme="dark"] .asm-review-card-header,
+.super-admin-container[data-theme="dark"] .asm-plan-features,
+.super-admin-container[data-theme="dark"] .asm-form-footer,
+.super-admin-container[data-theme="dark"] .asm-cred-header {
+  border-color: rgba(52, 211, 153, 0.16);
+}
+
+.super-admin-container[data-theme="dark"] .asm-toggle-box.checked,
+.super-admin-container[data-theme="dark"] .asm-plan-card.selected,
+.super-admin-container[data-theme="dark"] .asm-review-hero-strip {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(5, 150, 105, 0.12) 100%);
+  border-color: #10b981;
+}
+
+.super-admin-container[data-theme="dark"] .asm-review-hero-avatar,
+.super-admin-container[data-theme="dark"] .asm-logo-preview.has-img {
+  background: #04120d;
+  border-color: #34d399;
+}
+
+.super-admin-container[data-theme="dark"] .asm-isolation-notice {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #a7f3d0;
+}
+
+.super-admin-container[data-theme="dark"] .asm-isolation-notice p {
+  color: #86efac;
+}
+
+.super-admin-container[data-theme="dark"] .asm-live-pill,
+.super-admin-container[data-theme="dark"] .asm-step-counter-tag,
+.super-admin-container[data-theme="dark"] .asm-val-tag,
+.super-admin-container[data-theme="dark"] .asm-discount-tag,
+.super-admin-container[data-theme="dark"] .asm-btn-demo {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+}
+
+.super-admin-container[data-theme="dark"] .asm-step-item.completed .asm-step-circle {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+.super-admin-container[data-theme="dark"] .asm-step-item:hover .asm-step-circle,
+.super-admin-container[data-theme="dark"] .asm-step-item.active .asm-step-label {
+  color: #34d399;
+}
+
+.super-admin-container[data-theme="dark"] .asm-toggle-eye:hover,
+.super-admin-container[data-theme="dark"] .asm-copy-pill-btn:hover {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+}
+
+.super-admin-container[data-theme="dark"] .asm-logo-preview {
+  background: #04120d;
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+.super-admin-container[data-theme="dark"] .asm-btn-inline.upload {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.32);
+  color: #6ee7b7;
+}
+
+.super-admin-container[data-theme="dark"] .asm-btn-inline.clear {
+  background: rgba(220, 38, 38, 0.16);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}
+
+.super-admin-container[data-theme="dark"] .asm-card-icon-pill.emerald {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+
+.super-admin-container[data-theme="dark"] .asm-card-icon-pill.violet {
+  background: rgba(139, 92, 246, 0.2);
+  color: #c4b5fd;
+}
+
+.super-admin-container[data-theme="dark"] .asm-card-icon-pill.amber {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.super-admin-container[data-theme="dark"] .asm-card-icon-pill.sky {
+  background: rgba(14, 165, 233, 0.2);
+  color: #38bdf8;
+}
+
+.super-admin-container[data-theme="dark"] .asm-success-badge-wrap {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.super-admin-container[data-theme="dark"] .asm-btn-download {
+  background: rgba(37, 99, 235, 0.18);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #93c5fd;
+}
+
+.super-admin-container[data-theme="dark"] .asm-form-alert.error {
+  background: rgba(220, 38, 38, 0.16);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #fca5a5;
+}

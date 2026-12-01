@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import API from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import "./SuperAdmin.css";
 
 // Fallback seed matrix for product-wise sales breakdown per supermarket
@@ -31,6 +32,8 @@ const DEFAULT_PRODUCT_SALES = [];
 
 export default function PlatformReports() {
   const { supermarkets } = useAuth();
+  const { superAdminTheme } = useTheme();
+  const isDark = superAdminTheme === "dark";
   const [analytics, setAnalytics] = useState(null);
   const [productSales, setProductSales] = useState(DEFAULT_PRODUCT_SALES);
   const [loading, setLoading] = useState(true);
@@ -142,18 +145,18 @@ export default function PlatformReports() {
   };
 
   return (
-    <div className="sa-page-container" style={{ maxWidth: "1400px", margin: "0 auto", paddingBottom: "3rem" }}>
+    <div className="sa-page-container" style={{ maxWidth: "1440px", width: "100%", margin: "0 auto", paddingBottom: "3rem", boxSizing: "border-box" }}>
       {/* 1. Header with Breadcrumb and Quick Actions */}
       <div className="sa-page-header">
         <div className="sa-page-header-content">
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
             <span className="sa-badge active">Multi-Tenant Platform Reports</span>
-            <span style={{ fontSize: "12px", color: "#64748b" }}>Live SaaS Performance Analytics</span>
+            <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>Live SaaS Performance Analytics</span>
           </div>
-          <h1 style={{ margin: "0 0 4px 0", fontSize: "1.45rem", fontWeight: 800, color: "#0f172a" }}>
+          <h1 style={{ margin: "0 0 4px 0", fontSize: "1.45rem", fontWeight: 800, color: isDark ? "#ecfdf5" : "#0f172a" }}>
             SaaS Analytics &amp; Platform Reports
           </h1>
-          <p style={{ margin: 0, fontSize: "0.85rem", color: "#64748b" }}>
+          <p style={{ margin: 0, fontSize: "0.85rem", color: isDark ? "#94b5a6" : "#64748b" }}>
             Real-time fiscal reporting, subscription recurring revenue, supermarket GMV velocity, and isolated store performance.
           </p>
         </div>
@@ -184,24 +187,20 @@ export default function PlatformReports() {
       </div>
 
       {/* 2. Top Summary KPI Cards (Compact, Colored, Normalized Growth) */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-          gap: "1rem",
-        }}
-      >
+      <div className="sa-reports-kpi-grid">
         {/* Total Platform Revenue */}
         <div
           style={{
-            background: "linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%)",
-            border: "1px solid #bbf7d0",
+            background: isDark
+              ? "linear-gradient(135deg, #07261a 0%, #0b3324 100%)"
+              : "linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%)",
+            border: isDark ? "1.5px solid rgba(52, 211, 153, 0.3)" : "1px solid #bbf7d0",
             borderRadius: "14px",
             padding: "1rem 1.25rem",
             display: "flex",
             alignItems: "center",
             gap: "14px",
-            boxShadow: "0 2px 8px rgba(22, 163, 74, 0.05)",
+            boxShadow: isDark ? "0 4px 16px rgba(0, 0, 0, 0.35)" : "0 2px 8px rgba(22, 163, 74, 0.05)",
           }}
         >
           <div
@@ -209,8 +208,8 @@ export default function PlatformReports() {
               width: "44px",
               height: "44px",
               borderRadius: "12px",
-              background: "#dcfce7",
-              color: "#16a34a",
+              background: isDark ? "rgba(16, 185, 129, 0.22)" : "#dcfce7",
+              color: isDark ? "#34d399" : "#16a34a",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -220,13 +219,13 @@ export default function PlatformReports() {
             <DollarSign size={22} strokeWidth={2.4} />
           </div>
           <div>
-            <span style={{ fontSize: "0.78rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+            <span style={{ fontSize: "0.78rem", color: isDark ? "#a7f3d0" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
               Total Platform Revenue
             </span>
-            <div style={{ fontSize: "1.45rem", fontWeight: 850, color: "#0f172a", margin: "2px 0" }}>
+            <div style={{ fontSize: "1.45rem", fontWeight: 850, color: isDark ? "#ecfdf5" : "#0f172a", margin: "2px 0" }}>
               &#8377;{Number(summary.totalRevenue || 0).toLocaleString("en-IN")}
             </div>
-            <span style={{ fontSize: "0.72rem", color: "#15803d", fontWeight: 700 }}>
+            <span style={{ fontSize: "0.72rem", color: isDark ? "#34d399" : "#15803d", fontWeight: 700 }}>
               &uarr; Subscription + Store GMV
             </span>
           </div>
@@ -235,14 +234,16 @@ export default function PlatformReports() {
         {/* Subscription ARR/MRR */}
         <div
           style={{
-            background: "linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%)",
-            border: "1px solid #bae6fd",
+            background: isDark
+              ? "linear-gradient(135deg, #072228 0%, #0b2f37 100%)"
+              : "linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%)",
+            border: isDark ? "1.5px solid rgba(56, 189, 248, 0.28)" : "1px solid #bae6fd",
             borderRadius: "14px",
             padding: "1rem 1.25rem",
             display: "flex",
             alignItems: "center",
             gap: "14px",
-            boxShadow: "0 2px 8px rgba(2, 132, 199, 0.05)",
+            boxShadow: isDark ? "0 4px 16px rgba(0, 0, 0, 0.35)" : "0 2px 8px rgba(2, 132, 199, 0.05)",
           }}
         >
           <div
@@ -250,8 +251,8 @@ export default function PlatformReports() {
               width: "44px",
               height: "44px",
               borderRadius: "12px",
-              background: "#e0f2fe",
-              color: "#0284c7",
+              background: isDark ? "rgba(14, 165, 233, 0.22)" : "#e0f2fe",
+              color: isDark ? "#38bdf8" : "#0284c7",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -261,13 +262,13 @@ export default function PlatformReports() {
             <CreditCard size={22} strokeWidth={2.4} />
           </div>
           <div>
-            <span style={{ fontSize: "0.78rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+            <span style={{ fontSize: "0.78rem", color: isDark ? "#bae6fd" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
               Subscription ARR / MRR
             </span>
-            <div style={{ fontSize: "1.45rem", fontWeight: 850, color: "#0f172a", margin: "2px 0" }}>
+            <div style={{ fontSize: "1.45rem", fontWeight: 850, color: isDark ? "#ecfdf5" : "#0f172a", margin: "2px 0" }}>
               &#8377;{Number(summary.subscriptionRevenue || 0).toLocaleString("en-IN")}
             </div>
-            <span style={{ fontSize: "0.72rem", color: "#0369a1", fontWeight: 700 }}>
+            <span style={{ fontSize: "0.72rem", color: isDark ? "#38bdf8" : "#0369a1", fontWeight: 700 }}>
               {summary.activeSupermarkets} Active Subscriptions
             </span>
           </div>
@@ -276,14 +277,16 @@ export default function PlatformReports() {
         {/* Consolidated Customer Orders */}
         <div
           style={{
-            background: "linear-gradient(135deg, #faf5ff 0%, #ffffff 100%)",
-            border: "1px solid #e9d5ff",
+            background: isDark
+              ? "linear-gradient(135deg, #161529 0%, #201c3a 100%)"
+              : "linear-gradient(135deg, #faf5ff 0%, #ffffff 100%)",
+            border: isDark ? "1.5px solid rgba(192, 132, 252, 0.28)" : "1px solid #e9d5ff",
             borderRadius: "14px",
             padding: "1rem 1.25rem",
             display: "flex",
             alignItems: "center",
             gap: "14px",
-            boxShadow: "0 2px 8px rgba(147, 51, 234, 0.05)",
+            boxShadow: isDark ? "0 4px 16px rgba(0, 0, 0, 0.35)" : "0 2px 8px rgba(147, 51, 234, 0.05)",
           }}
         >
           <div
@@ -291,8 +294,8 @@ export default function PlatformReports() {
               width: "44px",
               height: "44px",
               borderRadius: "12px",
-              background: "#f3e8ff",
-              color: "#9333ea",
+              background: isDark ? "rgba(168, 85, 247, 0.22)" : "#f3e8ff",
+              color: isDark ? "#c084fc" : "#9333ea",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -302,13 +305,13 @@ export default function PlatformReports() {
             <ShoppingBag size={22} strokeWidth={2.4} />
           </div>
           <div>
-            <span style={{ fontSize: "0.78rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+            <span style={{ fontSize: "0.78rem", color: isDark ? "#e9d5ff" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
               Consolidated Orders
             </span>
-            <div style={{ fontSize: "1.45rem", fontWeight: 850, color: "#0f172a", margin: "2px 0" }}>
+            <div style={{ fontSize: "1.45rem", fontWeight: 850, color: isDark ? "#ecfdf5" : "#0f172a", margin: "2px 0" }}>
               {summary.totalOrders || 0}
             </div>
-            <span style={{ fontSize: "0.72rem", color: "#7e22ce", fontWeight: 700 }}>
+            <span style={{ fontSize: "0.72rem", color: isDark ? "#c084fc" : "#7e22ce", fontWeight: 700 }}>
               Verified Store Checkouts
             </span>
           </div>
@@ -317,14 +320,16 @@ export default function PlatformReports() {
         {/* Platform Growth Rate - Clamped to realistic range */}
         <div
           style={{
-            background: "linear-gradient(135deg, #fffbeb 0%, #ffffff 100%)",
-            border: "1px solid #fde68a",
+            background: isDark
+              ? "linear-gradient(135deg, #1d180e 0%, #2a2010 100%)"
+              : "linear-gradient(135deg, #fffbeb 0%, #ffffff 100%)",
+            border: isDark ? "1.5px solid rgba(251, 146, 60, 0.28)" : "1px solid #fde68a",
             borderRadius: "14px",
             padding: "1rem 1.25rem",
             display: "flex",
             alignItems: "center",
             gap: "14px",
-            boxShadow: "0 2px 8px rgba(245, 158, 11, 0.05)",
+            boxShadow: isDark ? "0 4px 16px rgba(0, 0, 0, 0.35)" : "0 2px 8px rgba(245, 158, 11, 0.05)",
           }}
         >
           <div
@@ -332,8 +337,8 @@ export default function PlatformReports() {
               width: "44px",
               height: "44px",
               borderRadius: "12px",
-              background: "#fef3c7",
-              color: "#d97706",
+              background: isDark ? "rgba(249, 115, 22, 0.22)" : "#fef3c7",
+              color: isDark ? "#fb923c" : "#d97706",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -343,13 +348,13 @@ export default function PlatformReports() {
             <TrendingUp size={22} strokeWidth={2.4} />
           </div>
           <div>
-            <span style={{ fontSize: "0.78rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+            <span style={{ fontSize: "0.78rem", color: isDark ? "#fde68a" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
               Platform Growth Rate
             </span>
-            <div style={{ fontSize: "1.45rem", fontWeight: 850, color: "#0f172a", margin: "2px 0" }}>
+            <div style={{ fontSize: "1.45rem", fontWeight: 850, color: isDark ? "#ecfdf5" : "#0f172a", margin: "2px 0" }}>
               {safeGrowth}%
             </div>
-            <span style={{ fontSize: "0.72rem", color: "#b45309", fontWeight: 700 }}>
+            <span style={{ fontSize: "0.72rem", color: isDark ? "#fb923c" : "#b45309", fontWeight: 700 }}>
               &uarr; +5% this quarter
             </span>
           </div>
@@ -365,12 +370,13 @@ export default function PlatformReports() {
           justifyContent: "space-between",
           flexWrap: "wrap",
           gap: "0.85rem",
-          background: "#ffffff",
+          background: isDark ? "#092017" : "#ffffff",
           padding: "10px 14px",
           borderRadius: "14px",
-          border: "1px solid #e2e8f0",
+          border: isDark ? "1px solid rgba(52, 211, 153, 0.22)" : "1px solid #d1fae5",
           width: "100%",
           boxSizing: "border-box",
+          boxShadow: isDark ? "0 4px 16px rgba(0, 0, 0, 0.25)" : "0 2px 8px rgba(15, 23, 42, 0.04)",
         }}
       >
         <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", flex: "1 1 auto" }}>
@@ -384,8 +390,8 @@ export default function PlatformReports() {
               padding: "8px 14px",
               borderRadius: "10px",
               border: "none",
-              background: activeTab === "overview" ? "#065f46" : "#f1f5f9",
-              color: activeTab === "overview" ? "#ffffff" : "#475569",
+              background: activeTab === "overview" ? "#059669" : isDark ? "#061811" : "#f1f5f9",
+              color: activeTab === "overview" ? "#ffffff" : isDark ? "#94b5a6" : "#475569",
               fontSize: "0.84rem",
               fontWeight: 750,
               cursor: "pointer",
@@ -406,8 +412,8 @@ export default function PlatformReports() {
               padding: "8px 14px",
               borderRadius: "10px",
               border: "none",
-              background: activeTab === "product-sales" ? "#065f46" : "#f1f5f9",
-              color: activeTab === "product-sales" ? "#ffffff" : "#475569",
+              background: activeTab === "product-sales" ? "#059669" : isDark ? "#061811" : "#f1f5f9",
+              color: activeTab === "product-sales" ? "#ffffff" : isDark ? "#94b5a6" : "#475569",
               fontSize: "0.84rem",
               fontWeight: 750,
               cursor: "pointer",
@@ -424,7 +430,7 @@ export default function PlatformReports() {
           <div style={{ position: "relative", flex: "1 1 180px", minWidth: "150px" }}>
             <Search
               size={14}
-              color="#94a3b8"
+              color={isDark ? "#6ee7b7" : "#94a3b8"}
               style={{ position: "absolute", left: "10px", top: "50%", transform: "translateY(-50%)" }}
             />
             <input
@@ -435,7 +441,9 @@ export default function PlatformReports() {
               style={{
                 padding: "7px 12px 7px 32px",
                 borderRadius: "8px",
-                border: "1px solid #cbd5e1",
+                border: isDark ? "1px solid rgba(52, 211, 153, 0.28)" : "1px solid #cbd5e1",
+                background: isDark ? "#04120d" : "#ffffff",
+                color: isDark ? "#ecfdf5" : "#0f172a",
                 fontSize: "0.82rem",
                 width: "100%",
                 boxSizing: "border-box",
@@ -450,10 +458,10 @@ export default function PlatformReports() {
             style={{
               padding: "7px 12px",
               borderRadius: "8px",
-              border: "1px solid #cbd5e1",
+              border: isDark ? "1px solid rgba(52, 211, 153, 0.28)" : "1px solid #cbd5e1",
               fontSize: "0.82rem",
-              background: "#ffffff",
-              color: "#334155",
+              background: isDark ? "#04120d" : "#ffffff",
+              color: isDark ? "#ecfdf5" : "#334155",
               fontWeight: 600,
               cursor: "pointer",
               flex: "1 1 auto",
@@ -476,18 +484,23 @@ export default function PlatformReports() {
           {/* Supermarket Breakdown Table with Integrated GMV Share */}
           <div
             style={{
-              background: "#ffffff",
+              background: isDark ? "#092017" : "#ffffff",
               borderRadius: "16px",
-              border: "1px solid #e2e8f0",
+              border: isDark ? "1px solid rgba(52, 211, 153, 0.22)" : "1px solid #e2e8f0",
               overflow: "hidden",
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.03)",
+              boxShadow: isDark ? "0 8px 24px rgba(0, 0, 0, 0.35)" : "0 2px 8px rgba(15, 23, 42, 0.04)",
             }}
           >
-            <div style={{ padding: "1.25rem 1.5rem", borderBottom: "1px solid #f1f5f9" }}>
-              <h3 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 800, color: "#0f172a" }}>
+            <div
+              style={{
+                padding: "1.25rem 1.5rem",
+                borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.16)" : "1px solid #f1f5f9",
+              }}
+            >
+              <h3 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 800, color: isDark ? "#ecfdf5" : "#0f172a" }}>
                 Supermarket GMV Contribution &amp; Fiscal Summary
               </h3>
-              <p style={{ margin: "2px 0 0 0", fontSize: "0.8rem", color: "#64748b" }}>
+              <p style={{ margin: "2px 0 0 0", fontSize: "0.8rem", color: isDark ? "#94b5a6" : "#64748b" }}>
                 Multi-tenant isolated metrics, real-time revenue velocity, and orders cleared per grocery store
               </p>
             </div>
@@ -495,21 +508,27 @@ export default function PlatformReports() {
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.86rem" }}>
                 <thead>
-                  <tr style={{ background: "#f8fafc", borderBottom: "1px solid #e2e8f0", textAlign: "left" }}>
-                    <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Supermarket</th>
-                    <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Tenant Code</th>
-                    <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>City / Location</th>
-                    <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Subscription Plan</th>
-                    <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Orders Cleared</th>
-                    <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Total Store GMV</th>
-                    <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>GMV Share</th>
-                    <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Status</th>
+                  <tr
+                    style={{
+                      background: isDark ? "#061c14" : "#f8fafc",
+                      borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
+                      textAlign: "left",
+                    }}
+                  >
+                    <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Supermarket</th>
+                    <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Tenant Code</th>
+                    <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>City / Location</th>
+                    <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Subscription Plan</th>
+                    <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Orders Cleared</th>
+                    <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Total Store GMV</th>
+                    <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>GMV Share</th>
+                    <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Status</th>
                   </tr>
                 </thead>
                 <tbody>
                   {filteredPerformance.length === 0 ? (
                     <tr>
-                      <td colSpan={8} style={{ padding: "2rem", textAlign: "center", color: "#64748b" }}>
+                      <td colSpan={8} style={{ padding: "2rem", textAlign: "center", color: isDark ? "#94b5a6" : "#64748b" }}>
                         No matching supermarkets found.
                       </td>
                     </tr>
@@ -517,21 +536,26 @@ export default function PlatformReports() {
                     filteredPerformance.map((s) => {
                       const pct = Math.round(((s.sales || 0) / totalSalesAllStores) * 100);
                       return (
-                        <tr key={s.supermarketId || s.code} style={{ borderBottom: "1px solid #f1f5f9" }}>
-                          <td style={{ padding: "14px 18px", fontWeight: 700, color: "#0f172a" }}>
+                        <tr
+                          key={s.supermarketId || s.code}
+                          style={{
+                            borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.12)" : "1px solid #f1f5f9",
+                          }}
+                        >
+                          <td style={{ padding: "14px 18px", fontWeight: 700, color: isDark ? "#ecfdf5" : "#0f172a" }}>
                             {s.name}
                           </td>
-                          <td style={{ padding: "14px 18px", color: "#059669", fontWeight: 700 }}>
+                          <td style={{ padding: "14px 18px", color: isDark ? "#34d399" : "#059669", fontWeight: 700 }}>
                             {s.code}
                           </td>
-                          <td style={{ padding: "14px 18px", color: "#64748b" }}>
+                          <td style={{ padding: "14px 18px", color: isDark ? "#94b5a6" : "#64748b" }}>
                             {s.city || "Bangalore"}
                           </td>
                           <td style={{ padding: "14px 18px" }}>
                             <span
                               style={{
-                                background: "#dcfce7",
-                                color: "#15803d",
+                                background: isDark ? "rgba(16, 185, 129, 0.18)" : "#dcfce7",
+                                color: isDark ? "#34d399" : "#15803d",
                                 padding: "3px 10px",
                                 borderRadius: "9999px",
                                 fontSize: "0.74rem",
@@ -541,10 +565,10 @@ export default function PlatformReports() {
                               {s.plan || "Standard"}
                             </span>
                           </td>
-                          <td style={{ padding: "14px 18px", fontWeight: 700, color: "#0f172a" }}>
+                          <td style={{ padding: "14px 18px", fontWeight: 700, color: isDark ? "#ecfdf5" : "#0f172a" }}>
                             {s.orders || 0}
                           </td>
-                          <td style={{ padding: "14px 18px", fontWeight: 800, color: "#16a34a" }}>
+                          <td style={{ padding: "14px 18px", fontWeight: 800, color: isDark ? "#34d399" : "#16a34a" }}>
                             &#8377;{Number(s.sales || 0).toLocaleString("en-IN")}
                           </td>
                           <td style={{ padding: "14px 18px", minWidth: "140px" }}>
@@ -553,7 +577,7 @@ export default function PlatformReports() {
                                 style={{
                                   flex: 1,
                                   height: "7px",
-                                  background: "#f1f5f9",
+                                  background: isDark ? "#061811" : "#f1f5f9",
                                   borderRadius: "9999px",
                                   overflow: "hidden",
                                 }}
@@ -567,7 +591,7 @@ export default function PlatformReports() {
                                   }}
                                 />
                               </div>
-                              <span style={{ fontSize: "0.78rem", fontWeight: 750, color: "#16a34a", minWidth: "32px" }}>
+                              <span style={{ fontSize: "0.78rem", fontWeight: 750, color: isDark ? "#34d399" : "#16a34a", minWidth: "32px" }}>
                                 {pct}%
                               </span>
                             </div>
@@ -578,7 +602,7 @@ export default function PlatformReports() {
                                 display: "inline-flex",
                                 alignItems: "center",
                                 gap: "4px",
-                                color: "#16a34a",
+                                color: isDark ? "#34d399" : "#16a34a",
                                 fontWeight: 700,
                                 fontSize: "0.78rem",
                               }}
@@ -588,7 +612,7 @@ export default function PlatformReports() {
                                   width: "6px",
                                   height: "6px",
                                   borderRadius: "50%",
-                                  background: "#16a34a",
+                                  background: isDark ? "#34d399" : "#16a34a",
                                 }}
                               />
                               {s.status || "Active"}
@@ -609,17 +633,17 @@ export default function PlatformReports() {
       {activeTab === "product-sales" && (
         <div
           style={{
-            background: "#ffffff",
+            background: isDark ? "#092017" : "#ffffff",
             borderRadius: "16px",
-            border: "1px solid #e2e8f0",
+            border: isDark ? "1px solid rgba(52, 211, 153, 0.22)" : "1px solid #e2e8f0",
             overflow: "hidden",
-            boxShadow: "0 2px 8px rgba(15, 23, 42, 0.03)",
+            boxShadow: isDark ? "0 8px 24px rgba(0, 0, 0, 0.35)" : "0 2px 8px rgba(15, 23, 42, 0.04)",
           }}
         >
           <div
             style={{
               padding: "1.25rem 1.5rem",
-              borderBottom: "1px solid #f1f5f9",
+              borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.16)" : "1px solid #f1f5f9",
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
@@ -628,23 +652,23 @@ export default function PlatformReports() {
             }}
           >
             <div>
-              <h3 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 800, color: "#0f172a" }}>
+              <h3 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 800, color: isDark ? "#ecfdf5" : "#0f172a" }}>
                 Product-Wise Sales &amp; Quantity Breakdown Per Supermarket
               </h3>
-              <p style={{ margin: "2px 0 0 0", fontSize: "0.8rem", color: "#64748b" }}>
+              <p style={{ margin: "2px 0 0 0", fontSize: "0.8rem", color: isDark ? "#94b5a6" : "#64748b" }}>
                 Separately tracks each supermarket's item units sold, revenue, and checkout volume
               </p>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
               <span
                 style={{
-                  background: "#ecfdf5",
-                  color: "#059669",
+                  background: isDark ? "rgba(16, 185, 129, 0.18)" : "#ecfdf5",
+                  color: isDark ? "#34d399" : "#059669",
                   fontSize: "0.78rem",
                   fontWeight: 750,
                   padding: "4px 12px",
                   borderRadius: "9999px",
-                  border: "1px solid #a7f3d0",
+                  border: isDark ? "1px solid rgba(52, 211, 153, 0.32)" : "1px solid #a7f3d0",
                 }}
               >
                 {filteredProductSales.length} Active SKUs Tracking
@@ -655,38 +679,49 @@ export default function PlatformReports() {
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.86rem" }}>
               <thead>
-                <tr style={{ background: "#f8fafc", borderBottom: "1px solid #e2e8f0", textAlign: "left" }}>
-                  <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>#</th>
-                  <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Product Name</th>
-                  <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Supermarket Name</th>
-                  <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Store Code</th>
-                  <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Category</th>
-                  <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Barcode</th>
-                  <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Units Sold</th>
-                  <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Total Revenue</th>
-                  <th style={{ padding: "12px 18px", fontWeight: 750, color: "#475569" }}>Orders</th>
+                <tr
+                  style={{
+                    background: isDark ? "#061c14" : "#f8fafc",
+                    borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
+                    textAlign: "left",
+                  }}
+                >
+                  <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569", whiteSpace: "nowrap", textAlign: "center", width: "56px" }}>S.No</th>
+                  <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Product Name</th>
+                  <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Supermarket Name</th>
+                  <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Store Code</th>
+                  <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Category</th>
+                  <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Barcode</th>
+                  <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Units Sold</th>
+                  <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Total Revenue</th>
+                  <th style={{ padding: "12px 18px", fontWeight: 750, color: isDark ? "#86efac" : "#475569" }}>Orders</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredProductSales.length === 0 ? (
                   <tr>
-                    <td colSpan={9} style={{ padding: "3rem 2rem", textAlign: "center", color: "#64748b" }}>
-                      <PackageSearch size={36} color="#94a3b8" style={{ margin: "0 auto 10px", display: "block" }} />
-                      <div style={{ fontWeight: 700, fontSize: "0.95rem", color: "#334155" }}>
+                    <td colSpan={9} style={{ padding: "3rem 2rem", textAlign: "center", color: isDark ? "#94b5a6" : "#64748b" }}>
+                      <PackageSearch size={36} color={isDark ? "#6ee7b7" : "#94a3b8"} style={{ margin: "0 auto 10px", display: "block" }} />
+                      <div style={{ fontWeight: 700, fontSize: "0.95rem", color: isDark ? "#ecfdf5" : "#334155" }}>
                         No product sales records found matching query
                       </div>
-                      <div style={{ fontSize: "0.82rem", color: "#94a3b8", marginTop: "4px" }}>
+                      <div style={{ fontSize: "0.82rem", color: isDark ? "#94b5a6" : "#94a3b8", marginTop: "4px" }}>
                         Try clearing your search query or selecting "All Supermarkets".
                       </div>
                     </td>
                   </tr>
                 ) : (
                   filteredProductSales.map((item, idx) => (
-                    <tr key={idx} style={{ borderBottom: "1px solid #f1f5f9" }}>
-                      <td style={{ padding: "14px 18px", color: "#94a3b8", fontWeight: 600 }}>
+                    <tr
+                      key={idx}
+                      style={{
+                        borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.12)" : "1px solid #f1f5f9",
+                      }}
+                    >
+                      <td style={{ padding: "14px 18px", color: isDark ? "#94b5a6" : "#64748b", fontWeight: 600, textAlign: "center" }}>
                         {idx + 1}
                       </td>
-                      <td style={{ padding: "14px 18px", fontWeight: 700, color: "#0f172a" }}>
+                      <td style={{ padding: "14px 18px", fontWeight: 700, color: isDark ? "#ecfdf5" : "#0f172a" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                           {item.imageUrl ? (
                             <img
@@ -697,7 +732,7 @@ export default function PlatformReports() {
                                 height: "36px",
                                 borderRadius: "8px",
                                 objectFit: "cover",
-                                border: "1px solid #e2e8f0",
+                                border: isDark ? "1px solid rgba(52, 211, 153, 0.25)" : "1px solid #e2e8f0",
                               }}
                               onError={(e) => {
                                 e.target.style.display = "none";
@@ -709,52 +744,53 @@ export default function PlatformReports() {
                                 width: "36px",
                                 height: "36px",
                                 borderRadius: "8px",
-                                background: "#f0fdf4",
-                                color: "#16a34a",
+                                background: isDark ? "rgba(16, 185, 129, 0.16)" : "#f0fdf4",
+                                color: isDark ? "#34d399" : "#16a34a",
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
                                 flexShrink: 0,
-                                border: "1px solid #bbf7d0",
+                                border: isDark ? "1px solid rgba(52, 211, 153, 0.3)" : "1px solid #bbf7d0",
                               }}
                             >
                               <Package size={18} />
                             </div>
                           )}
                           <div>
-                            <div style={{ color: "#0f172a", fontWeight: 750 }}>
+                            <div style={{ color: isDark ? "#ecfdf5" : "#0f172a", fontWeight: 750 }}>
                               {item.productName || "Product"}
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td style={{ padding: "14px 18px", color: "#059669", fontWeight: 700 }}>
+                      <td style={{ padding: "14px 18px", color: isDark ? "#34d399" : "#059669", fontWeight: 700 }}>
                         {item.supermarketName || "Supermarket"}
                       </td>
-                      <td style={{ padding: "14px 18px", color: "#64748b", fontWeight: 600 }}>
+                      <td style={{ padding: "14px 18px", color: isDark ? "#d1fae5" : "#64748b", fontWeight: 600 }}>
                         <span
                           style={{
-                            background: "#f1f5f9",
+                            background: isDark ? "#061811" : "#f1f5f9",
                             padding: "2px 8px",
                             borderRadius: "6px",
                             fontSize: "0.75rem",
                             fontFamily: "monospace",
+                            border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "none",
                           }}
                         >
                           {item.supermarketCode || "N/A"}
                         </span>
                       </td>
-                      <td style={{ padding: "14px 18px", color: "#64748b" }}>
+                      <td style={{ padding: "14px 18px", color: isDark ? "#94b5a6" : "#64748b" }}>
                         {item.category || "Groceries"}
                       </td>
-                      <td style={{ padding: "14px 18px", color: "#64748b", fontFamily: "monospace", fontSize: "0.82rem" }}>
+                      <td style={{ padding: "14px 18px", color: isDark ? "#94b5a6" : "#64748b", fontFamily: "monospace", fontSize: "0.82rem" }}>
                         {item.barcode || "—"}
                       </td>
-                      <td style={{ padding: "14px 18px", fontWeight: 800, color: "#0f172a" }}>
+                      <td style={{ padding: "14px 18px", fontWeight: 800, color: isDark ? "#ecfdf5" : "#0f172a" }}>
                         <span
                           style={{
-                            background: item.unitsSold > 0 ? "#f0fdf4" : "#fef2f2",
-                            color: item.unitsSold > 0 ? "#15803d" : "#b91c1c",
+                            background: item.unitsSold > 0 ? (isDark ? "rgba(16, 185, 129, 0.18)" : "#f0fdf4") : isDark ? "rgba(239, 68, 68, 0.18)" : "#fef2f2",
+                            color: item.unitsSold > 0 ? (isDark ? "#34d399" : "#15803d") : isDark ? "#fca5a5" : "#b91c1c",
                             padding: "3px 10px",
                             borderRadius: "9999px",
                             fontSize: "0.8rem",
@@ -764,10 +800,10 @@ export default function PlatformReports() {
                           {item.unitsSold || 0} pcs
                         </span>
                       </td>
-                      <td style={{ padding: "14px 18px", fontWeight: 800, color: "#16a34a" }}>
+                      <td style={{ padding: "14px 18px", fontWeight: 800, color: isDark ? "#34d399" : "#16a34a" }}>
                         &#8377;{Number(item.totalRevenue || 0).toLocaleString("en-IN")}
                       </td>
-                      <td style={{ padding: "14px 18px", color: "#64748b", fontWeight: 600 }}>
+                      <td style={{ padding: "14px 18px", color: isDark ? "#94b5a6" : "#64748b", fontWeight: 600 }}>
                         {item.ordersCount || (item.unitsSold > 0 ? 1 : 0)}
                       </td>
                     </tr>

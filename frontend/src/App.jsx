@@ -1,6 +1,7 @@
 import React from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext";
 
 // Auth Portal
 import LoginPage from "./pages/auth/LoginPage";
@@ -65,8 +66,9 @@ function ProtectedRoute({ children, allowedRoles }) {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+    <ThemeProvider>
+      <AuthProvider>
+        <BrowserRouter>
         <Routes>
           {/* Default entry root -> Shows ONLY Login page whenever the site link is opened */}
           <Route path="/" element={<LoginPage />} />
@@ -143,5 +145,6 @@ export default function App() {
         </Routes>
       </BrowserRouter>
     </AuthProvider>
+    </ThemeProvider>
   );
 }

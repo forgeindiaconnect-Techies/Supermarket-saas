@@ -1290,3 +1290,97 @@
     padding: 4px 8px !important;
   }
 }
+
+/* ===================================================================
+   DARK SAPPHIRE BLUE THEME — SCAN & ENTER PRODUCT ENTRY
+   =================================================================== */
+.admin-app-container[data-theme="dark"] .se-hero-section {
+  background: linear-gradient(135deg, #091b3e 0%, #0d2658 55%, #11306b 100%) !important;
+  border-color: rgba(59, 130, 246, 0.34) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-hero-title {
+  color: #eff6ff !important;
+  text-shadow: none !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-hero-subtitle {
+  color: rgba(191, 219, 254, 0.85) !important;
+  text-shadow: none !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-hero-badge {
+  background: rgba(37, 99, 235, 0.22) !important;
+  border-color: rgba(96, 165, 250, 0.38) !important;
+  color: #bfdbfe !important;
+  box-shadow: none !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-card,
+.admin-app-container[data-theme="dark"] .se-action-bar {
+  background: #0b1b3a !important;
+  border-color: rgba(59, 130, 246, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-card-title h3,
+.admin-app-container[data-theme="dark"] .se-input-label,
+.admin-app-container[data-theme="dark"] .se-summary-name {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-mode-btn,
+.admin-app-container[data-theme="dark"] .se-camera-btn-inline,
+.admin-app-container[data-theme="dark"] .se-sample-chip,
+.admin-app-container[data-theme="dark"] .se-btn-secondary {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.28) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-mode-btn:hover,
+.admin-app-container[data-theme="dark"] .se-sample-chip:hover {
+  background: rgba(37, 99, 235, 0.2) !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-mode-btn.active {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-input-box {
+  background: #050e21 !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-input-box input,
+.admin-app-container[data-theme="dark"] .se-input-box select {
+  background: transparent !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-input-box select option {
+  background: #0b1b3a;
+  color: #eff6ff;
+}
+
+.admin-app-container[data-theme="dark"] .se-input-box input::placeholder {
+  color: rgba(147, 197, 253, 0.48) !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-info-pill {
+  background: rgba(37, 99, 235, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.32) !important;
+  color: #bfdbfe !important;
+}
+
+/* Preserve white surface around SVG barcode for laser scanners */
+.admin-app-container[data-theme="dark"] .se-barcode-canvas-wrap,
+.admin-app-container[data-theme="dark"] .se-barcode-render {
+  background: #ffffff !important;
+  border-radius: 12px !important;
+}

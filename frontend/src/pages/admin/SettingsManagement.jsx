@@ -19,9 +19,12 @@ import {
   Building2,
   MapPin,
   Sparkles,
+  Sun,
+  Moon,
 } from "lucide-react";
 import API from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import "./ProductManagement.css";
 import "./SettingsManagement.css";
 
@@ -40,6 +43,7 @@ const extract10Digits = (phoneStr) => {
 
 export default function SettingsManagement() {
   const { user, currentSupermarket } = useAuth();
+  const { storeAdminTheme, setStoreAdminTheme } = useTheme();
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -383,82 +387,37 @@ export default function SettingsManagement() {
         </div>
       )}
 
-      {/* 1. Header with Breadcrumb - Enclosed White Card Box */}
+      {/* 1. Header with Breadcrumb */}
       <div className="settings-header-box">
-        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-          <div
-            style={{
-              width: "48px",
-              height: "48px",
-              borderRadius: "14px",
-              background: "#dbeafe",
-              color: "#1d4ed8",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              boxShadow: "0 2px 8px rgba(37, 99, 235, 0.15)",
-              border: "1.5px solid #93c5fd",
-            }}
-          >
+        <div className="store-settings-header-left">
+          <div className="store-settings-header-icon">
             <Store size={26} strokeWidth={2.4} />
           </div>
           <div>
-            <h1 style={{ margin: 0, fontSize: "1.45rem", fontWeight: 800, color: "#0f172a", letterSpacing: "-0.02em" }}>
-              My Profile
-            </h1>
-            <p style={{ margin: "2px 0 0 0", fontSize: "0.86rem", color: "#64748b" }}>
+            <h1 className="store-settings-header-title">My Profile</h1>
+            <p className="store-settings-header-subtitle">
               Manage your supermarket profile information and admin credentials
             </p>
           </div>
         </div>
 
         {/* Breadcrumb */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-            fontSize: "0.82rem",
-            color: "#64748b",
-            background: "#ffffff",
-            padding: "8px 14px",
-            borderRadius: "10px",
-            border: "1.5px solid #bfdbfe",
-            boxShadow: "0 2px 6px rgba(37, 99, 235, 0.04)",
-          }}
-        >
-          <Home size={14} color="#2563eb" />
-          <span style={{ color: "#94a3b8" }}>/</span>
+        <div className="store-settings-breadcrumb">
+          <Home size={14} className="store-settings-breadcrumb-icon" />
+          <span className="store-settings-breadcrumb-sep">/</span>
           <span>Settings</span>
-          <span style={{ color: "#94a3b8" }}>/</span>
-          <strong style={{ color: "#1e40af" }}>My Profile</strong>
+          <span className="store-settings-breadcrumb-sep">/</span>
+          <strong className="store-settings-breadcrumb-current">My Profile</strong>
         </div>
       </div>
 
       {/* 2. Main Two-Column Profile Grid */}
       <div className="settings-profile-main-grid">
-        {/* Left Column: Supermarket & Admin Card (Blue & Navy SaaS Theme) */}
+        {/* Left Column: Supermarket & Admin Card */}
         <div className="settings-left-card">
           {/* Logo or Store Initial */}
-          <div style={{ position: "relative", marginBottom: "1.25rem" }}>
-            <div
-              style={{
-                width: "104px",
-                height: "104px",
-                borderRadius: "50%",
-                background: "linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)",
-                color: "#ffffff",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "2rem",
-                fontWeight: 800,
-                letterSpacing: "0.05em",
-                boxShadow: "0 8px 24px rgba(37, 99, 235, 0.28)",
-                border: "4px solid #ffffff",
-                overflow: "hidden",
-              }}
-            >
+          <div className="store-settings-avatar-wrap">
+            <div className="store-settings-avatar">
               {storeLogo ? (
                 <img
                   src={storeLogo}
@@ -475,22 +434,7 @@ export default function SettingsManagement() {
             <button
               type="button"
               title="Store Logo / Photo"
-              style={{
-                position: "absolute",
-                bottom: "2px",
-                right: "2px",
-                width: "32px",
-                height: "32px",
-                borderRadius: "50%",
-                background: "#1e40af",
-                color: "#ffffff",
-                border: "2.5px solid #ffffff",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-                boxShadow: "0 2px 8px rgba(0,0,0,0.25)",
-              }}
+              className="store-settings-avatar-btn"
               onClick={() => showToastMsg("Logo synced with Super Admin registry.", "info")}
             >
               <Camera size={15} />
@@ -498,242 +442,139 @@ export default function SettingsManagement() {
           </div>
 
           {/* Supermarket Name */}
-          <h2 style={{ margin: "0 0 4px 0", fontSize: "1.3rem", fontWeight: 800, color: "#0f172a" }}>
+          <h2 className="store-settings-store-name">
             {storeName || "Supermarket"}
           </h2>
 
-          <div style={{ fontSize: "0.85rem", color: "#64748b", fontWeight: 600, marginBottom: "1rem" }}>
+          <div className="store-settings-admin-sub">
             Admin: {fullName || "Store Admin"}
           </div>
 
           {/* Badges: Store Admin & Plan */}
-          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", justifyContent: "center", marginBottom: "1.5rem" }}>
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "5px",
-                background: "#eff6ff",
-                color: "#1e40af",
-                padding: "3px 12px",
-                borderRadius: "9999px",
-                fontSize: "0.76rem",
-                fontWeight: 800,
-                border: "1px solid #bfdbfe",
-              }}
-            >
-              <Crown size={13} color="#2563eb" />
+          <div className="store-settings-badges-row">
+            <div className="store-settings-badge store-settings-badge-role">
+              <Crown size={13} />
               <span>Store Admin</span>
             </div>
 
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "5px",
-                background: "#dbeafe",
-                color: "#1d4ed8",
-                padding: "3px 12px",
-                borderRadius: "9999px",
-                fontSize: "0.76rem",
-                fontWeight: 800,
-                border: "1px solid #bfdbfe",
-              }}
-            >
-              <Sparkles size={13} color="#2563eb" />
+            <div className="store-settings-badge store-settings-badge-plan">
+              <Sparkles size={13} />
               <span>{storePlan} Plan</span>
             </div>
           </div>
 
           {/* Details List */}
-          <div
-            style={{
-              width: "100%",
-              display: "flex",
-              flexDirection: "column",
-              gap: "0.9rem",
-              padding: "1.25rem 0",
-              borderTop: "1px solid #e2e8f0",
-              borderBottom: "1px solid #e2e8f0",
-              marginBottom: "1.5rem",
-              textAlign: "left",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div
-                style={{
-                  width: "32px",
-                  height: "32px",
-                  borderRadius: "8px",
-                  background: "#eff6ff",
-                  border: "1px solid #bfdbfe",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#2563eb",
-                  flexShrink: 0,
-                }}
-              >
+          <div className="store-settings-details-list">
+            <div className="store-settings-detail-row">
+              <div className="store-settings-detail-icon">
                 <Building2 size={16} />
               </div>
-              <span style={{ fontSize: "0.85rem", color: "#334155", fontWeight: 700 }}>
+              <span className="store-settings-detail-text store-settings-detail-strong">
                 Tenant ID: {storeCode}
               </span>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div
-                style={{
-                  width: "32px",
-                  height: "32px",
-                  borderRadius: "8px",
-                  background: "#eff6ff",
-                  border: "1px solid #bfdbfe",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#2563eb",
-                  flexShrink: 0,
-                }}
-              >
+            <div className="store-settings-detail-row">
+              <div className="store-settings-detail-icon">
                 <Mail size={16} />
               </div>
-              <span style={{ fontSize: "0.85rem", color: "#334155", fontWeight: 600, wordBreak: "break-all" }}>
+              <span className="store-settings-detail-text" style={{ wordBreak: "break-all" }}>
                 {email || "admin@store.com"}
               </span>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div
-                style={{
-                  width: "32px",
-                  height: "32px",
-                  borderRadius: "8px",
-                  background: "#eff6ff",
-                  border: "1px solid #bfdbfe",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#2563eb",
-                  flexShrink: 0,
-                }}
-              >
+            <div className="store-settings-detail-row">
+              <div className="store-settings-detail-icon">
                 <Phone size={16} />
               </div>
-              <span style={{ fontSize: "0.85rem", color: "#334155", fontWeight: 600 }}>
+              <span className="store-settings-detail-text">
                 {phone ? `+91 ${phone}` : "+91 9876543210"}
               </span>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div
-                style={{
-                  width: "32px",
-                  height: "32px",
-                  borderRadius: "8px",
-                  background: "#eff6ff",
-                  border: "1px solid #bfdbfe",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#2563eb",
-                  flexShrink: 0,
-                }}
-              >
+            <div className="store-settings-detail-row">
+              <div className="store-settings-detail-icon">
                 <MapPin size={16} />
               </div>
-              <span style={{ fontSize: "0.85rem", color: "#334155", fontWeight: 600 }}>
+              <span className="store-settings-detail-text">
                 {storeCity} &bull; {storeAddress}
               </span>
             </div>
           </div>
 
           {/* Multi-Tenant Cryptographic Isolation Status */}
-          <div
-            style={{
-              width: "100%",
-              background: "#eff6ff",
-              border: "1.5px solid #bfdbfe",
-              borderRadius: "14px",
-              padding: "12px 14px",
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              textAlign: "left",
-            }}
-          >
-            <div
-              style={{
-                width: "34px",
-                height: "34px",
-                borderRadius: "10px",
-                background: "#2563eb",
-                color: "#ffffff",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
-            >
+          <div className="store-settings-isolation-box">
+            <div className="store-settings-isolation-icon">
               <ShieldCheck size={20} strokeWidth={2.4} />
             </div>
-            <span style={{ fontSize: "0.8rem", color: "#1e40af", fontWeight: 750, lineHeight: 1.35 }}>
+            <span className="store-settings-isolation-text">
               Dedicated isolated tenant workspace. Profile data is protected.
             </span>
           </div>
 
+          {/* Appearance Mode Switcher (Light / Dark Blue Theme) */}
+          <div className="store-settings-theme-box">
+            <div className="store-settings-theme-header">
+              <span className="store-settings-theme-title">Appearance Mode</span>
+              <span className="store-settings-theme-current">
+                {storeAdminTheme === "dark" ? "Dark Blue" : "Light Blue"}
+              </span>
+            </div>
+            <div className="store-settings-theme-pills" role="group" aria-label="Store Admin Appearance Theme">
+              <button
+                type="button"
+                className={`store-settings-theme-btn ${storeAdminTheme === "light" ? "active" : ""}`}
+                onClick={() => setStoreAdminTheme("light")}
+              >
+                <Sun size={15} />
+                <span>Light Theme</span>
+              </button>
+              <button
+                type="button"
+                className={`store-settings-theme-btn ${storeAdminTheme === "dark" ? "active" : ""}`}
+                onClick={() => setStoreAdminTheme("dark")}
+              >
+                <Moon size={15} />
+                <span>Dark Theme</span>
+              </button>
+            </div>
+          </div>
+
           {/* Purchase Channels Availability (Fixed Policy by Super Admin) */}
-          <div
-            style={{
-              width: "100%",
-              marginTop: "12px",
-              background: "#f8fafc",
-              border: "1.5px solid #e2e8f0",
-              borderRadius: "14px",
-              padding: "12px 14px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "8px",
-              textAlign: "left",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <span style={{ fontSize: "0.8rem", fontWeight: 800, color: "#334155" }}>
+          <div className="store-settings-channels-box">
+            <div className="store-settings-channels-header">
+              <span className="store-settings-channels-title">
                 Store Purchase Channels
               </span>
-              <span style={{ fontSize: "0.72rem", color: "#64748b", background: "#e2e8f0", padding: "1px 6px", borderRadius: "4px", fontWeight: 700 }}>
+              <span className="store-settings-fixed-badge">
                 Fixed Policy
               </span>
             </div>
             <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
               <span
-                style={{
-                  padding: "3px 8px",
-                  borderRadius: "6px",
-                  fontSize: "0.76rem",
-                  fontWeight: 700,
-                  backgroundColor: currentSupermarket?.onlineAvailable === true ? "#dcfce7" : currentSupermarket?.onlineAvailable === false ? "#fee2e2" : "#f1f5f9",
-                  color: currentSupermarket?.onlineAvailable === true ? "#15803d" : currentSupermarket?.onlineAvailable === false ? "#b91c1c" : "#64748b",
-                  border: `1px solid ${currentSupermarket?.onlineAvailable === true ? "#86efac" : currentSupermarket?.onlineAvailable === false ? "#fca5a5" : "#cbd5e1"}`,
-                }}
+                className={`store-settings-channel-pill ${
+                  currentSupermarket?.onlineAvailable === true
+                    ? "is-yes"
+                    : currentSupermarket?.onlineAvailable === false
+                    ? "is-no"
+                    : "is-unset"
+                }`}
               >
                 Online: {currentSupermarket?.onlineAvailable === true ? "Available" : currentSupermarket?.onlineAvailable === false ? "Not Available" : "Not Configured"}
               </span>
               <span
-                style={{
-                  padding: "3px 8px",
-                  borderRadius: "6px",
-                  fontSize: "0.76rem",
-                  fontWeight: 700,
-                  backgroundColor: currentSupermarket?.offlineAvailable === true ? "#dcfce7" : currentSupermarket?.offlineAvailable === false ? "#fee2e2" : "#f1f5f9",
-                  color: currentSupermarket?.offlineAvailable === true ? "#15803d" : currentSupermarket?.offlineAvailable === false ? "#b91c1c" : "#64748b",
-                  border: `1px solid ${currentSupermarket?.offlineAvailable === true ? "#86efac" : currentSupermarket?.offlineAvailable === false ? "#fca5a5" : "#cbd5e1"}`,
-                }}
+                className={`store-settings-channel-pill ${
+                  currentSupermarket?.offlineAvailable === true
+                    ? "is-yes"
+                    : currentSupermarket?.offlineAvailable === false
+                    ? "is-no"
+                    : "is-unset"
+                }`}
               >
                 Offline: {currentSupermarket?.offlineAvailable === true ? "Available" : currentSupermarket?.offlineAvailable === false ? "Not Available" : "Not Configured"}
               </span>
             </div>
-            <p style={{ margin: 0, fontSize: "0.72rem", color: "#64748b", lineHeight: 1.35 }}>
+            <p className="store-settings-channels-note">
               Configured exclusively by Platform Super Admin during onboarding. Store Admin cannot override these channels.
             </p>
           </div>
@@ -742,32 +583,11 @@ export default function SettingsManagement() {
         {/* Right Column: Edit Profile Form */}
         <div className="settings-right-card">
           {/* Header */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              marginBottom: "1.75rem",
-              paddingBottom: "1rem",
-              borderBottom: "1px solid #e2e8f0",
-            }}
-          >
-            <div
-              style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "10px",
-                background: "#eff6ff",
-                color: "#2563eb",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                border: "1px solid #bfdbfe",
-              }}
-            >
+          <div className="store-settings-form-header">
+            <div className="store-settings-form-icon">
               <Edit3 size={18} strokeWidth={2.4} />
             </div>
-            <h2 style={{ margin: 0, fontSize: "1.2rem", fontWeight: 800, color: "#0f172a" }}>
+            <h2 className="store-settings-form-title">
               Edit Store Admin Profile
             </h2>
           </div>
@@ -776,7 +596,7 @@ export default function SettingsManagement() {
             {/* Store Name & Branch Code */}
             <div className="settings-form-row-2col">
               <div>
-                <label style={{ display: "block", fontSize: "0.82rem", fontWeight: 700, color: "#334155", marginBottom: "6px" }}>
+                <label className="store-settings-label">
                   Supermarket Name
                 </label>
                 <input
@@ -784,22 +604,12 @@ export default function SettingsManagement() {
                   value={storeName}
                   disabled
                   readOnly
-                  style={{
-                    width: "100%",
-                    padding: "10px 14px",
-                    borderRadius: "10px",
-                    border: "1px solid #e2e8f0",
-                    background: "#f8fafc",
-                    fontSize: "0.9rem",
-                    fontWeight: 700,
-                    color: "#0f172a",
-                    cursor: "not-allowed",
-                  }}
+                  className="store-settings-input store-settings-input-disabled"
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: "0.82rem", fontWeight: 700, color: "#334155", marginBottom: "6px" }}>
+                <label className="store-settings-label">
                   Branch Unique Code
                 </label>
                 <input
@@ -807,61 +617,33 @@ export default function SettingsManagement() {
                   value={storeCode}
                   disabled
                   readOnly
-                  style={{
-                    width: "100%",
-                    padding: "10px 14px",
-                    borderRadius: "10px",
-                    border: "1px solid #bfdbfe",
-                    background: "#eff6ff",
-                    fontSize: "0.9rem",
-                    fontWeight: 700,
-                    color: "#1e40af",
-                    cursor: "not-allowed",
-                  }}
+                  className="store-settings-input store-settings-input-code"
                 />
               </div>
             </div>
 
             {/* Admin Full Name */}
             <div>
-              <label style={{ display: "block", fontSize: "0.82rem", fontWeight: 700, color: "#334155", marginBottom: "6px" }}>
-                Admin Full Name <span style={{ color: "#ef4444" }}>*</span>
+              <label className="store-settings-label">
+                Admin Full Name <span className="store-settings-required">*</span>
               </label>
               <input
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                onFocus={(e) => {
-                  e.target.style.borderColor = "#2563eb";
-                  e.target.style.boxShadow = "0 0 0 3px rgba(37, 99, 235, 0.15)";
-                }}
-                onBlur={(e) => {
-                  e.target.style.borderColor = "#cbd5e1";
-                  e.target.style.boxShadow = "none";
-                }}
                 placeholder="Store Admin Name"
                 required
-                style={{
-                  width: "100%",
-                  padding: "10px 14px",
-                  borderRadius: "10px",
-                  border: "1px solid #cbd5e1",
-                  fontSize: "0.9rem",
-                  fontWeight: 600,
-                  color: "#0f172a",
-                  outline: "none",
-                  transition: "all 0.15s ease",
-                }}
+                className="store-settings-input"
               />
             </div>
 
             {/* Username */}
             <div>
-              <label style={{ display: "block", fontSize: "0.82rem", fontWeight: 700, color: "#334155", marginBottom: "6px" }}>
-                Admin Username <span style={{ color: "#ef4444" }}>*</span>
+              <label className="store-settings-label">
+                Admin Username <span className="store-settings-required">*</span>
               </label>
               <div style={{ position: "relative" }}>
-                <span style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", color: "#2563eb" }}>
+                <span className="store-settings-input-icon">
                   <User size={16} />
                 </span>
                 <input
@@ -869,87 +651,44 @@ export default function SettingsManagement() {
                   value={username}
                   disabled
                   readOnly
-                  style={{
-                    width: "100%",
-                    padding: "10px 14px 10px 40px",
-                    borderRadius: "10px",
-                    border: "1px solid #e2e8f0",
-                    background: "#f8fafc",
-                    fontSize: "0.9rem",
-                    fontWeight: 600,
-                    color: "#64748b",
-                    cursor: "not-allowed",
-                  }}
+                  className="store-settings-input store-settings-input-with-icon store-settings-input-disabled"
                 />
               </div>
             </div>
 
             {/* Registered Email */}
             <div>
-              <label style={{ display: "block", fontSize: "0.82rem", fontWeight: 700, color: "#334155", marginBottom: "6px" }}>
-                Registered Email Address <span style={{ color: "#ef4444" }}>*</span>
+              <label className="store-settings-label">
+                Registered Email Address <span className="store-settings-required">*</span>
               </label>
               <div style={{ position: "relative" }}>
-                <span style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", color: "#2563eb" }}>
+                <span className="store-settings-input-icon">
                   <Mail size={16} />
                 </span>
                 <input
                   type="email"
                   value={email}
                   onChange={handleEmailChange}
-                  onFocus={(e) => {
-                    e.target.style.borderColor = "#2563eb";
-                    e.target.style.boxShadow = "0 0 0 3px rgba(37, 99, 235, 0.15)";
-                  }}
-                  onBlur={(e) => {
-                    e.target.style.borderColor = "#cbd5e1";
-                    e.target.style.boxShadow = "none";
-                  }}
                   placeholder="admin@store.com"
                   required
-                  style={{
-                    width: "100%",
-                    padding: "10px 14px 10px 40px",
-                    borderRadius: "10px",
-                    border: "1px solid #cbd5e1",
-                    fontSize: "0.9rem",
-                    fontWeight: 600,
-                    color: "#0f172a",
-                    outline: "none",
-                    transition: "all 0.15s ease",
-                  }}
+                  className="store-settings-input store-settings-input-with-icon"
                 />
               </div>
-              <small style={{ color: "#64748b", fontSize: "11px", marginTop: "4px", display: "block" }}>
+              <small className="store-settings-help">
                 Strict lowercase enforced. Subscription and account notifications will be sent to this email.
               </small>
             </div>
 
             {/* Mobile Number */}
             <div>
-              <label style={{ display: "block", fontSize: "0.82rem", fontWeight: 700, color: "#334155", marginBottom: "6px" }}>
-                Mobile Number <span style={{ color: "#ef4444" }}>*</span>
+              <label className="store-settings-label">
+                Mobile Number <span className="store-settings-required">*</span>
               </label>
               <div style={{ position: "relative" }}>
-                <span style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", color: "#2563eb", pointerEvents: "none" }}>
+                <span className="store-settings-input-icon" style={{ pointerEvents: "none" }}>
                   <Phone size={16} />
                 </span>
-                <span
-                  style={{
-                    position: "absolute",
-                    left: "38px",
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    fontSize: "0.88rem",
-                    fontWeight: 700,
-                    color: "#475569",
-                    borderRight: "1.5px solid #cbd5e1",
-                    paddingRight: "8px",
-                    lineHeight: "18px",
-                    userSelect: "none",
-                    pointerEvents: "none",
-                  }}
-                >
+                <span className="store-settings-phone-prefix">
                   +91
                 </span>
                 <input
@@ -961,92 +700,36 @@ export default function SettingsManagement() {
                   onChange={handlePhoneChange}
                   onKeyDown={handlePhoneKeyDown}
                   onPaste={handlePhonePaste}
-                  onFocus={(e) => {
-                    e.target.style.borderColor = "#2563eb";
-                    e.target.style.boxShadow = "0 0 0 3px rgba(37, 99, 235, 0.15)";
-                  }}
-                  onBlur={(e) => {
-                    e.target.style.borderColor = "#cbd5e1";
-                    e.target.style.boxShadow = "none";
-                  }}
                   placeholder="9876543210"
                   required
-                  style={{
-                    width: "100%",
-                    padding: "10px 14px 10px 80px",
-                    borderRadius: "10px",
-                    border: "1px solid #cbd5e1",
-                    fontSize: "0.9rem",
-                    fontWeight: 600,
-                    color: "#0f172a",
-                    outline: "none",
-                    letterSpacing: "0.5px",
-                    transition: "all 0.15s ease",
-                  }}
+                  className="store-settings-input store-settings-input-phone"
                 />
               </div>
-              <small style={{ color: "#64748b", fontSize: "11px", marginTop: "4px", display: "block" }}>
+              <small className="store-settings-help">
                 Enter exactly 10 digits ({phone.length}/10 digits). Numbers beyond 10 digits are blocked.
               </small>
             </div>
 
             {/* Change Admin Password Section */}
-            <div
-              style={{
-                border: "1.5px solid #bfdbfe",
-                borderRadius: "16px",
-                padding: "20px 22px",
-                background: "#f8fafc",
-                display: "flex",
-                flexDirection: "column",
-                gap: "1.25rem",
-                boxShadow: "0 2px 10px rgba(37, 99, 235, 0.04)",
-              }}
-            >
+            <div className="store-settings-password-box">
               {/* Card Header */}
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
+              <div className="store-settings-password-header">
                 <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                  <div
-                    style={{
-                      width: "40px",
-                      height: "40px",
-                      borderRadius: "12px",
-                      background: "#eff6ff",
-                      color: "#2563eb",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      border: "1.5px solid #bfdbfe",
-                      boxShadow: "0 2px 6px rgba(37, 99, 235, 0.12)",
-                    }}
-                  >
+                  <div className="store-settings-password-icon">
                     <Lock size={20} strokeWidth={2.4} />
                   </div>
                   <div>
-                    <strong style={{ fontSize: "0.98rem", color: "#0f172a", display: "block" }}>
+                    <strong className="store-settings-password-title">
                       Change Admin Password
                     </strong>
-                    <span style={{ fontSize: "0.8rem", color: "#64748b" }}>
+                    <span className="store-settings-password-subtitle">
                       Update and secure your store admin login credentials
                     </span>
                   </div>
                 </div>
 
-                <div
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "6px",
-                    background: "#eff6ff",
-                    color: "#1e40af",
-                    border: "1px solid #bfdbfe",
-                    padding: "4px 12px",
-                    borderRadius: "20px",
-                    fontSize: "0.76rem",
-                    fontWeight: 750,
-                  }}
-                >
-                  <ShieldCheck size={14} color="#2563eb" />
+                <div className="store-settings-bcrypt-badge">
+                  <ShieldCheck size={14} />
                   <span>Secure Bcrypt Hash</span>
                 </div>
               </div>
@@ -1055,8 +738,8 @@ export default function SettingsManagement() {
               <div className="settings-password-grid">
                 {/* 1. Current Password */}
                 <div>
-                  <label style={{ display: "block", fontSize: "0.82rem", fontWeight: 700, color: "#334155", marginBottom: "6px" }}>
-                    Current Password <span style={{ color: "#ef4444" }}>*</span>
+                  <label className="store-settings-label">
+                    Current Password <span className="store-settings-required">*</span>
                   </label>
                   <div style={{ position: "relative" }}>
                     <input
@@ -1064,56 +747,26 @@ export default function SettingsManagement() {
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       placeholder="Current password"
-                      onFocus={(e) => {
-                        e.target.style.borderColor = "#2563eb";
-                        e.target.style.boxShadow = "0 0 0 3px rgba(37, 99, 235, 0.15)";
-                      }}
-                      onBlur={(e) => {
-                        e.target.style.borderColor = "#cbd5e1";
-                        e.target.style.boxShadow = "none";
-                      }}
-                      style={{
-                        width: "100%",
-                        padding: "10px 42px 10px 14px",
-                        borderRadius: "10px",
-                        border: "1px solid #cbd5e1",
-                        fontSize: "0.88rem",
-                        color: "#0f172a",
-                        background: "#ffffff",
-                        outline: "none",
-                        transition: "all 0.15s ease",
-                      }}
+                      className="store-settings-input store-settings-input-pass"
                     />
                     <button
                       type="button"
                       onClick={() => setShowCurrentPass(!showCurrentPass)}
                       title={showCurrentPass ? "Hide current password" : "Show current password"}
-                      style={{
-                        position: "absolute",
-                        right: "10px",
-                        top: "50%",
-                        transform: "translateY(-50%)",
-                        background: "none",
-                        border: "none",
-                        color: "#64748b",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        padding: "4px",
-                      }}
+                      className="store-settings-eye-btn"
                     >
                       {showCurrentPass ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
                   </div>
-                  <span style={{ fontSize: "0.74rem", color: "#64748b", marginTop: "3px", display: "block" }}>
+                  <span className="store-settings-pass-hint">
                     Verify your existing password
                   </span>
                 </div>
 
                 {/* 2. New Password */}
                 <div>
-                  <label style={{ display: "block", fontSize: "0.82rem", fontWeight: 700, color: "#334155", marginBottom: "6px" }}>
-                    New Password <span style={{ color: "#ef4444" }}>*</span>
+                  <label className="store-settings-label">
+                    New Password <span className="store-settings-required">*</span>
                   </label>
                   <div style={{ position: "relative" }}>
                     <input
@@ -1121,56 +774,26 @@ export default function SettingsManagement() {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Minimum 6 characters"
-                      onFocus={(e) => {
-                        e.target.style.borderColor = "#2563eb";
-                        e.target.style.boxShadow = "0 0 0 3px rgba(37, 99, 235, 0.15)";
-                      }}
-                      onBlur={(e) => {
-                        e.target.style.borderColor = "#cbd5e1";
-                        e.target.style.boxShadow = "none";
-                      }}
-                      style={{
-                        width: "100%",
-                        padding: "10px 42px 10px 14px",
-                        borderRadius: "10px",
-                        border: "1px solid #cbd5e1",
-                        fontSize: "0.88rem",
-                        color: "#0f172a",
-                        background: "#ffffff",
-                        outline: "none",
-                        transition: "all 0.15s ease",
-                      }}
+                      className="store-settings-input store-settings-input-pass"
                     />
                     <button
                       type="button"
                       onClick={() => setShowNewPass(!showNewPass)}
                       title={showNewPass ? "Hide new password" : "Show new password"}
-                      style={{
-                        position: "absolute",
-                        right: "10px",
-                        top: "50%",
-                        transform: "translateY(-50%)",
-                        background: "none",
-                        border: "none",
-                        color: "#64748b",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        padding: "4px",
-                      }}
+                      className="store-settings-eye-btn"
                     >
                       {showNewPass ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
                   </div>
-                  <span style={{ fontSize: "0.74rem", color: "#64748b", marginTop: "3px", display: "block" }}>
+                  <span className="store-settings-pass-hint">
                     Must be at least 6 characters
                   </span>
                 </div>
 
                 {/* 3. Confirm Password */}
                 <div>
-                  <label style={{ display: "block", fontSize: "0.82rem", fontWeight: 700, color: "#334155", marginBottom: "6px" }}>
-                    Confirm Password <span style={{ color: "#ef4444" }}>*</span>
+                  <label className="store-settings-label">
+                    Confirm Password <span className="store-settings-required">*</span>
                   </label>
                   <div style={{ position: "relative" }}>
                     <input
@@ -1178,43 +801,13 @@ export default function SettingsManagement() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter new password"
-                      onFocus={(e) => {
-                        e.target.style.borderColor = "#2563eb";
-                        e.target.style.boxShadow = "0 0 0 3px rgba(37, 99, 235, 0.15)";
-                      }}
-                      onBlur={(e) => {
-                        e.target.style.borderColor = "#cbd5e1";
-                        e.target.style.boxShadow = "none";
-                      }}
-                      style={{
-                        width: "100%",
-                        padding: "10px 42px 10px 14px",
-                        borderRadius: "10px",
-                        border: "1px solid #cbd5e1",
-                        fontSize: "0.88rem",
-                        color: "#0f172a",
-                        background: "#ffffff",
-                        outline: "none",
-                        transition: "all 0.15s ease",
-                      }}
+                      className="store-settings-input store-settings-input-pass"
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPass(!showConfirmPass)}
                       title={showConfirmPass ? "Hide confirm password" : "Show confirm password"}
-                      style={{
-                        position: "absolute",
-                        right: "10px",
-                        top: "50%",
-                        transform: "translateY(-50%)",
-                        background: "none",
-                        border: "none",
-                        color: "#64748b",
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        padding: "4px",
-                      }}
+                      className="store-settings-eye-btn"
                     >
                       {showConfirmPass ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
@@ -1226,14 +819,14 @@ export default function SettingsManagement() {
                         marginTop: "3px",
                         display: "block",
                         fontWeight: 700,
-                        color: newPassword === confirmPassword ? "#16a34a" : "#dc2626",
+                        color: newPassword === confirmPassword ? "#10b981" : "#ef4444",
                       }}
                     >
                       {newPassword === confirmPassword ? "✓ Passwords match" : "✕ Passwords do not match"}
                     </span>
                   )}
                   {!confirmPassword && (
-                    <span style={{ fontSize: "0.74rem", color: "#64748b", marginTop: "3px", display: "block" }}>
+                    <span className="store-settings-pass-hint">
                       Matches new password
                     </span>
                   )}
@@ -1241,44 +834,12 @@ export default function SettingsManagement() {
               </div>
 
               {/* Dedicated Update Password Button */}
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "flex-end",
-                  alignItems: "center",
-                  gap: "10px",
-                  paddingTop: "8px",
-                  borderTop: "1px dashed #cbd5e1",
-                }}
-              >
+              <div className="store-settings-password-footer">
                 <button
                   type="button"
                   onClick={handleUpdatePassword}
                   disabled={updatingPassword || !currentPassword || !newPassword || !confirmPassword}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "8px",
-                    background:
-                      updatingPassword || !currentPassword || !newPassword || !confirmPassword
-                        ? "#94a3b8"
-                        : "linear-gradient(135deg, #1e40af 0%, #2563eb 100%)",
-                    color: "#ffffff",
-                    border: "none",
-                    padding: "9px 22px",
-                    borderRadius: "10px",
-                    fontSize: "0.85rem",
-                    fontWeight: 750,
-                    cursor:
-                      updatingPassword || !currentPassword || !newPassword || !confirmPassword
-                        ? "not-allowed"
-                        : "pointer",
-                    boxShadow:
-                      updatingPassword || !currentPassword || !newPassword || !confirmPassword
-                        ? "none"
-                        : "0 4px 14px rgba(37, 99, 235, 0.28)",
-                    transition: "all 0.15s ease",
-                  }}
+                  className="store-settings-update-pass-btn"
                 >
                   <Lock size={15} />
                   <span>{updatingPassword ? "Updating Password..." : "Update Password"}</span>
@@ -1291,22 +852,7 @@ export default function SettingsManagement() {
               <button
                 type="submit"
                 disabled={saving}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "8px",
-                  background: "#1e40af",
-                  color: "#ffffff",
-                  border: "none",
-                  padding: "11px 28px",
-                  borderRadius: "10px",
-                  fontSize: "0.92rem",
-                  fontWeight: 800,
-                  cursor: saving ? "wait" : "pointer",
-                  boxShadow: "0 4px 14px rgba(30, 64, 175, 0.35)",
-                  minWidth: "160px",
-                }}
+                className="store-settings-save-btn"
               >
                 <Check size={18} strokeWidth={2.4} />
                 <span>{saving ? "Saving..." : "Save Changes"}</span>
@@ -1316,21 +862,7 @@ export default function SettingsManagement() {
                 type="button"
                 onClick={handleCancel}
                 disabled={saving}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "8px",
-                  background: "#ffffff",
-                  color: "#334155",
-                  border: "1.5px solid #cbd5e1",
-                  padding: "11px 28px",
-                  borderRadius: "10px",
-                  fontSize: "0.92rem",
-                  fontWeight: 750,
-                  cursor: "pointer",
-                  minWidth: "130px",
-                }}
+                className="store-settings-cancel-btn"
               >
                 <X size={18} strokeWidth={2.4} />
                 <span>Cancel</span>

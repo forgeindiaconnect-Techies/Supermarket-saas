@@ -14,6 +14,7 @@ import {
   Radio,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import "./SuperAdmin.css";
 
 const DEMO_GATES = [
@@ -98,6 +99,8 @@ const DEMO_TURNSTILE_LOGS = [
 
 export default function TurnstileManagement() {
   const { supermarkets } = useAuth();
+  const { superAdminTheme } = useTheme();
+  const isDark = superAdminTheme === "dark";
   const [gates, setGates] = useState([]);
   const [logs, setLogs] = useState([]);
 
@@ -131,7 +134,7 @@ export default function TurnstileManagement() {
         <div className="sa-page-header-content">
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
             <span className="sa-badge active">Loss Prevention Hub</span>
-            <span style={{ fontSize: "12px", color: "#64748b" }}>IoT Turnstile Monitoring</span>
+            <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>IoT Turnstile Monitoring</span>
           </div>
           <h1>Loss Prevention & QR Turnstile Gates</h1>
           <p>
@@ -142,12 +145,12 @@ export default function TurnstileManagement() {
 
       {/* 2. Turnstile Status Cards */}
       {gates.length === 0 ? (
-        <div className="sa-section-card" style={{ padding: "40px 20px", textAlign: "center", color: "#64748b" }}>
-          <ShieldCheck size={36} color="#94a3b8" style={{ margin: "0 auto 10px auto", opacity: 0.7 }} />
-          <div style={{ fontWeight: 700, fontSize: "14px", color: "#1e293b", marginBottom: "4px" }}>
+        <div className="sa-section-card" style={{ padding: "40px 20px", textAlign: "center", color: isDark ? "#94b5a6" : "#64748b" }}>
+          <ShieldCheck size={36} color={isDark ? "#34d399" : "#94a3b8"} style={{ margin: "0 auto 10px auto", opacity: 0.7 }} />
+          <div style={{ fontWeight: 700, fontSize: "14px", color: isDark ? "#ecfdf5" : "#1e293b", marginBottom: "4px" }}>
             No Active Turnstile Gates Registered
           </div>
-          <div style={{ fontSize: "12.5px", color: "#94a3b8" }}>
+          <div style={{ fontSize: "12.5px", color: isDark ? "#94b5a6" : "#94a3b8" }}>
             Onboard your first supermarket to auto-provision IoT exit turnstiles.
           </div>
         </div>
@@ -157,29 +160,51 @@ export default function TurnstileManagement() {
             <div key={g.gateId} className="sa-section-card" style={{ padding: "1.25rem" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.75rem" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                  <div style={{ width: "38px", height: "38px", borderRadius: "10px", background: "#ecfdf5", color: "#059669", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <div
+                    style={{
+                      width: "38px",
+                      height: "38px",
+                      borderRadius: "10px",
+                      background: isDark ? "rgba(16, 185, 129, 0.18)" : "#ecfdf5",
+                      color: isDark ? "#34d399" : "#059669",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
                     <ShieldCheck size={20} />
                   </div>
                   <div>
-                    <strong style={{ display: "block", fontSize: "14px", color: "#0f172a" }}>{g.gateName}</strong>
-                    <span style={{ fontSize: "11px", color: "#64748b" }}>{g.supermarketName}</span>
+                    <strong style={{ display: "block", fontSize: "14px", color: isDark ? "#ecfdf5" : "#0f172a" }}>{g.gateName}</strong>
+                    <span style={{ fontSize: "11px", color: isDark ? "#94b5a6" : "#64748b" }}>{g.supermarketName}</span>
                   </div>
                 </div>
                 <span className="sa-badge active">Online</span>
               </div>
 
-              <div style={{ background: "#f8fafc", padding: "10px 12px", borderRadius: "8px", fontSize: "12px", display: "flex", flexDirection: "column", gap: "4px" }}>
+              <div
+                style={{
+                  background: isDark ? "#061811" : "#f8fafc",
+                  border: isDark ? "1px solid rgba(52, 211, 153, 0.18)" : "none",
+                  padding: "10px 12px",
+                  borderRadius: "8px",
+                  fontSize: "12px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "4px",
+                }}
+              >
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: "#64748b" }}>Turnstiles Cleared Today:</span>
-                  <strong style={{ color: "#0f172a" }}>{g.todayPasses} shoppers</strong>
+                  <span style={{ color: isDark ? "#94b5a6" : "#64748b" }}>Turnstiles Cleared Today:</span>
+                  <strong style={{ color: isDark ? "#ecfdf5" : "#0f172a" }}>{g.todayPasses} shoppers</strong>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: "#64748b" }}>Last Activity:</span>
-                  <span style={{ color: "#1e293b", fontWeight: 600 }}>{g.lastPassTime}</span>
+                  <span style={{ color: isDark ? "#94b5a6" : "#64748b" }}>Last Activity:</span>
+                  <span style={{ color: isDark ? "#d1fae5" : "#1e293b", fontWeight: 600 }}>{g.lastPassTime}</span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: "#64748b" }}>Security Mode:</span>
-                  <span style={{ color: "#2563eb", fontWeight: 700 }}>QR Exit Pass Verified</span>
+                  <span style={{ color: isDark ? "#94b5a6" : "#64748b" }}>Security Mode:</span>
+                  <span style={{ color: isDark ? "#60a5fa" : "#2563eb", fontWeight: 700 }}>QR Exit Pass Verified</span>
                 </div>
               </div>
             </div>
@@ -212,7 +237,7 @@ export default function TurnstileManagement() {
             <tbody>
               {logs.length === 0 ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: "center", padding: "36px 20px", color: "#64748b" }}>
+                  <td colSpan="7" style={{ textAlign: "center", padding: "36px 20px", color: isDark ? "#94b5a6" : "#64748b" }}>
                     No turnstile exit scans recorded yet. Events will appear here in real time when shoppers scan exit QR barcodes.
                   </td>
                 </tr>
@@ -220,35 +245,35 @@ export default function TurnstileManagement() {
                 logs.map((log) => (
                   <tr key={log.id}>
                     <td>
-                      <span style={{ fontSize: "12px", color: "#64748b" }}>
+                      <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>
                         {new Date(log.timestamp).toLocaleTimeString("en-IN")}
                       </span>
                     </td>
                     <td>
-                      <strong style={{ fontFamily: "monospace", fontSize: "12px", color: "#2563eb" }}>
+                      <strong style={{ fontFamily: "monospace", fontSize: "12px", color: isDark ? "#60a5fa" : "#2563eb" }}>
                         {log.gateId}
                       </strong>
                     </td>
                     <td>
-                      <span style={{ fontSize: "13px", color: "#0f172a", fontWeight: 600 }}>
+                      <span style={{ fontSize: "13px", color: isDark ? "#ecfdf5" : "#0f172a", fontWeight: 600 }}>
                         {log.supermarket}
                       </span>
                     </td>
                     <td>
-                      <code style={{ fontSize: "12px", color: "#475569" }}>{log.orderId}</code>
+                      <code style={{ fontSize: "12px", color: isDark ? "#a7f3d0" : "#475569" }}>{log.orderId}</code>
                     </td>
                     <td>
-                      <strong style={{ color: "#0f172a" }}>{log.customer}</strong>
+                      <strong style={{ color: isDark ? "#ecfdf5" : "#0f172a" }}>{log.customer}</strong>
                     </td>
                     <td>
-                      <span style={{ fontSize: "12px", color: "#16a34a", fontWeight: 700 }}>
+                      <span style={{ fontSize: "12px", color: isDark ? "#34d399" : "#16a34a", fontWeight: 700 }}>
                         {log.scanLatencyMs} ms
                       </span>
                     </td>
                     <td>
                       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                        <CheckCircle2 size={15} color="#16a34a" />
-                        <strong style={{ color: "#16a34a", fontSize: "12px" }}>{log.result}</strong>
+                        <CheckCircle2 size={15} color={isDark ? "#34d399" : "#16a34a"} />
+                        <strong style={{ color: isDark ? "#34d399" : "#16a34a", fontSize: "12px" }}>{log.result}</strong>
                       </div>
                     </td>
                   </tr>

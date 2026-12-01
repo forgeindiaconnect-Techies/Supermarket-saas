@@ -1586,3 +1586,68 @@
   }
 }
 
+/* =========================================================================
+   DARK SAPPHIRE BLUE THEME — REPORTS & ANALYTICS
+   ========================================================================= */
+.admin-app-container[data-theme="dark"] .rm-controls-bar,
+.admin-app-container[data-theme="dark"] .rm-kpi-tile,
+.admin-app-container[data-theme="dark"] .rm-nav-tabs-bar,
+.admin-app-container[data-theme="dark"] .rm-weekly-chart-card,
+.admin-app-container[data-theme="dark"] .rm-payment-analytics-card,
+.admin-app-container[data-theme="dark"] .rm-table-section-card {
+  background: #0b1b3a !important;
+  border-color: rgba(59, 130, 246, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-kpi-value,
+.admin-app-container[data-theme="dark"] .rm-pm-title,
+.admin-app-container[data-theme="dark"] .rm-pm-amt {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-kpi-label,
+.admin-app-container[data-theme="dark"] .rm-kpi-sub,
+.admin-app-container[data-theme="dark"] .rm-pm-meta {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-date-presets,
+.admin-app-container[data-theme="dark"] .rm-nav-tab,
+.admin-app-container[data-theme="dark"] .rm-table-toolbar,
+.admin-app-container[data-theme="dark"] .rm-filter-btn,
+.admin-app-container[data-theme="dark"] .rm-search-box,
+.admin-app-container[data-theme="dark"] .rm-btn.secondary,
+.admin-app-container[data-theme="dark"] .rm-pm-box,
+.admin-app-container[data-theme="dark"] .rm-custom-date-inputs,
+.admin-app-container[data-theme="dark"] .rm-date-field {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.28) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-date-chip,
+.admin-app-container[data-theme="dark"] .rm-search-box input,
+.admin-app-container[data-theme="dark"] .rm-custom-date-inputs input[type="date"] {
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-date-chip.active,
+.admin-app-container[data-theme="dark"] .rm-nav-tab.active,
+.admin-app-container[data-theme="dark"] .rm-filter-btn.active {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-table-section-card table th {
+  background: #06122a !important;
+  color: #93c5fd !important;
+  border-bottom-color: rgba(59, 130, 246, 0.24) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-table-section-card table td {
+  color: #dbeafe !important;
+  border-bottom-color: rgba(59, 130, 246, 0.14) !important;
+}
+

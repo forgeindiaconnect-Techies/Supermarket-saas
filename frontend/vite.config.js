@@ -8,11 +8,7 @@ export default defineConfig({
     host: true,
     port: 5173,
     fs: {
-      allow: [
-        '.',
-        'c:/PROJECTS/VMS/super-market-scan',
-        'C:/Users/Forgeindiaconnect/.gemini/antigravity/brain/e283c22d-059e-4cb2-a16e-319f4b39badf',
-      ],
+      allow: ['.'],
     },
     watch: {
       usePolling: true,

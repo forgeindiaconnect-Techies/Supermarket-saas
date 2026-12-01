@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
+import { useTheme } from "../context/ThemeContext";
 import "./AdminLayout.css";
 
 // Resilient Error Boundary to prevent any white screen crashes
@@ -82,10 +83,20 @@ class ErrorBoundary extends React.Component {
 }
 
 export default function AdminLayout() {
+  const { storeAdminTheme } = useTheme();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+  const handleToggleMenu = () => {
+    if (typeof window !== "undefined" && window.innerWidth <= 1024) {
+      setSidebarOpen((prev) => !prev);
+    } else {
+      setSidebarCollapsed((prev) => !prev);
+    }
+  };
 
   return (
-    <div className="admin-app-container">
+    <div className="admin-app-container" data-theme={storeAdminTheme}>
       {/* Mobile Backdrop */}
       {sidebarOpen && (
         <div
@@ -95,11 +106,15 @@ export default function AdminLayout() {
       )}
 
       {/* Deep Navy Left Sidebar matching reference */}
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar
+        isOpen={sidebarOpen}
+        isCollapsed={sidebarCollapsed}
+        onClose={() => setSidebarOpen(false)}
+      />
 
       {/* Right Main Column: Top Header + Content Canvas */}
-      <div className="admin-main-wrapper">
-        <Header onMenuClick={() => setSidebarOpen((prev) => !prev)} />
+      <div className={`admin-main-wrapper ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
+        <Header onMenuClick={handleToggleMenu} />
         <main className="admin-main-canvas">
           <ErrorBoundary>
             <Outlet />

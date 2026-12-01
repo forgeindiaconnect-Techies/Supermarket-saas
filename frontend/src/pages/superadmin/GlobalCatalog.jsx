@@ -18,12 +18,15 @@ import {
 import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import "./SuperAdmin.css";
 
 const DEMO_CATALOG = [];
 
 export default function GlobalCatalog() {
   const { supermarkets } = useAuth();
+  const { superAdminTheme } = useTheme();
+  const isDark = superAdminTheme === "dark";
   const [catalog, setCatalog] = useState([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
@@ -120,7 +123,7 @@ export default function GlobalCatalog() {
         <div className="sa-page-header-content">
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
             <span className="sa-badge active">Centralized Master Directory</span>
-            <span style={{ fontSize: "12px", color: "#64748b" }}>Multi-Tenant Catalog</span>
+            <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>Multi-Tenant Catalog</span>
           </div>
           <h1>Global Product Catalog Across Supermarkets</h1>
           <p>
@@ -202,7 +205,7 @@ export default function GlobalCatalog() {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={9} style={{ textAlign: "center", padding: "2.5rem", color: "#64748b" }}>
+                  <td colSpan={9} style={{ textAlign: "center", padding: "2.5rem", color: isDark ? "#94b5a6" : "#64748b" }}>
                     No products matching your search criteria.
                   </td>
                 </tr>
@@ -221,7 +224,7 @@ export default function GlobalCatalog() {
                               height: "40px",
                               objectFit: "cover",
                               borderRadius: "8px",
-                              border: "1px solid #e2e8f0",
+                              border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
                             }}
                             onError={(e) => {
                               e.currentTarget.style.display = "none";
@@ -237,19 +240,19 @@ export default function GlobalCatalog() {
                             width: "40px",
                             height: "40px",
                             borderRadius: "8px",
-                            background: "#f1f5f9",
+                            background: isDark ? "#061811" : "#f1f5f9",
                             alignItems: "center",
                             justifyContent: "center",
                             fontSize: "18px",
-                            border: "1px solid #e2e8f0",
+                            border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
                             flexShrink: 0,
                           }}
                         >
                           📦
                         </div>
                         <div>
-                          <strong style={{ display: "block", color: "#0f172a" }}>{item.name}</strong>
-                          <span style={{ fontSize: "11px", color: "#64748b" }}>Brand: {item.brand}</span>
+                          <strong style={{ display: "block", color: isDark ? "#ecfdf5" : "#0f172a" }}>{item.name}</strong>
+                          <span style={{ fontSize: "11px", color: isDark ? "#94b5a6" : "#64748b" }}>Brand: {item.brand}</span>
                         </div>
                       </div>
                     </td>
@@ -257,26 +260,36 @@ export default function GlobalCatalog() {
                       <span className="sa-badge plan">{item.category}</span>
                     </td>
                     <td>
-                      <code style={{ fontFamily: "monospace", fontSize: "12px", color: "#2563eb", background: "#eff6ff", padding: "2px 6px", borderRadius: "4px" }}>
+                      <code
+                        style={{
+                          fontFamily: "monospace",
+                          fontSize: "12px",
+                          color: isDark ? "#93c5fd" : "#2563eb",
+                          background: isDark ? "rgba(59, 130, 246, 0.16)" : "#eff6ff",
+                          border: isDark ? "1px solid rgba(96, 165, 250, 0.28)" : "none",
+                          padding: "2px 6px",
+                          borderRadius: "4px",
+                        }}
+                      >
                         {item.barcode}
                       </code>
                     </td>
                     <td>
                       <div>
-                        <strong style={{ fontSize: "13px", color: "#1e293b" }}>{item.supermarketName}</strong>
-                        <span style={{ display: "block", fontSize: "11px", color: "#64748b" }}>
+                        <strong style={{ fontSize: "13px", color: isDark ? "#ecfdf5" : "#1e293b" }}>{item.supermarketName}</strong>
+                        <span style={{ display: "block", fontSize: "11px", color: isDark ? "#94b5a6" : "#64748b" }}>
                           {item.supermarketCode} &bull; {item.city}
                         </span>
                       </div>
                     </td>
                     <td>
-                      <strong style={{ color: "#0f172a", fontSize: "14px" }}>₹{item.price}</strong>
+                      <strong style={{ color: isDark ? "#ecfdf5" : "#0f172a", fontSize: "14px" }}>₹{item.price}</strong>
                     </td>
                     <td>
-                      <span style={{ color: "#64748b", fontSize: "13px" }}>₹{item.costPrice}</span>
+                      <span style={{ color: isDark ? "#94b5a6" : "#64748b", fontSize: "13px" }}>₹{item.costPrice}</span>
                     </td>
                     <td>
-                      <strong style={{ color: item.stock < 15 ? "#dc2626" : "#059669" }}>
+                      <strong style={{ color: item.stock < 15 ? (isDark ? "#fca5a5" : "#dc2626") : (isDark ? "#34d399" : "#059669") }}>
                         {item.stock} units
                       </strong>
                     </td>
@@ -295,9 +308,9 @@ export default function GlobalCatalog() {
                         onClick={() => handleDeleteProduct(item)}
                         title={`Permanently delete "${item.name}"`}
                         style={{
-                          background: "#fef2f2",
-                          border: "1px solid #fecaca",
-                          color: "#dc2626",
+                          background: isDark ? "rgba(220, 38, 38, 0.16)" : "#fef2f2",
+                          border: isDark ? "1px solid rgba(248, 113, 113, 0.35)" : "1px solid #fecaca",
+                          color: isDark ? "#fca5a5" : "#dc2626",
                           padding: "5px 8px",
                           borderRadius: "6px",
                           cursor: "pointer",
@@ -308,7 +321,7 @@ export default function GlobalCatalog() {
                           fontWeight: 700,
                         }}
                       >
-                        <Trash2 size={13} color="#dc2626" />
+                        <Trash2 size={13} color={isDark ? "#fca5a5" : "#dc2626"} />
                         <span>Delete</span>
                       </button>
                     </td>

@@ -13,10 +13,12 @@ import {
   X,
   Bell,
   Check,
-  ShoppingCart,
   Settings,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { useTheme } from "../context/ThemeContext";
 import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../services/api";
 import "./SuperAdminLayout.css";
@@ -27,8 +29,10 @@ export default function SuperAdminLayout() {
   const mainWrapperRef = useRef(null);
   const pageContentRef = useRef(null);
   const { user, logout } = useAuth();
+  const { superAdminTheme, setSuperAdminTheme } = useTheme();
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
   const notifRef = useRef(null);
@@ -124,8 +128,16 @@ export default function SuperAdminLayout() {
     setSidebarOpen(false);
   };
 
+  const handleToggleMenu = () => {
+    if (typeof window !== "undefined" && window.innerWidth <= 1024) {
+      setSidebarOpen((prev) => !prev);
+    } else {
+      setSidebarCollapsed((prev) => !prev);
+    }
+  };
+
   return (
-    <div className="super-admin-container">
+    <div className="super-admin-container" data-theme={superAdminTheme}>
       {/* Mobile Backdrop */}
       {sidebarOpen && (
         <div
@@ -135,7 +147,7 @@ export default function SuperAdminLayout() {
       )}
 
       {/* Left Deep Forest Green Super Admin Sidebar Matching Reference Mockup */}
-      <aside className={`sa-sidebar ${sidebarOpen ? "open" : ""}`}>
+      <aside className={`sa-sidebar ${sidebarOpen ? "open" : ""} ${sidebarCollapsed ? "collapsed" : ""}`}>
         {/* Brand Header */}
         <div className="sa-sidebar-header">
           <Link to="/super-admin" className="sa-brand-link" onClick={handleNavClick}>
@@ -174,6 +186,7 @@ export default function SuperAdminLayout() {
             type="button"
             className="sa-mobile-close"
             onClick={() => setSidebarOpen(false)}
+            aria-label="Close Navigation Menu"
           >
             <X size={18} />
           </button>
@@ -357,26 +370,8 @@ export default function SuperAdminLayout() {
           </NavLink>
         </nav>
 
-        {/* Sidebar Bottom CTA Promo Card & Logout Button */}
+        {/* Sidebar Bottom Logout Button & Copyright */}
         <div className="sa-sidebar-bottom-section">
-          {/* Promo Card: Grow Your Business with GrocerEase */}
-          <div className="sa-sidebar-cta-card">
-            <div className="sa-sidebar-cta-icon-box">
-              <ShoppingCart size={16} color="#ffffff" />
-            </div>
-            <div className="sa-sidebar-cta-text">
-              <strong className="sa-sidebar-cta-title">Grow Your Business</strong>
-              <span className="sa-sidebar-cta-sub">with GrocerEase</span>
-            </div>
-            <button
-              type="button"
-              className="sa-sidebar-cta-btn"
-              onClick={() => navigate("/super-admin/plans")}
-            >
-              Upgrade Plan &rarr;
-            </button>
-          </div>
-
           {/* Clean Logout Button */}
           <button
             type="button"
@@ -396,77 +391,17 @@ export default function SuperAdminLayout() {
 
       {/* Main Content Area */}
       <div className="sa-main-wrapper" ref={mainWrapperRef}>
-        {/* Decorative Fluid Ambient Mint Glow Waves Matching Image 1 Reference */}
-        <div className="sa-dashboard-bg-waves" aria-hidden="true">
-          <svg
-            className="sa-bg-waves-svg"
-            viewBox="0 0 1440 900"
-            preserveAspectRatio="none"
-            fill="none"
-          >
-            <defs>
-              <linearGradient id="waveGradTop1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#A7F3D0" stopOpacity="0.45" />
-                <stop offset="60%" stopColor="#86EFAC" stopOpacity="0.30" />
-                <stop offset="100%" stopColor="#6EE7B7" stopOpacity="0.10" />
-              </linearGradient>
-              <linearGradient id="waveGradTop2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#BBF7D0" stopOpacity="0.55" />
-                <stop offset="50%" stopColor="#A7F3D0" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#DCFCE7" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="waveGradBottom1" x1="100%" y1="100%" x2="0%" y2="0%">
-                <stop offset="0%" stopColor="#86EFAC" stopOpacity="0.45" />
-                <stop offset="50%" stopColor="#A7F3D0" stopOpacity="0.30" />
-                <stop offset="100%" stopColor="#BBF7D0" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="waveGradMiddle1" x1="0%" y1="50%" x2="50%" y2="50%">
-                <stop offset="0%" stopColor="#6EE7B7" stopOpacity="0.25" />
-                <stop offset="100%" stopColor="#A7F3D0" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            {/* Top Right Flowing Waves behind header & greeting */}
-            <path
-              d="M720,0 C880,90 1060,110 1440,20 L1440,0 Z"
-              fill="url(#waveGradTop1)"
-            />
-            <path
-              d="M920,0 C1040,160 1200,120 1440,160 L1440,0 Z"
-              fill="url(#waveGradTop2)"
-            />
-            <path
-              d="M1100,0 C1180,240 1320,180 1440,240 L1440,0 Z"
-              fill="#86EFAC"
-              fillOpacity="0.22"
-            />
-            {/* Middle Left Wave under Supermarket Overview */}
-            <path
-              d="M80,560 C240,540 400,620 520,580 C440,650 300,670 100,660 Z"
-              fill="url(#waveGradMiddle1)"
-            />
-            {/* Bottom Right Wave behind Smarter Management Promo Card */}
-            <path
-              d="M920,900 C1080,750 1260,810 1440,770 L1440,900 Z"
-              fill="url(#waveGradBottom1)"
-            />
-            <path
-              d="M1120,900 C1240,820 1340,850 1440,840 L1440,900 Z"
-              fill="#A7F3D0"
-              fillOpacity="0.35"
-            />
-          </svg>
-        </div>
-
         {/* Top Header Bar Matching Reference Mockup */}
         <header className="sa-clean-top-header">
           <div className="sa-header-welcome-left">
             <button
               type="button"
               className="sa-header-mobile-toggle"
-              onClick={() => setSidebarOpen(true)}
+              onClick={handleToggleMenu}
               aria-label="Toggle Navigation Menu"
+              title="Toggle Navigation Menu"
             >
-              <Menu size={20} color="#0f172a" />
+              <Menu size={20} />
             </button>
             <div className="sa-welcome-greeting-wrap">
               <div className="sa-welcome-main-row">
@@ -544,8 +479,11 @@ export default function SuperAdminLayout() {
                       notifications.map((n) => (
                         <div
                           key={n._id}
-                          className={`sa-nd-item ${!n.isRead ? "unread" : ""}`}
+                          className={`sa-nd-item ${!n.isRead ? "unread" : "read"}`}
                           onClick={() => {
+                            if (!n.isRead) {
+                              handleMarkNotifRead(n._id);
+                            }
                             if (n.actionUrl) {
                               setNotifDropdownOpen(false);
                               navigate(n.actionUrl);
@@ -556,42 +494,77 @@ export default function SuperAdminLayout() {
                           <div className="sa-nd-item-content">
                             <div className="sa-nd-item-title-row" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "6px" }}>
                               <span className="sa-nd-item-title">{n.title}</span>
-                              {n.badge && (
-                                <span style={{
-                                  fontSize: "9.5px",
-                                  fontWeight: 800,
-                                  padding: "2px 6px",
-                                  borderRadius: "4px",
-                                  background:
-                                    n.type === "SUPERMARKET_DEACTIVATED" || n.type === "TRIAL_EXPIRED"
-                                      ? "#FEE2E2"
-                                      : n.type === "SUPERMARKET_STATUS_CHANGED" || n.type === "TRIAL_EXPIRING"
-                                      ? "#FEF3C7"
-                                      : n.type === "NEW_REGISTRATION" || n.type === "SUPERMARKET_CREATED" || n.type === "SUBSCRIPTION_RENEWED"
-                                      ? "#DCFCE7"
-                                      : "#EFF6FF",
-                                  color:
-                                    n.type === "SUPERMARKET_DEACTIVATED" || n.type === "TRIAL_EXPIRED"
-                                      ? "#B91C1C"
-                                      : n.type === "SUPERMARKET_STATUS_CHANGED" || n.type === "TRIAL_EXPIRING"
-                                      ? "#B45309"
-                                      : n.type === "NEW_REGISTRATION" || n.type === "SUPERMARKET_CREATED" || n.type === "SUBSCRIPTION_RENEWED"
-                                      ? "#15803D"
-                                      : "#1D4ED8",
-                                  letterSpacing: "0.4px"
-                                }}>
-                                  {n.badge}
-                                </span>
-                              )}
+                              <div className="sa-nd-badge-group" style={{ display: "inline-flex", alignItems: "center", gap: "5px", flexShrink: 0 }}>
+                                {!n.isRead && (
+                                  <span className="sa-nd-unread-pill">NEW</span>
+                                )}
+                                {n.badge && (
+                                  <span style={{
+                                    fontSize: "9.5px",
+                                    fontWeight: 800,
+                                    padding: "2px 6px",
+                                    borderRadius: "4px",
+                                    background:
+                                      superAdminTheme === "dark"
+                                        ? n.type === "SUPERMARKET_DEACTIVATED" || n.type === "TRIAL_EXPIRED"
+                                          ? "rgba(239, 68, 68, 0.2)"
+                                          : n.type === "SUPERMARKET_STATUS_CHANGED" || n.type === "TRIAL_EXPIRING"
+                                          ? "rgba(245, 158, 11, 0.2)"
+                                          : n.type === "NEW_REGISTRATION" || n.type === "SUPERMARKET_CREATED" || n.type === "SUBSCRIPTION_RENEWED"
+                                          ? "rgba(16, 185, 129, 0.2)"
+                                          : "rgba(59, 130, 246, 0.2)"
+                                        : n.type === "SUPERMARKET_DEACTIVATED" || n.type === "TRIAL_EXPIRED"
+                                        ? "#FEE2E2"
+                                        : n.type === "SUPERMARKET_STATUS_CHANGED" || n.type === "TRIAL_EXPIRING"
+                                        ? "#FEF3C7"
+                                        : n.type === "NEW_REGISTRATION" || n.type === "SUPERMARKET_CREATED" || n.type === "SUBSCRIPTION_RENEWED"
+                                        ? "#DCFCE7"
+                                        : "#EFF6FF",
+                                    color:
+                                      superAdminTheme === "dark"
+                                        ? n.type === "SUPERMARKET_DEACTIVATED" || n.type === "TRIAL_EXPIRED"
+                                          ? "#fca5a5"
+                                          : n.type === "SUPERMARKET_STATUS_CHANGED" || n.type === "TRIAL_EXPIRING"
+                                          ? "#fcd34d"
+                                          : n.type === "NEW_REGISTRATION" || n.type === "SUPERMARKET_CREATED" || n.type === "SUBSCRIPTION_RENEWED"
+                                          ? "#6ee7b7"
+                                          : "#93c5fd"
+                                        : n.type === "SUPERMARKET_DEACTIVATED" || n.type === "TRIAL_EXPIRED"
+                                        ? "#B91C1C"
+                                        : n.type === "SUPERMARKET_STATUS_CHANGED" || n.type === "TRIAL_EXPIRING"
+                                        ? "#B45309"
+                                        : n.type === "NEW_REGISTRATION" || n.type === "SUPERMARKET_CREATED" || n.type === "SUBSCRIPTION_RENEWED"
+                                        ? "#15803D"
+                                        : "#1D4ED8",
+                                    letterSpacing: "0.4px"
+                                  }}>
+                                    {n.badge}
+                                  </span>
+                                )}
+                              </div>
                             </div>
                             <p className="sa-nd-item-msg">{n.message}</p>
                             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "3px" }}>
                               {n.supermarketName && (
-                                <span style={{ fontSize: "10.5px", color: "#64748B", fontWeight: 600 }}>
+                                <span
+                                  style={{
+                                    fontSize: "10.5px",
+                                    color:
+                                      superAdminTheme === "dark"
+                                        ? n.isRead
+                                          ? "#7c9a8d"
+                                          : "#a7f3d0"
+                                        : n.isRead
+                                        ? "#64748b"
+                                        : "#047857",
+                                    fontWeight: 600,
+                                  }}
+                                >
                                   🏪 {n.supermarketName}
                                 </span>
                               )}
                               <span className="sa-nd-item-time">
+                                {n.isRead ? "Read • " : ""}
                                 {new Date(n.createdAt).toLocaleTimeString("en-IN", {
                                   hour: "2-digit",
                                   minute: "2-digit",
@@ -603,8 +576,18 @@ export default function SuperAdminLayout() {
                         </div>
                       ))
                     ) : (
-                      <div style={{ padding: "1.5rem", textAlign: "center", color: "#64748b" }}>
-                        <Bell size={22} color="#94a3b8" style={{ marginBottom: "6px" }} />
+                      <div
+                        style={{
+                          padding: "1.5rem",
+                          textAlign: "center",
+                          color: superAdminTheme === "dark" ? "#94b5a6" : "#64748b",
+                        }}
+                      >
+                        <Bell
+                          size={22}
+                          color={superAdminTheme === "dark" ? "#34d399" : "#94a3b8"}
+                          style={{ marginBottom: "6px" }}
+                        />
                         <p style={{ margin: 0, fontSize: "13px", fontWeight: 600 }}>
                           No pending platform notifications
                         </p>
@@ -652,6 +635,30 @@ export default function SuperAdminLayout() {
 
                   <div className="sa-pd-divider" />
 
+                  <div className="sa-pd-theme-section">
+                    <span className="sa-pd-theme-label">Theme Mode</span>
+                    <div className="sa-theme-pill-group" role="group" aria-label="Super Admin Theme Mode">
+                      <button
+                        type="button"
+                        className={`sa-theme-pill-btn ${superAdminTheme === "light" ? "active" : ""}`}
+                        onClick={() => setSuperAdminTheme("light")}
+                      >
+                        <Sun size={13} />
+                        <span>Light</span>
+                      </button>
+                      <button
+                        type="button"
+                        className={`sa-theme-pill-btn ${superAdminTheme === "dark" ? "active" : ""}`}
+                        onClick={() => setSuperAdminTheme("dark")}
+                      >
+                        <Moon size={13} />
+                        <span>Dark</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="sa-pd-divider" />
+
                   <div className="sa-pd-actions-list">
                     <button
                       type="button"
@@ -661,7 +668,7 @@ export default function SuperAdminLayout() {
                         navigate("/super-admin/settings");
                       }}
                     >
-                      <Settings size={15} color="#059669" />
+                      <Settings size={15} color={superAdminTheme === "dark" ? "#34d399" : "#059669"} />
                       <span>Platform Settings</span>
                     </button>
                     <button
@@ -672,7 +679,7 @@ export default function SuperAdminLayout() {
                         navigate("/super-admin/reports");
                       }}
                     >
-                      <BarChart2 size={15} color="#0284c7" />
+                      <BarChart2 size={15} color={superAdminTheme === "dark" ? "#38bdf8" : "#0284c7"} />
                       <span>Analytics &amp; Reports</span>
                     </button>
                   </div>

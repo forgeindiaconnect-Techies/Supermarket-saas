@@ -29,10 +29,13 @@ import {
   BarChart2,
   Settings,
   Compass,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../services/api";
 import { useAuth } from "../context/AuthContext";
+import { useTheme } from "../context/ThemeContext";
 import {
   getPersistentProducts,
   mergeApiWithStorage,
@@ -212,6 +215,7 @@ export default function Header({ onMenuClick }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { user, isSuperAdmin, currentSupermarket, logout } = useAuth();
+  const { storeAdminTheme, setStoreAdminTheme } = useTheme();
 
   const headerAdminName = useMemo(() => {
     if (isSuperAdmin) return "Super Admin";
@@ -898,8 +902,9 @@ export default function Header({ onMenuClick }) {
           className="mobile-menu-toggle"
           onClick={onMenuClick}
           aria-label="Toggle navigation"
+          title="Toggle Navigation Menu"
         >
-          <Menu size={20} />
+          <Menu size={19} />
         </button>
 
         <div className="mobile-brand-wrap">
@@ -1045,8 +1050,8 @@ export default function Header({ onMenuClick }) {
                           className="search-result-row nav-page"
                           onClick={() => handleSelectNavPage(nav)}
                           style={{
-                            background: "#f8faff",
-                            borderLeft: "3px solid #2563eb",
+                            background: "rgba(37, 99, 235, 0.14)",
+                            borderLeft: "3px solid #3b82f6",
                             marginBottom: "2px",
                           }}
                         >
@@ -1055,12 +1060,12 @@ export default function Header({ onMenuClick }) {
                               width: "32px",
                               height: "32px",
                               borderRadius: "8px",
-                              background: nav.bgColor || "#eff6ff",
-                              border: `1px solid ${nav.borderColor || "#bfdbfe"}`,
+                              background: "rgba(37, 99, 235, 0.18)",
+                              border: "1px solid rgba(96, 165, 250, 0.35)",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              color: nav.color || "#1455d9",
+                              color: "#60a5fa",
                               flexShrink: 0,
                             }}
                           >
@@ -1068,15 +1073,15 @@ export default function Header({ onMenuClick }) {
                           </div>
                           <div className="search-info">
                             <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                              <strong className="search-name" style={{ color: "#0f172a" }}>
+                              <strong className="search-name" style={{ color: "#eff6ff" }}>
                                 {nav.label}
                               </strong>
                               <span
                                 style={{
                                   fontSize: "9.5px",
                                   fontWeight: 800,
-                                  color: "#1d4ed8",
-                                  background: "#dbeafe",
+                                  color: "#93c5fd",
+                                  background: "rgba(37, 99, 235, 0.25)",
                                   padding: "1px 6px",
                                   borderRadius: "4px",
                                   textTransform: "uppercase",
@@ -1097,11 +1102,11 @@ export default function Header({ onMenuClick }) {
                               gap: "4px",
                               fontSize: "11px",
                               fontWeight: 700,
-                              color: "#1455d9",
-                              background: "#eff6ff",
+                              color: "#93c5fd",
+                              background: "rgba(37, 99, 235, 0.18)",
                               padding: "4px 8px",
                               borderRadius: "6px",
-                              border: "1px solid #bfdbfe",
+                              border: "1px solid rgba(96, 165, 250, 0.35)",
                               flexShrink: 0,
                             }}
                           >
@@ -1350,13 +1355,14 @@ export default function Header({ onMenuClick }) {
                       className={`notif-card-row ${item.read ? "read" : "unread"}`}
                       onClick={() => handleNotificationClick(item)}
                     >
-                      {/* Left Indicator Dot matching Image 2 & 3 */}
+                      {/* Left Indicator Dot: vibrant for unread, muted for read */}
                       <span
                         className="notif-status-dot"
                         style={{
-                          backgroundColor:
-                            item.dotColor ||
-                            (item.type === "cart" ? "#2563EB" : "#16A34A"),
+                          backgroundColor: item.read
+                            ? "#334155"
+                            : item.dotColor ||
+                              (item.type === "cart" ? "#3b82f6" : "#34d399"),
                         }}
                       />
 
@@ -1364,9 +1370,14 @@ export default function Header({ onMenuClick }) {
                       <div className="notif-content-block">
                         <div className="notif-title-row">
                           <h4 className="notif-card-title">{item.title}</h4>
-                          <span className={`notif-card-badge ${item.badgeClass || item.type || ""}`}>
-                            {item.badge}
-                          </span>
+                          <div className="notif-badges-group">
+                            {!item.read && (
+                              <span className="notif-unread-pill">NEW</span>
+                            )}
+                            <span className={`notif-card-badge ${item.badgeClass || item.type || ""}`}>
+                              {item.badge}
+                            </span>
+                          </div>
                         </div>
 
                         <p className="notif-card-desc">{item.message}</p>
@@ -1376,6 +1387,7 @@ export default function Header({ onMenuClick }) {
                             🏪 {item.storeName || currentSupermarket?.name || "Family Foods Supermarket"}
                           </span>
                           <span className="notif-time-tag">
+                            {item.read && <span className="notif-read-state-tag">Read &bull; </span>}
                             {formatNotifTimeShort(item.timestamp)}
                           </span>
                         </div>
@@ -1429,14 +1441,36 @@ export default function Header({ onMenuClick }) {
                 <span>{user?.username ? `@${user.username}` : `${String(currentSupermarket?.code || "store").toLowerCase()}@grocerease.store`}</span>
               </div>
               <hr className="profile-dropdown-divider" />
+              <div className="profile-theme-section">
+                <span className="profile-theme-label">Theme Mode</span>
+                <div className="profile-theme-pill-group" role="group" aria-label="Store Admin Theme Mode">
+                  <button
+                    type="button"
+                    className={`profile-theme-pill-btn ${storeAdminTheme === "light" ? "active" : ""}`}
+                    onClick={() => setStoreAdminTheme("light")}
+                  >
+                    <Sun size={13} />
+                    <span>Light</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`profile-theme-pill-btn ${storeAdminTheme === "dark" ? "active" : ""}`}
+                    onClick={() => setStoreAdminTheme("dark")}
+                  >
+                    <Moon size={13} />
+                    <span>Dark</span>
+                  </button>
+                </div>
+              </div>
+              <hr className="profile-dropdown-divider" />
               {isSuperAdmin && (
                 <Link
                   to="/super-admin"
                   className="profile-dropdown-item"
                   onClick={() => setProfileDropdownOpen(false)}
                 >
-                  <Shield size={14} color="#2563EB" />
-                  <span style={{ color: "#2563EB", fontWeight: 700 }}>Super Admin Console</span>
+                  <Shield size={14} color="#2563eb" />
+                  <span style={{ fontWeight: 700 }}>Super Admin Console</span>
                 </Link>
               )}
               <Link
@@ -1444,7 +1478,7 @@ export default function Header({ onMenuClick }) {
                 className="profile-dropdown-item"
                 onClick={() => setProfileDropdownOpen(false)}
               >
-                <User size={14} color="#16a34a" />
+                <User size={14} color="#60a5fa" />
                 <span>My Profile</span>
               </Link>
               <Link
@@ -1452,7 +1486,7 @@ export default function Header({ onMenuClick }) {
                 className="profile-dropdown-item"
                 onClick={() => setProfileDropdownOpen(false)}
               >
-                <MessageSquare size={14} color="#059669" />
+                <MessageSquare size={14} color="#60a5fa" />
                 <span>Super Admin Chat</span>
               </Link>
               <Link
@@ -1460,14 +1494,14 @@ export default function Header({ onMenuClick }) {
                 className="profile-dropdown-item"
                 onClick={() => setProfileDropdownOpen(false)}
               >
-                <ExternalLink size={14} />
+                <ExternalLink size={14} color="#93c5fd" />
                 <span>Customer Self-Checkout</span>
               </Link>
               <hr className="profile-dropdown-divider" />
               <button
                 type="button"
-                className="profile-dropdown-item"
-                style={{ color: "#dc2626", background: "none", border: "none", width: "100%", cursor: "pointer", textAlign: "left" }}
+                className="profile-dropdown-item profile-dropdown-logout-btn"
+                style={{ color: "#ffffff", background: "linear-gradient(135deg, #ef4444 0%, #dc2626 100%)", border: "1.5px solid #f87171", width: "100%", cursor: "pointer" }}
                 onClick={logout}
               >
                 <LogOut size={14} />

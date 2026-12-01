@@ -89,9 +89,9 @@ export default function SuperAdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [salesRange, setSalesRange] = useState("7d"); // "7d", "30d", or "90d"
 
-  // Real-Time High-Definition Visuals strictly matching Reference Mockups
-  const AISLE_IMG = "/@fs/C:/Users/Forgeindiaconnect/.gemini/antigravity/brain/e283c22d-059e-4cb2-a16e-319f4b39badf/supermarket_cart_produce_hero_1795597598670.jpg";
-  const PROMO_CART_IMG = "/@fs/C:/Users/Forgeindiaconnect/.gemini/antigravity/brain/e283c22d-059e-4cb2-a16e-319f4b39badf/supermarket_shopping_cart_groceries_1795260439245.jpg";
+  // Portable High-Definition Visuals served from public/ across all laptops
+  const AISLE_IMG = "/supermarket_cart_produce_hero.jpg";
+  const PROMO_CART_IMG = "/clean-promo-cart.png";
 
   const [aisleImgUrl, setAisleImgUrl] = useState(AISLE_IMG);
   const [promoCartUrl, setPromoCartUrl] = useState(PROMO_CART_IMG);
@@ -319,7 +319,7 @@ export default function SuperAdminDashboard() {
         >
           <div className="sa-exact-kpi-left">
             <div className="sa-exact-kpi-icon-box sa-icon-box-mint">
-              <Store size={19} color="#059669" strokeWidth={2.4} />
+              <Store size={19} strokeWidth={2.4} />
             </div>
             <div className="sa-exact-kpi-meta">
               <span className="sa-exact-kpi-title">Total Supermarkets</span>
@@ -353,7 +353,7 @@ export default function SuperAdminDashboard() {
         >
           <div className="sa-exact-kpi-left">
             <div className="sa-exact-kpi-icon-box sa-icon-box-blue">
-              <Package size={19} color="#0284c7" strokeWidth={2.4} />
+              <Package size={19} strokeWidth={2.4} />
             </div>
             <div className="sa-exact-kpi-meta">
               <span className="sa-exact-kpi-title">Active Subscriptions</span>
@@ -423,7 +423,7 @@ export default function SuperAdminDashboard() {
         >
           <div className="sa-exact-kpi-left">
             <div className="sa-exact-kpi-icon-box sa-icon-box-purple">
-              <Users size={19} color="#9333ea" strokeWidth={2.4} />
+              <Users size={19} strokeWidth={2.4} />
             </div>
             <div className="sa-exact-kpi-meta">
               <span className="sa-exact-kpi-title">Platform Growth</span>
@@ -460,7 +460,7 @@ export default function SuperAdminDashboard() {
           <div className="sa-exact-card-header">
             <div className="sa-exact-header-title-row">
               <div className="sa-exact-icon-circle sa-icon-mint-header">
-                <TrendingUp size={18} color="#059669" strokeWidth={2.4} />
+                <TrendingUp size={18} strokeWidth={2.4} />
               </div>
               <h3 className="sa-exact-card-title">Supermarket Network Overview</h3>
             </div>
@@ -488,7 +488,7 @@ export default function SuperAdminDashboard() {
                 {/* 1. Stores (Mint Green Box) */}
                 <div className="sa-exact-stat-tile sa-tile-mint">
                   <div className="sa-stat-tile-icon-box">
-                    <Store size={18} color="#059669" strokeWidth={2.4} />
+                    <Store size={18} strokeWidth={2.4} />
                   </div>
                   <strong className="sa-stat-tile-num">{totalStoresCount}</strong>
                   <span className="sa-stat-tile-label">Stores</span>
@@ -498,7 +498,7 @@ export default function SuperAdminDashboard() {
                 {/* 2. Items (Warm Orange Box) */}
                 <div className="sa-exact-stat-tile sa-tile-orange">
                   <div className="sa-stat-tile-icon-box">
-                    <Boxes size={18} color="#ea580c" strokeWidth={2.4} />
+                    <Boxes size={18} strokeWidth={2.4} />
                   </div>
                   <strong className="sa-stat-tile-num">{totalProductsCount}</strong>
                   <span className="sa-stat-tile-label">Items</span>
@@ -508,7 +508,7 @@ export default function SuperAdminDashboard() {
                 {/* 3. Revenue (Lavender Purple Box) */}
                 <div className="sa-exact-stat-tile sa-tile-purple">
                   <div className="sa-stat-tile-icon-box">
-                    <Users size={18} color="#9333ea" strokeWidth={2.4} />
+                    <Users size={18} strokeWidth={2.4} />
                   </div>
                   <strong className="sa-stat-tile-num">
                     ₹{Number(totalPlatformRevenue).toLocaleString("en-IN")}
@@ -520,7 +520,7 @@ export default function SuperAdminDashboard() {
                 {/* 4. POS Online (Sky Blue Box) */}
                 <div className="sa-exact-stat-tile sa-tile-blue">
                   <div className="sa-stat-tile-icon-box">
-                    <ShoppingCart size={18} color="#0284c7" strokeWidth={2.4} />
+                    <ShoppingCart size={18} strokeWidth={2.4} />
                   </div>
                   <strong className="sa-stat-tile-num">{totalPosOnline}</strong>
                   <span className="sa-stat-tile-label">Online</span>
@@ -552,7 +552,7 @@ export default function SuperAdminDashboard() {
           <div className="sa-exact-card-header">
             <div className="sa-exact-header-title-row">
               <div className="sa-exact-icon-circle sa-icon-mint-header">
-                <BarChart2 size={18} color="#059669" strokeWidth={2.4} />
+                <BarChart2 size={18} strokeWidth={2.4} />
               </div>
               <h3 className="sa-exact-card-title">Sales Performance</h3>
             </div>
@@ -602,7 +602,7 @@ export default function SuperAdminDashboard() {
               <text x="52" y="188" textAnchor="end" className="sa-svg-axis-label">&#8377;0</text>
 
               {/* Horizontal Reference Lines */}
-              <line x1="56" y1="185" x2="570" y2="185" stroke="#cbd5e1" strokeWidth="1" />
+              <line x1="56" y1="185" x2="570" y2="185" stroke="rgba(52, 211, 153, 0.22)" strokeWidth="1" />
 
               {/* Real Gradient Area Fill under Curve */}
               {chartPlot.area && <path d={chartPlot.area} fill="url(#salesExactGrad)" />}
@@ -633,7 +633,7 @@ export default function SuperAdminDashboard() {
                     cy={pt.y}
                     r={pt.isPeak ? 5.5 : 3.5}
                     fill={pt.isPeak ? "#059669" : "#10b981"}
-                    stroke="#ffffff"
+                    className="sa-chart-dot-circle"
                     strokeWidth={pt.isPeak ? 2.5 : 1.8}
                   />
                 );
@@ -657,7 +657,7 @@ export default function SuperAdminDashboard() {
               <div
                 className="sa-exact-pinned-tooltip"
                 style={{
-                  left: `${Math.min(88, Math.max(14, (chartPlot.peak.x / 580) * 100))}%`,
+                  left: `${Math.min(86, Math.max(22, (chartPlot.peak.x / 580) * 100))}%`,
                 }}
               >
                 <span className="sa-tooltip-exact-val">
@@ -681,7 +681,7 @@ export default function SuperAdminDashboard() {
           <div className="sa-exact-card-header">
             <div className="sa-exact-header-title-row">
               <div className="sa-exact-icon-circle sa-icon-mint-header">
-                <Clock size={17} color="#059669" strokeWidth={2.4} />
+                <Clock size={17} strokeWidth={2.4} />
               </div>
               <h3 className="sa-exact-card-title">Recent Activity</h3>
             </div>
@@ -718,7 +718,7 @@ export default function SuperAdminDashboard() {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan="4" style={{ textAlign: "center", padding: "18px", color: "#94a3b8", fontSize: "12.5px" }}>
+                    <td colSpan="4" className="sa-empty-activity-cell" style={{ textAlign: "center", padding: "18px", fontSize: "12.5px" }}>
                       No recent platform events recorded yet.
                     </td>
                   </tr>
@@ -733,7 +733,7 @@ export default function SuperAdminDashboard() {
           <div className="sa-exact-card-header">
             <div className="sa-exact-header-title-row">
               <div className="sa-exact-icon-circle sa-icon-orange-header">
-                <Zap size={17} color="#f97316" strokeWidth={2.6} />
+                <Zap size={17} strokeWidth={2.6} />
               </div>
               <h3 className="sa-exact-card-title">Quick Actions</h3>
             </div>
@@ -750,7 +750,7 @@ export default function SuperAdminDashboard() {
               onClick={() => navigate("/super-admin/add-supermarket")}
             >
               <div className="sa-qa-tile-icon-box mint">
-                <Store size={18} color="#059669" />
+                <Store size={18} />
               </div>
               <span className="sa-qa-tile-label">Add New Supermarket</span>
             </button>
@@ -762,7 +762,7 @@ export default function SuperAdminDashboard() {
               onClick={() => navigate("/super-admin/chat")}
             >
               <div className="sa-qa-tile-icon-box blue">
-                <MessageSquare size={18} color="#0284c7" />
+                <MessageSquare size={18} />
               </div>
               <span className="sa-qa-tile-label">Supermarket Chat</span>
             </button>
@@ -774,7 +774,7 @@ export default function SuperAdminDashboard() {
               onClick={() => navigate("/super-admin/supermarkets")}
             >
               <div className="sa-qa-tile-icon-box orange">
-                <Boxes size={18} color="#ea580c" />
+                <Boxes size={18} />
               </div>
               <span className="sa-qa-tile-label">Manage Products</span>
             </button>
@@ -786,7 +786,7 @@ export default function SuperAdminDashboard() {
               onClick={() => navigate("/super-admin/reports")}
             >
               <div className="sa-qa-tile-icon-box purple">
-                <BarChart2 size={18} color="#9333ea" />
+                <BarChart2 size={18} />
               </div>
               <span className="sa-qa-tile-label">View Reports</span>
             </button>

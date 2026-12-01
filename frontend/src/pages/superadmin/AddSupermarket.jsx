@@ -37,6 +37,7 @@ import {
 } from "lucide-react";
 import API from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import "./AddSupermarket.css";
 import "./SuperAdmin.css";
 
@@ -152,6 +153,8 @@ function formatDate(dateObj) {
 export default function AddSupermarket() {
   const navigate = useNavigate();
   const { switchSupermarket, loadSupermarkets } = useAuth();
+  const { superAdminTheme } = useTheme();
+  const isDark = superAdminTheme === "dark";
 
   // Multi-Step Stepper State (Steps 1 through 5, and Step 6 for Success)
   const [currentStep, setCurrentStep] = useState(1);
@@ -1490,7 +1493,7 @@ export default function AddSupermarket() {
                 )}
                 {/* Quick Preset Logos */}
                 <div style={{ marginTop: "8px", display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                  <span style={{ fontSize: "11px", fontWeight: 700, color: "#64748b" }}>Or quick preset:</span>
+                  <span style={{ fontSize: "11px", fontWeight: 700, color: isDark ? "#94b5a6" : "#64748b" }}>Or quick preset:</span>
                   {[
                     { label: "Fresh Market", url: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=200&auto=format&fit=crop&q=80" },
                     { label: "Organic Mart", url: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=200&auto=format&fit=crop&q=80" },
@@ -1504,11 +1507,25 @@ export default function AddSupermarket() {
                       style={{
                         padding: "3px 8px",
                         borderRadius: "6px",
-                        border: logoUrl === preset.url ? "1.5px solid #16a34a" : "1px solid #cbd5e1",
-                        background: logoUrl === preset.url ? "#f0fdf4" : "#ffffff",
+                        border:
+                          logoUrl === preset.url
+                            ? isDark
+                              ? "1.5px solid #10b981"
+                              : "1.5px solid #16a34a"
+                            : isDark
+                            ? "1px solid rgba(52, 211, 153, 0.25)"
+                            : "1px solid #cbd5e1",
+                        background:
+                          logoUrl === preset.url
+                            ? isDark
+                              ? "rgba(16, 185, 129, 0.18)"
+                              : "#f0fdf4"
+                            : isDark
+                            ? "#061811"
+                            : "#ffffff",
                         fontSize: "11px",
                         fontWeight: 600,
-                        color: "#334155",
+                        color: logoUrl === preset.url ? (isDark ? "#6ee7b7" : "#15803d") : isDark ? "#d1fae5" : "#334155",
                         cursor: "pointer",
                         display: "inline-flex",
                         alignItems: "center",
@@ -1799,7 +1816,7 @@ export default function AddSupermarket() {
               <Sliders size={16} />
               <span>Purchase Availability Configuration (Super Admin Policy)</span>
             </div>
-            <p className="asm-section-desc" style={{ fontSize: "13px", color: "#64748b", margin: "-6px 0 16px 0" }}>
+            <p className="asm-section-desc" style={{ fontSize: "13px", color: isDark ? "#94b5a6" : "#64748b", margin: "-6px 0 16px 0" }}>
               Configure purchase availability options for this supermarket. You can independently enable or disable <strong>Online Delivery</strong> and <strong>Self Pickup</strong>. Only options enabled here will be available to customers.
             </p>
 
@@ -1815,8 +1832,20 @@ export default function AddSupermarket() {
                   justifyContent: "space-between",
                   padding: "16px 18px",
                   borderRadius: "14px",
-                  border: onlineDeliveryAvailable ? "2px solid #16a34a" : "2px solid #cbd5e1",
-                  background: onlineDeliveryAvailable ? "#f0fdf4" : "#ffffff",
+                  border: onlineDeliveryAvailable
+                    ? isDark
+                      ? "2px solid #10b981"
+                      : "2px solid #16a34a"
+                    : isDark
+                    ? "2px solid rgba(52, 211, 153, 0.2)"
+                    : "2px solid #cbd5e1",
+                  background: onlineDeliveryAvailable
+                    ? isDark
+                      ? "rgba(16, 185, 129, 0.14)"
+                      : "#f0fdf4"
+                    : isDark
+                    ? "#061811"
+                    : "#ffffff",
                   cursor: "pointer",
                   transition: "all 0.2s ease",
                   textAlign: "left",
@@ -1829,20 +1858,20 @@ export default function AddSupermarket() {
                       width: "42px",
                       height: "42px",
                       borderRadius: "10px",
-                      background: onlineDeliveryAvailable ? "#16a34a" : "#e2e8f0",
+                      background: onlineDeliveryAvailable ? "#16a34a" : isDark ? "rgba(52, 211, 153, 0.12)" : "#e2e8f0",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      color: onlineDeliveryAvailable ? "#ffffff" : "#64748b",
+                      color: onlineDeliveryAvailable ? "#ffffff" : isDark ? "#94b5a6" : "#64748b",
                     }}
                   >
                     <Truck size={22} />
                   </div>
                   <div>
-                    <div style={{ fontSize: "15px", fontWeight: 800, color: onlineDeliveryAvailable ? "#166534" : "#1e293b" }}>
+                    <div style={{ fontSize: "15px", fontWeight: 800, color: onlineDeliveryAvailable ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#ecfdf5" : "#1e293b" }}>
                       Online Delivery
                     </div>
-                    <div style={{ fontSize: "12px", color: onlineDeliveryAvailable ? "#15803d" : "#64748b", marginTop: "2px" }}>
+                    <div style={{ fontSize: "12px", color: onlineDeliveryAvailable ? (isDark ? "#a7f3d0" : "#15803d") : isDark ? "#94b5a6" : "#64748b", marginTop: "2px" }}>
                       Doorstep delivery • Dedicated Delivery Dashboard
                     </div>
                   </div>
@@ -1854,17 +1883,23 @@ export default function AddSupermarket() {
                     borderRadius: "9999px",
                     fontSize: "12px",
                     fontWeight: 700,
-                    background: onlineDeliveryAvailable ? "#dcfce7" : "#f1f5f9",
-                    color: onlineDeliveryAvailable ? "#166534" : "#64748b",
+                    background: onlineDeliveryAvailable ? (isDark ? "rgba(16, 185, 129, 0.22)" : "#dcfce7") : isDark ? "rgba(148, 163, 184, 0.12)" : "#f1f5f9",
+                    color: onlineDeliveryAvailable ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#94b5a6" : "#64748b",
                     display: "flex",
                     alignItems: "center",
                     gap: "6px",
-                    border: onlineDeliveryAvailable ? "1px solid #86efac" : "1px solid #e2e8f0",
+                    border: onlineDeliveryAvailable
+                      ? isDark
+                        ? "1px solid rgba(52, 211, 153, 0.35)"
+                        : "1px solid #86efac"
+                      : isDark
+                      ? "1px solid rgba(52, 211, 153, 0.18)"
+                      : "1px solid #e2e8f0",
                   }}
                 >
                   {onlineDeliveryAvailable ? (
                     <>
-                      <CheckCircle2 size={14} color="#16a34a" />
+                      <CheckCircle2 size={14} color={isDark ? "#34d399" : "#16a34a"} />
                       <span>Available</span>
                     </>
                   ) : (
@@ -1884,8 +1919,20 @@ export default function AddSupermarket() {
                   justifyContent: "space-between",
                   padding: "16px 18px",
                   borderRadius: "14px",
-                  border: selfPickupAvailable ? "2px solid #16a34a" : "2px solid #cbd5e1",
-                  background: selfPickupAvailable ? "#f0fdf4" : "#ffffff",
+                  border: selfPickupAvailable
+                    ? isDark
+                      ? "2px solid #10b981"
+                      : "2px solid #16a34a"
+                    : isDark
+                    ? "2px solid rgba(52, 211, 153, 0.2)"
+                    : "2px solid #cbd5e1",
+                  background: selfPickupAvailable
+                    ? isDark
+                      ? "rgba(16, 185, 129, 0.14)"
+                      : "#f0fdf4"
+                    : isDark
+                    ? "#061811"
+                    : "#ffffff",
                   cursor: "pointer",
                   transition: "all 0.2s ease",
                   textAlign: "left",
@@ -1898,20 +1945,20 @@ export default function AddSupermarket() {
                       width: "42px",
                       height: "42px",
                       borderRadius: "10px",
-                      background: selfPickupAvailable ? "#16a34a" : "#e2e8f0",
+                      background: selfPickupAvailable ? "#16a34a" : isDark ? "rgba(52, 211, 153, 0.12)" : "#e2e8f0",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      color: selfPickupAvailable ? "#ffffff" : "#64748b",
+                      color: selfPickupAvailable ? "#ffffff" : isDark ? "#94b5a6" : "#64748b",
                     }}
                   >
                     <Store size={22} />
                   </div>
                   <div>
-                    <div style={{ fontSize: "15px", fontWeight: 800, color: selfPickupAvailable ? "#166534" : "#1e293b" }}>
+                    <div style={{ fontSize: "15px", fontWeight: 800, color: selfPickupAvailable ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#ecfdf5" : "#1e293b" }}>
                       Self Pickup
                     </div>
-                    <div style={{ fontSize: "12px", color: selfPickupAvailable ? "#15803d" : "#64748b", marginTop: "2px" }}>
+                    <div style={{ fontSize: "12px", color: selfPickupAvailable ? (isDark ? "#a7f3d0" : "#15803d") : isDark ? "#94b5a6" : "#64748b", marginTop: "2px" }}>
                       Online Shopping (app) &amp; Offline Shopping (scan &amp; go)
                     </div>
                   </div>
@@ -1923,17 +1970,23 @@ export default function AddSupermarket() {
                     borderRadius: "9999px",
                     fontSize: "12px",
                     fontWeight: 700,
-                    background: selfPickupAvailable ? "#dcfce7" : "#f1f5f9",
-                    color: selfPickupAvailable ? "#166534" : "#64748b",
+                    background: selfPickupAvailable ? (isDark ? "rgba(16, 185, 129, 0.22)" : "#dcfce7") : isDark ? "rgba(148, 163, 184, 0.12)" : "#f1f5f9",
+                    color: selfPickupAvailable ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#94b5a6" : "#64748b",
                     display: "flex",
                     alignItems: "center",
                     gap: "6px",
-                    border: selfPickupAvailable ? "1px solid #86efac" : "1px solid #e2e8f0",
+                    border: selfPickupAvailable
+                      ? isDark
+                        ? "1px solid rgba(52, 211, 153, 0.35)"
+                        : "1px solid #86efac"
+                      : isDark
+                      ? "1px solid rgba(52, 211, 153, 0.18)"
+                      : "1px solid #e2e8f0",
                   }}
                 >
                   {selfPickupAvailable ? (
                     <>
-                      <CheckCircle2 size={14} color="#16a34a" />
+                      <CheckCircle2 size={14} color={isDark ? "#34d399" : "#16a34a"} />
                       <span>Available</span>
                     </>
                   ) : (
@@ -1949,34 +2002,52 @@ export default function AddSupermarket() {
                 style={{
                   marginTop: "18px",
                   padding: "18px 20px",
-                  background: "#f0fdf4",
+                  background: isDark ? "rgba(16, 185, 129, 0.1)" : "#f0fdf4",
                   borderRadius: "12px",
-                  border: "1.5px solid #86efac",
+                  border: isDark ? "1.5px solid rgba(52, 211, 153, 0.35)" : "1.5px solid #86efac",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
-                  <Truck size={18} color="#166534" />
-                  <span style={{ fontSize: "14.5px", fontWeight: 800, color: "#166534" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px", flexWrap: "wrap" }}>
+                  <Truck size={18} color={isDark ? "#6ee7b7" : "#166534"} />
+                  <span style={{ fontSize: "14.5px", fontWeight: 800, color: isDark ? "#ecfdf5" : "#166534" }}>
                     Dedicated Mobile Delivery Dashboard Setup ({supermarketName || "Store"} Only)
                   </span>
-                  <span style={{ fontSize: "11px", background: "#dcfce7", color: "#166534", padding: "2px 8px", borderRadius: "9999px", fontWeight: 700 }}>
+                  <span
+                    style={{
+                      fontSize: "11px",
+                      background: isDark ? "rgba(16, 185, 129, 0.22)" : "#dcfce7",
+                      color: isDark ? "#6ee7b7" : "#166534",
+                      padding: "2px 8px",
+                      borderRadius: "9999px",
+                      fontWeight: 700,
+                    }}
+                  >
                     Mobile App Only
                   </span>
                 </div>
-                <p style={{ fontSize: "12.5px", color: "#15803d", margin: "0 0 14px 0", lineHeight: 1.5 }}>
+                <p style={{ fontSize: "12.5px", color: isDark ? "#a7f3d0" : "#15803d", margin: "0 0 14px 0", lineHeight: 1.5 }}>
                   When Online Delivery is enabled, assign dedicated login credentials for this supermarket's Delivery Dashboard in the mobile app. Store Admin credentials cannot access this dashboard, and this dashboard will strictly show only {supermarketName || "this store"}'s delivery orders.
                 </p>
 
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}>
                   <div>
-                    <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: "#1e293b", marginBottom: "4px" }}>
-                      Delivery Account Username <span style={{ color: "#dc2626" }}>*</span>
+                    <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: isDark ? "#d1fae5" : "#1e293b", marginBottom: "4px" }}>
+                      Delivery Account Username <span style={{ color: isDark ? "#fca5a5" : "#dc2626" }}>*</span>
                     </label>
-                    <div style={{ display: "flex", alignItems: "center", background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "8px", padding: "8px 12px" }}>
-                      <KeyRound size={15} color="#64748b" style={{ marginRight: "8px" }} />
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        background: isDark ? "#04120d" : "#ffffff",
+                        border: isDark ? "1px solid rgba(52, 211, 153, 0.28)" : "1px solid #cbd5e1",
+                        borderRadius: "8px",
+                        padding: "8px 12px",
+                      }}
+                    >
+                      <KeyRound size={15} color={isDark ? "#6ee7b7" : "#64748b"} style={{ marginRight: "8px" }} />
                       <input
                         type="text"
-                        style={{ border: "none", outline: "none", width: "100%", fontSize: "13px", fontWeight: 600, color: "#0f172a" }}
+                        style={{ border: "none", outline: "none", width: "100%", fontSize: "13px", fontWeight: 600, color: isDark ? "#ecfdf5" : "#0f172a", background: "transparent" }}
                         placeholder="e.g. pooja_delivery"
                         value={deliveryUsername}
                         onChange={(e) => setDeliveryUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))}
@@ -1985,14 +2056,23 @@ export default function AddSupermarket() {
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: "#1e293b", marginBottom: "4px" }}>
-                      Delivery Password <span style={{ color: "#dc2626" }}>*</span>
+                    <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: isDark ? "#d1fae5" : "#1e293b", marginBottom: "4px" }}>
+                      Delivery Password <span style={{ color: isDark ? "#fca5a5" : "#dc2626" }}>*</span>
                     </label>
-                    <div style={{ display: "flex", alignItems: "center", background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "8px", padding: "8px 12px" }}>
-                      <Lock size={15} color="#64748b" style={{ marginRight: "8px" }} />
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        background: isDark ? "#04120d" : "#ffffff",
+                        border: isDark ? "1px solid rgba(52, 211, 153, 0.28)" : "1px solid #cbd5e1",
+                        borderRadius: "8px",
+                        padding: "8px 12px",
+                      }}
+                    >
+                      <Lock size={15} color={isDark ? "#6ee7b7" : "#64748b"} style={{ marginRight: "8px" }} />
                       <input
                         type={showDeliveryPassword ? "text" : "password"}
-                        style={{ border: "none", outline: "none", width: "100%", fontSize: "13px", fontWeight: 600, color: "#0f172a" }}
+                        style={{ border: "none", outline: "none", width: "100%", fontSize: "13px", fontWeight: 600, color: isDark ? "#ecfdf5" : "#0f172a", background: "transparent" }}
                         placeholder="Password"
                         value={deliveryPassword}
                         onChange={(e) => setDeliveryPassword(e.target.value)}
@@ -2000,7 +2080,7 @@ export default function AddSupermarket() {
                       <button
                         type="button"
                         onClick={() => setShowDeliveryPassword((prev) => !prev)}
-                        style={{ background: "none", border: "none", cursor: "pointer", padding: 0, color: "#64748b" }}
+                        style={{ background: "none", border: "none", cursor: "pointer", padding: 0, color: isDark ? "#94b5a6" : "#64748b" }}
                       >
                         {showDeliveryPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                       </button>
@@ -2008,14 +2088,23 @@ export default function AddSupermarket() {
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: "#1e293b", marginBottom: "4px" }}>
+                    <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: isDark ? "#d1fae5" : "#1e293b", marginBottom: "4px" }}>
                       Delivery Fleet / Staff Name
                     </label>
-                    <div style={{ display: "flex", alignItems: "center", background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "8px", padding: "8px 12px" }}>
-                      <User size={15} color="#64748b" style={{ marginRight: "8px" }} />
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        background: isDark ? "#04120d" : "#ffffff",
+                        border: isDark ? "1px solid rgba(52, 211, 153, 0.28)" : "1px solid #cbd5e1",
+                        borderRadius: "8px",
+                        padding: "8px 12px",
+                      }}
+                    >
+                      <User size={15} color={isDark ? "#6ee7b7" : "#64748b"} style={{ marginRight: "8px" }} />
                       <input
                         type="text"
-                        style={{ border: "none", outline: "none", width: "100%", fontSize: "13px", fontWeight: 600, color: "#0f172a" }}
+                        style={{ border: "none", outline: "none", width: "100%", fontSize: "13px", fontWeight: 600, color: isDark ? "#ecfdf5" : "#0f172a", background: "transparent" }}
                         placeholder="e.g. Pooja Fleet Lead"
                         value={deliveryStaffName}
                         onChange={(e) => setDeliveryStaffName(e.target.value)}
@@ -2024,14 +2113,23 @@ export default function AddSupermarket() {
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: "#1e293b", marginBottom: "4px" }}>
+                    <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: isDark ? "#d1fae5" : "#1e293b", marginBottom: "4px" }}>
                       Delivery Contact Phone
                     </label>
-                    <div style={{ display: "flex", alignItems: "center", background: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "8px", padding: "8px 12px" }}>
-                      <Phone size={15} color="#64748b" style={{ marginRight: "8px" }} />
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        background: isDark ? "#04120d" : "#ffffff",
+                        border: isDark ? "1px solid rgba(52, 211, 153, 0.28)" : "1px solid #cbd5e1",
+                        borderRadius: "8px",
+                        padding: "8px 12px",
+                      }}
+                    >
+                      <Phone size={15} color={isDark ? "#6ee7b7" : "#64748b"} style={{ marginRight: "8px" }} />
                       <input
                         type="tel"
-                        style={{ border: "none", outline: "none", width: "100%", fontSize: "13px", fontWeight: 600, color: "#0f172a" }}
+                        style={{ border: "none", outline: "none", width: "100%", fontSize: "13px", fontWeight: 600, color: isDark ? "#ecfdf5" : "#0f172a", background: "transparent" }}
                         placeholder="10-digit number"
                         value={deliveryPhone}
                         onChange={(e) => setDeliveryPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
@@ -2047,17 +2145,17 @@ export default function AddSupermarket() {
               style={{
                 marginTop: "12px",
                 padding: "10px 14px",
-                background: "#f8fafc",
+                background: isDark ? "#061811" : "#f8fafc",
                 borderRadius: "8px",
-                border: "1px solid #e2e8f0",
+                border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
                 fontSize: "12.5px",
-                color: "#334155",
+                color: isDark ? "#d1fae5" : "#334155",
                 display: "flex",
                 alignItems: "center",
                 gap: "8px",
               }}
             >
-              <Sparkles size={14} color="#059669" />
+              <Sparkles size={14} color={isDark ? "#34d399" : "#059669"} />
               <span>
                 <strong>Configured Status: </strong>
                 {onlineDeliveryAvailable && selfPickupAvailable && "Online Delivery – Available | Self Pickup – Available (Case 3: Both Options Enabled - Delivery Dashboard Created)"}
@@ -2693,15 +2791,33 @@ export default function AddSupermarket() {
                   </span>
                 </div>
                 <div className="asm-review-hero-meta">
-                  <span style={{ fontSize: "0.82rem", color: "#475569", fontWeight: 600 }}>
+                  <span style={{ fontSize: "0.82rem", color: isDark ? "#94b5a6" : "#475569", fontWeight: 600 }}>
                     {city}, {state} ({pincode || "560001"})
                   </span>
-                  <span style={{ color: "#94a3b8" }}>&bull;</span>
-                  <span style={{ fontSize: "0.82rem", color: "#166534", fontWeight: 700, background: "#dcfce7", padding: "1px 8px", borderRadius: "4px" }}>
+                  <span style={{ color: isDark ? "#527968" : "#94a3b8" }}>&bull;</span>
+                  <span
+                    style={{
+                      fontSize: "0.82rem",
+                      color: isDark ? "#6ee7b7" : "#166534",
+                      fontWeight: 700,
+                      background: isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7",
+                      padding: "1px 8px",
+                      borderRadius: "4px",
+                    }}
+                  >
                     ★ {selectedPlanId} Plan ({billingCycle})
                   </span>
-                  <span style={{ color: "#94a3b8" }}>&bull;</span>
-                  <span style={{ fontSize: "0.82rem", color: "#1e40af", fontWeight: 700, background: "#dbeafe", padding: "1px 8px", borderRadius: "4px" }}>
+                  <span style={{ color: isDark ? "#527968" : "#94a3b8" }}>&bull;</span>
+                  <span
+                    style={{
+                      fontSize: "0.82rem",
+                      color: isDark ? "#93c5fd" : "#1e40af",
+                      fontWeight: 700,
+                      background: isDark ? "rgba(59, 130, 246, 0.18)" : "#dbeafe",
+                      padding: "1px 8px",
+                      borderRadius: "4px",
+                    }}
+                  >
                     Admin: {adminUsername}
                   </span>
                 </div>
@@ -2711,7 +2827,7 @@ export default function AddSupermarket() {
             {/* Channels & Policy Status */}
             <div className="asm-review-hero-right">
               <div style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-end" }}>
-                <span style={{ fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", color: "#64748b", letterSpacing: "0.5px" }}>
+                <span style={{ fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", color: isDark ? "#94b5a6" : "#64748b", letterSpacing: "0.5px" }}>
                   Store Availability Channels
                 </span>
                 <div style={{ display: "flex", gap: "6px" }}>
@@ -2721,9 +2837,15 @@ export default function AddSupermarket() {
                       borderRadius: "6px",
                       fontSize: "0.76rem",
                       fontWeight: 800,
-                      backgroundColor: onlineDeliveryAvailable ? "#dcfce7" : "#fee2e2",
-                      color: onlineDeliveryAvailable ? "#15803d" : "#991b1b",
-                      border: onlineDeliveryAvailable ? "1.5px solid #86efac" : "1.5px solid #fca5a5",
+                      backgroundColor: onlineDeliveryAvailable ? (isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7") : isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2",
+                      color: onlineDeliveryAvailable ? (isDark ? "#6ee7b7" : "#15803d") : isDark ? "#fca5a5" : "#991b1b",
+                      border: onlineDeliveryAvailable
+                        ? isDark
+                          ? "1.5px solid rgba(52, 211, 153, 0.35)"
+                          : "1.5px solid #86efac"
+                        : isDark
+                        ? "1.5px solid rgba(248, 113, 113, 0.35)"
+                        : "1.5px solid #fca5a5",
                       display: "inline-flex",
                       alignItems: "center",
                       gap: "4px",
@@ -2737,9 +2859,15 @@ export default function AddSupermarket() {
                       borderRadius: "6px",
                       fontSize: "0.76rem",
                       fontWeight: 800,
-                      backgroundColor: selfPickupAvailable ? "#dcfce7" : "#fee2e2",
-                      color: selfPickupAvailable ? "#15803d" : "#991b1b",
-                      border: selfPickupAvailable ? "1.5px solid #86efac" : "1.5px solid #fca5a5",
+                      backgroundColor: selfPickupAvailable ? (isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7") : isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2",
+                      color: selfPickupAvailable ? (isDark ? "#6ee7b7" : "#15803d") : isDark ? "#fca5a5" : "#991b1b",
+                      border: selfPickupAvailable
+                        ? isDark
+                          ? "1.5px solid rgba(52, 211, 153, 0.35)"
+                          : "1.5px solid #86efac"
+                        : isDark
+                        ? "1.5px solid rgba(248, 113, 113, 0.35)"
+                        : "1.5px solid #fca5a5",
                       display: "inline-flex",
                       alignItems: "center",
                       gap: "4px",
@@ -2753,16 +2881,45 @@ export default function AddSupermarket() {
           </div>
 
           {/* Multi-Tenant Cryptographic Isolation Assurance Card */}
-          <div className="asm-isolation-notice" style={{ background: "linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%)", border: "1.5px solid #86efac", marginBottom: "1.5rem" }}>
-            <div style={{ width: "38px", height: "38px", borderRadius: "10px", background: "#dcfce7", color: "#15803d", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+          <div
+            className="asm-isolation-notice"
+            style={{
+              background: isDark ? "rgba(16, 185, 129, 0.12)" : "linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%)",
+              border: isDark ? "1.5px solid rgba(52, 211, 153, 0.32)" : "1.5px solid #86efac",
+              marginBottom: "1.5rem",
+            }}
+          >
+            <div
+              style={{
+                width: "38px",
+                height: "38px",
+                borderRadius: "10px",
+                background: isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7",
+                color: isDark ? "#6ee7b7" : "#15803d",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
+              }}
+            >
               <ShieldCheck size={22} strokeWidth={2.4} />
             </div>
             <div style={{ flex: 1 }}>
-              <h4 style={{ color: "#166534", fontSize: "0.92rem", fontWeight: 800, display: "flex", alignItems: "center", gap: "8px" }}>
+              <h4 style={{ color: isDark ? "#ecfdf5" : "#166534", fontSize: "0.92rem", fontWeight: 800, display: "flex", alignItems: "center", gap: "8px" }}>
                 <span>Strict Multi-Tenant Database Isolation Guaranteed</span>
-                <span style={{ fontSize: "0.72rem", padding: "1px 6px", background: "#bbf7d0", color: "#14532d", borderRadius: "4px" }}>Verified</span>
+                <span
+                  style={{
+                    fontSize: "0.72rem",
+                    padding: "1px 6px",
+                    background: isDark ? "rgba(16, 185, 129, 0.24)" : "#bbf7d0",
+                    color: isDark ? "#6ee7b7" : "#14532d",
+                    borderRadius: "4px",
+                  }}
+                >
+                  Verified
+                </span>
               </h4>
-              <p style={{ color: "#15803d", fontSize: "0.82rem", lineHeight: 1.5, marginTop: "4px" }}>
+              <p style={{ color: isDark ? "#a7f3d0" : "#15803d", fontSize: "0.82rem", lineHeight: 1.5, marginTop: "4px" }}>
                 This supermarket will be provisioned under unique tenant ID <strong>{supermarketId}</strong>. All catalog products, inventory stock, order transactions, customer profiles, and analytics will start with fresh, verified zero-state statistics strictly separated from every other supermarket.
               </p>
             </div>
@@ -2866,7 +3023,7 @@ export default function AddSupermarket() {
                           border: "1px solid #cbd5e1",
                         }}
                       />
-                      <span style={{ fontSize: "0.76rem", color: "#64748b" }}>Configured for receipts &amp; store portal</span>
+                      <span style={{ fontSize: "0.76rem", color: isDark ? "#94b5a6" : "#64748b" }}>Configured for receipts &amp; store portal</span>
                     </span>
                   </div>
                 )}
@@ -2881,9 +3038,15 @@ export default function AddSupermarket() {
                         borderRadius: "6px",
                         fontSize: "0.75rem",
                         fontWeight: 700,
-                        backgroundColor: onlineDeliveryAvailable ? "#dcfce7" : "#fee2e2",
-                        color: onlineDeliveryAvailable ? "#166534" : "#991b1b",
-                        border: onlineDeliveryAvailable ? "1px solid #86efac" : "1px solid #fca5a5",
+                        backgroundColor: onlineDeliveryAvailable ? (isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7") : isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2",
+                        color: onlineDeliveryAvailable ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#fca5a5" : "#991b1b",
+                        border: onlineDeliveryAvailable
+                          ? isDark
+                            ? "1px solid rgba(52, 211, 153, 0.35)"
+                            : "1px solid #86efac"
+                          : isDark
+                          ? "1px solid rgba(248, 113, 113, 0.35)"
+                          : "1px solid #fca5a5",
                       }}
                     >
                       Online Delivery: {onlineDeliveryAvailable ? "Available" : "Disabled"}
@@ -2894,9 +3057,15 @@ export default function AddSupermarket() {
                         borderRadius: "6px",
                         fontSize: "0.75rem",
                         fontWeight: 700,
-                        backgroundColor: selfPickupAvailable ? "#dcfce7" : "#fee2e2",
-                        color: selfPickupAvailable ? "#166534" : "#991b1b",
-                        border: selfPickupAvailable ? "1px solid #86efac" : "1px solid #fca5a5",
+                        backgroundColor: selfPickupAvailable ? (isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7") : isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2",
+                        color: selfPickupAvailable ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#fca5a5" : "#991b1b",
+                        border: selfPickupAvailable
+                          ? isDark
+                            ? "1px solid rgba(52, 211, 153, 0.35)"
+                            : "1px solid #86efac"
+                          : isDark
+                          ? "1px solid rgba(248, 113, 113, 0.35)"
+                          : "1px solid #fca5a5",
                       }}
                     >
                       Self Pickup: {selfPickupAvailable ? "Available" : "Disabled"}
@@ -2926,7 +3095,7 @@ export default function AddSupermarket() {
                     <User size={14} /> Username:
                   </span>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <span className="asm-review-val" style={{ fontFamily: "monospace", color: "#6d28d9" }}>
+                    <span className="asm-review-val" style={{ fontFamily: "monospace", color: isDark ? "#c4b5fd" : "#6d28d9" }}>
                       {adminUsername}
                     </span>
                     <button
@@ -2983,8 +3152,8 @@ export default function AddSupermarket() {
                       borderRadius: "6px",
                       fontSize: "0.74rem",
                       fontWeight: 800,
-                      backgroundColor: getPasswordStrength(adminPassword).score >= 3 ? "#dcfce7" : "#fef3c7",
-                      color: getPasswordStrength(adminPassword).score >= 3 ? "#15803d" : "#b45309",
+                      backgroundColor: getPasswordStrength(adminPassword).score >= 3 ? (isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7") : isDark ? "rgba(245, 158, 11, 0.2)" : "#fef3c7",
+                      color: getPasswordStrength(adminPassword).score >= 3 ? (isDark ? "#6ee7b7" : "#15803d") : isDark ? "#fcd34d" : "#b45309",
                     }}
                   >
                     {getPasswordStrength(adminPassword).label}
@@ -2994,7 +3163,7 @@ export default function AddSupermarket() {
                   <span className="asm-review-key">
                     <Mail size={14} /> Dispatch Email:
                   </span>
-                  <span className="asm-review-val" style={{ color: sendCredentialsEmail ? "#16a34a" : "#64748b" }}>
+                  <span className="asm-review-val" style={{ color: sendCredentialsEmail ? (isDark ? "#34d399" : "#16a34a") : isDark ? "#94b5a6" : "#64748b" }}>
                     {sendCredentialsEmail ? "Yes (Brevo SMTP Enabled)" : "No"}
                   </span>
                 </div>
@@ -3002,15 +3171,15 @@ export default function AddSupermarket() {
                   <span className="asm-review-key">
                     <ShieldCheck size={14} /> First Login:
                   </span>
-                  <span className="asm-review-val" style={{ color: forcePasswordChange ? "#16a34a" : "#64748b" }}>
+                  <span className="asm-review-val" style={{ color: forcePasswordChange ? (isDark ? "#34d399" : "#16a34a") : isDark ? "#94b5a6" : "#64748b" }}>
                     {forcePasswordChange ? "Mandatory Password Change" : "Optional"}
                   </span>
                 </div>
 
                 {onlineDeliveryAvailable && (
                   <>
-                    <div style={{ margin: "10px 0 6px 0", borderTop: "1px dashed #c4b5fd", paddingTop: "8px" }}>
-                      <span style={{ fontSize: "11px", fontWeight: 800, color: "#6d28d9", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                    <div style={{ margin: "10px 0 6px 0", borderTop: isDark ? "1px dashed rgba(196, 181, 253, 0.3)" : "1px dashed #c4b5fd", paddingTop: "8px" }}>
+                      <span style={{ fontSize: "11px", fontWeight: 800, color: isDark ? "#c4b5fd" : "#6d28d9", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                         🚚 Mobile Delivery Dashboard Credentials
                       </span>
                     </div>
@@ -3018,7 +3187,7 @@ export default function AddSupermarket() {
                       <span className="asm-review-key">
                         <KeyRound size={14} /> Delivery User:
                       </span>
-                      <span className="asm-review-val" style={{ fontFamily: "monospace", color: "#166534", fontWeight: 700 }}>
+                      <span className="asm-review-val" style={{ fontFamily: "monospace", color: isDark ? "#6ee7b7" : "#166534", fontWeight: 700 }}>
                         {deliveryUsername || `${supermarketName.toLowerCase().replace(/[^a-z0-9]/g, "")}_delivery`}
                       </span>
                     </div>
@@ -3026,7 +3195,7 @@ export default function AddSupermarket() {
                       <span className="asm-review-key">
                         <Lock size={14} /> Delivery Password:
                       </span>
-                      <span className="asm-review-val" style={{ fontFamily: "monospace", color: "#166534", fontWeight: 700 }}>
+                      <span className="asm-review-val" style={{ fontFamily: "monospace", color: isDark ? "#6ee7b7" : "#166534", fontWeight: 700 }}>
                         {deliveryPassword || "Delivery@123"}
                       </span>
                     </div>
@@ -3068,9 +3237,9 @@ export default function AddSupermarket() {
                       borderRadius: "6px",
                       fontSize: "0.78rem",
                       fontWeight: 800,
-                      background: "#fef3c7",
-                      color: "#b45309",
-                      border: "1px solid #fde68a",
+                      background: isDark ? "rgba(245, 158, 11, 0.2)" : "#fef3c7",
+                      color: isDark ? "#fcd34d" : "#b45309",
+                      border: isDark ? "1px solid rgba(251, 191, 36, 0.35)" : "1px solid #fde68a",
                     }}
                   >
                     ★ {selectedPlanId} Plan
@@ -3086,9 +3255,9 @@ export default function AddSupermarket() {
                   <span className="asm-review-key">
                     <CreditCard size={14} /> Subscription Fee:
                   </span>
-                  <span className="asm-review-val" style={{ fontSize: "1.05rem", color: "#16a34a", fontWeight: 850 }}>
+                  <span className="asm-review-val" style={{ fontSize: "1.05rem", color: isDark ? "#34d399" : "#16a34a", fontWeight: 850 }}>
                     ₹{Number(customAmount).toLocaleString("en-IN")}
-                    <small style={{ fontSize: "0.75rem", color: "#64748b", fontWeight: 600 }}> / {billingCycle}</small>
+                    <small style={{ fontSize: "0.75rem", color: isDark ? "#94b5a6" : "#64748b", fontWeight: 600 }}> / {billingCycle}</small>
                   </span>
                 </div>
                 <div className="asm-review-row">
@@ -3101,7 +3270,7 @@ export default function AddSupermarket() {
                   <span className="asm-review-key">
                     <CheckCircle2 size={14} /> Expiry Date:
                   </span>
-                  <span className="asm-review-val" style={{ color: "#d97706" }}>{expiryDate}</span>
+                  <span className="asm-review-val" style={{ color: isDark ? "#fbbf24" : "#d97706" }}>{expiryDate}</span>
                 </div>
                 <div className="asm-review-row">
                   <span className="asm-review-key">
@@ -3115,7 +3284,7 @@ export default function AddSupermarket() {
                   <span className="asm-review-key">
                     <RefreshCw size={14} /> Auto Renewal:
                   </span>
-                  <span className="asm-review-val" style={{ color: autoRenewal ? "#16a34a" : "#64748b" }}>
+                  <span className="asm-review-val" style={{ color: autoRenewal ? (isDark ? "#34d399" : "#16a34a") : isDark ? "#94b5a6" : "#64748b" }}>
                     {autoRenewal ? "Yes (Automatic Renewal)" : "No (Manual Renewal)"}
                   </span>
                 </div>
@@ -3159,9 +3328,9 @@ export default function AddSupermarket() {
                       borderRadius: "6px",
                       fontSize: "0.76rem",
                       fontWeight: 800,
-                      backgroundColor: taxEnabled ? "#dbeafe" : "#f1f5f9",
-                      color: taxEnabled ? "#1e40af" : "#64748b",
-                      border: `1px solid ${taxEnabled ? "#bfdbfe" : "#cbd5e1"}`,
+                      backgroundColor: taxEnabled ? (isDark ? "rgba(59, 130, 246, 0.2)" : "#dbeafe") : isDark ? "rgba(148, 163, 184, 0.14)" : "#f1f5f9",
+                      color: taxEnabled ? (isDark ? "#93c5fd" : "#1e40af") : isDark ? "#94b5a6" : "#64748b",
+                      border: `1px solid ${taxEnabled ? (isDark ? "rgba(96, 165, 250, 0.35)" : "#bfdbfe") : isDark ? "rgba(148, 163, 184, 0.25)" : "#cbd5e1"}`,
                     }}
                   >
                     {taxEnabled ? `${taxRate}% Standard GST Enabled` : "Tax Exempt (0%)"}
@@ -3191,9 +3360,9 @@ export default function AddSupermarket() {
                       borderRadius: "6px",
                       fontSize: "0.78rem",
                       fontWeight: 800,
-                      backgroundColor: accountStatus === "Active" ? "#dcfce7" : "#fee2e2",
-                      color: accountStatus === "Active" ? "#15803d" : "#b91c1c",
-                      border: `1px solid ${accountStatus === "Active" ? "#86efac" : "#fca5a5"}`,
+                      backgroundColor: accountStatus === "Active" ? (isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7") : isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2",
+                      color: accountStatus === "Active" ? (isDark ? "#6ee7b7" : "#15803d") : isDark ? "#fca5a5" : "#b91c1c",
+                      border: `1px solid ${accountStatus === "Active" ? (isDark ? "rgba(52, 211, 153, 0.35)" : "#86efac") : isDark ? "rgba(248, 113, 113, 0.35)" : "#fca5a5"}`,
                     }}
                   >
                     {accountStatus} (Instant Activation)
@@ -3228,7 +3397,7 @@ export default function AddSupermarket() {
                   </>
                 )}
               </button>
-              <span style={{ fontSize: "0.74rem", color: "#64748b" }}>
+              <span style={{ fontSize: "0.74rem", color: isDark ? "#94b5a6" : "#64748b" }}>
                 Creates dedicated tenant database isolation &amp; dispatches admin credentials
               </span>
             </div>
@@ -3252,8 +3421,8 @@ export default function AddSupermarket() {
           {/* Automatic Registration Welcome Email Delivery Status Banner */}
           <div
             style={{
-              background: "#ecfdf5",
-              border: "1.5px solid #86efac",
+              background: isDark ? "rgba(16, 185, 129, 0.12)" : "#ecfdf5",
+              border: isDark ? "1.5px solid rgba(52, 211, 153, 0.35)" : "1.5px solid #86efac",
               borderRadius: "12px",
               padding: "16px 20px",
               margin: "18px 0 24px 0",
@@ -3268,8 +3437,8 @@ export default function AddSupermarket() {
                 width: "36px",
                 height: "36px",
                 borderRadius: "10px",
-                background: "#dcfce7",
-                color: "#15803d",
+                background: isDark ? "rgba(16, 185, 129, 0.22)" : "#dcfce7",
+                color: isDark ? "#6ee7b7" : "#15803d",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -3279,10 +3448,10 @@ export default function AddSupermarket() {
               <Mail size={18} />
             </div>
             <div>
-              <div style={{ fontWeight: 800, fontSize: "14.5px", color: "#166534" }}>
+              <div style={{ fontWeight: 800, fontSize: "14.5px", color: isDark ? "#ecfdf5" : "#166534" }}>
                 Automatic Welcome Email Dispatched via Brevo SMTP!
               </div>
-              <p style={{ margin: "4px 0 0 0", fontSize: "13px", color: "#15803d", lineHeight: 1.5 }}>
+              <p style={{ margin: "4px 0 0 0", fontSize: "13px", color: isDark ? "#a7f3d0" : "#15803d", lineHeight: 1.5 }}>
                 An official onboarding email has been sent to{" "}
                 <strong>{createdData.email || email}</strong> with secure login instructions, assigned{" "}
                 <strong>{createdData.plan || selectedPlanId}</strong> subscription dates, and store access links.
@@ -3376,9 +3545,9 @@ export default function AddSupermarket() {
                       borderRadius: "6px",
                       fontSize: "0.8rem",
                       fontWeight: 700,
-                      backgroundColor: (createdData.onlineDeliveryAvailable ?? onlineDeliveryAvailable) ? "#dcfce7" : "#fee2e2",
-                      color: (createdData.onlineDeliveryAvailable ?? onlineDeliveryAvailable) ? "#166534" : "#991b1b",
-                      border: (createdData.onlineDeliveryAvailable ?? onlineDeliveryAvailable) ? "1px solid #86efac" : "1px solid #fca5a5",
+                      backgroundColor: (createdData.onlineDeliveryAvailable ?? onlineDeliveryAvailable) ? (isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7") : isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2",
+                      color: (createdData.onlineDeliveryAvailable ?? onlineDeliveryAvailable) ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#fca5a5" : "#991b1b",
+                      border: (createdData.onlineDeliveryAvailable ?? onlineDeliveryAvailable) ? (isDark ? "1px solid rgba(52, 211, 153, 0.35)" : "1px solid #86efac") : isDark ? "1px solid rgba(248, 113, 113, 0.35)" : "1px solid #fca5a5",
                     }}
                   >
                     Online Delivery: {(createdData.onlineDeliveryAvailable ?? onlineDeliveryAvailable) ? "Available" : "Not Available"}
@@ -3389,9 +3558,9 @@ export default function AddSupermarket() {
                       borderRadius: "6px",
                       fontSize: "0.8rem",
                       fontWeight: 700,
-                      backgroundColor: (createdData.selfPickupAvailable ?? selfPickupAvailable) ? "#dcfce7" : "#fee2e2",
-                      color: (createdData.selfPickupAvailable ?? selfPickupAvailable) ? "#166534" : "#991b1b",
-                      border: (createdData.selfPickupAvailable ?? selfPickupAvailable) ? "1px solid #86efac" : "1px solid #fca5a5",
+                      backgroundColor: (createdData.selfPickupAvailable ?? selfPickupAvailable) ? (isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7") : isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2",
+                      color: (createdData.selfPickupAvailable ?? selfPickupAvailable) ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#fca5a5" : "#991b1b",
+                      border: (createdData.selfPickupAvailable ?? selfPickupAvailable) ? (isDark ? "1px solid rgba(52, 211, 153, 0.35)" : "1px solid #86efac") : isDark ? "1px solid rgba(248, 113, 113, 0.35)" : "1px solid #fca5a5",
                     }}
                   >
                     Self Pickup: {(createdData.selfPickupAvailable ?? selfPickupAvailable) ? "Available" : "Not Available"}

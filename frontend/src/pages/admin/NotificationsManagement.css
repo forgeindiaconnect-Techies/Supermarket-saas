@@ -540,6 +540,7 @@
   margin-bottom: 8px;
   background: #ffffff;
   border: 1.5px solid #e2e8f0;
+  border-left: 4px solid transparent;
   cursor: pointer;
   transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
@@ -550,14 +551,38 @@
   transform: translateX(2px);
 }
 
-.stream-scroll-list .notif-card-row.selected {
-  border-color: #1455d9;
-  background: #ffffff;
-  box-shadow: 0 4px 14px rgba(20, 85, 217, 0.12);
+.stream-scroll-list .notif-card-row.unread {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  border-left: 4px solid #2563eb;
 }
 
-.stream-scroll-list .notif-card-row.unread {
-  background: #fafcff;
+.stream-scroll-list .notif-card-row.unread:hover {
+  background: #e5effe;
+}
+
+.stream-scroll-list .notif-card-row.read {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  border-left-color: transparent;
+}
+
+.stream-scroll-list .notif-card-row.read .notif-avatar-circle {
+  opacity: 0.65;
+  filter: saturate(0.5);
+}
+
+.stream-scroll-list .notif-card-row.selected {
+  border-color: #1455d9;
+  box-shadow: 0 4px 14px rgba(20, 85, 217, 0.14);
+}
+
+.stream-scroll-list .notif-card-row.read.selected {
+  background: #f8fafc;
+}
+
+.stream-scroll-list .notif-card-row.unread.selected {
+  background: #eff6ff;
 }
 
 .stream-chevron {
@@ -1473,15 +1498,38 @@
 }
 
 .ledger-data-row.unread {
-  background: #fafcff;
+  background: #eff6ff;
+}
+
+.ledger-data-row.unread td:first-child {
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+
+.ledger-data-row.unread strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.ledger-data-row.read {
+  background: #ffffff;
+}
+
+.ledger-data-row.read td {
+  color: #64748b;
+}
+
+.ledger-data-row.read strong {
+  color: #475569;
+  font-weight: 600;
 }
 
 .ledger-unread-dot {
   display: inline-block;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #ef4444;
+  background: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
 .ledger-type-chip {
@@ -1653,6 +1701,7 @@
 .kanban-card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
+  border-left: 4px solid transparent;
   border-radius: 12px;
   padding: 12px 14px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
@@ -1661,9 +1710,30 @@
   gap: 6px;
 }
 
+.kanban-card.unread {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  border-left: 4px solid #2563eb;
+}
+
+.kanban-card.read {
+  background: #ffffff;
+  opacity: 0.78;
+}
+
+.kanban-card.read h4 {
+  color: #64748b;
+  font-weight: 600;
+}
+
 .kanban-card.urgent {
   border-color: #fde68a;
   box-shadow: 0 3px 10px rgba(245, 158, 11, 0.08);
+}
+
+.kanban-card.urgent.unread {
+  background: #fffbeb;
+  border-left: 4px solid #d97706;
 }
 
 .kanban-card.cleared {
@@ -1887,4 +1957,149 @@
   .grand-total-amount {
     font-size: 19px !important;
   }
+}
+
+/* ===================================================================
+   DARK SAPPHIRE BLUE THEME — LIVE OPERATIONS & NOTIFICATION CONSOLE
+   =================================================================== */
+.admin-app-container[data-theme="dark"] .mission-control-ribbon,
+.admin-app-container[data-theme="dark"] .console-stream-column,
+.admin-app-container[data-theme="dark"] .console-inspector-column,
+.admin-app-container[data-theme="dark"] .console-ledger-table-wrap,
+.admin-app-container[data-theme="dark"] .kanban-board-col {
+  background: #0b1b3a !important;
+  border-color: rgba(59, 130, 246, 0.24) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .mc-stat-chip,
+.admin-app-container[data-theme="dark"] .view-mode-toggle-group,
+.admin-app-container[data-theme="dark"] .mc-icon-toggle,
+.admin-app-container[data-theme="dark"] .inspector-top-bar,
+.admin-app-container[data-theme="dark"] .console-toolbar,
+.admin-app-container[data-theme="dark"] .console-ledger-table thead th,
+.admin-app-container[data-theme="dark"] .kanban-col-header {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.22) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .mc-stat-chip.active,
+.admin-app-container[data-theme="dark"] .mc-icon-toggle.on,
+.admin-app-container[data-theme="dark"] .console-filter-chip.active {
+  background: rgba(37, 99, 235, 0.25) !important;
+  border-color: #3b82f6 !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .view-mode-btn {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .view-mode-btn.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .console-search-box,
+.admin-app-container[data-theme="dark"] .console-search-box input,
+.admin-app-container[data-theme="dark"] .console-filter-chip,
+.admin-app-container[data-theme="dark"] .inspector-tool-btn,
+.admin-app-container[data-theme="dark"] .inspector-copy-btn {
+  background: #050e21 !important;
+  border-color: rgba(59, 130, 246, 0.26) !important;
+  color: #dbeafe !important;
+}
+
+/* Stream Cards — Strong Unread vs Read Distinction */
+.admin-app-container[data-theme="dark"] .stream-notification-card {
+  background: #07142e !important;
+  border-color: rgba(59, 130, 246, 0.16) !important;
+  border-left: 4px solid transparent !important;
+}
+
+.admin-app-container[data-theme="dark"] .stream-notification-card.unread {
+  background: rgba(37, 99, 235, 0.17) !important;
+  border-color: rgba(59, 130, 246, 0.34) !important;
+  border-left: 4px solid #3b82f6 !important;
+}
+
+.admin-app-container[data-theme="dark"] .stream-notification-card.read {
+  background: #061126 !important;
+  opacity: 0.72;
+}
+
+.admin-app-container[data-theme="dark"] .stream-notification-card.active {
+  background: rgba(37, 99, 235, 0.28) !important;
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.4) !important;
+  opacity: 1 !important;
+}
+
+.admin-app-container[data-theme="dark"] .stream-notification-card .notif-card-title,
+.admin-app-container[data-theme="dark"] .order-id-headline h2,
+.admin-app-container[data-theme="dark"] .inspector-status-badge,
+.admin-app-container[data-theme="dark"] .customer-dossier-card .field strong,
+.admin-app-container[data-theme="dark"] .item-title,
+.admin-app-container[data-theme="dark"] .item-price-cell,
+.admin-app-container[data-theme="dark"] .grand-total-amount,
+.admin-app-container[data-theme="dark"] .inspector-empty-state h3 {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .stream-notification-card.read .notif-card-title,
+.admin-app-container[data-theme="dark"] .stream-notification-card.read .notif-card-sub {
+  color: #64748b !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-sub,
+.admin-app-container[data-theme="dark"] .inspector-empty-state,
+.admin-app-container[data-theme="dark"] .customer-dossier-card .field .label,
+.admin-app-container[data-theme="dark"] .calc-row {
+  color: #93c5fd !important;
+}
+
+/* Inspector Subcards & Ledger */
+.admin-app-container[data-theme="dark"] .customer-dossier-card,
+.admin-app-container[data-theme="dark"] .inspector-items-ledger,
+.admin-app-container[data-theme="dark"] .exit-turnstile-barcode-terminal,
+.admin-app-container[data-theme="dark"] .inspector-action-command-bar,
+.admin-app-container[data-theme="dark"] .kanban-card {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.25) !important;
+}
+
+.admin-app-container[data-theme="dark"] .barcode-terminal-head,
+.admin-app-container[data-theme="dark"] .ledger-head,
+.admin-app-container[data-theme="dark"] .ledger-calculations {
+  background: #071636 !important;
+  border-color: rgba(59, 130, 246, 0.22) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .ledger-row {
+  border-bottom-color: rgba(59, 130, 246, 0.14) !important;
+}
+
+/* Keep scannable optical barcode surface crisp white */
+.admin-app-container[data-theme="dark"] .barcode-render-box {
+  background: #ffffff !important;
+  border-radius: 10px !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-payment-badge,
+.admin-app-container[data-theme="dark"] .order-time-badge,
+.admin-app-container[data-theme="dark"] .item-qty-tag {
+  background: rgba(37, 99, 235, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.3) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .console-ledger-table tbody td {
+  border-bottom-color: rgba(59, 130, 246, 0.14) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .console-ledger-table tbody tr:hover td {
+  background: rgba(37, 99, 235, 0.14) !important;
 }

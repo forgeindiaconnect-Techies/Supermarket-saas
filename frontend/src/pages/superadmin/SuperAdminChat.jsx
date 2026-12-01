@@ -25,6 +25,7 @@ import {
 import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import "./SuperAdmin.css";
 
 // Formats timestamp for conversation list: "Today, 01:25 PM" or "16 Nov, 01:25 PM"
@@ -66,6 +67,8 @@ function formatBubbleTime(isoString) {
 
 export default function SuperAdminChat() {
   const { user } = useAuth();
+  const { superAdminTheme } = useTheme();
+  const isDark = superAdminTheme === "dark";
 
   const [conversations, setConversations] = useState([]);
   const [selectedStore, setSelectedStore] = useState(null);
@@ -364,9 +367,9 @@ export default function SuperAdminChat() {
             display: "inline-flex",
             alignItems: "center",
             gap: "5px",
-            background: "#fef2f2",
-            color: "#dc2626",
-            border: "1px solid #fecaca",
+            background: isDark ? "rgba(239, 68, 68, 0.2)" : "#fef2f2",
+            color: isDark ? "#fca5a5" : "#dc2626",
+            border: isDark ? "1px solid rgba(248, 113, 113, 0.4)" : "1px solid #fecaca",
             padding: "2px 8px",
             borderRadius: "9999px",
             fontSize: "0.68rem",
@@ -380,8 +383,8 @@ export default function SuperAdminChat() {
               width: "6px",
               height: "6px",
               borderRadius: "50%",
-              background: "#dc2626",
-              boxShadow: "0 0 6px #dc2626",
+              background: isDark ? "#f87171" : "#dc2626",
+              boxShadow: isDark ? "0 0 6px #f87171" : "0 0 6px #dc2626",
             }}
           />
           <span>Unread</span>
@@ -396,9 +399,9 @@ export default function SuperAdminChat() {
             display: "inline-flex",
             alignItems: "center",
             gap: "5px",
-            background: "#eff6ff",
-            color: "#1d4ed8",
-            border: "1px solid #bfdbfe",
+            background: isDark ? "rgba(59, 130, 246, 0.2)" : "#eff6ff",
+            color: isDark ? "#93c5fd" : "#1d4ed8",
+            border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #bfdbfe",
             padding: "2px 8px",
             borderRadius: "9999px",
             fontSize: "0.68rem",
@@ -407,7 +410,7 @@ export default function SuperAdminChat() {
             letterSpacing: "0.3px",
           }}
         >
-          <Sparkles size={10} color="#2563eb" />
+          <Sparkles size={10} color={isDark ? "#60a5fa" : "#2563eb"} />
           <span>New</span>
         </span>
       );
@@ -420,9 +423,9 @@ export default function SuperAdminChat() {
             display: "inline-flex",
             alignItems: "center",
             gap: "5px",
-            background: "#ecfdf5",
-            color: "#047857",
-            border: "1px solid #a7f3d0",
+            background: isDark ? "rgba(16, 185, 129, 0.2)" : "#ecfdf5",
+            color: isDark ? "#6ee7b7" : "#047857",
+            border: isDark ? "1px solid rgba(52, 211, 153, 0.35)" : "1px solid #a7f3d0",
             padding: "2px 8px",
             borderRadius: "9999px",
             fontSize: "0.68rem",
@@ -431,7 +434,7 @@ export default function SuperAdminChat() {
             letterSpacing: "0.3px",
           }}
         >
-          <Check size={11} color="#059669" strokeWidth={2.4} />
+          <Check size={11} color={isDark ? "#34d399" : "#059669"} strokeWidth={2.4} />
           <span>Replied</span>
         </span>
       );
@@ -444,9 +447,9 @@ export default function SuperAdminChat() {
           display: "inline-flex",
           alignItems: "center",
           gap: "5px",
-          background: "#f1f5f9",
-          color: "#475569",
-          border: "1px solid #cbd5e1",
+          background: isDark ? "rgba(148, 163, 184, 0.16)" : "#f1f5f9",
+          color: isDark ? "#cbd5e1" : "#475569",
+          border: isDark ? "1px solid rgba(148, 163, 184, 0.28)" : "1px solid #cbd5e1",
           padding: "2px 8px",
           borderRadius: "9999px",
           fontSize: "0.68rem",
@@ -455,7 +458,7 @@ export default function SuperAdminChat() {
           letterSpacing: "0.3px",
         }}
       >
-        <CheckCircle2 size={11} color="#64748b" />
+        <CheckCircle2 size={11} color={isDark ? "#94a3b8" : "#64748b"} />
         <span>Resolved</span>
       </span>
     );
@@ -468,12 +471,14 @@ export default function SuperAdminChat() {
         <div className="sa-page-header-content" style={{ position: "relative", zIndex: 3, maxWidth: "60%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
             <span className="sa-badge active">Multi-Tenant Communications</span>
-            <span style={{ fontSize: "12px", color: "#64748b" }}>Dedicated Two-Way Supermarket Channels</span>
+            <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>
+              Dedicated Two-Way Supermarket Channels
+            </span>
           </div>
-          <h1 style={{ margin: "0 0 4px 0", fontSize: "1.45rem", fontWeight: 800, color: "#0f172a" }}>
+          <h1 style={{ margin: "0 0 4px 0", fontSize: "1.45rem", fontWeight: 800, color: isDark ? "#ecfdf5" : "#064e3b" }}>
             Supermarket Support &amp; Chat Management
           </h1>
-          <p style={{ margin: 0, fontSize: "0.86rem", color: "#64748b" }}>
+          <p style={{ margin: 0, fontSize: "0.86rem", color: isDark ? "#a7f3d0" : "#475569" }}>
             Centralized multi-tenant communication console. Easily identify each supermarket, monitor chat status, and send instant real-time replies.
           </p>
         </div>
@@ -509,6 +514,7 @@ export default function SuperAdminChat() {
               maskImage: "linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 15%, black 45%)",
               WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 15%, black 45%)",
               filter: "drop-shadow(0 3px 10px rgba(0,0,0,0.06))",
+              opacity: isDark ? 0.85 : 1,
             }}
             onError={(e) => {
               e.currentTarget.style.display = "none";
@@ -528,9 +534,9 @@ export default function SuperAdminChat() {
               gap: "6px",
               padding: "9px 16px",
               borderRadius: "10px",
-              border: "1px solid #cbd5e1",
-              background: "#ffffff",
-              color: "#334155",
+              border: isDark ? "1px solid rgba(52, 211, 153, 0.3)" : "1px solid #cbd5e1",
+              background: isDark ? "#0c2b1f" : "#ffffff",
+              color: isDark ? "#ecfdf5" : "#334155",
               fontWeight: 700,
               fontSize: "0.85rem",
               cursor: "pointer",
@@ -551,11 +557,16 @@ export default function SuperAdminChat() {
           className="sa-chat-list-col"
         >
           {/* Search Bar */}
-          <div style={{ padding: "14px 16px 10px 16px", borderBottom: "1px solid #f1f5f9" }}>
+          <div
+            style={{
+              padding: "14px 16px 10px 16px",
+              borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.15)" : "1px solid #e2e8f0",
+            }}
+          >
             <div style={{ position: "relative" }}>
               <Search
                 size={15}
-                color="#94a3b8"
+                color={isDark ? "#6ee7b7" : "#64748b"}
                 style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)" }}
               />
               <input
@@ -567,11 +578,13 @@ export default function SuperAdminChat() {
                   width: "100%",
                   padding: "9px 12px 9px 36px",
                   borderRadius: "10px",
-                  border: "1.5px solid #cbd5e1",
+                  border: isDark ? "1.5px solid rgba(52, 211, 153, 0.25)" : "1.5px solid #cbd5e1",
+                  background: isDark ? "#04120d" : "#f8fafc",
                   fontSize: "0.85rem",
                   outline: "none",
                   fontWeight: 500,
-                  color: "#0f172a",
+                  color: isDark ? "#ecfdf5" : "#0f172a",
+                  boxSizing: "border-box",
                 }}
               />
             </div>
@@ -593,9 +606,14 @@ export default function SuperAdminChat() {
                 style={{
                   padding: "5px 10px",
                   borderRadius: "8px",
-                  border: statusFilter === "all" ? "1.5px solid #065f46" : "1px solid #e2e8f0",
-                  background: statusFilter === "all" ? "#065f46" : "#ffffff",
-                  color: statusFilter === "all" ? "#ffffff" : "#475569",
+                  border:
+                    statusFilter === "all"
+                      ? "1.5px solid #10b981"
+                      : isDark
+                      ? "1px solid rgba(52, 211, 153, 0.2)"
+                      : "1px solid #cbd5e1",
+                  background: statusFilter === "all" ? "#059669" : isDark ? "#062117" : "#f8fafc",
+                  color: statusFilter === "all" ? "#ffffff" : isDark ? "#a7f3d0" : "#334155",
                   fontSize: "0.74rem",
                   fontWeight: 750,
                   cursor: "pointer",
@@ -615,9 +633,14 @@ export default function SuperAdminChat() {
                 style={{
                   padding: "5px 10px",
                   borderRadius: "8px",
-                  border: statusFilter === "unread" ? "1.5px solid #dc2626" : "1px solid #fecaca",
-                  background: statusFilter === "unread" ? "#dc2626" : "#fef2f2",
-                  color: statusFilter === "unread" ? "#ffffff" : "#b91c1c",
+                  border:
+                    statusFilter === "unread"
+                      ? "1.5px solid #ef4444"
+                      : isDark
+                      ? "1px solid rgba(248, 113, 113, 0.3)"
+                      : "1px solid #fecaca",
+                  background: statusFilter === "unread" ? "#dc2626" : isDark ? "rgba(239, 68, 68, 0.14)" : "#fef2f2",
+                  color: statusFilter === "unread" ? "#ffffff" : isDark ? "#fca5a5" : "#b91c1c",
                   fontSize: "0.74rem",
                   fontWeight: 750,
                   cursor: "pointer",
@@ -648,9 +671,14 @@ export default function SuperAdminChat() {
                 style={{
                   padding: "5px 10px",
                   borderRadius: "8px",
-                  border: statusFilter === "new" ? "1.5px solid #2563eb" : "1px solid #e2e8f0",
-                  background: statusFilter === "new" ? "#2563eb" : "#eff6ff",
-                  color: statusFilter === "new" ? "#ffffff" : "#1d4ed8",
+                  border:
+                    statusFilter === "new"
+                      ? "1.5px solid #3b82f6"
+                      : isDark
+                      ? "1px solid rgba(96, 165, 250, 0.25)"
+                      : "1px solid #bfdbfe",
+                  background: statusFilter === "new" ? "#2563eb" : isDark ? "rgba(37, 99, 235, 0.14)" : "#eff6ff",
+                  color: statusFilter === "new" ? "#ffffff" : isDark ? "#93c5fd" : "#1d4ed8",
                   fontSize: "0.74rem",
                   fontWeight: 750,
                   cursor: "pointer",
@@ -670,9 +698,14 @@ export default function SuperAdminChat() {
                 style={{
                   padding: "5px 10px",
                   borderRadius: "8px",
-                  border: statusFilter === "replied" ? "1.5px solid #059669" : "1px solid #e2e8f0",
-                  background: statusFilter === "replied" ? "#059669" : "#ecfdf5",
-                  color: statusFilter === "replied" ? "#ffffff" : "#047857",
+                  border:
+                    statusFilter === "replied"
+                      ? "1.5px solid #10b981"
+                      : isDark
+                      ? "1px solid rgba(52, 211, 153, 0.25)"
+                      : "1px solid #a7f3d0",
+                  background: statusFilter === "replied" ? "#059669" : isDark ? "rgba(16, 185, 129, 0.14)" : "#ecfdf5",
+                  color: statusFilter === "replied" ? "#ffffff" : isDark ? "#6ee7b7" : "#047857",
                   fontSize: "0.74rem",
                   fontWeight: 750,
                   cursor: "pointer",
@@ -692,9 +725,14 @@ export default function SuperAdminChat() {
                 style={{
                   padding: "5px 10px",
                   borderRadius: "8px",
-                  border: statusFilter === "resolved" ? "1.5px solid #475569" : "1px solid #e2e8f0",
-                  background: statusFilter === "resolved" ? "#475569" : "#f1f5f9",
-                  color: statusFilter === "resolved" ? "#ffffff" : "#475569",
+                  border:
+                    statusFilter === "resolved"
+                      ? "1.5px solid #64748b"
+                      : isDark
+                      ? "1px solid rgba(148, 163, 184, 0.22)"
+                      : "1px solid #cbd5e1",
+                  background: statusFilter === "resolved" ? "#475569" : isDark ? "rgba(100, 116, 139, 0.14)" : "#f1f5f9",
+                  color: statusFilter === "resolved" ? "#ffffff" : isDark ? "#94a3b8" : "#475569",
                   fontSize: "0.74rem",
                   fontWeight: 750,
                   cursor: "pointer",
@@ -713,14 +751,14 @@ export default function SuperAdminChat() {
           {/* Supermarket Conversation List */}
           <div style={{ flex: 1, overflowY: "auto" }}>
             {loadingList ? (
-              <div style={{ padding: "3rem 1rem", textAlign: "center", color: "#64748b", fontSize: "13px" }}>
+              <div style={{ padding: "3rem 1rem", textAlign: "center", color: isDark ? "#86efac" : "#047857", opacity: 0.85, fontSize: "13px" }}>
                 <RefreshCw size={20} className="spin-icon" style={{ marginBottom: "8px" }} />
                 <div>Loading conversations from database...</div>
               </div>
             ) : filteredConversations.length === 0 ? (
-              <div style={{ padding: "3rem 1.5rem", textAlign: "center", color: "#64748b" }}>
-                <MessageSquare size={32} color="#cbd5e1" style={{ marginBottom: "8px" }} />
-                <h4 style={{ margin: "0 0 4px 0", color: "#0f172a", fontSize: "0.95rem" }}>No conversations found</h4>
+              <div style={{ padding: "3rem 1.5rem", textAlign: "center", color: isDark ? "#86efac" : "#64748b", opacity: 0.85 }}>
+                <MessageSquare size={32} color={isDark ? "rgba(52, 211, 153, 0.4)" : "#94a3b8"} style={{ marginBottom: "8px" }} />
+                <h4 style={{ margin: "0 0 4px 0", color: isDark ? "#ecfdf5" : "#0f172a", fontSize: "0.95rem" }}>No conversations found</h4>
                 <p style={{ margin: 0, fontSize: "0.8rem" }}>
                   Try adjusting your search query or status filter.
                 </p>
@@ -736,10 +774,20 @@ export default function SuperAdminChat() {
                     onClick={() => handleSelectSupermarket(store)}
                     style={{
                       padding: "13px 15px",
-                      borderBottom: "1px solid #f1f5f9",
-                      background: isSelected ? "#f0fdf4" : hasUnread ? "#fff8f8" : "#ffffff",
+                      borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.12)" : "1px solid #f1f5f9",
+                      background: isSelected
+                        ? isDark
+                          ? "rgba(16, 185, 129, 0.18)"
+                          : "#ecfdf5"
+                        : hasUnread
+                        ? isDark
+                          ? "rgba(239, 68, 68, 0.1)"
+                          : "#fef2f2"
+                        : isDark
+                        ? "#092017"
+                        : "#ffffff",
                       borderLeft: isSelected
-                        ? "4px solid #16a34a"
+                        ? "4px solid #10b981"
                         : hasUnread
                         ? "4px solid #ef4444"
                         : "4px solid transparent",
@@ -758,15 +806,15 @@ export default function SuperAdminChat() {
                           width: "42px",
                           height: "42px",
                           borderRadius: "12px",
-                          background: isSelected ? "#065f46" : "#dcfce7",
-                          color: isSelected ? "#ffffff" : "#16a34a",
+                          background: isSelected ? "#059669" : isDark ? "rgba(16, 185, 129, 0.18)" : "#ecfdf5",
+                          color: isSelected ? "#ffffff" : isDark ? "#34d399" : "#059669",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
                           fontWeight: 850,
                           fontSize: "14px",
                           flexShrink: 0,
-                          border: "1.5px solid #bbf7d0",
+                          border: isDark ? "1.5px solid rgba(52, 211, 153, 0.3)" : "1.5px solid #a7f3d0",
                           overflow: "hidden",
                         }}
                       >
@@ -790,7 +838,7 @@ export default function SuperAdminChat() {
                           <strong
                             style={{
                               fontSize: "0.92rem",
-                              color: "#0f172a",
+                              color: isDark ? "#ecfdf5" : "#0f172a",
                               whiteSpace: "nowrap",
                               overflow: "hidden",
                               textOverflow: "ellipsis",
@@ -809,18 +857,19 @@ export default function SuperAdminChat() {
                         <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "2px" }}>
                           <span
                             style={{
-                              background: "#dcfce7",
-                              color: "#15803d",
+                              background: isDark ? "rgba(16, 185, 129, 0.18)" : "#ecfdf5",
+                              color: isDark ? "#6ee7b7" : "#047857",
                               padding: "1px 6px",
                               borderRadius: "4px",
                               fontSize: "0.68rem",
                               fontWeight: 800,
                               letterSpacing: "0.2px",
+                              border: isDark ? "none" : "1px solid #a7f3d0",
                             }}
                           >
                             {store.supermarketCode}
                           </span>
-                          <span style={{ fontSize: "0.72rem", color: "#64748b" }}>
+                          <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", opacity: isDark ? 0.78 : 1 }}>
                             {store.plan} Plan
                           </span>
                         </div>
@@ -834,24 +883,31 @@ export default function SuperAdminChat() {
                         alignItems: "center",
                         gap: "10px",
                         fontSize: "0.72rem",
-                        color: "#64748b",
-                        background: isSelected ? "rgba(255,255,255,0.7)" : "#f8fafc",
+                        color: isDark ? "#86efac" : "#475569",
+                        background: isSelected
+                          ? isDark
+                            ? "rgba(4, 18, 13, 0.55)"
+                            : "#ffffff"
+                          : isDark
+                          ? "rgba(6, 40, 26, 0.55)"
+                          : "#f8fafc",
+                        border: isDark ? "none" : "1px solid #e2e8f0",
                         padding: "5px 8px",
                         borderRadius: "6px",
                         flexWrap: "wrap",
                       }}
                     >
                       <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                        <User size={12} color="#16a34a" />
-                        <span style={{ fontWeight: 650, color: "#334155" }}>{store.adminName}</span>
+                        <User size={12} color={isDark ? "#34d399" : "#059669"} />
+                        <span style={{ fontWeight: 650, color: isDark ? "#d1fae5" : "#0f172a" }}>{store.adminName}</span>
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                        <Mail size={12} color="#94a3b8" />
+                        <Mail size={12} color={isDark ? "#6ee7b7" : "#059669"} />
                         <span style={{ wordBreak: "break-all" }}>{store.email}</span>
                       </div>
                       {store.phone && (
                         <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                          <Phone size={11} color="#94a3b8" />
+                          <Phone size={11} color={isDark ? "#6ee7b7" : "#059669"} />
                           <span>{store.phone}</span>
                         </div>
                       )}
@@ -863,7 +919,14 @@ export default function SuperAdminChat() {
                         style={{
                           margin: 0,
                           fontSize: "0.78rem",
-                          color: hasUnread ? "#0f172a" : "#64748b",
+                          color: hasUnread
+                            ? isDark
+                              ? "#ecfdf5"
+                              : "#0f172a"
+                            : isDark
+                            ? "#86efac"
+                            : "#475569",
+                          opacity: hasUnread ? 1 : isDark ? 0.72 : 0.9,
                           fontWeight: hasUnread ? 750 : 450,
                           whiteSpace: "nowrap",
                           overflow: "hidden",
@@ -873,19 +936,33 @@ export default function SuperAdminChat() {
                       >
                         {store.latestMessage ? (
                           <>
-                            <span style={{ color: store.latestMessage.senderRole === "SUPER_ADMIN" ? "#047857" : "#0284c7", fontWeight: 700 }}>
+                            <span
+                              style={{
+                                color:
+                                  store.latestMessage.senderRole === "SUPER_ADMIN"
+                                    ? isDark
+                                      ? "#34d399"
+                                      : "#059669"
+                                    : isDark
+                                    ? "#60a5fa"
+                                    : "#2563eb",
+                                fontWeight: 700,
+                              }}
+                            >
                               {store.latestMessage.senderRole === "SUPER_ADMIN" ? "You: " : `${store.adminName.split(" ")[0]}: `}
                             </span>
                             <span>{store.latestMessage.text}</span>
                           </>
                         ) : (
-                          <span style={{ fontStyle: "italic", color: "#94a3b8" }}>No messages yet</span>
+                          <span style={{ fontStyle: "italic", color: isDark ? "#6ee7b7" : "#64748b", opacity: 0.75 }}>
+                            No messages yet
+                          </span>
                         )}
                       </p>
 
                       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                         {store.latestMessage && (
-                          <span style={{ fontSize: "0.68rem", color: "#94a3b8", whiteSpace: "nowrap" }}>
+                          <span style={{ fontSize: "0.68rem", color: isDark ? "#6ee7b7" : "#64748b", opacity: 0.85, whiteSpace: "nowrap" }}>
                             {formatConvTime(store.latestMessage.createdAt)}
                           </span>
                         )}
@@ -941,14 +1018,14 @@ export default function SuperAdminChat() {
                       width: "44px",
                       height: "44px",
                       borderRadius: "12px",
-                      background: "#065f46",
+                      background: "#059669",
                       color: "#ffffff",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       fontWeight: 850,
                       fontSize: "16px",
-                      border: "2px solid #bbf7d0",
+                      border: "2px solid rgba(52, 211, 153, 0.4)",
                       overflow: "hidden",
                       flexShrink: 0,
                     }}
@@ -970,18 +1047,18 @@ export default function SuperAdminChat() {
                   <div>
                     {/* Supermarket Name & Unique ID */}
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                      <h2 style={{ margin: 0, fontSize: "1.18rem", fontWeight: 850, color: "#0f172a" }}>
+                      <h2 style={{ margin: 0, fontSize: "1.18rem", fontWeight: 850, color: isDark ? "#ecfdf5" : "#0f172a" }}>
                         {selectedStore.supermarketName}
                       </h2>
                       <span
                         style={{
-                          background: "#dcfce7",
-                          color: "#15803d",
+                          background: isDark ? "rgba(16, 185, 129, 0.18)" : "#ecfdf5",
+                          color: isDark ? "#6ee7b7" : "#047857",
                           padding: "2px 8px",
                           borderRadius: "6px",
                           fontSize: "0.75rem",
                           fontWeight: 800,
-                          border: "1px solid #86efac",
+                          border: isDark ? "1px solid rgba(52, 211, 153, 0.3)" : "1px solid #a7f3d0",
                           letterSpacing: "0.3px",
                         }}
                       >
@@ -997,25 +1074,26 @@ export default function SuperAdminChat() {
                         alignItems: "center",
                         gap: "12px",
                         fontSize: "0.8rem",
-                        color: "#475569",
+                        color: isDark ? "#86efac" : "#475569",
+                        opacity: isDark ? 0.85 : 1,
                         marginTop: "4px",
                         flexWrap: "wrap",
                       }}
                     >
                       <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                        <User size={13} color="#16a34a" />
+                        <User size={13} color={isDark ? "#34d399" : "#059669"} />
                         <strong>Admin:</strong> {selectedStore.adminName}
                       </span>
                       <span>&bull;</span>
                       <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                        <Mail size={13} color="#16a34a" />
+                        <Mail size={13} color={isDark ? "#34d399" : "#059669"} />
                         <strong>Email:</strong> {selectedStore.email}
                       </span>
                       {selectedStore.phone && (
                         <>
                           <span>&bull;</span>
                           <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                            <Phone size={13} color="#16a34a" />
+                            <Phone size={13} color={isDark ? "#34d399" : "#059669"} />
                             <strong>Contact:</strong> {selectedStore.phone}
                           </span>
                         </>
@@ -1042,17 +1120,17 @@ export default function SuperAdminChat() {
                         gap: "6px",
                         padding: "7px 12px",
                         borderRadius: "8px",
-                        border: "1.5px solid #cbd5e1",
-                        background: "#ffffff",
-                        color: "#1e293b",
+                        border: isDark ? "1.5px solid rgba(52, 211, 153, 0.3)" : "1.5px solid #cbd5e1",
+                        background: isDark ? "#062117" : "#ffffff",
+                        color: isDark ? "#d1fae5" : "#334155",
                         fontSize: "0.78rem",
                         fontWeight: 750,
                         cursor: "pointer",
                       }}
                     >
                       <span>Status:</span>
-                      <strong style={{ color: "#065f46" }}>{selectedStore.chatStatus || "New"}</strong>
-                      <ChevronDown size={14} color="#64748b" />
+                      <strong style={{ color: isDark ? "#34d399" : "#059669" }}>{selectedStore.chatStatus || "New"}</strong>
+                      <ChevronDown size={14} color={isDark ? "#6ee7b7" : "#64748b"} />
                     </button>
 
                     {statusDropdownOpen && (
@@ -1062,10 +1140,10 @@ export default function SuperAdminChat() {
                           top: "calc(100% + 4px)",
                           right: 0,
                           width: "160px",
-                          background: "#ffffff",
+                          background: isDark ? "#092017" : "#ffffff",
                           borderRadius: "10px",
-                          border: "1px solid #e2e8f0",
-                          boxShadow: "0 8px 24px rgba(15, 23, 42, 0.12)",
+                          border: isDark ? "1px solid rgba(52, 211, 153, 0.25)" : "1px solid #cbd5e1",
+                          boxShadow: isDark ? "0 12px 32px rgba(0, 0, 0, 0.55)" : "0 10px 25px rgba(15, 23, 42, 0.12)",
                           padding: "4px",
                           zIndex: 50,
                         }}
@@ -1083,8 +1161,20 @@ export default function SuperAdminChat() {
                               padding: "7px 10px",
                               borderRadius: "6px",
                               border: "none",
-                              background: selectedStore.chatStatus === st ? "#f0fdf4" : "transparent",
-                              color: selectedStore.chatStatus === st ? "#16a34a" : "#334155",
+                              background:
+                                selectedStore.chatStatus === st
+                                  ? isDark
+                                    ? "rgba(16, 185, 129, 0.2)"
+                                    : "#ecfdf5"
+                                  : "transparent",
+                              color:
+                                selectedStore.chatStatus === st
+                                  ? isDark
+                                    ? "#34d399"
+                                    : "#059669"
+                                  : isDark
+                                  ? "#d1fae5"
+                                  : "#334155",
                               fontSize: "0.78rem",
                               fontWeight: 700,
                               cursor: "pointer",
@@ -1092,7 +1182,7 @@ export default function SuperAdminChat() {
                             }}
                           >
                             <span>{st}</span>
-                            {selectedStore.chatStatus === st && <Check size={14} color="#16a34a" />}
+                            {selectedStore.chatStatus === st && <Check size={14} color={isDark ? "#34d399" : "#059669"} />}
                           </button>
                         ))}
                       </div>
@@ -1105,16 +1195,16 @@ export default function SuperAdminChat() {
                       display: "inline-flex",
                       alignItems: "center",
                       gap: "5px",
-                      background: "#f0fdf4",
-                      border: "1.5px solid #bbf7d0",
-                      color: "#15803d",
+                      background: isDark ? "rgba(16, 185, 129, 0.16)" : "#ecfdf5",
+                      border: isDark ? "1.5px solid rgba(52, 211, 153, 0.3)" : "1.5px solid #a7f3d0",
+                      color: isDark ? "#6ee7b7" : "#047857",
                       padding: "6px 12px",
                       borderRadius: "8px",
                       fontSize: "0.76rem",
                       fontWeight: 750,
                     }}
                   >
-                    <ShieldCheck size={14} color="#16a34a" />
+                    <ShieldCheck size={14} color={isDark ? "#34d399" : "#059669"} />
                     <span>Tenant Isolated</span>
                   </span>
                 </div>
@@ -1126,26 +1216,26 @@ export default function SuperAdminChat() {
                   flex: 1,
                   overflowY: "auto",
                   padding: "1.5rem",
-                  background: "#fdfefe",
+                  background: isDark ? "#04120d" : "#f8fafc",
                   display: "flex",
                   flexDirection: "column",
                   gap: "1rem",
                 }}
               >
                 {loadingMessages ? (
-                  <div style={{ margin: "auto", color: "#64748b", fontSize: "14px", textAlign: "center" }}>
+                  <div style={{ margin: "auto", color: isDark ? "#86efac" : "#047857", opacity: 0.85, fontSize: "14px", textAlign: "center" }}>
                     <RefreshCw size={20} className="spin-icon" style={{ marginBottom: "6px" }} />
                     <div>Loading private message history...</div>
                   </div>
                 ) : messages.length === 0 ? (
-                  <div style={{ margin: "auto", textAlign: "center", color: "#64748b", padding: "2rem" }}>
+                  <div style={{ margin: "auto", textAlign: "center", color: isDark ? "#86efac" : "#64748b", padding: "2rem" }}>
                     <div
                       style={{
                         width: "56px",
                         height: "56px",
                         borderRadius: "16px",
-                        background: "#ecfdf5",
-                        color: "#16a34a",
+                        background: isDark ? "rgba(16, 185, 129, 0.16)" : "#ecfdf5",
+                        color: isDark ? "#34d399" : "#059669",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -1154,10 +1244,10 @@ export default function SuperAdminChat() {
                     >
                       <MessageSquare size={28} />
                     </div>
-                    <h3 style={{ margin: "0 0 6px 0", color: "#0f172a", fontSize: "1.05rem" }}>
+                    <h3 style={{ margin: "0 0 6px 0", color: isDark ? "#ecfdf5" : "#0f172a", fontSize: "1.05rem" }}>
                       Direct Communication Channel Active
                     </h3>
-                    <p style={{ margin: 0, fontSize: "0.85rem", color: "#64748b", maxWidth: "340px" }}>
+                    <p style={{ margin: 0, fontSize: "0.85rem", color: isDark ? "#86efac" : "#64748b", maxWidth: "340px" }}>
                       Send an official reply or welcome notice to <strong>{selectedStore.supermarketName}</strong>. All messages are securely isolated to this supermarket.
                     </p>
                   </div>
@@ -1187,7 +1277,13 @@ export default function SuperAdminChat() {
                             style={{
                               fontSize: "0.72rem",
                               fontWeight: 750,
-                              color: isSuperAdmin ? "#059669" : "#0284c7",
+                              color: isSuperAdmin
+                                ? isDark
+                                  ? "#34d399"
+                                  : "#059669"
+                                : isDark
+                                ? "#60a5fa"
+                                : "#2563eb",
                             }}
                           >
                             {isSuperAdmin
@@ -1197,8 +1293,8 @@ export default function SuperAdminChat() {
                           {!isSuperAdmin && (
                             <span
                               style={{
-                                background: "#e0f2fe",
-                                color: "#0369a1",
+                                background: isDark ? "rgba(59, 130, 246, 0.2)" : "#dbeafe",
+                                color: isDark ? "#93c5fd" : "#1d4ed8",
                                 fontSize: "0.62rem",
                                 fontWeight: 800,
                                 padding: "1px 5px",
@@ -1216,11 +1312,17 @@ export default function SuperAdminChat() {
                             maxWidth: "75%",
                             padding: "11px 16px",
                             borderRadius: isSuperAdmin ? "16px 16px 4px 16px" : "16px 16px 16px 4px",
-                            background: isSuperAdmin ? "#065f46" : "#ffffff",
-                            color: isSuperAdmin ? "#ffffff" : "#0f172a",
-                            border: isSuperAdmin ? "none" : "1.5px solid #e2e8f0",
+                            background: isSuperAdmin ? "#059669" : isDark ? "#0b281d" : "#ffffff",
+                            color: isSuperAdmin ? "#ffffff" : isDark ? "#ecfdf5" : "#0f172a",
+                            border: isSuperAdmin
+                              ? "none"
+                              : isDark
+                              ? "1.5px solid rgba(52, 211, 153, 0.22)"
+                              : "1.5px solid #e2e8f0",
                             boxShadow: isSuperAdmin
-                              ? "0 3px 12px rgba(6, 95, 70, 0.22)"
+                              ? "0 3px 12px rgba(16, 185, 129, 0.28)"
+                              : isDark
+                              ? "0 2px 8px rgba(0, 0, 0, 0.28)"
                               : "0 2px 8px rgba(15, 23, 42, 0.05)",
                             fontSize: "0.9rem",
                             lineHeight: 1.5,
@@ -1239,17 +1341,18 @@ export default function SuperAdminChat() {
                             marginTop: "3px",
                             padding: "0 4px",
                             fontSize: "0.68rem",
-                            color: "#94a3b8",
+                            color: isDark ? "#6ee7b7" : "#64748b",
+                            opacity: isDark ? 0.65 : 0.9,
                           }}
                         >
-                          <Clock size={11} color="#94a3b8" />
+                          <Clock size={11} color={isDark ? "#6ee7b7" : "#64748b"} />
                           <span>{formatBubbleTime(m.createdAt)}</span>
                           {isSuperAdmin && (
                             <span style={{ display: "inline-flex", alignItems: "center", marginLeft: "2px" }}>
                               {m.isRead ? (
-                                <CheckCheck size={13} color="#16a34a" title="Read by Store Admin" />
+                                <CheckCheck size={13} color={isDark ? "#34d399" : "#059669"} title="Read by Store Admin" />
                               ) : (
-                                <Check size={13} color="#94a3b8" title="Delivered to Store" />
+                                <Check size={13} color={isDark ? "#6ee7b7" : "#64748b"} title="Delivered to Store" />
                               )}
                             </span>
                           )}
@@ -1266,8 +1369,8 @@ export default function SuperAdminChat() {
                 onSubmit={handleSendReply}
                 style={{
                   padding: "14px 20px",
-                  background: "#ffffff",
-                  borderTop: "1px solid #e2e8f0",
+                  background: isDark ? "#092017" : "#ffffff",
+                  borderTop: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
                   display: "flex",
                   alignItems: "center",
                   gap: "10px",
@@ -1283,11 +1386,12 @@ export default function SuperAdminChat() {
                     flex: 1,
                     padding: "11px 16px",
                     borderRadius: "12px",
-                    border: "1.5px solid #cbd5e1",
+                    border: isDark ? "1.5px solid rgba(52, 211, 153, 0.25)" : "1.5px solid #cbd5e1",
+                    background: isDark ? "#04120d" : "#f8fafc",
                     fontSize: "0.9rem",
                     fontWeight: 500,
                     outline: "none",
-                    color: "#0f172a",
+                    color: isDark ? "#ecfdf5" : "#0f172a",
                     transition: "border 0.15s ease",
                   }}
                 />
@@ -1295,7 +1399,7 @@ export default function SuperAdminChat() {
                   type="submit"
                   disabled={!inputText.trim() || sending}
                   style={{
-                    background: inputText.trim() && !sending ? "#065f46" : "#cbd5e1",
+                    background: inputText.trim() && !sending ? "#059669" : isDark ? "rgba(52, 211, 153, 0.2)" : "#cbd5e1",
                     color: "#ffffff",
                     border: "none",
                     borderRadius: "12px",
@@ -1306,7 +1410,7 @@ export default function SuperAdminChat() {
                     fontSize: "0.88rem",
                     fontWeight: 800,
                     cursor: inputText.trim() && !sending ? "pointer" : "not-allowed",
-                    boxShadow: inputText.trim() && !sending ? "0 4px 14px rgba(6, 95, 70, 0.28)" : "none",
+                    boxShadow: inputText.trim() && !sending ? "0 4px 14px rgba(16, 185, 129, 0.35)" : "none",
                     transition: "all 0.15s ease",
                     minWidth: "100px",
                     justifyContent: "center",
@@ -1318,9 +1422,9 @@ export default function SuperAdminChat() {
               </form>
             </>
           ) : (
-            <div style={{ margin: "auto", textAlign: "center", color: "#64748b", padding: "2rem" }}>
-              <Building2 size={40} color="#cbd5e1" style={{ marginBottom: "12px" }} />
-              <h3 style={{ margin: "0 0 6px 0", color: "#0f172a" }}>Select a Supermarket</h3>
+            <div style={{ margin: "auto", textAlign: "center", color: isDark ? "#86efac" : "#64748b", padding: "2rem" }}>
+              <Building2 size={40} color={isDark ? "rgba(52, 211, 153, 0.45)" : "#94a3b8"} style={{ marginBottom: "12px" }} />
+              <h3 style={{ margin: "0 0 6px 0", color: isDark ? "#ecfdf5" : "#0f172a" }}>Select a Supermarket</h3>
               <p style={{ margin: 0, fontSize: "0.86rem", maxWidth: "340px" }}>
                 Select a registered supermarket from the left directory to track messages and send private replies.
               </p>

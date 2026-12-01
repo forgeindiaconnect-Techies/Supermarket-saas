@@ -29,9 +29,12 @@ import {
 } from "lucide-react";
 import API, { SOCKET_URL } from "../../services/api";
 import { io } from "socket.io-client";
+import { useTheme } from "../../context/ThemeContext";
 import "./SuperAdmin.css";
 
 export default function SuperAdminNotifications() {
+  const { superAdminTheme } = useTheme();
+  const isDark = superAdminTheme === "dark";
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -224,15 +227,18 @@ export default function SuperAdminNotifications() {
 
   return (
     <div
+      className="sa-notif-shell"
       style={{
-        maxWidth: "1320px",
+        maxWidth: "1440px",
+        width: "100%",
         margin: "0 auto",
-        padding: "1.25rem 1.5rem 3rem 1.5rem",
-        backgroundColor: "#c5e4d2",
+        padding: "1.25rem 1.5rem 2.75rem 1.5rem",
+        backgroundColor: isDark ? "#061c14" : "#f0fdf4",
         borderRadius: "20px",
-        border: "1.5px solid #93d4af",
-        boxShadow: "0 6px 24px rgba(16, 185, 129, 0.08)",
+        border: isDark ? "1.5px solid rgba(52, 211, 153, 0.22)" : "1.5px solid #bbf7d0",
+        boxShadow: isDark ? "0 12px 36px rgba(0, 0, 0, 0.45)" : "0 8px 28px rgba(6, 78, 59, 0.06)",
         minHeight: "calc(100vh - 110px)",
+        boxSizing: "border-box",
       }}
     >
       {/* Toast Notification */}
@@ -277,11 +283,11 @@ export default function SuperAdminNotifications() {
           alignItems: "center",
           flexWrap: "wrap",
           gap: "1rem",
-          background: "#ffffff",
+          background: isDark ? "#092017" : "#ffffff",
           padding: "1.25rem 1.75rem",
           borderRadius: "16px",
-          border: "1.5px solid #86efac",
-          boxShadow: "0 4px 14px rgba(16, 185, 129, 0.08)",
+          border: isDark ? "1.5px solid rgba(52, 211, 153, 0.28)" : "1.5px solid #a7f3d0",
+          boxShadow: isDark ? "0 8px 24px rgba(0, 0, 0, 0.35)" : "0 4px 14px rgba(16, 185, 129, 0.08)",
           marginBottom: "1.5rem",
         }}
       >
@@ -291,25 +297,25 @@ export default function SuperAdminNotifications() {
               width: "48px",
               height: "48px",
               borderRadius: "14px",
-              background: "#dcfce7",
-              color: "#16a34a",
+              background: isDark ? "rgba(16, 185, 129, 0.18)" : "#dcfce7",
+              color: isDark ? "#34d399" : "#16a34a",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              boxShadow: "0 2px 8px rgba(22, 163, 74, 0.15)",
-              border: "1px solid #86efac",
+              boxShadow: isDark ? "0 2px 8px rgba(0, 0, 0, 0.25)" : "0 2px 8px rgba(22, 163, 74, 0.15)",
+              border: isDark ? "1px solid rgba(52, 211, 153, 0.35)" : "1px solid #86efac",
             }}
           >
             <Bell size={26} strokeWidth={2.4} />
           </div>
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
               <h1
                 style={{
                   margin: 0,
                   fontSize: "1.45rem",
                   fontWeight: 800,
-                  color: "#064e3b",
+                  color: isDark ? "#ecfdf5" : "#064e3b",
                   letterSpacing: "-0.02em",
                 }}
               >
@@ -320,13 +326,33 @@ export default function SuperAdminNotifications() {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "6px",
-                  background: socketConnected ? "#dcfce7" : "#fef3c7",
-                  color: socketConnected ? "#15803d" : "#b45309",
+                  background: socketConnected
+                    ? isDark
+                      ? "rgba(16, 185, 129, 0.18)"
+                      : "#dcfce7"
+                    : isDark
+                    ? "rgba(245, 158, 11, 0.18)"
+                    : "#fef3c7",
+                  color: socketConnected
+                    ? isDark
+                      ? "#34d399"
+                      : "#15803d"
+                    : isDark
+                    ? "#fcd34d"
+                    : "#b45309",
                   padding: "4px 10px",
                   borderRadius: "20px",
                   fontSize: "0.74rem",
                   fontWeight: 750,
-                  border: `1px solid ${socketConnected ? "#86efac" : "#fde68a"}`,
+                  border: `1px solid ${
+                    socketConnected
+                      ? isDark
+                        ? "rgba(52, 211, 153, 0.35)"
+                        : "#86efac"
+                      : isDark
+                      ? "rgba(251, 191, 36, 0.35)"
+                      : "#fde68a"
+                  }`,
                 }}
               >
                 <span
@@ -341,7 +367,7 @@ export default function SuperAdminNotifications() {
                 {socketConnected ? "Real-Time Active" : "Polling"}
               </span>
             </div>
-            <p style={{ margin: "2px 0 0 0", fontSize: "0.86rem", color: "#64748b" }}>
+            <p style={{ margin: "2px 0 0 0", fontSize: "0.86rem", color: isDark ? "#94b5a6" : "#64748b" }}>
               Dynamic tenant password updates, credential change tracking and platform event logs
             </p>
           </div>
@@ -357,9 +383,9 @@ export default function SuperAdminNotifications() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "6px",
-                background: "#dcfce7",
-                color: "#15803d",
-                border: "1.5px solid #86efac",
+                background: isDark ? "rgba(16, 185, 129, 0.18)" : "#dcfce7",
+                color: isDark ? "#34d399" : "#15803d",
+                border: isDark ? "1.5px solid rgba(52, 211, 153, 0.35)" : "1.5px solid #86efac",
                 padding: "8px 14px",
                 borderRadius: "10px",
                 fontSize: "0.84rem",
@@ -380,9 +406,9 @@ export default function SuperAdminNotifications() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "6px",
-                background: "#fee2e2",
-                color: "#b91c1c",
-                border: "1.5px solid #fecaca",
+                background: isDark ? "rgba(239, 68, 68, 0.18)" : "#fee2e2",
+                color: isDark ? "#fca5a5" : "#b91c1c",
+                border: isDark ? "1.5px solid rgba(248, 113, 113, 0.35)" : "1.5px solid #fecaca",
                 padding: "8px 14px",
                 borderRadius: "10px",
                 fontSize: "0.84rem",
@@ -398,198 +424,159 @@ export default function SuperAdminNotifications() {
       </div>
 
       {/* 2. Top Metric Cards */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-          gap: "1rem",
-          marginBottom: "1.5rem",
-        }}
-      >
+      <div className="sa-notif-kpi-grid">
         <div
+          className="sa-notif-kpi-card"
           style={{
-            background: "#ffffff",
-            padding: "16px 20px",
-            borderRadius: "14px",
-            border: "1.5px solid #a7f3d0",
-            boxShadow: "0 2px 8px rgba(16, 185, 129, 0.05)",
-            display: "flex",
-            alignItems: "center",
-            gap: "14px",
+            background: isDark ? "#092017" : "#ffffff",
+            border: isDark ? "1.5px solid rgba(52, 211, 153, 0.25)" : "1.5px solid #a7f3d0",
+            boxShadow: isDark ? "0 4px 16px rgba(0, 0, 0, 0.28)" : "0 2px 8px rgba(16, 185, 129, 0.05)",
           }}
         >
           <div
+            className="sa-notif-kpi-icon"
             style={{
-              width: "42px",
-              height: "42px",
-              borderRadius: "12px",
-              background: "#dcfce7",
-              color: "#16a34a",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              border: "1px solid #86efac",
+              background: isDark ? "rgba(16, 185, 129, 0.18)" : "#dcfce7",
+              color: isDark ? "#34d399" : "#16a34a",
+              border: isDark ? "1px solid rgba(52, 211, 153, 0.35)" : "1px solid #86efac",
             }}
           >
-            <Bell size={20} />
+            <Bell size={19} />
           </div>
-          <div>
-            <span style={{ fontSize: "0.74rem", color: "#64748b", fontWeight: 700 }}>
+          <div className="sa-notif-kpi-meta">
+            <span className="sa-notif-kpi-label" style={{ color: isDark ? "#94b5a6" : undefined }}>
               TOTAL PLATFORM ALERTS
             </span>
-            <div style={{ fontSize: "1.45rem", fontWeight: 850, color: "#064e3b" }}>
+            <div className="sa-notif-kpi-val" style={{ color: isDark ? "#ecfdf5" : "#064e3b" }}>
               {notifications.length}
             </div>
           </div>
         </div>
 
         <div
+          className="sa-notif-kpi-card"
           style={{
-            background: "#ffffff",
-            padding: "16px 20px",
-            borderRadius: "14px",
-            border: "1.5px solid #a7f3d0",
-            boxShadow: "0 2px 8px rgba(16, 185, 129, 0.05)",
-            display: "flex",
-            alignItems: "center",
-            gap: "14px",
+            background: isDark ? "#092017" : "#ffffff",
+            border: isDark ? "1.5px solid rgba(52, 211, 153, 0.25)" : "1.5px solid #a7f3d0",
+            boxShadow: isDark ? "0 4px 16px rgba(0, 0, 0, 0.28)" : "0 2px 8px rgba(16, 185, 129, 0.05)",
           }}
         >
           <div
+            className="sa-notif-kpi-icon"
             style={{
-              width: "42px",
-              height: "42px",
-              borderRadius: "12px",
-              background: "#dcfce7",
-              color: "#16a34a",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              border: "1px solid #86efac",
+              background: isDark ? "rgba(16, 185, 129, 0.18)" : "#dcfce7",
+              color: isDark ? "#34d399" : "#16a34a",
+              border: isDark ? "1px solid rgba(52, 211, 153, 0.35)" : "1px solid #86efac",
             }}
           >
-            <Building2 size={20} />
+            <Building2 size={19} />
           </div>
-          <div>
-            <span style={{ fontSize: "0.74rem", color: "#64748b", fontWeight: 700 }}>
+          <div className="sa-notif-kpi-meta">
+            <span className="sa-notif-kpi-label" style={{ color: isDark ? "#94b5a6" : undefined }}>
               STORES CREATED
             </span>
-            <div style={{ fontSize: "1.45rem", fontWeight: 850, color: "#16a34a" }}>
+            <div className="sa-notif-kpi-val" style={{ color: isDark ? "#34d399" : "#16a34a" }}>
               {storesAddedCount}
             </div>
           </div>
         </div>
 
         <div
+          className="sa-notif-kpi-card"
           style={{
-            background: "#ffffff",
-            padding: "16px 20px",
-            borderRadius: "14px",
-            border: "1.5px solid #fed7aa",
-            boxShadow: "0 2px 8px rgba(234, 88, 12, 0.05)",
-            display: "flex",
-            alignItems: "center",
-            gap: "14px",
+            background: isDark ? "#092017" : "#ffffff",
+            border: isDark ? "1.5px solid rgba(251, 146, 60, 0.28)" : "1.5px solid #fed7aa",
+            boxShadow: isDark ? "0 4px 16px rgba(0, 0, 0, 0.28)" : "0 2px 8px rgba(234, 88, 12, 0.05)",
           }}
         >
           <div
+            className="sa-notif-kpi-icon"
             style={{
-              width: "42px",
-              height: "42px",
-              borderRadius: "12px",
-              background: "#fff7ed",
-              color: "#ea580c",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              border: "1px solid #fed7aa",
+              background: isDark ? "rgba(249, 115, 22, 0.18)" : "#fff7ed",
+              color: isDark ? "#fb923c" : "#ea580c",
+              border: isDark ? "1px solid rgba(251, 146, 60, 0.35)" : "1px solid #fed7aa",
             }}
           >
-            <AlertCircle size={20} />
+            <AlertCircle size={19} />
           </div>
-          <div>
-            <span style={{ fontSize: "0.74rem", color: "#64748b", fontWeight: 700 }}>
+          <div className="sa-notif-kpi-meta">
+            <span className="sa-notif-kpi-label" style={{ color: isDark ? "#94b5a6" : undefined }}>
               STATUS &amp; DEACTIVATIONS
             </span>
-            <div style={{ fontSize: "1.45rem", fontWeight: 850, color: "#c2410c" }}>
+            <div className="sa-notif-kpi-val" style={{ color: isDark ? "#fb923c" : "#c2410c" }}>
               {statusUpdatesCount}
             </div>
           </div>
         </div>
 
         <div
+          className="sa-notif-kpi-card"
           style={{
-            background: "#ffffff",
-            padding: "16px 20px",
-            borderRadius: "14px",
-            border: "1.5px solid #bfdbfe",
-            boxShadow: "0 2px 8px rgba(37, 99, 235, 0.05)",
-            display: "flex",
-            alignItems: "center",
-            gap: "14px",
+            background: isDark ? "#092017" : "#ffffff",
+            border: isDark ? "1.5px solid rgba(96, 165, 250, 0.28)" : "1.5px solid #bfdbfe",
+            boxShadow: isDark ? "0 4px 16px rgba(0, 0, 0, 0.28)" : "0 2px 8px rgba(37, 99, 235, 0.05)",
           }}
         >
           <div
+            className="sa-notif-kpi-icon"
             style={{
-              width: "42px",
-              height: "42px",
-              borderRadius: "12px",
-              background: "#eff6ff",
-              color: "#2563eb",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              border: "1px solid #bfdbfe",
+              background: isDark ? "rgba(59, 130, 246, 0.18)" : "#eff6ff",
+              color: isDark ? "#60a5fa" : "#2563eb",
+              border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #bfdbfe",
             }}
           >
-            <Lock size={20} />
+            <Lock size={19} />
           </div>
-          <div>
-            <span style={{ fontSize: "0.74rem", color: "#64748b", fontWeight: 700 }}>
+          <div className="sa-notif-kpi-meta">
+            <span className="sa-notif-kpi-label" style={{ color: isDark ? "#94b5a6" : undefined }}>
               PASSWORD CHANGES
             </span>
-            <div style={{ fontSize: "1.45rem", fontWeight: 850, color: "#1e40af" }}>
+            <div className="sa-notif-kpi-val" style={{ color: isDark ? "#60a5fa" : "#1e40af" }}>
               {passwordUpdatesCount}
             </div>
           </div>
         </div>
 
         <div
+          className="sa-notif-kpi-card"
           style={{
-            background: "#ffffff",
-            padding: "16px 20px",
-            borderRadius: "14px",
-            border: unreadCount > 0 ? "1.5px solid #fca5a5" : "1.5px solid #a7f3d0",
-            boxShadow: "0 2px 8px rgba(220, 38, 38, 0.05)",
-            display: "flex",
-            alignItems: "center",
-            gap: "14px",
+            background: isDark ? "#092017" : "#ffffff",
+            border:
+              unreadCount > 0
+                ? isDark
+                  ? "1.5px solid rgba(248, 113, 113, 0.4)"
+                  : "1.5px solid #fca5a5"
+                : isDark
+                ? "1.5px solid rgba(52, 211, 153, 0.25)"
+                : "1.5px solid #a7f3d0",
+            boxShadow: isDark ? "0 4px 16px rgba(0, 0, 0, 0.28)" : "0 2px 8px rgba(220, 38, 38, 0.05)",
           }}
         >
           <div
+            className="sa-notif-kpi-icon"
             style={{
-              width: "42px",
-              height: "42px",
-              borderRadius: "12px",
-              background: unreadCount > 0 ? "#fee2e2" : "#dcfce7",
-              color: unreadCount > 0 ? "#dc2626" : "#16a34a",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              border: unreadCount > 0 ? "1px solid #fecaca" : "1px solid #86efac",
+              background: unreadCount > 0 ? (isDark ? "rgba(239, 68, 68, 0.18)" : "#fee2e2") : isDark ? "rgba(16, 185, 129, 0.18)" : "#dcfce7",
+              color: unreadCount > 0 ? (isDark ? "#f87171" : "#dc2626") : isDark ? "#34d399" : "#16a34a",
+              border:
+                unreadCount > 0
+                  ? isDark
+                    ? "1px solid rgba(248, 113, 113, 0.35)"
+                    : "1px solid #fecaca"
+                  : isDark
+                  ? "1px solid rgba(52, 211, 153, 0.35)"
+                  : "1px solid #86efac",
             }}
           >
-            <Bell size={20} />
+            <Bell size={19} />
           </div>
-          <div>
-            <span style={{ fontSize: "0.74rem", color: "#64748b", fontWeight: 700 }}>
+          <div className="sa-notif-kpi-meta">
+            <span className="sa-notif-kpi-label" style={{ color: isDark ? "#94b5a6" : undefined }}>
               UNREAD ALERTS
             </span>
             <div
+              className="sa-notif-kpi-val"
               style={{
-                fontSize: "1.45rem",
-                fontWeight: 850,
-                color: unreadCount > 0 ? "#dc2626" : "#064e3b",
+                color: unreadCount > 0 ? (isDark ? "#f87171" : "#dc2626") : isDark ? "#ecfdf5" : "#064e3b",
               }}
             >
               {unreadCount}
@@ -601,11 +588,11 @@ export default function SuperAdminNotifications() {
       {/* 3. Search and Filter Bar */}
       <div
         style={{
-          background: "#ffffff",
+          background: isDark ? "#092017" : "#ffffff",
           padding: "1rem 1.25rem",
           borderRadius: "16px",
-          border: "1.5px solid #86efac",
-          boxShadow: "0 4px 14px rgba(16, 185, 129, 0.06)",
+          border: isDark ? "1.5px solid rgba(52, 211, 153, 0.24)" : "1.5px solid #86efac",
+          boxShadow: isDark ? "0 6px 20px rgba(0, 0, 0, 0.3)" : "0 4px 14px rgba(16, 185, 129, 0.06)",
           marginBottom: "1.5rem",
           display: "flex",
           justifyContent: "space-between",
@@ -618,7 +605,7 @@ export default function SuperAdminNotifications() {
         <div style={{ position: "relative", flex: "1 1 320px", maxWidth: "460px" }}>
           <Search
             size={16}
-            color="#059669"
+            color={isDark ? "#34d399" : "#059669"}
             style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)" }}
           />
           <input
@@ -630,11 +617,13 @@ export default function SuperAdminNotifications() {
               width: "100%",
               padding: "10px 14px 10px 42px",
               borderRadius: "10px",
-              border: "1.5px solid #a7f3d0",
+              border: isDark ? "1.5px solid rgba(52, 211, 153, 0.28)" : "1.5px solid #a7f3d0",
+              background: isDark ? "#04120d" : "#ffffff",
               fontSize: "0.88rem",
               fontWeight: 600,
-              color: "#064e3b",
+              color: isDark ? "#ecfdf5" : "#064e3b",
               outline: "none",
+              boxSizing: "border-box",
             }}
           />
           {searchQuery && (
@@ -667,9 +656,9 @@ export default function SuperAdminNotifications() {
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
-              background: activeFilter === "all" ? "#047857" : "#f1f5f9",
-              color: activeFilter === "all" ? "#ffffff" : "#475569",
-              border: "none",
+              background: activeFilter === "all" ? "#047857" : isDark ? "#061811" : "#f1f5f9",
+              color: activeFilter === "all" ? "#ffffff" : isDark ? "#d1fae5" : "#475569",
+              border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "none",
               padding: "8px 14px",
               borderRadius: "10px",
               fontSize: "0.82rem",
@@ -680,7 +669,7 @@ export default function SuperAdminNotifications() {
             <span>All</span>
             <span
               style={{
-                background: activeFilter === "all" ? "rgba(255,255,255,0.25)" : "#cbd5e1",
+                background: activeFilter === "all" ? "rgba(255,255,255,0.25)" : isDark ? "rgba(52, 211, 153, 0.2)" : "#cbd5e1",
                 padding: "1px 6px",
                 borderRadius: "10px",
                 fontSize: "0.74rem",
@@ -697,9 +686,9 @@ export default function SuperAdminNotifications() {
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
-              background: activeFilter === "store" ? "#059669" : "#ecfdf5",
-              color: activeFilter === "store" ? "#ffffff" : "#047857",
-              border: "1px solid #a7f3d0",
+              background: activeFilter === "store" ? "#059669" : isDark ? "rgba(16, 185, 129, 0.14)" : "#ecfdf5",
+              color: activeFilter === "store" ? "#ffffff" : isDark ? "#6ee7b7" : "#047857",
+              border: isDark ? "1px solid rgba(52, 211, 153, 0.3)" : "1px solid #a7f3d0",
               padding: "8px 14px",
               borderRadius: "10px",
               fontSize: "0.82rem",
@@ -711,7 +700,7 @@ export default function SuperAdminNotifications() {
             <span>🏪 Stores Added</span>
             <span
               style={{
-                background: activeFilter === "store" ? "rgba(255,255,255,0.25)" : "#a7f3d0",
+                background: activeFilter === "store" ? "rgba(255,255,255,0.25)" : isDark ? "rgba(16, 185, 129, 0.25)" : "#a7f3d0",
                 padding: "1px 6px",
                 borderRadius: "10px",
                 fontSize: "0.74rem",
@@ -728,9 +717,9 @@ export default function SuperAdminNotifications() {
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
-              background: activeFilter === "status" ? "#ea580c" : "#fff7ed",
-              color: activeFilter === "status" ? "#ffffff" : "#c2410c",
-              border: "1px solid #fed7aa",
+              background: activeFilter === "status" ? "#ea580c" : isDark ? "rgba(249, 115, 22, 0.14)" : "#fff7ed",
+              color: activeFilter === "status" ? "#ffffff" : isDark ? "#fdba74" : "#c2410c",
+              border: isDark ? "1px solid rgba(251, 146, 60, 0.32)" : "1px solid #fed7aa",
               padding: "8px 14px",
               borderRadius: "10px",
               fontSize: "0.82rem",
@@ -742,7 +731,7 @@ export default function SuperAdminNotifications() {
             <span>🛑 Deactivations &amp; Status</span>
             <span
               style={{
-                background: activeFilter === "status" ? "rgba(255,255,255,0.25)" : "#fed7aa",
+                background: activeFilter === "status" ? "rgba(255,255,255,0.25)" : isDark ? "rgba(249, 115, 22, 0.25)" : "#fed7aa",
                 padding: "1px 6px",
                 borderRadius: "10px",
                 fontSize: "0.74rem",
@@ -759,9 +748,9 @@ export default function SuperAdminNotifications() {
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
-              background: activeFilter === "subscription" ? "#d97706" : "#fef3c7",
-              color: activeFilter === "subscription" ? "#ffffff" : "#b45309",
-              border: "1px solid #fde68a",
+              background: activeFilter === "subscription" ? "#d97706" : isDark ? "rgba(245, 158, 11, 0.14)" : "#fef3c7",
+              color: activeFilter === "subscription" ? "#ffffff" : isDark ? "#fcd34d" : "#b45309",
+              border: isDark ? "1px solid rgba(251, 191, 36, 0.32)" : "1px solid #fde68a",
               padding: "8px 14px",
               borderRadius: "10px",
               fontSize: "0.82rem",
@@ -773,7 +762,7 @@ export default function SuperAdminNotifications() {
             <span>⏳ Trials &amp; Subscriptions</span>
             <span
               style={{
-                background: activeFilter === "subscription" ? "rgba(255,255,255,0.25)" : "#fde68a",
+                background: activeFilter === "subscription" ? "rgba(255,255,255,0.25)" : isDark ? "rgba(245, 158, 11, 0.25)" : "#fde68a",
                 padding: "1px 6px",
                 borderRadius: "10px",
                 fontSize: "0.74rem",
@@ -790,9 +779,9 @@ export default function SuperAdminNotifications() {
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
-              background: activeFilter === "password" ? "#1e40af" : "#eff6ff",
-              color: activeFilter === "password" ? "#ffffff" : "#1e40af",
-              border: "1px solid #bfdbfe",
+              background: activeFilter === "password" ? "#1e40af" : isDark ? "rgba(59, 130, 246, 0.14)" : "#eff6ff",
+              color: activeFilter === "password" ? "#ffffff" : isDark ? "#93c5fd" : "#1e40af",
+              border: isDark ? "1px solid rgba(96, 165, 250, 0.32)" : "1px solid #bfdbfe",
               padding: "8px 14px",
               borderRadius: "10px",
               fontSize: "0.82rem",
@@ -804,7 +793,7 @@ export default function SuperAdminNotifications() {
             <span>🔑 Password Changes</span>
             <span
               style={{
-                background: activeFilter === "password" ? "rgba(255,255,255,0.25)" : "#bfdbfe",
+                background: activeFilter === "password" ? "rgba(255,255,255,0.25)" : isDark ? "rgba(59, 130, 246, 0.25)" : "#bfdbfe",
                 padding: "1px 6px",
                 borderRadius: "10px",
                 fontSize: "0.74rem",
@@ -821,9 +810,9 @@ export default function SuperAdminNotifications() {
               display: "inline-flex",
               alignItems: "center",
               gap: "6px",
-              background: activeFilter === "unread" ? "#dc2626" : "#fee2e2",
-              color: activeFilter === "unread" ? "#ffffff" : "#b91c1c",
-              border: "1px solid #fecaca",
+              background: activeFilter === "unread" ? "#dc2626" : isDark ? "rgba(239, 68, 68, 0.14)" : "#fee2e2",
+              color: activeFilter === "unread" ? "#ffffff" : isDark ? "#fca5a5" : "#b91c1c",
+              border: isDark ? "1px solid rgba(248, 113, 113, 0.32)" : "1px solid #fecaca",
               padding: "8px 14px",
               borderRadius: "10px",
               fontSize: "0.82rem",
@@ -834,7 +823,7 @@ export default function SuperAdminNotifications() {
             <span>Unread</span>
             <span
               style={{
-                background: activeFilter === "unread" ? "rgba(255,255,255,0.25)" : "#fecaca",
+                background: activeFilter === "unread" ? "rgba(255,255,255,0.25)" : isDark ? "rgba(239, 68, 68, 0.25)" : "#fecaca",
                 padding: "1px 6px",
                 borderRadius: "10px",
                 fontSize: "0.74rem",
@@ -851,12 +840,12 @@ export default function SuperAdminNotifications() {
         {loading && notifications.length === 0 ? (
           <div
             style={{
-              background: "#ffffff",
+              background: isDark ? "#092017" : "#ffffff",
               padding: "3rem",
               borderRadius: "16px",
               textAlign: "center",
-              border: "1.5px solid #a7f3d0",
-              color: "#064e3b",
+              border: isDark ? "1.5px solid rgba(52, 211, 153, 0.25)" : "1.5px solid #a7f3d0",
+              color: isDark ? "#ecfdf5" : "#064e3b",
             }}
           >
             <RefreshCw size={28} className="spin" style={{ margin: "0 auto 10px auto" }} />
@@ -865,16 +854,16 @@ export default function SuperAdminNotifications() {
         ) : filteredNotifications.length === 0 ? (
           <div
             style={{
-              background: "#ffffff",
+              background: isDark ? "#092017" : "#ffffff",
               padding: "3.5rem 2rem",
               borderRadius: "16px",
               textAlign: "center",
-              border: "1.5px solid #a7f3d0",
-              color: "#64748b",
+              border: isDark ? "1.5px solid rgba(52, 211, 153, 0.25)" : "1.5px solid #a7f3d0",
+              color: isDark ? "#94b5a6" : "#64748b",
             }}
           >
-            <Bell size={40} color="#a7f3d0" style={{ margin: "0 auto 12px auto" }} />
-            <h3 style={{ margin: "0 0 6px 0", color: "#064e3b", fontWeight: 800 }}>
+            <Bell size={40} color={isDark ? "#34d399" : "#a7f3d0"} style={{ margin: "0 auto 12px auto" }} />
+            <h3 style={{ margin: "0 0 6px 0", color: isDark ? "#ecfdf5" : "#064e3b", fontWeight: 800 }}>
               No Notifications Found
             </h3>
             <p style={{ margin: 0, fontSize: "0.9rem" }}>
@@ -931,41 +920,96 @@ export default function SuperAdminNotifications() {
               });
 
             // Card accent border & theme
-            let cardBorder = notif.isRead ? "1.5px solid #e2e8f0" : "2px solid #10b981";
-            let iconBg = "#dcfce7";
-            let iconColor = "#16a34a";
-            let iconBorder = "1.5px solid #86efac";
+            let cardBorder = notif.isRead
+              ? isDark
+                ? "1.5px solid rgba(52, 211, 153, 0.2)"
+                : "1.5px solid #e2e8f0"
+              : "2px solid #10b981";
+            let iconBg = isDark ? "rgba(16, 185, 129, 0.18)" : "#dcfce7";
+            let iconColor = isDark ? "#34d399" : "#16a34a";
+            let iconBorder = isDark ? "1.5px solid rgba(52, 211, 153, 0.35)" : "1.5px solid #86efac";
 
             if (isDeactivation) {
-              cardBorder = notif.isRead ? "1.5px solid #e2e8f0" : "2px solid #ef4444";
-              iconBg = "#fee2e2";
-              iconColor = "#dc2626";
-              iconBorder = "1.5px solid #fca5a5";
+              cardBorder = notif.isRead
+                ? isDark
+                  ? "1.5px solid rgba(52, 211, 153, 0.2)"
+                  : "1.5px solid #e2e8f0"
+                : "2px solid #ef4444";
+              iconBg = isDark ? "rgba(239, 68, 68, 0.18)" : "#fee2e2";
+              iconColor = isDark ? "#f87171" : "#dc2626";
+              iconBorder = isDark ? "1.5px solid rgba(248, 113, 113, 0.35)" : "1.5px solid #fca5a5";
             } else if (isStatus) {
-              cardBorder = notif.isRead ? "1.5px solid #e2e8f0" : "2px solid #f97316";
-              iconBg = "#fff7ed";
-              iconColor = "#ea580c";
-              iconBorder = "1.5px solid #fed7aa";
+              cardBorder = notif.isRead
+                ? isDark
+                  ? "1.5px solid rgba(52, 211, 153, 0.2)"
+                  : "1.5px solid #e2e8f0"
+                : "2px solid #f97316";
+              iconBg = isDark ? "rgba(249, 115, 22, 0.18)" : "#fff7ed";
+              iconColor = isDark ? "#fb923c" : "#ea580c";
+              iconBorder = isDark ? "1.5px solid rgba(251, 146, 60, 0.35)" : "1.5px solid #fed7aa";
             } else if (isSubscription) {
-              cardBorder = notif.isRead ? "1.5px solid #e2e8f0" : "2px solid #f59e0b";
-              iconBg = "#fef3c7";
-              iconColor = "#d97706";
-              iconBorder = "1.5px solid #fde68a";
+              cardBorder = notif.isRead
+                ? isDark
+                  ? "1.5px solid rgba(52, 211, 153, 0.2)"
+                  : "1.5px solid #e2e8f0"
+                : "2px solid #f59e0b";
+              iconBg = isDark ? "rgba(245, 158, 11, 0.18)" : "#fef3c7";
+              iconColor = isDark ? "#fbbf24" : "#d97706";
+              iconBorder = isDark ? "1.5px solid rgba(251, 191, 36, 0.35)" : "1.5px solid #fde68a";
             } else if (isPassword) {
-              cardBorder = notif.isRead ? "1.5px solid #e2e8f0" : "2px solid #3b82f6";
-              iconBg = "#eff6ff";
-              iconColor = "#2563eb";
-              iconBorder = "1.5px solid #bfdbfe";
+              cardBorder = notif.isRead
+                ? isDark
+                  ? "1.5px solid rgba(52, 211, 153, 0.2)"
+                  : "1.5px solid #e2e8f0"
+                : "2px solid #3b82f6";
+              iconBg = isDark ? "rgba(59, 130, 246, 0.18)" : "#eff6ff";
+              iconColor = isDark ? "#60a5fa" : "#2563eb";
+              iconBorder = isDark ? "1.5px solid rgba(96, 165, 250, 0.35)" : "1.5px solid #bfdbfe";
             }
+
+            const unreadBg = isDark
+              ? isDeactivation
+                ? "rgba(127, 29, 29, 0.22)"
+                : isStatus
+                ? "rgba(124, 45, 18, 0.22)"
+                : isSubscription
+                ? "rgba(120, 53, 15, 0.22)"
+                : isPassword
+                ? "rgba(30, 58, 138, 0.22)"
+                : "rgba(6, 78, 59, 0.45)"
+              : isDeactivation
+              ? "#fff8f8"
+              : isStatus
+              ? "#fffcf5"
+              : isSubscription
+              ? "#fffdf2"
+              : isPassword
+              ? "#f7faff"
+              : "#f3fdf6";
+            const accentColor = isDeactivation
+              ? "#ef4444"
+              : isStatus
+              ? "#f97316"
+              : isSubscription
+              ? "#f59e0b"
+              : isPassword
+              ? "#3b82f6"
+              : "#10b981";
 
             return (
               <div
                 key={notif._id}
                 style={{
-                  background: "#ffffff",
+                  background: !notif.isRead ? unreadBg : isDark ? "#092017" : "#ffffff",
                   borderRadius: "16px",
                   border: cardBorder,
+                  borderLeft: !notif.isRead
+                    ? `5px solid ${accentColor}`
+                    : isDark
+                    ? "1.5px solid rgba(52, 211, 153, 0.2)"
+                    : "1.5px solid #e2e8f0",
                   padding: "1.25rem 1.5rem",
+                  opacity: notif.isRead ? 0.88 : 1,
                   boxShadow: !notif.isRead
                     ? isDeactivation
                       ? "0 6px 20px rgba(239, 68, 68, 0.12)"
@@ -976,6 +1020,8 @@ export default function SuperAdminNotifications() {
                       : isPassword
                       ? "0 6px 20px rgba(59, 130, 246, 0.12)"
                       : "0 6px 20px rgba(16, 185, 129, 0.12)"
+                    : isDark
+                    ? "0 4px 12px rgba(0,0,0,0.25)"
                     : "0 2px 8px rgba(0,0,0,0.03)",
                   position: "relative",
                   transition: "all 0.2s ease",
@@ -1001,6 +1047,8 @@ export default function SuperAdminNotifications() {
                         background: iconBg,
                         color: iconColor,
                         border: iconBorder,
+                        opacity: notif.isRead ? 0.65 : 1,
+                        filter: notif.isRead ? "saturate(0.45)" : "none",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -1025,8 +1073,14 @@ export default function SuperAdminNotifications() {
                           style={{
                             margin: 0,
                             fontSize: "1.05rem",
-                            fontWeight: 800,
-                            color: "#0f172a",
+                            fontWeight: notif.isRead ? 650 : 800,
+                            color: notif.isRead
+                              ? isDark
+                                ? "#94b5a6"
+                                : "#475569"
+                              : isDark
+                              ? "#ecfdf5"
+                              : "#0f172a",
                           }}
                         >
                           {notif.title || (isDeactivation ? "Store Deactivated" : isCreation ? "New Store Registered" : `${storeName} – Platform Alert`)}
@@ -1035,21 +1089,45 @@ export default function SuperAdminNotifications() {
                         {notif.badge && (
                           <span
                             style={{
-                              background: isDeactivation || notif.type === "TRIAL_EXPIRED"
+                              background: isDark
+                                ? isDeactivation || notif.type === "TRIAL_EXPIRED"
+                                  ? "rgba(239, 68, 68, 0.2)"
+                                  : isStatus || notif.type === "TRIAL_EXPIRING"
+                                  ? "rgba(245, 158, 11, 0.2)"
+                                  : isPassword
+                                  ? "rgba(59, 130, 246, 0.2)"
+                                  : "rgba(16, 185, 129, 0.2)"
+                                : isDeactivation || notif.type === "TRIAL_EXPIRED"
                                 ? "#fee2e2"
                                 : isStatus || notif.type === "TRIAL_EXPIRING"
                                 ? "#fef3c7"
                                 : isPassword
                                 ? "#eff6ff"
                                 : "#dcfce7",
-                              color: isDeactivation || notif.type === "TRIAL_EXPIRED"
+                              color: isDark
+                                ? isDeactivation || notif.type === "TRIAL_EXPIRED"
+                                  ? "#fca5a5"
+                                  : isStatus || notif.type === "TRIAL_EXPIRING"
+                                  ? "#fcd34d"
+                                  : isPassword
+                                  ? "#93c5fd"
+                                  : "#6ee7b7"
+                                : isDeactivation || notif.type === "TRIAL_EXPIRED"
                                 ? "#b91c1c"
                                 : isStatus || notif.type === "TRIAL_EXPIRING"
                                 ? "#b45309"
                                 : isPassword
                                 ? "#1e40af"
                                 : "#15803d",
-                              border: isDeactivation || notif.type === "TRIAL_EXPIRED"
+                              border: isDark
+                                ? isDeactivation || notif.type === "TRIAL_EXPIRED"
+                                  ? "1px solid rgba(248, 113, 113, 0.38)"
+                                  : isStatus || notif.type === "TRIAL_EXPIRING"
+                                  ? "1px solid rgba(251, 191, 36, 0.38)"
+                                  : isPassword
+                                  ? "1px solid rgba(96, 165, 250, 0.38)"
+                                  : "1px solid rgba(52, 211, 153, 0.38)"
+                                : isDeactivation || notif.type === "TRIAL_EXPIRED"
                                 ? "1px solid #fca5a5"
                                 : isStatus || notif.type === "TRIAL_EXPIRING"
                                 ? "1px solid #fde68a"
@@ -1082,9 +1160,9 @@ export default function SuperAdminNotifications() {
                             display: "inline-flex",
                             alignItems: "center",
                             gap: "4px",
-                            background: "#eff6ff",
-                            color: "#1e40af",
-                            border: "1px solid #bfdbfe",
+                            background: isDark ? "rgba(59, 130, 246, 0.16)" : "#eff6ff",
+                            color: isDark ? "#93c5fd" : "#1e40af",
+                            border: isDark ? "1px solid rgba(96, 165, 250, 0.3)" : "1px solid #bfdbfe",
                             padding: "2px 8px",
                             borderRadius: "6px",
                             fontSize: "0.74rem",
@@ -1100,8 +1178,9 @@ export default function SuperAdminNotifications() {
                             display: "inline-flex",
                             alignItems: "center",
                             gap: "4px",
-                            background: "#f1f5f9",
-                            color: "#475569",
+                            background: isDark ? "#061811" : "#f1f5f9",
+                            color: isDark ? "#d1fae5" : "#475569",
+                            border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "none",
                             padding: "2px 8px",
                             borderRadius: "6px",
                             fontSize: "0.74rem",
@@ -1118,9 +1197,9 @@ export default function SuperAdminNotifications() {
                               display: "inline-flex",
                               alignItems: "center",
                               gap: "4px",
-                              background: "#f0fdf4",
-                              color: "#15803d",
-                              border: "1px solid #bbf7d0",
+                              background: isDark ? "rgba(16, 185, 129, 0.16)" : "#f0fdf4",
+                              color: isDark ? "#34d399" : "#15803d",
+                              border: isDark ? "1px solid rgba(52, 211, 153, 0.3)" : "1px solid #bbf7d0",
                               padding: "2px 8px",
                               borderRadius: "6px",
                               fontSize: "0.74rem",
@@ -1140,9 +1219,9 @@ export default function SuperAdminNotifications() {
                     {!notif.isRead ? (
                       <span
                         style={{
-                          background: "#fee2e2",
-                          color: "#b91c1c",
-                          border: "1px solid #fca5a5",
+                          background: isDark ? "rgba(239, 68, 68, 0.2)" : "#fee2e2",
+                          color: isDark ? "#fca5a5" : "#b91c1c",
+                          border: isDark ? "1px solid rgba(248, 113, 113, 0.4)" : "1px solid #fca5a5",
                           padding: "3px 10px",
                           borderRadius: "20px",
                           fontSize: "0.72rem",
@@ -1166,8 +1245,8 @@ export default function SuperAdminNotifications() {
                     ) : (
                       <span
                         style={{
-                          background: "#f1f5f9",
-                          color: "#64748b",
+                          background: isDark ? "#061811" : "#f1f5f9",
+                          color: isDark ? "#94b5a6" : "#64748b",
                           padding: "3px 10px",
                           borderRadius: "20px",
                           fontSize: "0.72rem",
@@ -1184,15 +1263,15 @@ export default function SuperAdminNotifications() {
                         alignItems: "center",
                         gap: "6px",
                         fontSize: "0.78rem",
-                        color: "#64748b",
+                        color: isDark ? "#94b5a6" : "#64748b",
                         fontWeight: 600,
-                        background: "#f8fafc",
+                        background: isDark ? "#061811" : "#f8fafc",
                         padding: "4px 10px",
                         borderRadius: "8px",
-                        border: "1px solid #e2e8f0",
+                        border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
                       }}
                     >
-                      <Clock size={13} color="#94a3b8" />
+                      <Clock size={13} color={isDark ? "#6ee7b7" : "#94a3b8"} />
                       <span>{dateStr}, {timeStr}</span>
                     </div>
                   </div>
@@ -1201,14 +1280,30 @@ export default function SuperAdminNotifications() {
                 {/* Primary Activity Message Display */}
                 <div
                   style={{
-                    background: isDeactivation || notif.type === "TRIAL_EXPIRED"
+                    background: isDark
+                      ? isDeactivation || notif.type === "TRIAL_EXPIRED"
+                        ? "rgba(239, 68, 68, 0.14)"
+                        : isStatus || notif.type === "TRIAL_EXPIRING"
+                        ? "rgba(245, 158, 11, 0.14)"
+                        : isPassword
+                        ? "rgba(59, 130, 246, 0.14)"
+                        : "rgba(16, 185, 129, 0.14)"
+                      : isDeactivation || notif.type === "TRIAL_EXPIRED"
                       ? "#fff5f5"
                       : isStatus || notif.type === "TRIAL_EXPIRING"
                       ? "#fffbeb"
                       : isPassword
                       ? "#f8faff"
                       : "#f0fdf4",
-                    border: isDeactivation || notif.type === "TRIAL_EXPIRED"
+                    border: isDark
+                      ? isDeactivation || notif.type === "TRIAL_EXPIRED"
+                        ? "1px solid rgba(248, 113, 113, 0.35)"
+                        : isStatus || notif.type === "TRIAL_EXPIRING"
+                        ? "1px solid rgba(251, 191, 36, 0.35)"
+                        : isPassword
+                        ? "1px solid rgba(96, 165, 250, 0.35)"
+                        : "1px solid rgba(52, 211, 153, 0.32)"
+                      : isDeactivation || notif.type === "TRIAL_EXPIRED"
                       ? "1px solid #fed7d7"
                       : isStatus || notif.type === "TRIAL_EXPIRING"
                       ? "1px solid #fef3c7"
@@ -1220,7 +1315,15 @@ export default function SuperAdminNotifications() {
                     marginBottom: "1rem",
                     fontSize: "0.92rem",
                     fontWeight: 750,
-                    color: isDeactivation || notif.type === "TRIAL_EXPIRED"
+                    color: isDark
+                      ? isDeactivation || notif.type === "TRIAL_EXPIRED"
+                        ? "#fca5a5"
+                        : isStatus || notif.type === "TRIAL_EXPIRING"
+                        ? "#fcd34d"
+                        : isPassword
+                        ? "#93c5fd"
+                        : "#a7f3d0"
+                      : isDeactivation || notif.type === "TRIAL_EXPIRED"
                       ? "#991b1b"
                       : isStatus || notif.type === "TRIAL_EXPIRING"
                       ? "#92400e"
@@ -1239,47 +1342,47 @@ export default function SuperAdminNotifications() {
                     gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
                     gap: "0.75rem",
                     padding: "12px 16px",
-                    background: "#f8fafc",
+                    background: isDark ? "#061811" : "#f8fafc",
                     borderRadius: "12px",
-                    border: "1px solid #e2e8f0",
+                    border: isDark ? "1px solid rgba(52, 211, 153, 0.18)" : "1px solid #e2e8f0",
                     marginBottom: "1rem",
                   }}
                 >
                   {isCreation ? (
                     <>
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Store Name &amp; Code
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: "#0f172a", marginTop: "2px" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: isDark ? "#ecfdf5" : "#0f172a", marginTop: "2px" }}>
                           {storeName} ({storeCode})
                         </div>
                       </div>
 
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Subscription Plan
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: "#16a34a", marginTop: "2px" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: isDark ? "#34d399" : "#16a34a", marginTop: "2px" }}>
                           {plan} Plan
                         </div>
                       </div>
 
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Store Admin Email
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "#0f172a", marginTop: "2px", wordBreak: "break-all" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 700, color: isDark ? "#ecfdf5" : "#0f172a", marginTop: "2px", wordBreak: "break-all" }}>
                           {email}
                         </div>
                       </div>
 
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Registration Status
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: "#15803d", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
-                          <CheckCircle2 size={14} color="#16a34a" />
+                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: isDark ? "#6ee7b7" : "#047857", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
+                          <CheckCircle2 size={14} color={isDark ? "#34d399" : "#16a34a"} />
                           <span>Tenant Active</span>
                         </div>
                       </div>
@@ -1287,37 +1390,37 @@ export default function SuperAdminNotifications() {
                   ) : isDeactivation || isStatus ? (
                     <>
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Supermarket
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: "#0f172a", marginTop: "2px" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: isDark ? "#ecfdf5" : "#0f172a", marginTop: "2px" }}>
                           {storeName} ({storeCode})
                         </div>
                       </div>
 
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           New Status
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 800, color: isDeactivation ? "#dc2626" : "#ea580c", marginTop: "2px" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 800, color: isDeactivation ? "#ef4444" : "#f97316", marginTop: "2px" }}>
                           {notif.metadata?.newStatus || (isDeactivation ? "Suspended" : "Updated")}
                         </div>
                       </div>
 
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Previous Status
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "#64748b", marginTop: "2px" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 700, color: isDark ? "#94a3b8" : "#475569", marginTop: "2px" }}>
                           {notif.metadata?.previousStatus || "Active"}
                         </div>
                       </div>
 
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Action Type
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: isDeactivation ? "#b91c1c" : "#c2410c", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: isDeactivation ? (isDark ? "#fca5a5" : "#b91c1c") : isDark ? "#fdba74" : "#c2410c", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
                           <AlertCircle size={14} />
                           <span>{isDeactivation ? "Store Deactivated" : "Status Changed"}</span>
                         </div>
@@ -1326,37 +1429,37 @@ export default function SuperAdminNotifications() {
                   ) : isSubscription ? (
                     <>
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Supermarket
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: "#0f172a", marginTop: "2px" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: isDark ? "#ecfdf5" : "#0f172a", marginTop: "2px" }}>
                           {storeName} ({storeCode})
                         </div>
                       </div>
 
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Subscription Plan
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: "#0f172a", marginTop: "2px" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: isDark ? "#ecfdf5" : "#0f172a", marginTop: "2px" }}>
                           {plan}
                         </div>
                       </div>
 
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Expiry / Renewal Date
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: notif.type === "TRIAL_EXPIRED" ? "#dc2626" : "#d97706", marginTop: "2px" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: notif.type === "TRIAL_EXPIRED" ? "#ef4444" : "#d97706", marginTop: "2px" }}>
                           {notif.metadata?.expiryDate || notif.metadata?.newExpiryDate ? new Date(notif.metadata.expiryDate || notif.metadata.newExpiryDate).toLocaleDateString("en-IN") : "Recorded"}
                         </div>
                       </div>
 
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Subscription Status
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: notif.type === "TRIAL_EXPIRED" ? "#dc2626" : "#16a34a", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: notif.type === "TRIAL_EXPIRED" ? "#ef4444" : isDark ? "#34d399" : "#059669", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
                           <Calendar size={14} />
                           <span>{notif.badge || "Subscription Alert"}</span>
                         </div>
@@ -1365,38 +1468,38 @@ export default function SuperAdminNotifications() {
                   ) : (
                     <>
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Admin Name
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: "#0f172a", marginTop: "2px" }}>
-                          {adminName} {adminUser && <span style={{ color: "#64748b", fontWeight: 600 }}>({`@${adminUser}`})</span>}
+                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: isDark ? "#ecfdf5" : "#0f172a", marginTop: "2px" }}>
+                          {adminName} {adminUser && <span style={{ color: isDark ? "#86efac" : "#64748b", fontWeight: 600 }}>({`@${adminUser}`})</span>}
                         </div>
                       </div>
 
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Supermarket ID
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: "#1e40af", marginTop: "2px" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: isDark ? "#60a5fa" : "#2563eb", marginTop: "2px" }}>
                           {storeCode}
                         </div>
                       </div>
 
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Registered Email
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "#0f172a", marginTop: "2px", wordBreak: "break-all" }}>
+                        <div style={{ fontSize: "0.88rem", fontWeight: 700, color: isDark ? "#ecfdf5" : "#0f172a", marginTop: "2px", wordBreak: "break-all" }}>
                           {email}
                         </div>
                       </div>
 
                       <div>
-                        <span style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
+                        <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                           Security Status
                         </span>
-                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: "#15803d", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
-                          <ShieldCheck size={14} color="#16a34a" />
+                        <div style={{ fontSize: "0.88rem", fontWeight: 750, color: isDark ? "#6ee7b7" : "#047857", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
+                          <ShieldCheck size={14} color={isDark ? "#34d399" : "#16a34a"} />
                           <span>Hashed &amp; Verified</span>
                         </div>
                       </div>
@@ -1415,7 +1518,7 @@ export default function SuperAdminNotifications() {
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                    <span style={{ fontSize: "0.8rem", color: "#64748b", fontWeight: 600 }}>
+                    <span style={{ fontSize: "0.8rem", color: isDark ? "#86efac" : "#475569", opacity: isDark ? 0.85 : 1, fontWeight: 600 }}>
                       Supermarket: <strong>{storeName}</strong> ({storeCode})
                     </span>
                   </div>
@@ -1430,9 +1533,9 @@ export default function SuperAdminNotifications() {
                           display: "inline-flex",
                           alignItems: "center",
                           gap: "4px",
-                          background: "#dcfce7",
-                          color: "#15803d",
-                          border: "1px solid #86efac",
+                          background: isDark ? "rgba(16, 185, 129, 0.18)" : "#ecfdf5",
+                          color: isDark ? "#6ee7b7" : "#047857",
+                          border: isDark ? "1px solid rgba(52, 211, 153, 0.38)" : "1px solid #a7f3d0",
                           padding: "5px 12px",
                           borderRadius: "8px",
                           fontSize: "0.76rem",
@@ -1453,9 +1556,9 @@ export default function SuperAdminNotifications() {
                         display: "inline-flex",
                         alignItems: "center",
                         gap: "4px",
-                        background: "#f1f5f9",
-                        color: "#64748b",
-                        border: "1px solid #cbd5e1",
+                        background: isDark ? "rgba(6, 40, 26, 0.8)" : "#f8fafc",
+                        color: isDark ? "#86efac" : "#475569",
+                        border: isDark ? "1px solid rgba(52, 211, 153, 0.25)" : "1px solid #cbd5e1",
                         padding: "5px 10px",
                         borderRadius: "8px",
                         fontSize: "0.76rem",

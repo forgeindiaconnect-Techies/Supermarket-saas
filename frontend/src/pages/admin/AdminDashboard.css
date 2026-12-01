@@ -264,7 +264,7 @@
    =================================================================== */
 .db-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   width: 100%;
   box-sizing: border-box;
@@ -345,6 +345,8 @@
 .db-kpi-info {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  flex: 1;
 }
 
 .db-kpi-title {
@@ -425,10 +427,11 @@
    =================================================================== */
 .db-main-grid {
   display: grid;
-  grid-template-columns: 62% calc(38% - 10px);
-  gap: 10px;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 12px;
   width: 100%;
   box-sizing: border-box;
+  align-items: start;
 }
 
 .db-col-left,
@@ -436,6 +439,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  min-width: 0;
 }
 
 .db-card {
@@ -2312,11 +2316,12 @@
   border-radius: 10px !important;
 }
 
-/* 2. White Welcome Card - Clean Parallel Box (Exact match to Reference Image) */
+/* 2. White Welcome Card - Clean Parallel Box */
 .db-hero-welcome-card {
   width: auto !important;
-  min-width: 330px !important;
+  min-width: 240px !important;
   max-width: 370px !important;
+  flex: 0 1 360px !important;
   height: 88px !important;
   min-height: 88px !important;
   max-height: 88px !important;
@@ -2498,9 +2503,9 @@
 
 /* 4. Cart Spacer & Softly-Masked Right Panoramic Produce Cart (Pushed to Right Edge) */
 .db-hero-cart-spacer {
-  width: 280px !important;
+  width: clamp(120px, 16vw, 260px) !important;
   height: 100% !important;
-  flex-shrink: 0 !important;
+  flex-shrink: 1 !important;
   pointer-events: none !important;
 }
 
@@ -2517,6 +2522,344 @@
   z-index: 1 !important;
   mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 15%, black 45%) !important;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 15%, black 45%) !important;
+}
+
+@media (max-width: 1240px) {
+  .db-hero-center-branding {
+    display: none !important;
+  }
+  .db-hero-cart-spacer {
+    width: 140px !important;
+  }
+  .db-quick-actions-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 1100px) {
+  .db-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* ===================================================================
+   STORE ADMIN DASHBOARD — DARK SAPPHIRE BLUE THEME
+   =================================================================== */
+.admin-app-container[data-theme="dark"] .db-dashboard-container {
+  background: #050e21 !important;
+  box-shadow: none !important;
+}
+
+/* Hero Banner — Deep Sapphire Blue Glass (Zero Green Bleed) */
+.admin-app-container[data-theme="dark"] .db-hero-banner {
+  background: linear-gradient(135deg, #071636 0%, #0b2254 52%, #102e6e 100%) !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.34) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-hero-welcome-card,
+.admin-app-container[data-theme="dark"] .db-hero-text-block {
+  background: rgba(6, 18, 42, 0.88) !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.32) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-storefront-3d-img {
+  mix-blend-mode: normal !important;
+  border-radius: 12px !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-hero-store-code-badge {
+  background: rgba(37, 99, 235, 0.25) !important;
+  color: #93c5fd !important;
+  border: 1px dashed rgba(96, 165, 250, 0.5) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-hero-city-text,
+.admin-app-container[data-theme="dark"] .db-hero-subtitle {
+  color: rgba(191, 219, 254, 0.82) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-hero-title {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-hero-title-blue {
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-date-pill {
+  background: rgba(15, 39, 86, 0.9) !important;
+  border: 1px solid rgba(96, 165, 250, 0.35) !important;
+  color: #bfdbfe !important;
+  box-shadow: none !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-hero-script-title,
+.admin-app-container[data-theme="dark"] .db-thought-script {
+  color: #93c5fd !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-hero-slogan,
+.admin-app-container[data-theme="dark"] .db-thought-sub {
+  color: #60a5fa !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* 4 KPI Cards — Dark Sapphire Tinted Surfaces */
+.admin-app-container[data-theme="dark"] .db-kpi-card {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-kpi-card.blue-theme {
+  background: linear-gradient(135deg, #0b1f48 0%, #091836 100%) !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.45) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-kpi-card.rose-theme {
+  background: linear-gradient(135deg, #271128 0%, #0d1633 100%) !important;
+  border: 1.5px solid rgba(244, 63, 94, 0.42) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-kpi-card.green-theme {
+  background: linear-gradient(135deg, #092638 0%, #091836 100%) !important;
+  border: 1.5px solid rgba(52, 211, 153, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-kpi-card.purple-theme {
+  background: linear-gradient(135deg, #1b1745 0%, #091836 100%) !important;
+  border: 1.5px solid rgba(168, 85, 247, 0.42) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-kpi-title {
+  color: rgba(191, 219, 254, 0.85) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-kpi-value {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-kpi-trend.green {
+  color: #34d399 !important;
+}
+
+/* Standard Cards, Headers, Charts & Period Controls */
+.admin-app-container[data-theme="dark"] .db-card {
+  background: #0b1b3a !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.24) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-card-title {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-card-subtitle {
+  color: rgba(147, 197, 253, 0.78) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-card-link,
+.admin-app-container[data-theme="dark"] .db-view-link {
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-period-btn:hover:not(.active) {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-chart-peak-badge {
+  background: #06122a !important;
+  border-color: rgba(96, 165, 250, 0.4) !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-chart-grid-line {
+  stroke: rgba(59, 130, 246, 0.16) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-chart-spline-line {
+  stroke: #3b82f6 !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-chart-dot {
+  fill: #0b1b3a !important;
+  stroke: #60a5fa !important;
+}
+
+/* Recent Orders Table */
+.admin-app-container[data-theme="dark"] .db-orders-table {
+  background: #0b1b3a !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-orders-thead th {
+  background: #06122a !important;
+  color: #93c5fd !important;
+  border-bottom: 1.5px solid rgba(59, 130, 246, 0.24) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-orders-table tbody tr:hover {
+  background-color: rgba(37, 99, 235, 0.14) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-orders-table tbody td {
+  border-bottom: 1px solid rgba(59, 130, 246, 0.14) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-orders-empty {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-order-id-link {
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-customer-name,
+.admin-app-container[data-theme="dark"] .db-amount-val,
+.admin-app-container[data-theme="dark"] .db-amount-cell {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-customer-phone {
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-customer-meta,
+.admin-app-container[data-theme="dark"] .db-date-time,
+.admin-app-container[data-theme="dark"] .db-customer-sub-row {
+  color: rgba(147, 197, 253, 0.72) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-date-day {
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-items-count-badge {
+  background: rgba(37, 99, 235, 0.2) !important;
+  color: #bfdbfe !important;
+  border: 1px solid rgba(96, 165, 250, 0.25);
+}
+
+.admin-app-container[data-theme="dark"] .db-channel-badge.online,
+.admin-app-container[data-theme="dark"] .db-status-badge.processing,
+.admin-app-container[data-theme="dark"] .db-status-badge.preparing,
+.admin-app-container[data-theme="dark"] .db-status-badge.readyforpickup {
+  background: rgba(37, 99, 235, 0.2) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-channel-badge.offline,
+.admin-app-container[data-theme="dark"] .db-payment-mini-tag.cash,
+.admin-app-container[data-theme="dark"] .db-payment-mini-tag.cod,
+.admin-app-container[data-theme="dark"] .db-status-badge.pending,
+.admin-app-container[data-theme="dark"] .db-status-badge.new {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #fcd34d !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-payment-mini-tag.paid,
+.admin-app-container[data-theme="dark"] .db-payment-mini-tag.upi,
+.admin-app-container[data-theme="dark"] .db-payment-mini-tag.card,
+.admin-app-container[data-theme="dark"] .db-status-badge.completed,
+.admin-app-container[data-theme="dark"] .db-status-badge.delivered,
+.admin-app-container[data-theme="dark"] .db-status-badge.approved {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-status-badge.cancelled {
+  background: rgba(239, 68, 68, 0.16) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-view-btn {
+  background: rgba(37, 99, 235, 0.22) !important;
+  border-color: rgba(96, 165, 250, 0.38) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-view-btn:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* Quick Actions Dark Tiles */
+.admin-app-container[data-theme="dark"] .db-action-tile.pastel-blue {
+  background: rgba(37, 99, 235, 0.16) !important;
+  border: 1.5px solid rgba(96, 165, 250, 0.34) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-action-tile.pastel-blue .db-action-icon-wrap {
+  background: rgba(37, 99, 235, 0.28) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-action-tile.pastel-green {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border: 1.5px solid rgba(52, 211, 153, 0.32) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-action-tile.pastel-green .db-action-icon-wrap {
+  background: rgba(16, 185, 129, 0.25) !important;
+  color: #6ee7b7 !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-action-tile.pastel-orange {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border: 1.5px solid rgba(251, 191, 36, 0.32) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-action-tile.pastel-orange .db-action-icon-wrap {
+  background: rgba(245, 158, 11, 0.24) !important;
+  color: #fcd34d !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-action-tile.pastel-purple {
+  background: rgba(139, 92, 246, 0.15) !important;
+  border: 1.5px solid rgba(167, 139, 250, 0.34) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-action-tile.pastel-purple .db-action-icon-wrap {
+  background: rgba(139, 92, 246, 0.26) !important;
+  color: #ddd6fe !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-action-label {
+  color: #eff6ff !important;
+}
+
+/* Business Insights Gauges */
+.admin-app-container[data-theme="dark"] .db-insights-filter-pill {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.28) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-gauge-track {
+  stroke: rgba(59, 130, 246, 0.18) !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-gauge-pct,
+.admin-app-container[data-theme="dark"] .db-ring-label {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-gauge-fill.blue {
+  stroke: #3b82f6 !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-gauge-fill.purple {
+  stroke: #a855f7 !important;
+}
+
+.admin-app-container[data-theme="dark"] .db-ring-trend {
+  color: #34d399 !important;
 }
 
 /* ===================================================================

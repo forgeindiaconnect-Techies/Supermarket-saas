@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import API from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import "./SuperAdmin.css";
 
 // Offline fallback matrix demonstrating the user's exact requirement:
@@ -36,6 +37,8 @@ const CATEGORIES = [
 
 export default function ProductWiseSalesReport() {
   const { supermarkets } = useAuth();
+  const { superAdminTheme } = useTheme();
+  const isDark = superAdminTheme === "dark";
   const [salesData, setSalesData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [selectedStore, setSelectedStore] = useState("all");
@@ -127,7 +130,7 @@ export default function ProductWiseSalesReport() {
         <div className="sa-page-header-content">
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
             <span className="sa-badge plan">SaaS Analytics Matrix</span>
-            <span style={{ fontSize: "12px", color: "#64748b" }}>Multi-Store Itemized Breakdown</span>
+            <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>Multi-Store Itemized Breakdown</span>
           </div>
           <h1>Supermarket Product-Wise Sales Report</h1>
           <p>
@@ -150,8 +153,10 @@ export default function ProductWiseSalesReport() {
       {/* 2. Apple Sales Spotlight Banner (User's Exact Example) */}
       <div
         style={{
-          background: "linear-gradient(135deg, #eff6ff, #f0fdf4)",
-          border: "1.5px solid #bfdbfe",
+          background: isDark
+            ? "linear-gradient(135deg, #09271c, #061c14)"
+            : "linear-gradient(135deg, #ecfdf5, #f0fdf4)",
+          border: isDark ? "1.5px solid rgba(52, 211, 153, 0.28)" : "1.5px solid #86efac",
           borderRadius: "16px",
           padding: "1.25rem 1.5rem",
           display: "flex",
@@ -167,22 +172,23 @@ export default function ProductWiseSalesReport() {
               width: "46px",
               height: "46px",
               borderRadius: "12px",
-              background: "#ffffff",
+              background: isDark ? "rgba(16, 185, 129, 0.18)" : "#dcfce7",
+              border: isDark ? "1px solid rgba(52, 211, 153, 0.3)" : "1px solid #86efac",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: "24px",
-              boxShadow: "0 2px 8px rgba(37,99,235,0.15)",
+              boxShadow: isDark ? "0 4px 12px rgba(0, 0, 0, 0.3)" : "0 2px 8px rgba(16, 185, 129, 0.12)",
               flexShrink: 0,
             }}
           >
             🔥
           </div>
           <div style={{ minWidth: 0 }}>
-            <h3 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 800, color: "#0f172a", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "420px" }} title={topProductName}>
+            <h3 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 800, color: isDark ? "#ecfdf5" : "#064e3b", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "420px" }} title={topProductName}>
               Store-Wise Spotlight: {topProductName}
             </h3>
-            <span style={{ fontSize: "12.5px", color: "#475569" }}>
+            <span style={{ fontSize: "12.5px", color: isDark ? "#86efac" : "#047857", opacity: isDark ? 0.8 : 1 }}>
               Individually tracked units sold per supermarket tenant
             </span>
           </div>
@@ -190,13 +196,20 @@ export default function ProductWiseSalesReport() {
 
         <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
           {storesForTopProduct.length === 0 ? (
-            <div style={{ background: "#ffffff", padding: "8px 16px", borderRadius: "10px", border: "1px solid #cbd5e1" }}>
-              <span style={{ fontSize: "11px", fontWeight: 700, color: "#2563eb", display: "block" }}>
+            <div
+              style={{
+                background: isDark ? "#092017" : "#ffffff",
+                padding: "8px 16px",
+                borderRadius: "10px",
+                border: isDark ? "1px solid rgba(52, 211, 153, 0.25)" : "1px solid #a7f3d0",
+              }}
+            >
+              <span style={{ fontSize: "11px", fontWeight: 700, color: isDark ? "#34d399" : "#059669", display: "block" }}>
                 Multi-Tenant Tracking
               </span>
               <div style={{ display: "flex", alignItems: "baseline", gap: "6px", marginTop: "2px" }}>
-                <strong style={{ fontSize: "1.25rem", color: "#0f172a" }}>0</strong>
-                <span style={{ fontSize: "12px", color: "#64748b" }}>units sold</span>
+                <strong style={{ fontSize: "1.25rem", color: isDark ? "#ecfdf5" : "#0f172a" }}>0</strong>
+                <span style={{ fontSize: "12px", color: isDark ? "#86efac" : "#64748b", opacity: 0.85 }}>units sold</span>
               </div>
             </div>
           ) : (
@@ -204,10 +217,10 @@ export default function ProductWiseSalesReport() {
               <div
                 key={st.supermarketCode || i}
                 style={{
-                  background: "#ffffff",
+                  background: isDark ? "#092017" : "#ffffff",
                   padding: "8px 16px",
                   borderRadius: "10px",
-                  border: "1px solid #cbd5e1",
+                  border: isDark ? "1px solid rgba(52, 211, 153, 0.25)" : "1px solid #a7f3d0",
                   minWidth: "150px",
                 }}
               >
@@ -215,7 +228,7 @@ export default function ProductWiseSalesReport() {
                   style={{
                     fontSize: "11px",
                     fontWeight: 700,
-                    color: i === 0 ? "#2563eb" : i === 1 ? "#059669" : "#7c3aed",
+                    color: isDark ? (i === 0 ? "#34d399" : i === 1 ? "#6ee7b7" : "#a7f3d0") : "#059669",
                     display: "block",
                     whiteSpace: "nowrap",
                     overflow: "hidden",
@@ -227,8 +240,8 @@ export default function ProductWiseSalesReport() {
                   {st.supermarketName} ({st.supermarketCode})
                 </span>
                 <div style={{ display: "flex", alignItems: "baseline", gap: "6px", marginTop: "2px" }}>
-                  <strong style={{ fontSize: "1.25rem", color: "#0f172a" }}>{st.unitsSold || 0}</strong>
-                  <span style={{ fontSize: "12px", color: "#64748b" }}>units sold</span>
+                  <strong style={{ fontSize: "1.25rem", color: isDark ? "#ecfdf5" : "#0f172a" }}>{st.unitsSold || 0}</strong>
+                  <span style={{ fontSize: "12px", color: isDark ? "#86efac" : "#64748b", opacity: 0.85 }}>units sold</span>
                 </div>
               </div>
             ))
@@ -344,7 +357,7 @@ export default function ProductWiseSalesReport() {
             <tbody>
               {filteredSales.length === 0 ? (
                 <tr>
-                  <td colSpan={9} style={{ textAlign: "center", padding: "2.5rem", color: "#64748b" }}>
+                  <td colSpan={9} style={{ textAlign: "center", padding: "2.5rem", color: isDark ? "#86efac" : "#64748b", opacity: isDark ? 0.78 : 1 }}>
                     No sales records matched your filter criteria.
                   </td>
                 </tr>
@@ -354,7 +367,12 @@ export default function ProductWiseSalesReport() {
                     ? item.category.split(">").pop().trim()
                     : (item.category || "Groceries");
                   return (
-                    <tr key={`${item.supermarketCode}-${item.productName}-${idx}`} style={{ borderBottom: "1px solid #f1f5f9" }}>
+                    <tr
+                      key={`${item.supermarketCode}-${item.productName}-${idx}`}
+                      style={{
+                        borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.12)" : "1px solid #f1f5f9",
+                      }}
+                    >
                       <td style={{ padding: "12px 14px" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                           <div
@@ -362,8 +380,9 @@ export default function ProductWiseSalesReport() {
                               width: "28px",
                               height: "28px",
                               borderRadius: "6px",
-                              background: "#eff6ff",
-                              color: "#2563eb",
+                              background: isDark ? "rgba(16, 185, 129, 0.18)" : "#ecfdf5",
+                              color: isDark ? "#34d399" : "#059669",
+                              border: isDark ? "1px solid rgba(52, 211, 153, 0.25)" : "1px solid #a7f3d0",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
@@ -376,7 +395,7 @@ export default function ProductWiseSalesReport() {
                           </div>
                           <span
                             style={{
-                              color: "#0f172a",
+                              color: isDark ? "#ecfdf5" : "#0f172a",
                               fontWeight: 700,
                               whiteSpace: "nowrap",
                               overflow: "hidden",
@@ -418,7 +437,7 @@ export default function ProductWiseSalesReport() {
                               width: "32px",
                               height: "32px",
                               borderRadius: "6px",
-                              background: "#f1f5f9",
+                              background: isDark ? "rgba(16, 185, 129, 0.15)" : "#f0fdf4",
                               alignItems: "center",
                               justifyContent: "center",
                               fontSize: "13px",
@@ -430,7 +449,7 @@ export default function ProductWiseSalesReport() {
                           <span
                             style={{
                               fontWeight: 650,
-                              color: "#0f172a",
+                              color: isDark ? "#ecfdf5" : "#0f172a",
                               whiteSpace: "nowrap",
                               overflow: "hidden",
                               textOverflow: "ellipsis",
@@ -447,8 +466,9 @@ export default function ProductWiseSalesReport() {
                         <span
                           style={{
                             fontSize: "11.5px",
-                            color: "#475569",
-                            background: "#f1f5f9",
+                            color: isDark ? "#a7f3d0" : "#047857",
+                            background: isDark ? "rgba(6, 40, 26, 0.75)" : "#ecfdf5",
+                            border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #a7f3d0",
                             padding: "3px 8px",
                             borderRadius: "6px",
                             fontWeight: 600,
@@ -465,7 +485,7 @@ export default function ProductWiseSalesReport() {
                       </td>
 
                       <td style={{ padding: "12px 14px" }}>
-                        <span style={{ fontFamily: "ui-monospace, monospace", fontSize: "12px", color: "#475569", letterSpacing: "0.02em" }}>
+                        <span style={{ fontFamily: "ui-monospace, monospace", fontSize: "12px", color: isDark ? "#86efac" : "#475569", opacity: isDark ? 0.85 : 1, letterSpacing: "0.02em" }}>
                           {item.barcode || "2001928374920"}
                         </span>
                       </td>
@@ -479,9 +499,9 @@ export default function ProductWiseSalesReport() {
                             justifyContent: "center",
                             gap: "4px",
                             padding: "3px 10px",
-                            background: "#eff6ff",
-                            color: "#1d4ed8",
-                            border: "1px solid #bfdbfe",
+                            background: isDark ? "rgba(16, 185, 129, 0.18)" : "#dcfce7",
+                            color: isDark ? "#6ee7b7" : "#15803d",
+                            border: isDark ? "1px solid rgba(52, 211, 153, 0.35)" : "1px solid #86efac",
                             borderRadius: "8px",
                             fontWeight: 800,
                             fontSize: "13px",
@@ -493,13 +513,13 @@ export default function ProductWiseSalesReport() {
                       </td>
 
                       <td style={{ padding: "12px 14px", textAlign: "right" }}>
-                        <span style={{ color: "#475569", fontWeight: 600, fontSize: "0.85rem" }}>
+                        <span style={{ color: isDark ? "#a7f3d0" : "#475569", fontWeight: 600, fontSize: "0.85rem" }}>
                           &#8377;{Number(item.avgUnitPrice || 0).toLocaleString("en-IN")}
                         </span>
                       </td>
 
                       <td style={{ padding: "12px 14px", textAlign: "right" }}>
-                        <strong style={{ color: "#0f172a", fontSize: "0.92rem", fontWeight: 800 }}>
+                        <strong style={{ color: isDark ? "#ecfdf5" : "#059669", fontSize: "0.92rem", fontWeight: 800 }}>
                           &#8377;{Number(item.totalRevenue || 0).toLocaleString("en-IN")}
                         </strong>
                       </td>

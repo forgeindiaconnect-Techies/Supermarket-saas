@@ -78,6 +78,10 @@ body {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.admin-sidebar.collapsed {
+  transform: translateX(-100%);
+}
+
 /* Subtle Ambient Glow in Sidebar */
 .admin-sidebar::before {
   content: "";
@@ -365,6 +369,12 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-main-wrapper.sidebar-collapsed {
+  margin-left: 0;
+  width: 100%;
 }
 
 /* Top Navigation Header Bar (~50px tall matching Image 2) - Fixed & Constant at top */
@@ -390,17 +400,29 @@ body {
   align-items: center;
   gap: 12px;
   flex: 1;
-  max-width: 440px;
+  max-width: 480px;
 }
 
 .mobile-menu-toggle {
-  display: none;
-  background: none;
-  border: none;
-  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
   cursor: pointer;
-  padding: 4px;
-  border-radius: 6px;
+  padding: 0;
+  border-radius: 9px;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.mobile-menu-toggle:hover {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1455d9;
 }
 
 .mobile-brand-wrap {
@@ -1808,6 +1830,12 @@ html, body {
   width: calc(100% - 220px) !important;
   height: 100vh !important;
   overflow: hidden !important;
+  transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1), width 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.admin-main-wrapper.sidebar-collapsed {
+  margin-left: 0 !important;
+  width: 100% !important;
 }
 
 /* 4. Larger, clear, readable sidebar text */
@@ -2619,10 +2647,11 @@ body,
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 13px 18px;
+  padding: 13px 18px 13px 14px;
   border-bottom: 1px solid #f1f5f9;
+  border-left: 4px solid transparent;
   background: #ffffff;
-  transition: background 0.12s ease;
+  transition: background 0.14s ease, border-color 0.14s ease;
   cursor: pointer;
   text-decoration: none;
 }
@@ -2632,7 +2661,22 @@ body,
 }
 
 .notif-card-row.unread {
-  background: #fafcff;
+  background: #eff6ff;
+  border-left-color: #2563eb;
+  border-bottom-color: #dbeafe;
+}
+
+.notif-card-row.unread:hover {
+  background: #e5effe;
+}
+
+.notif-card-row.read {
+  background: #ffffff;
+  border-left-color: transparent;
+}
+
+.notif-card-row.read:hover {
+  background: #f8fafc;
 }
 
 .notif-status-dot {
@@ -2642,6 +2686,16 @@ body,
   flex-shrink: 0;
   margin-top: 5px;
   display: inline-block;
+  transition: box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.notif-card-row.unread .notif-status-dot {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.notif-card-row.read .notif-status-dot {
+  background-color: #cbd5e1 !important;
+  box-shadow: none;
 }
 
 .notif-avatar-circle {
@@ -2683,12 +2737,41 @@ body,
   margin-bottom: 2px;
 }
 
+.notif-badges-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.notif-unread-pill {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  background: #2563eb;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
 .notif-card-title {
   font-size: 13.5px;
   font-weight: 800;
   color: #0f172a;
   margin: 0;
   line-height: 1.3;
+}
+
+.notif-card-row.read .notif-card-title {
+  font-weight: 600;
+  color: #64748b;
+}
+
+.notif-card-row.read .notif-card-badge {
+  opacity: 0.65;
+  filter: saturate(0.55);
 }
 
 .notif-card-badge {
@@ -2736,6 +2819,16 @@ body,
   word-break: break-word;
 }
 
+.notif-card-row.unread .notif-card-desc {
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.notif-card-row.read .notif-card-desc {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
 .notif-meta-footer-row {
   display: flex;
   align-items: center;
@@ -2755,12 +2848,27 @@ body,
   max-width: 230px;
 }
 
+.notif-card-row.read .notif-store-tag {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
 .notif-time-tag {
   color: #94a3b8;
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
+}
+
+.notif-card-row.unread .notif-time-tag {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.notif-read-state-tag {
+  color: #94a3b8;
+  font-weight: 600;
 }
 
 .notif-time-row {
@@ -2923,6 +3031,10 @@ body,
 
   .admin-sidebar.open {
     transform: translateX(0) !important;
+  }
+
+  .admin-sidebar.collapsed:not(.open) {
+    transform: translateX(-105%) !important;
   }
 
   .sidebar-nav {
@@ -3380,4 +3492,589 @@ body,
   .erp-banner-title {
     font-size: 15px !important;
   }
+}
+
+/* Profile Dropdown Theme Mode Selector */
+.profile-theme-section {
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-theme-label {
+  font-size: 0.69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.profile-theme-pill-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.profile-theme-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.profile-theme-pill-btn:hover {
+  color: #0f172a;
+}
+
+.profile-theme-pill-btn.active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.admin-app-container[data-theme="dark"] .profile-theme-label {
+  color: #93c5fd;
+}
+
+.admin-app-container[data-theme="dark"] .profile-theme-pill-group {
+  background: #06122a;
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+.admin-app-container[data-theme="dark"] .profile-theme-pill-btn {
+  color: #93c5fd;
+}
+
+.admin-app-container[data-theme="dark"] .profile-theme-pill-btn:hover {
+  color: #eff6ff;
+}
+
+.admin-app-container[data-theme="dark"] .profile-theme-pill-btn.active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   STORE ADMIN PORTAL — PROFESSIONAL DARK SAPPHIRE BLUE THEME
+   ========================================================================== */
+body:has(.admin-app-container[data-theme="dark"]) {
+  background-color: #050e21 !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] {
+  --bg-main: #050e21;
+  --bg-card: #0b1b3a;
+  --bg-card-hover: #0f244d;
+  --text-dark: #eff6ff;
+  --text-muted: #93c5fd;
+  --border-color: rgba(59, 130, 246, 0.24);
+  --border-light: rgba(59, 130, 246, 0.16);
+  background-color: #050e21 !important;
+  color: #eff6ff;
+}
+
+.admin-app-container[data-theme="dark"] .admin-main-wrapper,
+.admin-app-container[data-theme="dark"] .admin-main-canvas {
+  background-color: #050e21 !important;
+  color: #eff6ff;
+}
+
+/* Sidebar — Deep Midnight Sapphire */
+.admin-app-container[data-theme="dark"] .admin-sidebar {
+  background: linear-gradient(180deg, #030a1a 0%, #071636 55%, #0a1e4a 100%) !important;
+  border-right: 1px solid rgba(59, 130, 246, 0.24) !important;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Top Header Bar — Dark Sapphire Glass */
+.admin-app-container[data-theme="dark"] .admin-header-bar {
+  background: rgba(7, 20, 46, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .mobile-menu-toggle {
+  background: #0b1b3a !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.35) !important;
+  color: #93c5fd !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.admin-app-container[data-theme="dark"] .mobile-menu-toggle:hover {
+  background: #132a57 !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .mobile-brand-title {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .header-store-badge-pill {
+  background: #0b1b3a !important;
+  border: 1px solid rgba(59, 130, 246, 0.3) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .header-store-code-badge {
+  background: rgba(37, 99, 235, 0.25) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(96, 165, 250, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .header-store-name-text {
+  color: #eff6ff !important;
+}
+
+/* Global Search Bar & Dropdown */
+.admin-app-container[data-theme="dark"] .header-search-box {
+  background: #06132b !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.28) !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .header-search-box:focus-within {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22) !important;
+}
+
+.admin-app-container[data-theme="dark"] .header-search-input {
+  color: #eff6ff !important;
+  background: transparent !important;
+}
+
+.admin-app-container[data-theme="dark"] .header-search-input::placeholder {
+  color: rgba(147, 197, 253, 0.55) !important;
+}
+
+.admin-app-container[data-theme="dark"] .header-search-icon {
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .kbd-shortcut-pill {
+  background: rgba(37, 99, 235, 0.22) !important;
+  border: 1px solid rgba(96, 165, 250, 0.3) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .header-search-dropdown {
+  background: #091836 !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.3) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65) !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-dropdown-header,
+.admin-app-container[data-theme="dark"] .search-dropdown-footer {
+  background: #061128 !important;
+  border-color: rgba(59, 130, 246, 0.2) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-dropdown-title {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-count-badge {
+  background: rgba(37, 99, 235, 0.25) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-section-label {
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-result-row {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-result-row:hover {
+  background: rgba(37, 99, 235, 0.18) !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-name {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-meta {
+  color: rgba(147, 197, 253, 0.72) !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-thumb {
+  background: #0b1b3a !important;
+  border-color: rgba(59, 130, 246, 0.28) !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-order-icon {
+  background: rgba(245, 158, 11, 0.18) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-barcode-pill {
+  background: rgba(37, 99, 235, 0.2) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-badge-pill {
+  background: rgba(59, 130, 246, 0.16) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-empty-state p {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-quick-links button {
+  background: rgba(37, 99, 235, 0.18) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.32) !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-quick-links button:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-view-all-btn {
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .header-mobile-search-toggle {
+  background: #0b1b3a !important;
+  border-color: rgba(59, 130, 246, 0.35) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .header-mobile-search-bar {
+  background: #07142e !important;
+}
+
+.admin-app-container[data-theme="dark"] .header-mobile-search-bar input {
+  color: #eff6ff !important;
+}
+
+/* Header Right Controls (Online Pill, Bell, Profile Chip) */
+.admin-app-container[data-theme="dark"] .backend-status-pill,
+.admin-app-container[data-theme="dark"] .header-icon-btn,
+.admin-app-container[data-theme="dark"] .user-profile-widget {
+  background: #0b1b3a !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.3) !important;
+  color: #eff6ff !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .header-icon-btn:hover,
+.admin-app-container[data-theme="dark"] .user-profile-widget:hover {
+  background: #122954 !important;
+  border-color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .notification-badge-count {
+  border-color: #07142e !important;
+}
+
+.admin-app-container[data-theme="dark"] .user-avatar,
+.admin-app-container[data-theme="dark"] .avatar-online-dot {
+  border-color: #0b1b3a !important;
+}
+
+.admin-app-container[data-theme="dark"] .user-name {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .user-role,
+.admin-app-container[data-theme="dark"] .user-chevron {
+  color: #93c5fd !important;
+}
+
+/* Profile Dropdown */
+.admin-app-container[data-theme="dark"] .profile-dropdown-menu {
+  background: #091836 !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.3) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65) !important;
+}
+
+.admin-app-container[data-theme="dark"] .profile-dropdown-header strong {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .profile-dropdown-header span {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .profile-dropdown-divider {
+  border-top-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.admin-app-container[data-theme="dark"] .profile-dropdown-item {
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .profile-dropdown-item:hover {
+  background: rgba(37, 99, 235, 0.2) !important;
+  color: #ffffff !important;
+}
+
+/* Notifications Dropdown Modal (Preserving Clear Read vs Unread Distinction) */
+.admin-app-container[data-theme="dark"] .notif-modal-panel {
+  background: #091836 !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.32) !important;
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.65) !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-modal-header {
+  background: #06122a !important;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.22) !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-modal-title {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-modal-subtitle {
+  color: rgba(147, 197, 253, 0.75) !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-mark-read-btn {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-mark-read-btn:hover {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-clear-btn {
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-clear-btn:hover {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border-color: rgba(248, 113, 113, 0.45) !important;
+  color: #fca5a5 !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-row {
+  background: #07142e !important;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.14) !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-row.unread {
+  background: rgba(37, 99, 235, 0.17) !important;
+  border-left: 4px solid #3b82f6 !important;
+  border-bottom-color: rgba(59, 130, 246, 0.28) !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-row.unread:hover {
+  background: rgba(37, 99, 235, 0.24) !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-row.read {
+  background: #061126 !important;
+  border-left: 4px solid transparent !important;
+  opacity: 0.78;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-row.read:hover {
+  background: #091732 !important;
+  opacity: 0.92;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-row.unread .notif-status-dot {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.32) !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-row.read .notif-status-dot {
+  background-color: #334155 !important;
+  box-shadow: none !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-title {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-row.read .notif-card-title {
+  color: #64748b !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-row.unread .notif-card-desc {
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-row.read .notif-card-desc {
+  color: #475569 !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-store-tag {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-row.read .notif-store-tag {
+  color: #475569 !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-row.unread .notif-time-tag {
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-badge.cart,
+.admin-app-container[data-theme="dark"] .notif-card-badge.approved,
+.admin-app-container[data-theme="dark"] .notif-card-badge.payment {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-badge.pending,
+.admin-app-container[data-theme="dark"] .notif-card-badge.review {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #fcd34d !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-modal-footer {
+  background: #06122a !important;
+  border-top: 1px solid rgba(59, 130, 246, 0.2) !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-modal-footer-link {
+  color: #60a5fa !important;
+}
+
+/* Unified Dark Sapphire ERP Banner across all Store Admin pages */
+.admin-app-container[data-theme="dark"] .erp-page-banner,
+.admin-app-container[data-theme="dark"] .pm-hero-section {
+  background: linear-gradient(135deg, #091b3e 0%, #0d2658 55%, #11306b 100%) !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.32) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+}
+
+.admin-app-container[data-theme="dark"] .erp-banner-title,
+.admin-app-container[data-theme="dark"] .pm-hero-title {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .erp-banner-sub,
+.admin-app-container[data-theme="dark"] .pm-hero-subtitle {
+  color: rgba(191, 219, 254, 0.85) !important;
+}
+
+.admin-app-container[data-theme="dark"] .erp-banner-pill-badge {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #bfdbfe !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .erp-banner-pill-badge.blue {
+  background: rgba(37, 99, 235, 0.25) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .erp-banner-pill-badge.emerald {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .erp-banner-pill-badge.purple {
+  background: rgba(139, 92, 246, 0.2) !important;
+  color: #ddd6fe !important;
+  border-color: rgba(167, 139, 250, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .erp-banner-icon-wrap {
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4) !important;
+}
+
+/* Store Admin shared primary UI scrollbars */
+.admin-app-container[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.35);
+  border-radius: 9999px;
+}
+
+.admin-app-container[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: rgba(5, 14, 33, 0.4);
+}
+
+/* ==========================================================================
+   SETTINGS & MY PROFILE — DARK SAPPHIRE BLUE THEME
+   ========================================================================== */
+.admin-app-container[data-theme="dark"] .settings-page-wrapper {
+  background: #050e21 !important;
+}
+
+.admin-app-container[data-theme="dark"] .settings-header-box,
+.admin-app-container[data-theme="dark"] .settings-left-card,
+.admin-app-container[data-theme="dark"] .settings-right-card {
+  background: #0b1b3a !important;
+  border-color: rgba(59, 130, 246, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38) !important;
+}
+
+/* Store Admin Sidebar & Profile Logout Buttons — Solid Red Background + White Text */
+.admin-app-container .admin-sidebar .sidebar-logout-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  border: 1.5px solid #f87171 !important;
+  color: #ffffff !important;
+  justify-content: center !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.48) !important;
+}
+
+.admin-app-container .admin-sidebar .sidebar-logout-btn .nav-label,
+.admin-app-container .admin-sidebar .sidebar-logout-btn .nav-icon-wrap,
+.admin-app-container .admin-sidebar .sidebar-logout-btn svg {
+  color: #ffffff !important;
+}
+
+.admin-app-container .admin-sidebar .sidebar-logout-btn svg {
+  stroke: #ffffff !important;
+}
+
+.admin-app-container .admin-sidebar .sidebar-logout-btn:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+  border-color: #fca5a5 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.65) !important;
+}
+
+.admin-app-container .profile-dropdown-logout-btn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  border: 1.5px solid #f87171 !important;
+  color: #ffffff !important;
+  justify-content: center !important;
+  font-weight: 800 !important;
+  border-radius: 8px !important;
+  padding: 7px 10px !important;
+  margin-top: 2px !important;
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35) !important;
+}
+
+.admin-app-container .profile-dropdown-logout-btn svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.admin-app-container .profile-dropdown-logout-btn:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+  border-color: #fca5a5 !important;
+  color: #ffffff !important;
 }

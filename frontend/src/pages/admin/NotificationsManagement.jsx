@@ -980,9 +980,14 @@ export default function NotificationsManagement() {
                       <div className="notif-content-block">
                         <div className="notif-title-row">
                           <h4 className="notif-card-title">{item.title}</h4>
-                          <span className={`notif-card-badge ${item.badgeClass || item.type}`}>
-                            {item.badge}
-                          </span>
+                          <div className="notif-badges-group">
+                            {!item.read && (
+                              <span className="notif-unread-pill">NEW</span>
+                            )}
+                            <span className={`notif-card-badge ${item.badgeClass || item.type}`}>
+                              {item.badge}
+                            </span>
+                          </div>
                         </div>
 
                         <p className="notif-card-desc">{item.subTitle || item.message}</p>
@@ -992,6 +997,7 @@ export default function NotificationsManagement() {
                             🏪 {item.storeName || "Family Foods Supermarket"}
                           </span>
                           <span className="notif-time-tag">
+                            {item.read && <span className="notif-read-state-tag">Read &bull; </span>}
                             {formatNotifTime(item.timestamp)}
                           </span>
                         </div>
@@ -1155,10 +1161,10 @@ export default function NotificationsManagement() {
                                     <span className="item-qty-tag">× {qty}</span>
                                   </div>
                                   {hasDiscount && (
-                                    <span style={{ fontSize: "11px", color: "#64748B", marginTop: "2px" }}>
+                                    <span style={{ fontSize: "11px", color: "#93c5fd", marginTop: "2px" }}>
                                       MRP: <span style={{ textDecoration: "line-through" }}>₹{originalMrp.toFixed(2)}</span>
-                                      {" "}• Rate: <strong style={{ color: "#0F172A" }}>₹{effectivePrice.toFixed(2)}</strong>
-                                      {" "}<span style={{ color: "#059669", fontWeight: 700 }}>(Save ₹{(originalMrp - effectivePrice).toFixed(2)})</span>
+                                      {" "}• Rate: <strong style={{ color: "#eff6ff" }}>₹{effectivePrice.toFixed(2)}</strong>
+                                      {" "}<span style={{ color: "#34d399", fontWeight: 700 }}>(Save ₹{(originalMrp - effectivePrice).toFixed(2)})</span>
                                     </span>
                                   )}
                                 </div>
@@ -1196,15 +1202,15 @@ export default function NotificationsManagement() {
                             <>
                               <div className="calc-row">
                                 <span>Subtotal</span>
-                                <strong style={{ color: "#0F172A" }}>₹{displaySubtotal.toFixed(2)}</strong>
+                                <strong style={{ color: "#eff6ff" }}>₹{displaySubtotal.toFixed(2)}</strong>
                               </div>
                               {discount > 0 && (
-                                <div className="calc-row green" style={{ fontWeight: 700, color: "#059669" }}>
+                                <div className="calc-row green" style={{ fontWeight: 700, color: "#34d399" }}>
                                   <span>Supermarket Promotional Savings</span>
                                   <span>-₹{discount.toFixed(2)}</span>
                                 </div>
                               )}
-                              <div className="calc-row" style={{ fontSize: "11px", color: "#64748B" }}>
+                              <div className="calc-row" style={{ fontSize: "11px", color: "#93c5fd" }}>
                                 <span>Taxes (CGST 2.5% + SGST 2.5% Included)</span>
                                 <span>₹{cgst} + ₹{sgst}</span>
                               </div>
@@ -1558,7 +1564,7 @@ export default function NotificationsManagement() {
               {filteredNotifications
                 .filter((n) => n.type === "pending")
                 .map((n) => (
-                  <div key={n.id} className="kanban-card urgent">
+                  <div key={n.id} className={`kanban-card urgent ${n.read ? "read" : "unread"}`}>
                     <div className="kanban-card-top">
                       <span className="kanban-tag amber">PRE-BOOKING</span>
                       <small>{formatNotifTime(n.timestamp)}</small>
@@ -1598,7 +1604,7 @@ export default function NotificationsManagement() {
               {filteredNotifications
                 .filter((n) => n.type === "cart")
                 .map((n) => (
-                  <div key={n.id} className="kanban-card">
+                  <div key={n.id} className={`kanban-card ${n.read ? "read" : "unread"}`}>
                     <div className="kanban-card-top">
                       <span className="kanban-tag blue">ADDED TO CART</span>
                       <small>{formatNotifTime(n.timestamp)}</small>
@@ -1625,7 +1631,7 @@ export default function NotificationsManagement() {
               {filteredNotifications
                 .filter((n) => n.type === "approved")
                 .map((n) => (
-                  <div key={n.id} className="kanban-card cleared">
+                  <div key={n.id} className={`kanban-card cleared ${n.read ? "read" : "unread"}`}>
                     <div className="kanban-card-top">
                       <span className="kanban-tag green">APPROVED</span>
                       <small>{formatNotifTime(n.timestamp)}</small>
