@@ -237,19 +237,28 @@ export default function SupermarketsManagement() {
   });
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const manualEditsRef = React.useRef({
+    code: false,
+    adminUsername: false,
+    adminName: false,
+    email: false,
+  });
 
-  // Auto-generate unique store code from name
+  // Auto-generate unique store code and admin defaults from name until user edits those fields manually
   const handleNameChange = (e) => {
     const val = e.target.value;
-    const nextCode = val ? "STR-" + val.replace(/[^a-zA-Z0-9]/g, "").slice(0, 4).toUpperCase() + Math.floor(10 + Math.random() * 90) : "";
-    const nextUsername = val ? val.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 10) : "";
+    const cleanAlpha = val.replace(/[^a-zA-Z0-9]/g, "");
+    const nextCode = cleanAlpha
+      ? "STR-" + cleanAlpha.slice(0, 4).toUpperCase() + Math.floor(10 + Math.random() * 90)
+      : "";
+    const nextUsername = val ? val.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 14) : "";
     setFormValues((prev) => ({
       ...prev,
       name: val,
-      code: prev.code || nextCode,
-      adminUsername: prev.adminUsername || nextUsername,
-      adminName: prev.adminName || `${val} Manager`,
-      email: prev.email || `${nextUsername || "store"}@grocerease.store`,
+      code: manualEditsRef.current.code ? prev.code : nextCode,
+      adminUsername: manualEditsRef.current.adminUsername ? prev.adminUsername : nextUsername,
+      adminName: manualEditsRef.current.adminName ? prev.adminName : (val ? `${val} Manager` : ""),
+      email: manualEditsRef.current.email ? prev.email : (nextUsername ? `${nextUsername}@grocerease.store` : ""),
     }));
   };
 
@@ -285,7 +294,7 @@ export default function SupermarketsManagement() {
     const cleanName = formValues.name.trim();
     const cleanCode = formValues.code.trim().toUpperCase();
     const cleanAdminUsername = formValues.adminUsername.trim().toLowerCase();
-    const cleanAdminPassword = formValues.adminPassword;
+    const cleanAdminPassword = String(formValues.adminPassword || "").trim();
     const cleanEmail = (formValues.email || `${cleanAdminUsername || "store"}@grocerease.store`).trim().toLowerCase();
     const phone10 = (formValues.phone || "").replace(/\D/g, "").slice(-10);
 
@@ -301,8 +310,12 @@ export default function SupermarketsManagement() {
       setFormError(`"${cleanAdminUsername}" is reserved for Super Admin. Please choose a different Store Admin username.`);
       return;
     }
-    if (cleanAdminPassword.trim().length < 6) {
+    if (cleanAdminPassword.length < 6) {
       setFormError("Admin password must be at least 6 characters long.");
+      return;
+    }
+    if (["admin", "superadmin@grocerease.com", "superadmin@grocerease.store", "admin@grocerease.store"].includes(cleanEmail)) {
+      setFormError("Please enter a store-specific email address (not reserved for Super Admin).");
       return;
     }
     if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(cleanEmail)) {
@@ -325,10 +338,15 @@ export default function SupermarketsManagement() {
         adminUsername: cleanAdminUsername,
         adminEmail: cleanEmail,
         adminPassword: cleanAdminPassword,
+        onlineDeliveryAvailable: Boolean(formValues.onlineAvailable),
+        selfPickupAvailable: Boolean(formValues.offlineAvailable),
+        onlineAvailable: Boolean(formValues.onlineAvailable || formValues.offlineAvailable),
+        offlineAvailable: Boolean(formValues.offlineAvailable),
       });
       if (res.data?.success) {
-        showToast(`✓ Supermarket "${formValues.name}" created successfully with admin username "${formValues.adminUsername}"!`);
+        showToast(`✓ Supermarket "${cleanName}" created successfully with admin username "${cleanAdminUsername}"!`);
         setIsAddModalOpen(false);
+        manualEditsRef.current = { code: false, adminUsername: false, adminName: false, email: false };
         setFormValues({
           name: "",
           code: "",
@@ -349,8 +367,13 @@ export default function SupermarketsManagement() {
         setFormError(res.data?.message || "Failed to create supermarket.");
       }
     } catch (err) {
+      const status = err.response?.status;
       const msg = err.response?.data?.message || err.message || "Failed to create supermarket.";
-      setFormError(msg);
+      if (status === 401 || status === 403) {
+        setFormError(`${msg} If you signed into a Store Admin account in another tab, please sign in again as Super Admin.`);
+      } else {
+        setFormError(msg);
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -934,7 +957,10 @@ export default function SupermarketsManagement() {
                       required
                       className="sa-form-input code"
                       value={formValues.code}
-                      onChange={(e) => setFormValues({ ...formValues, code: e.target.value.toUpperCase() })}
+                      onChange={(e) => {
+                        manualEditsRef.current.code = true;
+                        setFormValues({ ...formValues, code: e.target.value.toUpperCase() });
+                      }}
                       placeholder="e.g. STR-003"
                     />
                   </div>
@@ -983,12 +1009,13 @@ export default function SupermarketsManagement() {
                       type="email"
                       className="sa-form-input"
                       value={formValues.email}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        manualEditsRef.current.email = true;
                         setFormValues({
                           ...formValues,
                           email: e.target.value.toLowerCase().replace(/[^a-z0-9@._+-]/g, ""),
-                        })
-                      }
+                        });
+                      }}
                       placeholder="store@grocerease.store"
                     />
                   </div>
@@ -1014,7 +1041,10 @@ export default function SupermarketsManagement() {
                         required
                         className="sa-form-input"
                         value={formValues.adminUsername}
-                        onChange={(e) => setFormValues({ ...formValues, adminUsername: e.target.value.toLowerCase().trim() })}
+                        onChange={(e) => {
+                          manualEditsRef.current.adminUsername = true;
+                          setFormValues({ ...formValues, adminUsername: e.target.value.toLowerCase().replace(/[^a-z0-9_.-]/g, "") });
+                        }}
                         placeholder="e.g. royalmart"
                       />
                     </div>
@@ -1040,7 +1070,10 @@ export default function SupermarketsManagement() {
                       type="text"
                       className="sa-form-input"
                       value={formValues.adminName}
-                      onChange={(e) => setFormValues({ ...formValues, adminName: e.target.value })}
+                      onChange={(e) => {
+                        manualEditsRef.current.adminName = true;
+                        setFormValues({ ...formValues, adminName: e.target.value });
+                      }}
                       placeholder="e.g. Vikram Malhotra (Store Manager)"
                     />
                   </div>

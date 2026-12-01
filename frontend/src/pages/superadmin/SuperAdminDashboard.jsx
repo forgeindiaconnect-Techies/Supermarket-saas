@@ -99,7 +99,7 @@ export default function SuperAdminDashboard() {
   // Fetch Central Platform Analytics (Real-Time Live)
   const fetchAnalytics = async () => {
     try {
-      setLoading(true);
+      if (!analytics) setLoading(true);
       const res = await API.get("/super-admin/analytics");
       if (res.data?.success) {
         setAnalytics(res.data);
@@ -118,7 +118,7 @@ export default function SuperAdminDashboard() {
     const interval = setInterval(() => {
       fetchAnalytics();
       if (loadSupermarkets) loadSupermarkets();
-    }, 5000);
+    }, 30000);
 
     const socket = io(SOCKET_URL, { transports: ["websocket", "polling"] });
     socket.emit("join-tenant", { role: "SUPER_ADMIN", supermarketCode: "ALL" });

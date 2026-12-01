@@ -42,6 +42,7 @@ import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
+import { getPlanIdentity } from "../../utils/planIdentity";
 import "./SuperAdmin.css";
 
 // Universal phone formatter: guarantees standard '+91 XXXXXXXXXX' without duplicated '+91 +91'
@@ -524,9 +525,26 @@ export default function RegisteredSupermarkets() {
                   </p>
 
                   <div className="sa-hero-meta-pills">
-                    <span className="sa-hero-plan-pill">
-                      ★ {store.plan || "Basic"} Plan
-                    </span>
+                    {(() => {
+                      const planId = getPlanIdentity(store.plan, isDark);
+                      const PlanIcon = planId.Icon;
+                      return (
+                        <span
+                          className="sa-hero-plan-pill"
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "5px",
+                            background: planId.bg,
+                            color: planId.color,
+                            border: `1px solid ${planId.border}`,
+                          }}
+                        >
+                          <PlanIcon size={12} strokeWidth={2.4} />
+                          <span>{store.plan || "Basic"} Plan</span>
+                        </span>
+                      );
+                    })()}
                     <span className="sa-hero-status-pill">
                       <span className="sa-green-dot-pulse" />
                       {store.status || "Active"}
@@ -614,22 +632,18 @@ export default function RegisteredSupermarkets() {
                 </div>
               </div>
 
-              {/* Right Visual Side: Storefront Photo + Action Buttons */}
-              <div className="sa-hero-banner-visual-side">
-                <img
-                  src={store.bannerUrl || "/supermarket-login-bg.jpg"}
-                  alt="Supermarket Storefront"
-                  className="sa-hero-storefront-img"
-                  onError={(e) => {
-                    e.currentTarget.src = "/supermarket-login-bg.jpg";
-                  }}
-                />
-                <div className="sa-hero-storefront-mask" />
-
-                <div className="sa-hero-banner-buttons">
+              {/* Right Visual Side: Action Buttons */}
+              <div className="sa-hero-banner-visual-side" style={{ background: "transparent" }}>
+                <div className="sa-hero-banner-buttons" style={{ position: "relative", zIndex: 20, opacity: 1 }}>
                   <button
                     type="button"
                     className="sa-btn-hero-export"
+                    style={{
+                      background: isDark ? "#0b2419" : "#ffffff",
+                      color: isDark ? "#ecfdf5" : "#0f172a",
+                      border: isDark ? "1.5px solid rgba(52, 211, 153, 0.4)" : "1.5px solid #cbd5e1",
+                      opacity: 1,
+                    }}
                     onClick={handleExportCSV}
                     title={`Export ${store.name} inventory data as CSV`}
                   >
@@ -641,9 +655,10 @@ export default function RegisteredSupermarkets() {
                     type="button"
                     className="sa-btn-hero-export"
                     style={{
-                      background: isDark ? "rgba(220, 38, 38, 0.2)" : "#fef2f2",
+                      background: isDark ? "rgba(220, 38, 38, 0.25)" : "#fef2f2",
                       color: isDark ? "#fca5a5" : "#dc2626",
-                      borderColor: isDark ? "rgba(248, 113, 113, 0.38)" : "#fecaca",
+                      border: isDark ? "1.5px solid rgba(248, 113, 113, 0.45)" : "1.5px solid #fecaca",
+                      opacity: 1,
                     }}
                     onClick={() => handleDeleteStore(store)}
                     title={`Permanently delete ${store.name}`}

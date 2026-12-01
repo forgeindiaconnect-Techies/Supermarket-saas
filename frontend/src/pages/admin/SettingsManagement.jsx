@@ -141,12 +141,13 @@ export default function SettingsManagement() {
     setEmail(e.target.value.toLowerCase().replace(/\s+/g, ""));
   };
 
-  // Strictly accept only digits and strictly max 10 digits
+  // Strictly accept only digits, must start with 6-9, and max 10 digits
   const handlePhoneChange = (e) => {
     let clean = e.target.value.replace(/\D/g, "");
     if (clean.length === 12 && clean.startsWith("91")) {
       clean = clean.slice(2);
     }
+    clean = clean.replace(/^[0-5]+/, "");
     if (clean.length > 10) {
       clean = clean.slice(0, 10);
     }
@@ -160,6 +161,7 @@ export default function SettingsManagement() {
     if (clean.length === 12 && clean.startsWith("91")) {
       clean = clean.slice(2);
     }
+    clean = clean.replace(/^[0-5]+/, "");
     if (clean.length > 10) {
       clean = clean.slice(0, 10);
     }
@@ -188,8 +190,14 @@ export default function SettingsManagement() {
       e.preventDefault();
       return;
     }
-    // Block typing beyond 10 digits unless text is highlighted to replace
+    // First digit must be 6, 7, 8, or 9
     const selectionLength = (e.target.selectionEnd || 0) - (e.target.selectionStart || 0);
+    const isReplacingAll = selectionLength === phone.length;
+    if ((phone.length === 0 || isReplacingAll || e.target.selectionStart === 0) && !/^[6-9]$/.test(e.key)) {
+      e.preventDefault();
+      return;
+    }
+    // Block typing beyond 10 digits unless text is highlighted to replace
     if (phone.length >= 10 && selectionLength === 0) {
       e.preventDefault();
     }
@@ -694,7 +702,7 @@ export default function SettingsManagement() {
                 <input
                   type="tel"
                   inputMode="numeric"
-                  pattern="[0-9]{10}"
+                  pattern="[6-9][0-9]{9}"
                   maxLength={10}
                   value={phone}
                   onChange={handlePhoneChange}
@@ -706,7 +714,7 @@ export default function SettingsManagement() {
                 />
               </div>
               <small className="store-settings-help">
-                Enter exactly 10 digits ({phone.length}/10 digits). Numbers beyond 10 digits are blocked.
+                Enter 10 digits starting with 6–9 ({phone.length}/10 digits). Numbers beyond 10 digits are blocked.
               </small>
             </div>
 

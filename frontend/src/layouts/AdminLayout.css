@@ -3941,6 +3941,26 @@ body:has(.admin-app-container[data-theme="dark"]) {
   color: #93c5fd !important;
 }
 
+/* Light Mode: keep read notifications crisp and readable */
+.admin-app-container:not([data-theme="dark"]) .notif-card-row.read {
+  opacity: 1 !important;
+  background: #ffffff !important;
+}
+
+.admin-app-container:not([data-theme="dark"]) .notif-card-row.read .notif-card-title {
+  color: #1e293b !important;
+  font-weight: 700 !important;
+}
+
+.admin-app-container:not([data-theme="dark"]) .notif-card-row.read .notif-card-desc {
+  color: #334155 !important;
+}
+
+.admin-app-container:not([data-theme="dark"]) .notif-card-row.read .notif-store-tag,
+.admin-app-container:not([data-theme="dark"]) .notif-card-row.read .notif-time-stamp {
+  color: #475569 !important;
+}
+
 .admin-app-container[data-theme="dark"] .notif-store-tag {
   color: #93c5fd !important;
 }

@@ -24,38 +24,124 @@ function decodeJwtPayload(token) {
   }
 }
 
+function validateAndBuildSession(rawToken, rawUser) {
+  if (!rawToken || rawToken.startsWith("mock_")) return null;
+  const payload = decodeJwtPayload(rawToken);
+  if (!payload || !payload.id) return null;
+  if (payload.exp && payload.exp * 1000 < Date.now()) return null;
+
+  let parsedUser = null;
+  try {
+    parsedUser = rawUser ? (typeof rawUser === "string" ? JSON.parse(rawUser) : rawUser) : null;
+  } catch (_) {
+    parsedUser = null;
+  }
+
+  if (parsedUser?.role === "SUPER_ADMIN" && !rawToken.startsWith("eyJ")) {
+    return null;
+  }
+
+  if (parsedUser && payload.role && parsedUser.role !== payload.role) {
+    parsedUser = { ...parsedUser, role: payload.role };
+  }
+  if (!parsedUser) {
+    parsedUser = { _id: payload.id, role: payload.role };
+  }
+  return { token: rawToken, user: parsedUser };
+}
+
+function getPortalScope() {
+  if (typeof window === "undefined") return null;
+  const p = window.location.pathname || "";
+  if (p.startsWith("/super-admin")) return "SUPER_ADMIN";
+  if (p.startsWith("/admin")) return "STORE_ADMIN";
+  return null;
+}
+
 function readStoredAuthState() {
   try {
+    const portalScope = getPortalScope();
+
+    // 1. Prefer tab-isolated sessionStorage so Store Admin and Super Admin tabs never overwrite each other
+    const tabSession =
+      typeof sessionStorage !== "undefined"
+        ? validateAndBuildSession(
+            sessionStorage.getItem("grocerease_tab_token"),
+            sessionStorage.getItem("grocerease_tab_user")
+          )
+        : null;
+
+    if (tabSession) {
+      if (
+        !portalScope ||
+        (portalScope === "SUPER_ADMIN" && tabSession.user?.role === "SUPER_ADMIN") ||
+        (portalScope === "STORE_ADMIN" &&
+          (tabSession.user?.role === "STORE_ADMIN" ||
+            tabSession.user?.role === "ADMIN" ||
+            tabSession.user?.role === "SUPER_ADMIN"))
+      ) {
+        return tabSession;
+      }
+    }
+
+    // 2. Check role-specific localStorage session based on active portal
+    if (portalScope === "SUPER_ADMIN") {
+      const saSession = validateAndBuildSession(
+        localStorage.getItem("grocerease_super_admin_token"),
+        localStorage.getItem("grocerease_super_admin_user")
+      );
+      if (saSession && saSession.user?.role === "SUPER_ADMIN") {
+        try {
+          sessionStorage.setItem("grocerease_tab_token", saSession.token);
+          sessionStorage.setItem("grocerease_tab_user", JSON.stringify(saSession.user));
+        } catch (_) {}
+        return saSession;
+      }
+
+      const sharedSa = validateAndBuildSession(
+        localStorage.getItem("grocerease_auth_token"),
+        localStorage.getItem("grocerease_user")
+      );
+      if (sharedSa && sharedSa.user?.role === "SUPER_ADMIN") {
+        try {
+          sessionStorage.setItem("grocerease_tab_token", sharedSa.token);
+          sessionStorage.setItem("grocerease_tab_user", JSON.stringify(sharedSa.user));
+        } catch (_) {}
+        return sharedSa;
+      }
+      return { token: null, user: null };
+    }
+
+    if (portalScope === "STORE_ADMIN") {
+      const storeSession = validateAndBuildSession(
+        localStorage.getItem("grocerease_store_admin_token"),
+        localStorage.getItem("grocerease_store_admin_user")
+      );
+      const sharedSession = validateAndBuildSession(
+        localStorage.getItem("grocerease_auth_token"),
+        localStorage.getItem("grocerease_user")
+      );
+      const chosen = sharedSession || storeSession;
+      if (chosen) {
+        try {
+          sessionStorage.setItem("grocerease_tab_token", chosen.token);
+          sessionStorage.setItem("grocerease_tab_user", JSON.stringify(chosen.user));
+        } catch (_) {}
+        return chosen;
+      }
+      return { token: null, user: null };
+    }
+
+    // 3. General fallback
     const savedToken = localStorage.getItem("grocerease_auth_token");
-    if (!savedToken || savedToken.startsWith("mock_")) {
-      localStorage.removeItem("grocerease_auth_token");
-      localStorage.removeItem("grocerease_user");
-      return { token: null, user: null };
-    }
-
-    const payload = decodeJwtPayload(savedToken);
-    if (payload?.exp && payload.exp * 1000 < Date.now()) {
-      localStorage.removeItem("grocerease_auth_token");
-      localStorage.removeItem("grocerease_user");
-      return { token: null, user: null };
-    }
-
     const savedUserRaw = localStorage.getItem("grocerease_user");
-    let parsedUser = savedUserRaw ? JSON.parse(savedUserRaw) : null;
-
-    if (parsedUser?.role === "SUPER_ADMIN" && !savedToken.startsWith("eyJ")) {
+    const fallbackSession = validateAndBuildSession(savedToken, savedUserRaw);
+    if (!fallbackSession) {
       localStorage.removeItem("grocerease_auth_token");
       localStorage.removeItem("grocerease_user");
       return { token: null, user: null };
     }
-
-    // Keep cached user role aligned with the actual JWT role claim to prevent stale-role 403 errors
-    if (parsedUser && payload?.role && parsedUser.role !== payload.role) {
-      parsedUser = { ...parsedUser, role: payload.role };
-      localStorage.setItem("grocerease_user", JSON.stringify(parsedUser));
-    }
-
-    return { token: savedToken, user: parsedUser };
+    return fallbackSession;
   } catch (_) {
     return { token: null, user: null };
   }
@@ -86,28 +172,55 @@ export function AuthProvider({ children }) {
     }
   }, [currentSupermarket]);
 
-  // Live session profile sync from backend for authenticated store admin
+  // Live session profile sync from backend for authenticated user
   useEffect(() => {
     const syncLiveProfile = async () => {
-      const activeToken = localStorage.getItem("grocerease_auth_token");
+      const activeToken =
+        token ||
+        (typeof sessionStorage !== "undefined" ? sessionStorage.getItem("grocerease_tab_token") : null) ||
+        localStorage.getItem("grocerease_auth_token");
       if (!activeToken || activeToken.startsWith("mock_")) return;
 
       try {
-        const res = await API.get("/auth/me");
+        const res = await API.get("/auth/me", {
+          headers: { Authorization: `Bearer ${activeToken}` },
+        });
         if (res.data?.success && res.data.user) {
           const u = res.data.user;
           const sm = res.data.supermarket;
           setUser((prev) => ({ ...prev, ...u }));
-          localStorage.setItem("grocerease_user", JSON.stringify(u));
+          try {
+            sessionStorage.setItem("grocerease_tab_token", activeToken);
+            sessionStorage.setItem("grocerease_tab_user", JSON.stringify(u));
+          } catch (_) {}
+          if (u.role === "SUPER_ADMIN") {
+            localStorage.setItem("grocerease_super_admin_token", activeToken);
+            localStorage.setItem("grocerease_super_admin_user", JSON.stringify(u));
+          } else {
+            localStorage.setItem("grocerease_store_admin_token", activeToken);
+            localStorage.setItem("grocerease_store_admin_user", JSON.stringify(u));
+          }
+          if (localStorage.getItem("grocerease_auth_token") === activeToken) {
+            localStorage.setItem("grocerease_user", JSON.stringify(u));
+          }
           if (sm && u.role === "STORE_ADMIN") {
             setCurrentSupermarket(sm);
+            try {
+              sessionStorage.setItem("grocerease_tab_supermarket", JSON.stringify(sm));
+            } catch (_) {}
             localStorage.setItem("grocerease_current_supermarket", JSON.stringify(sm));
           }
         }
       } catch (err) {
         if (err.response?.status === 401) {
-          localStorage.removeItem("grocerease_auth_token");
-          localStorage.removeItem("grocerease_user");
+          try {
+            sessionStorage.removeItem("grocerease_tab_token");
+            sessionStorage.removeItem("grocerease_tab_user");
+          } catch (_) {}
+          if (localStorage.getItem("grocerease_auth_token") === activeToken) {
+            localStorage.removeItem("grocerease_auth_token");
+            localStorage.removeItem("grocerease_user");
+          }
           setToken(null);
           setUser(null);
         } else {
@@ -119,15 +232,50 @@ export function AuthProvider({ children }) {
     syncLiveProfile();
   }, [token]);
 
-  // Synchronize auth session across browser tabs if another tab logs in/out
+  // Synchronize auth session across browser tabs without letting Store Admin logins overwrite an active Super Admin tab
   useEffect(() => {
     const handleStorageSync = (e) => {
-      if (e.key === "grocerease_auth_token" || e.key === "grocerease_user" || e.key === null) {
+      const tabTok =
+        typeof sessionStorage !== "undefined" ? sessionStorage.getItem("grocerease_tab_token") : null;
+      const tabRole = tabTok ? decodeJwtPayload(tabTok)?.role : null;
+
+      if (e.key === null) {
+        try {
+          sessionStorage.removeItem("grocerease_tab_token");
+          sessionStorage.removeItem("grocerease_tab_user");
+          sessionStorage.removeItem("grocerease_tab_supermarket");
+        } catch (_) {}
+        setToken(null);
+        setUser(null);
+        return;
+      }
+
+      // If this tab has a dedicated sessionStorage session, only clear it when its own role explicitly logs out
+      if (tabTok && tabRole) {
+        if (tabRole === "SUPER_ADMIN" && e.key === "grocerease_super_admin_token" && !e.newValue) {
+          try {
+            sessionStorage.removeItem("grocerease_tab_token");
+            sessionStorage.removeItem("grocerease_tab_user");
+          } catch (_) {}
+          setToken(null);
+          setUser(null);
+        } else if (tabRole !== "SUPER_ADMIN" && e.key === "grocerease_store_admin_token" && !e.newValue) {
+          try {
+            sessionStorage.removeItem("grocerease_tab_token");
+            sessionStorage.removeItem("grocerease_tab_user");
+          } catch (_) {}
+          setToken(null);
+          setUser(null);
+        }
+        return;
+      }
+
+      if (e.key === "grocerease_auth_token" || e.key === "grocerease_user") {
         const synced = readStoredAuthState();
         setToken(synced.token);
         setUser(synced.user);
       }
-      if (e.key === "grocerease_current_supermarket") {
+      if (e.key === "grocerease_current_supermarket" && tabRole !== "SUPER_ADMIN") {
         try {
           setCurrentSupermarket(e.newValue ? JSON.parse(e.newValue) : null);
         } catch (_) {}
@@ -284,7 +432,7 @@ export function AuthProvider({ children }) {
     }
   };
 
-  // Login handler - Strict server-side authentication
+  // Login handler - Strict server-side authentication with tab + role isolation
   const login = async (username, password) => {
     try {
       const res = await API.post("/auth/login", { username, password });
@@ -292,22 +440,39 @@ export function AuthProvider({ children }) {
         const { token: receivedToken, user: receivedUser } = res.data;
         const authenticatedUser = { ...receivedUser, isRealLogin: true };
 
+        try {
+          sessionStorage.setItem("grocerease_tab_token", receivedToken);
+          sessionStorage.setItem("grocerease_tab_user", JSON.stringify(authenticatedUser));
+        } catch (_) {}
+
         localStorage.setItem("grocerease_auth_token", receivedToken);
         localStorage.setItem("grocerease_user", JSON.stringify(authenticatedUser));
 
         setToken(receivedToken);
         setUser(authenticatedUser);
 
-        if (authenticatedUser.role === "STORE_ADMIN") {
+        if (authenticatedUser.role === "STORE_ADMIN" || authenticatedUser.role === "ADMIN") {
+          localStorage.setItem("grocerease_store_admin_token", receivedToken);
+          localStorage.setItem("grocerease_store_admin_user", JSON.stringify(authenticatedUser));
+
           const storeObj = res.data.supermarket || (typeof authenticatedUser.supermarket === "object" ? authenticatedUser.supermarket : null) || {
             _id: authenticatedUser.supermarket,
             code: authenticatedUser.supermarketCode || "",
             name: authenticatedUser.supermarketName || "Supermarket",
           };
 
+          try {
+            sessionStorage.setItem("grocerease_tab_supermarket", JSON.stringify(storeObj));
+          } catch (_) {}
           localStorage.setItem("grocerease_current_supermarket", JSON.stringify(storeObj));
           setCurrentSupermarket(storeObj);
         } else if (authenticatedUser.role === "SUPER_ADMIN") {
+          localStorage.setItem("grocerease_super_admin_token", receivedToken);
+          localStorage.setItem("grocerease_super_admin_user", JSON.stringify(authenticatedUser));
+
+          try {
+            sessionStorage.removeItem("grocerease_tab_supermarket");
+          } catch (_) {}
           localStorage.removeItem("grocerease_current_supermarket");
           setCurrentSupermarket(null);
         }
@@ -324,6 +489,26 @@ export function AuthProvider({ children }) {
 
   // Logout handler
   const logout = () => {
+    const activeRole = user?.role;
+    try {
+      sessionStorage.removeItem("grocerease_tab_token");
+      sessionStorage.removeItem("grocerease_tab_user");
+      sessionStorage.removeItem("grocerease_tab_supermarket");
+    } catch (_) {}
+
+    if (activeRole === "SUPER_ADMIN") {
+      localStorage.removeItem("grocerease_super_admin_token");
+      localStorage.removeItem("grocerease_super_admin_user");
+    } else if (activeRole === "STORE_ADMIN" || activeRole === "ADMIN") {
+      localStorage.removeItem("grocerease_store_admin_token");
+      localStorage.removeItem("grocerease_store_admin_user");
+    } else {
+      localStorage.removeItem("grocerease_super_admin_token");
+      localStorage.removeItem("grocerease_super_admin_user");
+      localStorage.removeItem("grocerease_store_admin_token");
+      localStorage.removeItem("grocerease_store_admin_user");
+    }
+
     localStorage.removeItem("grocerease_auth_token");
     localStorage.removeItem("grocerease_user");
     localStorage.removeItem("grocerease_current_supermarket");
@@ -344,6 +529,7 @@ export function AuthProvider({ children }) {
     if (storeToSet) {
       setCurrentSupermarket(storeToSet);
       try {
+        sessionStorage.setItem("grocerease_tab_supermarket", JSON.stringify(storeToSet));
         localStorage.setItem("grocerease_current_supermarket", JSON.stringify(storeToSet));
       } catch (_) {}
       window.dispatchEvent(new Event("grocerease_storage_updated"));

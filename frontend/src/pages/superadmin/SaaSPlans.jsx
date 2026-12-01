@@ -35,6 +35,7 @@ import {
 import API from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
+import { getPlanIdentity } from "../../utils/planIdentity";
 import "./SuperAdmin.css";
 
 const DEFAULT_PLANS = [
@@ -945,7 +946,7 @@ GrocerEase Platform Super Admin Operations`
                     <th style={{ padding: "12px 16px", fontSize: "11.5px", fontWeight: 800, color: "#475569", textTransform: "uppercase", letterSpacing: "0.05em", width: "14%", minWidth: "130px", textAlign: "left" }}>
                       Subscription Status
                     </th>
-                    <th style={{ padding: "12px 16px", fontSize: "11.5px", fontWeight: 800, color: "#475569", textTransform: "uppercase", letterSpacing: "0.05em", width: "16%", minWidth: "220px", textAlign: "right" }}>
+                    <th style={{ padding: "12px 16px", fontSize: "11.5px", fontWeight: 800, color: "#475569", textTransform: "uppercase", letterSpacing: "0.05em", width: "20%", minWidth: "250px", textAlign: "right", whiteSpace: "nowrap" }}>
                       Renewal Actions
                     </th>
                   </tr>
@@ -1020,8 +1021,8 @@ GrocerEase Platform Super Admin Operations`
                                 </span>
                               </div>
 
-                              <div>
-                                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                              <div style={{ minWidth: 0 }}>
+                                <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
                                   <strong
                                     style={{
                                       fontSize: "13.5px",
@@ -1035,6 +1036,8 @@ GrocerEase Platform Super Admin Operations`
                                       fontSize: "10px",
                                       fontWeight: 800,
                                       fontFamily: "monospace",
+                                      whiteSpace: "nowrap",
+                                      flexShrink: 0,
                                       color: isUrgent ? (isDark ? "#fca5a5" : "#dc2626") : isDark ? "#6ee7b7" : "#16a34a",
                                       background: isUrgent
                                         ? isDark ? "rgba(220, 38, 38, 0.2)" : "#fee2e2"
@@ -1059,21 +1062,36 @@ GrocerEase Platform Super Admin Operations`
 
                           {/* 2. Assigned Plan */}
                           <td style={{ padding: "14px 16px", verticalAlign: "middle" }}>
-                            <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                              <span
-                                style={{
-                                  fontSize: "12.5px",
-                                  fontWeight: 800,
-                                  color: isDark ? "#6ee7b7" : "#063d2e",
-                                }}
-                              >
-                                {store.plan || "Premium Suite"}
-                              </span>
-                              <span style={{ fontSize: "11px", color: isDark ? "#bce3d3" : "#64748b" }}>
-                                ₹{Number(store.subscriptionAmount || 19999).toLocaleString("en-IN")}/
-                                {store.billingCycle === "Yearly" ? "yr" : "mo"}
-                              </span>
-                            </div>
+                            {(() => {
+                              const planId = getPlanIdentity(store.plan, isDark);
+                              const PlanIcon = planId.Icon;
+                              return (
+                                <div style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-start" }}>
+                                  <span
+                                    style={{
+                                      display: "inline-flex",
+                                      alignItems: "center",
+                                      gap: "5px",
+                                      padding: "3px 9px",
+                                      borderRadius: "9999px",
+                                      fontSize: "12px",
+                                      fontWeight: 800,
+                                      background: planId.bg,
+                                      color: planId.color,
+                                      border: `1px solid ${planId.border}`,
+                                      whiteSpace: "nowrap",
+                                    }}
+                                  >
+                                    <PlanIcon size={12} strokeWidth={2.4} />
+                                    <span>{store.plan || "Premium Suite"}</span>
+                                  </span>
+                                  <span style={{ fontSize: "11px", color: isDark ? "#bce3d3" : "#64748b", paddingLeft: "2px" }}>
+                                    ₹{Number(store.subscriptionAmount || 19999).toLocaleString("en-IN")}/
+                                    {store.billingCycle === "Yearly" ? "yr" : "mo"}
+                                  </span>
+                                </div>
+                              );
+                            })()}
                           </td>
 
                           {/* 3. Subscription Start Date */}
@@ -1157,10 +1175,10 @@ GrocerEase Platform Super Admin Operations`
                           </td>
 
                           {/* 6. Dedicated Email & Chat Renewal Buttons */}
-                          <td style={{ padding: "14px 16px", verticalAlign: "middle", textAlign: "right" }}>
+                          <td style={{ padding: "14px 16px", verticalAlign: "middle", textAlign: "right", whiteSpace: "nowrap" }}>
                             <div
                               className="sa-action-btn-group"
-                              style={{ justifyContent: "flex-end" }}
+                              style={{ justifyContent: "flex-end", flexWrap: "nowrap", alignItems: "center" }}
                             >
                               {/* Dedicated Automated Email Button with Template Selector */}
                               <div style={{ position: "relative", display: "inline-flex", alignItems: "center" }}>
@@ -1206,8 +1224,10 @@ GrocerEase Platform Super Admin Operations`
                                   style={{
                                     borderTopLeftRadius: "0",
                                     borderBottomLeftRadius: "0",
-                                    borderLeft: "1px solid rgba(255,255,255,0.3)",
-                                    padding: "6px 6px",
+                                    borderLeft: "1px solid rgba(255,255,255,0.25)",
+                                    background: isDark ? "#1e293b" : "#0f172a",
+                                    color: "#ffffff",
+                                    padding: "6px 7px",
                                   }}
                                 >
                                   <ChevronRight

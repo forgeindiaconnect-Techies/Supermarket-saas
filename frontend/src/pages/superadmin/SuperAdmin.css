@@ -8750,3 +8750,17 @@ input[type="password"]::-ms-clear,
 .super-admin-container[data-theme="dark"] .sa-exact-chart-box svg text {
   fill: #bce3d3 !important;
 }
+
+/* Remove any pseudo-element fade mask over RegisteredSupermarkets action buttons */
+.sa-hero-banner-visual-side::before,
+.sa-hero-banner-visual-side::after {
+  display: none !important;
+  content: none !important;
+}
+
+.sa-hero-banner-buttons,
+.sa-btn-hero-export {
+  position: relative !important;
+  z-index: 10 !important;
+  opacity: 1 !important;
+}

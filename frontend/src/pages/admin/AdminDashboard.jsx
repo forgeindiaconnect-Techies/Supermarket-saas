@@ -205,7 +205,7 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     fetchDashboardData();
-    const interval = setInterval(fetchDashboardData, 4000);
+    const interval = setInterval(fetchDashboardData, 30000);
 
     let socket;
     try {
@@ -1248,10 +1248,6 @@ export default function AdminDashboard() {
                   <h3 className="db-card-title">Business Insights</h3>
                   <p className="db-card-subtitle">Key metrics & growth overview</p>
                 </div>
-              </div>
-
-              <div className="db-insights-filter-pill">
-                <span>This Month ▾</span>
               </div>
             </div>
 

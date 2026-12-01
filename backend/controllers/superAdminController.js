@@ -334,11 +334,12 @@ exports.createSupermarket = async (req, res) => {
     }
 
     // Prevent colliding with Super Admin account email
+    const RESERVED_SA_EMAILS = ["admin", "superadmin@grocerease.com", "superadmin@grocerease.store", "admin@grocerease.store"];
     const superAdminWithEmail = await User.findOne({
       email: cleanAdminEmail,
       role: "SUPER_ADMIN",
     });
-    if (superAdminWithEmail) {
+    if (superAdminWithEmail || RESERVED_SA_EMAILS.includes(cleanAdminEmail)) {
       return res.status(400).json({
         success: false,
         message: "This email belongs to the Super Admin account. Please use a separate email for the Store Admin.",
@@ -410,8 +411,8 @@ exports.createSupermarket = async (req, res) => {
       finalAdminUsername = candidate;
     }
 
-    const finalAdminPassword = req.body.adminPassword === undefined ? "StoreAdmin@123" : String(req.body.adminPassword);
-    if (!finalAdminPassword || finalAdminPassword.trim().length < 6) {
+    const finalAdminPassword = req.body.adminPassword === undefined ? "StoreAdmin@123" : String(req.body.adminPassword).trim();
+    if (!finalAdminPassword || finalAdminPassword.length < 6) {
       return res.status(400).json({
         success: false,
         message: "Admin password is required and must be at least 6 characters long.",
@@ -891,8 +892,15 @@ exports.updateSupermarket = async (req, res) => {
       credentialsUpdated = true;
     }
 
-    if (adminPassword) {
-      supermarket.adminPassword = adminPassword;
+    if (adminPassword !== undefined && String(adminPassword).trim() !== "") {
+      const cleanUpdatePwd = String(adminPassword).trim();
+      if (cleanUpdatePwd.length < 6) {
+        return res.status(400).json({
+          success: false,
+          message: "Admin password must be at least 6 characters long.",
+        });
+      }
+      supermarket.adminPassword = cleanUpdatePwd;
       credentialsUpdated = true;
     }
 
@@ -1019,7 +1027,7 @@ exports.updateSupermarket = async (req, res) => {
       if (user) {
         if (adminName) user.name = adminName;
         if (supermarket.adminUsername) user.username = supermarket.adminUsername;
-        if (adminPassword) user.password = adminPassword; // Triggers bcrypt pre-save
+        if (adminPassword && String(adminPassword).trim()) user.password = String(adminPassword).trim(); // Triggers bcrypt pre-save
         user.supermarketName = supermarket.name;
         await user.save();
       }
@@ -1187,7 +1195,13 @@ exports.deleteSupermarket = async (req, res) => {
 exports.resetStorePassword = async (req, res) => {
   try {
     const { id } = req.params;
-    const { newPassword = "StoreAdmin@123" } = req.body;
+    const rawNewPass = req.body.newPassword === undefined ? "StoreAdmin@123" : String(req.body.newPassword).trim();
+    if (!rawNewPass || rawNewPass.length < 6) {
+      return res.status(400).json({
+        success: false,
+        message: "New password must be at least 6 characters long.",
+      });
+    }
 
     const supermarket = await Supermarket.findById(id);
     if (!supermarket) {
@@ -1197,7 +1211,7 @@ exports.resetStorePassword = async (req, res) => {
       });
     }
 
-    supermarket.adminPassword = newPassword;
+    supermarket.adminPassword = rawNewPass;
     await supermarket.save();
 
     let user = await User.findOne({
@@ -1211,14 +1225,14 @@ exports.resetStorePassword = async (req, res) => {
       });
     }
     if (user) {
-      user.password = newPassword; // Hashes via pre-save hook
+      user.password = rawNewPass; // Hashes via pre-save hook
       await user.save();
     } else {
       await User.create({
         name: supermarket.adminName || `${supermarket.name} Admin`,
         username: supermarket.adminUsername,
         email: supermarket.email || "",
-        password: newPassword,
+        password: rawNewPass,
         role: "STORE_ADMIN",
         supermarket: supermarket._id,
         supermarketCode: supermarket.code,

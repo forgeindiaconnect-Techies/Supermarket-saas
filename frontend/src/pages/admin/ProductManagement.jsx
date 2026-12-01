@@ -930,7 +930,7 @@ export default function ProductManagement() {
               <h4 style={{ fontSize: 18, color: isDark ? "#eff6ff" : "#0F172A", margin: "0 0 4px" }}>
                 {viewProduct.name}
               </h4>
-              <p style={{ color: isDark ? "#bfdbfe" : "#64748B", fontSize: 14, margin: "0 0 16px" }}>
+              <p style={{ color: isDark ? "#dbeafe" : "#334155", fontSize: 14, fontWeight: 500, margin: "0 0 16px" }}>
                 Brand: {viewProduct.brand || "Standard"} • Category: {viewProduct.category}
               </p>
 
@@ -978,13 +978,13 @@ export default function ProductManagement() {
 
               <div style={{ display: "flex", justifyContent: "space-around", marginBottom: 20 }}>
                 <div>
-                  <span style={{ fontSize: 12, color: isDark ? "#bfdbfe" : "#64748B" }}>Selling Price</span>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: isDark ? "#dbeafe" : "#334155" }}>Selling Price</span>
                   <div style={{ fontSize: 18, fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A" }}>
                     ₹{Number(viewProduct.price).toFixed(2)}
                   </div>
                 </div>
                 <div>
-                  <span style={{ fontSize: 12, color: isDark ? "#bfdbfe" : "#64748B" }}>Available Stock</span>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: isDark ? "#dbeafe" : "#334155" }}>Available Stock</span>
                   <div style={{ fontSize: 18, fontWeight: 800, color: isDark ? "#60a5fa" : "#2563EB" }}>
                     {viewProduct.stock} units
                   </div>

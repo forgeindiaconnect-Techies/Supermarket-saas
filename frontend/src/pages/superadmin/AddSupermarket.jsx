@@ -506,16 +506,20 @@ export default function AddSupermarket() {
     }
 
     const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+    const reservedSaEmails = ["admin", "superadmin@grocerease.com", "superadmin@grocerease.store", "admin@grocerease.store"];
     const targetEmail = (adminEmail.trim() || email.trim()).toLowerCase();
     if (!targetEmail) {
       newErr.adminEmail = "Admin email address is required.";
     } else if (/[A-Z]/.test(adminEmail)) {
       newErr.adminEmail = "Uppercase letters are not allowed in email addresses. Use lowercase only.";
+    } else if (reservedSaEmails.includes(targetEmail)) {
+      newErr.adminEmail = "This email is reserved for the platform Super Admin. Please use a store-specific email.";
     } else if (!emailRegex.test(targetEmail)) {
       newErr.adminEmail = "Please enter a valid lowercase admin email address.";
     }
 
-    if (!adminPassword || adminPassword.length < 6) {
+    const cleanPwd = (adminPassword || "").trim();
+    if (!cleanPwd || cleanPwd.length < 6) {
       newErr.adminPassword = "Temporary password must be at least 6 characters long.";
     }
     if (adminPassword !== confirmPassword) {
@@ -624,7 +628,7 @@ export default function AddSupermarket() {
 
         // Admin Credentials
         adminUsername: adminUsername.trim().toLowerCase(),
-        adminPassword: adminPassword,
+        adminPassword: adminPassword.trim(),
         adminEmail: (adminEmail || email).trim().toLowerCase(),
         adminName: `${supermarketName.trim()} Admin`,
         sendCredentialsEmail: Boolean(sendCredentialsEmail),
@@ -700,6 +704,7 @@ export default function AddSupermarket() {
         window.scrollTo({ top: 60, behavior: "smooth" });
       } else {
         setGeneralError(res.data?.message || "Failed to register supermarket.");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     } catch (err) {
       const status = err.response?.status;
@@ -714,6 +719,7 @@ export default function AddSupermarket() {
       } else {
         setGeneralError(serverMsg);
       }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } finally {
       setSubmitting(false);
     }
@@ -3371,6 +3377,14 @@ export default function AddSupermarket() {
               </div>
             </div>
           </div>
+
+          {/* Inline Error Alert near Action Footer if submission failed */}
+          {generalError && (
+            <div className="asm-form-alert error" style={{ marginTop: "1rem", marginBottom: 0 }}>
+              <AlertCircle size={18} />
+              <span>{generalError}</span>
+            </div>
+          )}
 
           {/* Bottom Action Footer with Clean Two-Button Layout and Help Text */}
           <div className="asm-form-footer" style={{ marginTop: "1rem" }}>

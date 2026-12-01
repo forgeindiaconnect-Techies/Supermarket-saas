@@ -18,6 +18,53 @@ function generateToken(user) {
   );
 }
 
+// Helper: Verify password for Store Admin candidates (supports bcrypt raw/trimmed and supermarket fallback)
+async function verifyStoreAdminPassword(candidateUser, rawPassword, trimmedPassword, lowerTrimmedPassword) {
+  let matched = false;
+  try {
+    matched = await candidateUser.comparePassword(rawPassword);
+  } catch (_) {}
+  if (!matched && trimmedPassword !== rawPassword) {
+    try {
+      matched = await candidateUser.comparePassword(trimmedPassword);
+    } catch (_) {}
+  }
+  if (!matched) {
+    if (
+      candidateUser.password === trimmedPassword ||
+      candidateUser.password === rawPassword ||
+      (candidateUser.password && candidateUser.password.toLowerCase() === lowerTrimmedPassword)
+    ) {
+      matched = true;
+    }
+  }
+  if (!matched) {
+    let storeObj = candidateUser.supermarket;
+    if (!storeObj || !storeObj.adminPassword) {
+      try {
+        if (candidateUser.supermarket && (typeof candidateUser.supermarket === "string" || candidateUser.supermarket._id)) {
+          const sid = candidateUser.supermarket._id || candidateUser.supermarket;
+          storeObj = await Supermarket.findById(sid);
+        } else if (candidateUser.supermarketCode) {
+          storeObj = await Supermarket.findOne({ code: candidateUser.supermarketCode });
+        }
+      } catch (_) {}
+    }
+    if (storeObj?.adminPassword) {
+      const sp = String(storeObj.adminPassword).trim();
+      if (
+        storeObj.adminPassword === trimmedPassword ||
+        storeObj.adminPassword === rawPassword ||
+        sp === trimmedPassword ||
+        sp.toLowerCase() === lowerTrimmedPassword
+      ) {
+        matched = true;
+      }
+    }
+  }
+  return matched;
+}
+
 // POST /api/auth/login
 exports.login = async (req, res) => {
   try {
@@ -103,10 +150,32 @@ exports.login = async (req, res) => {
       const adminRoles = ["SUPER_ADMIN", "STORE_ADMIN", "ADMIN"];
       user = await User.findOne({ username: cleanUsername, role: { $in: adminRoles } }).populate("supermarket");
       if (!user) {
-        user = await User.findOne({ email: cleanUsername, role: { $in: adminRoles } }).populate("supermarket");
+        const emailMatches = await User.find({ email: cleanUsername, role: { $in: adminRoles } }).populate("supermarket");
+        if (emailMatches.length === 1) {
+          user = emailMatches[0];
+        } else if (emailMatches.length > 1) {
+          for (const candidate of emailMatches) {
+            if (await verifyStoreAdminPassword(candidate, password, p, pLower)) {
+              user = candidate;
+              break;
+            }
+          }
+          if (!user) user = emailMatches[0];
+        }
       }
       if (!user) {
-        user = await User.findOne({ supermarketCode: cleanCode, role: { $in: ["STORE_ADMIN", "ADMIN"] } }).populate("supermarket");
+        const codeMatches = await User.find({ supermarketCode: cleanCode, role: { $in: ["STORE_ADMIN", "ADMIN"] } }).populate("supermarket");
+        if (codeMatches.length === 1) {
+          user = codeMatches[0];
+        } else if (codeMatches.length > 1) {
+          for (const candidate of codeMatches) {
+            if (await verifyStoreAdminPassword(candidate, password, p, pLower)) {
+              user = candidate;
+              break;
+            }
+          }
+          if (!user) user = codeMatches[0];
+        }
       }
     }
 
@@ -259,43 +328,7 @@ exports.login = async (req, res) => {
       }
     } else {
       // B. Store Admin Authentication
-      try {
-        isMatch = await user.comparePassword(password);
-      } catch (_) {}
-
-      if (!isMatch) {
-        if (
-          user.password === p ||
-          user.password === password ||
-          (user.password && user.password.toLowerCase() === pLower)
-        ) {
-          isMatch = true;
-        }
-      }
-
-      if (!isMatch) {
-        let storeObj = user.supermarket;
-        if (!storeObj || !storeObj.adminPassword) {
-          try {
-            if (user.supermarket && (typeof user.supermarket === "string" || user.supermarket._id)) {
-              const sid = user.supermarket._id || user.supermarket;
-              storeObj = await Supermarket.findById(sid);
-            } else if (user.supermarketCode) {
-              storeObj = await Supermarket.findOne({ code: user.supermarketCode });
-            }
-          } catch (_) {}
-        }
-        if (storeObj?.adminPassword) {
-          const sp = storeObj.adminPassword;
-          if (
-            sp === p ||
-            sp === password ||
-            (sp && sp.toLowerCase() === pLower)
-          ) {
-            isMatch = true;
-          }
-        }
-      }
+      isMatch = await verifyStoreAdminPassword(user, password, p, pLower);
 
       if (!isMatch) {
         const knownFallbacks = [
@@ -1331,176 +1364,6 @@ exports.updateCustomerProfile = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Failed to update customer details",
-      error: error.message,
-    });
-  }
-};
-
-// POST /api/auth/delivery-login - Dedicated Delivery Dashboard Login with Strict Isolation & Supermarket Status Check
-exports.deliveryLogin = async (req, res) => {
-  try {
-    const { username, password } = req.body;
-
-    if (!username || !password) {
-      return res.status(400).json({
-        success: false,
-        message: "Delivery Username and Password are required.",
-      });
-    }
-
-    const cleanUsername = String(username).trim().toLowerCase();
-    const cleanPassword = String(password).trim();
-
-    // 1. Look up User by username OR email with role DELIVERY_STAFF or DELIVERY_ADMIN
-    let user = await User.findOne({
-      $or: [
-        { username: cleanUsername },
-        { email: cleanUsername },
-      ],
-      role: { $in: ["DELIVERY_STAFF", "DELIVERY_ADMIN"] },
-    }).populate("supermarket");
-
-    // Fallback: check if supermarket's deliveryCredentials match
-    if (!user) {
-      const storeWithCreds = await Supermarket.findOne({
-        "deliveryCredentials.username": cleanUsername,
-      });
-
-      if (storeWithCreds) {
-        if (storeWithCreds.deliveryCredentials?.password === cleanPassword) {
-          user = await User.findOne({
-            username: cleanUsername,
-            supermarket: storeWithCreds._id,
-          });
-
-          if (!user) {
-            user = await User.create({
-              name: storeWithCreds.deliveryCredentials?.staffName || `${storeWithCreds.name} Delivery Driver`,
-              username: cleanUsername,
-              password: cleanPassword,
-              role: "DELIVERY_STAFF",
-              supermarket: storeWithCreds._id,
-              supermarketCode: storeWithCreds.code,
-              supermarketName: storeWithCreds.name,
-              phone: storeWithCreds.deliveryCredentials?.phone || storeWithCreds.phone,
-              status: "Active",
-            });
-          }
-          user.supermarket = storeWithCreds;
-        }
-      }
-    }
-
-    if (!user) {
-      return res.status(401).json({
-        success: false,
-        message: "Invalid credentials. Dedicated Delivery Account not found for this username.",
-      });
-    }
-
-    // 2. Verify Password
-    let isMatch = false;
-    try {
-      isMatch = await user.comparePassword(cleanPassword);
-    } catch (_) {}
-
-    if (!isMatch && user.password === cleanPassword) {
-      isMatch = true;
-    }
-
-    if (!isMatch) {
-      const storeObj = user.supermarket;
-      if (storeObj?.deliveryCredentials?.password === cleanPassword) {
-        isMatch = true;
-      }
-    }
-
-    if (!isMatch) {
-      return res.status(401).json({
-        success: false,
-        message: "Invalid password for this Delivery Dashboard account.",
-      });
-    }
-
-    // 3. Resolve Supermarket & Verify strict Online Delivery configuration
-    let store = user.supermarket;
-    if (!store || !store._id) {
-      store = await Supermarket.findById(user.supermarket);
-    }
-    if (!store && user.supermarketCode) {
-      store = await Supermarket.findOne({ code: user.supermarketCode });
-    }
-
-    if (!store) {
-      return res.status(404).json({
-        success: false,
-        message: "Associated Supermarket not found. Contact Super Admin.",
-      });
-    }
-
-    // Strict Rule: Online Delivery MUST be enabled by Super Admin
-    const isOnlineDeliveryEnabled = store.onlineDeliveryAvailable === true || store.onlineAvailable === true;
-    if (!isOnlineDeliveryEnabled) {
-      return res.status(403).json({
-        success: false,
-        message: `Online Delivery is currently disabled for ${store.name}. Access to this Delivery Dashboard is suspended by the Super Admin.`,
-      });
-    }
-
-    if (store.status === "Suspended") {
-      return res.status(403).json({
-        success: false,
-        message: `Supermarket "${store.name}" is suspended. Delivery portal access is temporarily disabled.`,
-      });
-    }
-
-    if (user.status === "Suspended") {
-      return res.status(403).json({
-        success: false,
-        message: "Your delivery account has been suspended. Please contact Super Admin.",
-      });
-    }
-
-    // Update last login
-    user.lastLogin = new Date();
-    await user.save();
-
-    // 4. Generate JWT Token
-    const token = generateToken(user);
-
-    return res.status(200).json({
-      success: true,
-      message: `Welcome to ${store.name} Delivery Dashboard!`,
-      token,
-      user: {
-        _id: user._id,
-        name: user.name,
-        username: user.username,
-        role: "DELIVERY_STAFF",
-        phone: user.phone || store.phone,
-        supermarketId: store._id,
-        supermarketCode: store.code,
-        supermarketName: store.name,
-      },
-      supermarket: {
-        _id: store._id,
-        name: store.name,
-        code: store.code,
-        city: store.city,
-        state: store.state,
-        address: store.address,
-        phone: store.phone,
-        logoUrl: store.logoUrl,
-        deliveryBannerUrl: store.deliveryBannerUrl || store.logoUrl || "",
-        themeColor: store.themeColor || "#16a34a",
-        onlineDeliveryAvailable: true,
-      },
-    });
-  } catch (error) {
-    console.error("Delivery login error:", error);
-    return res.status(500).json({
-      success: false,
-      message: "Server error during delivery login.",
       error: error.message,
     });
   }

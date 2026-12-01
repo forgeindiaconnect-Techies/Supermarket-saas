@@ -5,7 +5,7 @@ const ThemeContext = createContext(null);
 const SA_THEME_KEY = "grocerease_sa_theme";
 const STORE_THEME_KEY = "grocerease_store_theme";
 
-function getInitialTheme(storageKey, fallback = "dark") {
+function getInitialTheme(storageKey, fallback = "light") {
   try {
     const saved = localStorage.getItem(storageKey);
     if (saved === "light" || saved === "dark") {
@@ -17,10 +17,10 @@ function getInitialTheme(storageKey, fallback = "dark") {
 
 export function ThemeProvider({ children }) {
   const [superAdminTheme, setSuperAdminThemeState] = useState(() =>
-    getInitialTheme(SA_THEME_KEY, "dark")
+    getInitialTheme(SA_THEME_KEY, "light")
   );
   const [storeAdminTheme, setStoreAdminThemeState] = useState(() =>
-    getInitialTheme(STORE_THEME_KEY, "dark")
+    getInitialTheme(STORE_THEME_KEY, "light")
   );
 
   const setSuperAdminTheme = useCallback((mode) => {

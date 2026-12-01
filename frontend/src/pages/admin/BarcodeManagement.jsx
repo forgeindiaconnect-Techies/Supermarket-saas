@@ -774,21 +774,8 @@ export default function BarcodeManagement() {
                     </span>
                   </div>
 
-                  {/* 4 Equal Action Buttons */}
+                  {/* Action Buttons */}
                   <div className="bc-actions-grid">
-                    <button
-                      type="button"
-                      className="bc-action-btn"
-                      onClick={() => {
-                        setTestInput(p.barcode || "");
-                        handleTestLookup(p.barcode || "");
-                      }}
-                      title="Test barcode scan lookup"
-                    >
-                      <Check size={13} />
-                      <span>Test</span>
-                    </button>
-
                     <button
                       type="button"
                       className="bc-action-btn"

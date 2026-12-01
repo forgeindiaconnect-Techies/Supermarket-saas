@@ -498,7 +498,7 @@ export default function SuperAdminChat() {
             display: "flex",
             justifyContent: "flex-end",
             alignItems: "center",
-            paddingRight: "110px",
+            paddingRight: "135px",
             boxSizing: "border-box",
             overflow: "hidden",
           }}
@@ -522,7 +522,17 @@ export default function SuperAdminChat() {
           />
         </div>
 
-        <div className="sa-page-header-actions" style={{ position: "relative", zIndex: 3 }}>
+        <div
+          className="sa-page-header-actions"
+          style={{
+            position: "relative",
+            zIndex: 3,
+            display: "flex",
+            alignItems: "center",
+            flexShrink: 0,
+            marginLeft: "auto",
+          }}
+        >
           <button
             type="button"
             className="sa-btn-secondary"
