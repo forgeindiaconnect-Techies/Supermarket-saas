@@ -33,6 +33,7 @@ import {
   Trash2,
 } from "lucide-react";
 import API from "../../services/api";
+import { useTheme } from "../../context/ThemeContext";
 import ErpPageBanner from "../../components/ErpPageBanner";
 import "./ProductManagement.css";
 
@@ -64,6 +65,8 @@ const formatPhone = (phone) => {
 };
 
 export default function CustomersManagement() {
+  const { storeAdminTheme } = useTheme();
+  const isDark = storeAdminTheme === "dark";
   const [searchParams] = useSearchParams();
   const [rawCustomers, setRawCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -456,9 +459,9 @@ export default function CustomersManagement() {
       {actionToast && (
         <div
           style={{
-            background: "#DCFCE7",
-            border: "1px solid #86EFAC",
-            color: "#166534",
+            background: isDark ? "rgba(37, 99, 235, 0.22)" : "#EFF6FF",
+            border: isDark ? "1px solid rgba(96, 165, 250, 0.45)" : "1px solid #BFDBFE",
+            color: isDark ? "#dbeafe" : "#1E40AF",
             padding: "12px 18px",
             borderRadius: "14px",
             fontSize: "13.5px",
@@ -467,7 +470,7 @@ export default function CustomersManagement() {
             display: "flex",
             alignItems: "center",
             gap: "8px",
-            boxShadow: "0 4px 12px rgba(22, 101, 52, 0.08)",
+            boxShadow: isDark ? "0 8px 20px rgba(0, 0, 0, 0.35)" : "0 4px 12px rgba(37, 99, 235, 0.12)",
           }}
         >
           <CheckCircle2 size={18} />
@@ -616,11 +619,11 @@ export default function CustomersManagement() {
               borderRadius: "10px",
               fontSize: "13px",
               fontWeight: "700",
-              background: "#059669",
+              background: isDark ? "linear-gradient(135deg, #1d4ed8, #2563eb)" : "#2563EB",
               color: "#FFFFFF",
               border: "none",
               cursor: "pointer",
-              boxShadow: "0 2px 8px rgba(5, 150, 105, 0.25)",
+              boxShadow: isDark ? "0 4px 14px rgba(37, 99, 235, 0.38)" : "0 2px 8px rgba(37, 99, 235, 0.25)",
               whiteSpace: "nowrap",
             }}
           >
@@ -636,14 +639,14 @@ export default function CustomersManagement() {
       <div className="pm-catalog-card">
         <div className="pm-catalog-header">
           <div className="pm-catalog-title-group">
-            <div className="pm-catalog-icon-box" style={{ background: "linear-gradient(135deg, #059669, #10B981)" }}>
+            <div className="pm-catalog-icon-box" style={{ background: "linear-gradient(135deg, #1455D9, #2563EB)" }}>
               <Users size={18} color="#FFFFFF" />
             </div>
             <div>
               <h3 className="pm-catalog-heading">
                 Offline Customer Directory ({filteredCustomers.length} Shoppers Listed)
               </h3>
-              <span style={{ fontSize: "11.5px", color: "#64748B", fontWeight: "600" }}>
+              <span style={{ fontSize: "11.5px", color: isDark ? "#bfdbfe" : "#64748B", fontWeight: "600" }}>
                 Strictly customers registered via OFFLINE shopping flow • Online registrations excluded
               </span>
             </div>
@@ -656,8 +659,8 @@ export default function CustomersManagement() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "2px",
-                background: "#F8FAFC",
-                border: "1px solid #CBD5E1",
+                background: isDark ? "#0d2248" : "#F8FAFC",
+                border: isDark ? "1px solid rgba(96, 165, 250, 0.32)" : "1px solid #CBD5E1",
                 borderRadius: "8px",
                 padding: "2px 6px",
               }}
@@ -665,7 +668,7 @@ export default function CustomersManagement() {
               <button
                 type="button"
                 className="pm-page-chevron"
-                style={{ width: "24px", height: "24px", border: "none", background: "transparent", cursor: validCurrentPage <= 1 || viewAll ? "not-allowed" : "pointer" }}
+                style={{ width: "24px", height: "24px", border: "none", background: "transparent", color: isDark ? "#dbeafe" : undefined, cursor: validCurrentPage <= 1 || viewAll ? "not-allowed" : "pointer" }}
                 disabled={validCurrentPage <= 1 || viewAll}
                 onClick={() => {
                   setViewAll(false);
@@ -679,7 +682,7 @@ export default function CustomersManagement() {
               <span
                 style={{
                   fontSize: "12px",
-                  color: "#334155",
+                  color: isDark ? "#eff6ff" : "#334155",
                   fontWeight: 700,
                   padding: "0 6px",
                   whiteSpace: "nowrap",
@@ -691,7 +694,7 @@ export default function CustomersManagement() {
               <button
                 type="button"
                 className="pm-page-chevron"
-                style={{ width: "24px", height: "24px", border: "none", background: "transparent", cursor: validCurrentPage >= totalPages || viewAll ? "not-allowed" : "pointer" }}
+                style={{ width: "24px", height: "24px", border: "none", background: "transparent", color: isDark ? "#dbeafe" : undefined, cursor: validCurrentPage >= totalPages || viewAll ? "not-allowed" : "pointer" }}
                 disabled={validCurrentPage >= totalPages || viewAll}
                 onClick={() => {
                   setViewAll(false);
@@ -719,9 +722,9 @@ export default function CustomersManagement() {
                 borderRadius: "8px",
                 fontSize: "12px",
                 fontWeight: 700,
-                border: "1px solid #CBD5E1",
-                background: viewAll ? "#2563EB" : "#FFFFFF",
-                color: viewAll ? "#FFFFFF" : "#334155",
+                border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #CBD5E1",
+                background: viewAll ? "#2563EB" : (isDark ? "#0d2248" : "#FFFFFF"),
+                color: viewAll ? "#FFFFFF" : (isDark ? "#dbeafe" : "#334155"),
                 cursor: "pointer",
                 transition: "all 0.15s ease",
               }}
@@ -749,7 +752,7 @@ export default function CustomersManagement() {
                 borderRadius: "8px",
                 fontSize: "12px",
                 fontWeight: 700,
-                background: "#059669",
+                background: "#2563EB",
                 color: "#FFFFFF",
                 border: "none",
                 cursor: "pointer",
@@ -763,9 +766,9 @@ export default function CustomersManagement() {
 
         <div className="pm-table-wrapper">
           {filteredCustomers.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "48px 20px", color: "#64748B" }}>
-              <Users size={36} color="#CBD5E1" style={{ margin: "0 auto 12px" }} />
-              <p style={{ margin: "0 0 6px", fontSize: "15px", fontWeight: 700, color: "#0F172A" }}>
+            <div style={{ textAlign: "center", padding: "48px 20px", color: isDark ? "#93c5fd" : "#64748B" }}>
+              <Users size={36} color={isDark ? "#60a5fa" : "#CBD5E1"} style={{ margin: "0 auto 12px" }} />
+              <p style={{ margin: "0 0 6px", fontSize: "15px", fontWeight: 700, color: isDark ? "#eff6ff" : "#0F172A" }}>
                 No OFFLINE customer records found.
               </p>
               <span style={{ fontSize: "13px" }}>
@@ -805,7 +808,7 @@ export default function CustomersManagement() {
                       {/* Customer Info (Avatar & ID) */}
                       <td className="cm-td-cust">
                         <div className="pm-cell-details">
-                          <div className="cm-avatar-initials" style={{ background: "linear-gradient(135deg, #059669, #10B981)" }}>
+                          <div className="cm-avatar-initials" style={{ background: "linear-gradient(135deg, #1d4ed8, #2563eb)" }}>
                             {getInitials(c.name)}
                           </div>
                           <div className="pm-details-text">
@@ -814,7 +817,7 @@ export default function CustomersManagement() {
                               style={{
                                 fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
                                 fontSize: "11px",
-                                color: "#059669",
+                                color: isDark ? "#60a5fa" : "#2563EB",
                                 fontWeight: 800,
                               }}
                             >
@@ -833,9 +836,9 @@ export default function CustomersManagement() {
                             fontWeight: 800,
                             padding: "3px 8px",
                             borderRadius: "6px",
-                            background: "#ECFDF5",
-                            color: "#059669",
-                            border: "1px solid #A7F3D0",
+                            background: isDark ? "rgba(37, 99, 235, 0.22)" : "#EFF6FF",
+                            color: isDark ? "#93c5fd" : "#1D4ED8",
+                            border: isDark ? "1px solid rgba(96, 165, 250, 0.38)" : "1px solid #BFDBFE",
                             letterSpacing: "0.4px",
                           }}
                         >
@@ -850,17 +853,17 @@ export default function CustomersManagement() {
                             style={{
                               fontSize: "12.5px",
                               fontWeight: 700,
-                              color: "#0F172A",
+                              color: isDark ? "#eff6ff" : "#0F172A",
                               display: "flex",
                               alignItems: "center",
                               gap: "4px",
                             }}
                           >
-                            <Phone size={12} color="#64748B" />
+                            <Phone size={12} color={isDark ? "#93c5fd" : "#64748B"} />
                             {c.phone ? formatPhone(c.phone) : "Not provided"}
                           </span>
                           {c.address ? (
-                            <span style={{ fontSize: "11px", color: "#64748B" }} title={c.address}>
+                            <span style={{ fontSize: "11px", color: isDark ? "#93c5fd" : "#64748B" }} title={c.address}>
                               📍 {c.address}
                             </span>
                           ) : null}
@@ -868,7 +871,7 @@ export default function CustomersManagement() {
                             <span
                               style={{
                                 fontSize: "11px",
-                                color: "#64748B",
+                                color: isDark ? "#93c5fd" : "#64748B",
                                 display: "flex",
                                 alignItems: "center",
                                 gap: "4px",
@@ -877,14 +880,14 @@ export default function CustomersManagement() {
                               <Mail size={11} /> {c.email}
                             </span>
                           ) : (
-                            <span style={{ fontSize: "11px", color: "#94A3B8" }}>No email provided</span>
+                            <span style={{ fontSize: "11px", color: isDark ? "#60a5fa" : "#94A3B8" }}>No email provided</span>
                           )}
                         </div>
                       </td>
 
                       {/* Registration Date */}
                       <td className="cm-td-regdate">
-                        <span style={{ fontSize: "12.5px", color: "#334155", fontWeight: 600, display: "inline-block" }}>
+                        <span style={{ fontSize: "12.5px", color: isDark ? "#dbeafe" : "#334155", fontWeight: 600, display: "inline-block" }}>
                           {regFormatted}
                         </span>
                       </td>
@@ -896,8 +899,9 @@ export default function CustomersManagement() {
                             display: "inline-block",
                             fontSize: "12.5px",
                             fontWeight: 800,
-                            background: "#F1F5F9",
-                            color: "#0F172A",
+                            background: isDark ? "rgba(37, 99, 235, 0.2)" : "#F1F5F9",
+                            color: isDark ? "#dbeafe" : "#0F172A",
+                            border: isDark ? "1px solid rgba(96, 165, 250, 0.28)" : "none",
                             padding: "3px 9px",
                             borderRadius: "6px",
                           }}
@@ -908,14 +912,14 @@ export default function CustomersManagement() {
 
                       {/* Total Verified Spend */}
                       <td className="cm-td-spend">
-                        <span className="pm-price-bold" style={{ color: "#059669", display: "inline-block" }}>
+                        <span className="pm-price-bold" style={{ color: isDark ? "#60a5fa" : "#2563EB", display: "inline-block" }}>
                           ₹{c.totalSpent.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </span>
                       </td>
 
                       {/* Latest Order Date */}
                       <td className="cm-td-visit">
-                        <span style={{ fontSize: "12px", color: "#475569", display: "inline-block" }}>
+                        <span style={{ fontSize: "12px", color: isDark ? "#bfdbfe" : "#475569", display: "inline-block" }}>
                           {c.totalOrders > 0 ? latestFormatted : "Walk-in Only"}
                         </span>
                       </td>
@@ -947,9 +951,9 @@ export default function CustomersManagement() {
                             style={{
                               padding: "6px 8px",
                               borderRadius: "8px",
-                              border: "1px solid #FCA5A5",
-                              background: "#FEF2F2",
-                              color: "#DC2626",
+                              border: isDark ? "1px solid rgba(248, 113, 113, 0.45)" : "1px solid #FCA5A5",
+                              background: isDark ? "rgba(239, 68, 68, 0.16)" : "#FEF2F2",
+                              color: isDark ? "#fca5a5" : "#DC2626",
                               cursor: "pointer",
                               display: "inline-flex",
                               alignItems: "center",
@@ -994,11 +998,11 @@ export default function CustomersManagement() {
                 style={{
                   padding: "5px 10px",
                   borderRadius: "8px",
-                  border: "1px solid #CBD5E1",
+                  border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #CBD5E1",
                   fontSize: "12px",
                   fontWeight: 600,
-                  color: "#334155",
-                  background: "#FFFFFF",
+                  color: isDark ? "#eff6ff" : "#334155",
+                  background: isDark ? "#0d2248" : "#FFFFFF",
                   cursor: "pointer",
                 }}
               >
@@ -1075,14 +1079,14 @@ export default function CustomersManagement() {
           >
             <div className="pm-modal-header" style={{ marginBottom: "16px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <div style={{ padding: "8px", borderRadius: "10px", background: "#ECFDF5", color: "#059669" }}>
+                <div style={{ padding: "8px", borderRadius: "10px", background: isDark ? "rgba(37, 99, 235, 0.22)" : "#EFF6FF", color: isDark ? "#60a5fa" : "#2563EB" }}>
                   <UserPlus size={20} />
                 </div>
                 <div>
                   <h3 className="pm-modal-title" style={{ margin: 0, fontSize: "17px" }}>
                     Register Offline Customer
                   </h3>
-                  <span style={{ fontSize: "12px", color: "#64748B" }}>
+                  <span style={{ fontSize: "12px", color: isDark ? "#bfdbfe" : "#64748B" }}>
                     Multi-tenant isolated • OFFLINE Registration Source
                   </span>
                 </div>
@@ -1099,7 +1103,7 @@ export default function CustomersManagement() {
             <form onSubmit={handleCreateOfflineCustomer}>
               <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
                 <div>
-                  <label style={{ display: "block", fontSize: "12.5px", fontWeight: "700", color: "#334155", marginBottom: "5px" }}>
+                  <label style={{ display: "block", fontSize: "12.5px", fontWeight: "700", color: isDark ? "#dbeafe" : "#334155", marginBottom: "5px" }}>
                     Customer Full Name *
                   </label>
                   <input
@@ -1112,14 +1116,14 @@ export default function CustomersManagement() {
                       width: "100%",
                       padding: "10px 14px",
                       borderRadius: "10px",
-                      border: "1px solid #CBD5E1",
+                      border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #CBD5E1",
                       fontSize: "13.5px",
                     }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: "12.5px", fontWeight: "700", color: "#334155", marginBottom: "5px" }}>
+                  <label style={{ display: "block", fontSize: "12.5px", fontWeight: "700", color: isDark ? "#dbeafe" : "#334155", marginBottom: "5px" }}>
                     Mobile Number (10 Digits starting with 6-9) *
                   </label>
                   <input
@@ -1133,14 +1137,14 @@ export default function CustomersManagement() {
                       width: "100%",
                       padding: "10px 14px",
                       borderRadius: "10px",
-                      border: "1px solid #CBD5E1",
+                      border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #CBD5E1",
                       fontSize: "13.5px",
                     }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: "12.5px", fontWeight: "700", color: "#334155", marginBottom: "5px" }}>
+                  <label style={{ display: "block", fontSize: "12.5px", fontWeight: "700", color: isDark ? "#dbeafe" : "#334155", marginBottom: "5px" }}>
                     Email Address (Optional)
                   </label>
                   <input
@@ -1152,14 +1156,14 @@ export default function CustomersManagement() {
                       width: "100%",
                       padding: "10px 14px",
                       borderRadius: "10px",
-                      border: "1px solid #CBD5E1",
+                      border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #CBD5E1",
                       fontSize: "13.5px",
                     }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: "12.5px", fontWeight: "700", color: "#334155", marginBottom: "5px" }}>
+                  <label style={{ display: "block", fontSize: "12.5px", fontWeight: "700", color: isDark ? "#dbeafe" : "#334155", marginBottom: "5px" }}>
                     Street Address (Optional)
                   </label>
                   <input
@@ -1171,7 +1175,7 @@ export default function CustomersManagement() {
                       width: "100%",
                       padding: "10px 14px",
                       borderRadius: "10px",
-                      border: "1px solid #CBD5E1",
+                      border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #CBD5E1",
                       fontSize: "13.5px",
                     }}
                   />
@@ -1192,7 +1196,7 @@ export default function CustomersManagement() {
                   style={{
                     padding: "10px 20px",
                     borderRadius: "10px",
-                    background: "#059669",
+                    background: "#2563EB",
                     color: "#FFFFFF",
                     fontWeight: "700",
                     border: "none",
@@ -1222,7 +1226,7 @@ export default function CustomersManagement() {
               <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                 <div
                   className="cm-avatar-initials"
-                  style={{ width: "48px", height: "48px", fontSize: "17px", background: "linear-gradient(135deg, #059669, #10B981)" }}
+                  style={{ width: "48px", height: "48px", fontSize: "17px", background: "linear-gradient(135deg, #1d4ed8, #2563eb)" }}
                 >
                   {getInitials(activeCustomer.name)}
                 </div>
@@ -1231,24 +1235,24 @@ export default function CustomersManagement() {
                     {activeCustomer.name}
                   </h3>
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "3px" }}>
-                    <span style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif", fontSize: "12px", color: "#059669", fontWeight: 800 }}>
+                    <span style={{ fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif", fontSize: "12px", color: isDark ? "#60a5fa" : "#2563EB", fontWeight: 800 }}>
                       {activeCustomer.id}
                     </span>
-                    <span style={{ fontSize: "11px", color: "#64748B" }}>&bull;</span>
+                    <span style={{ fontSize: "11px", color: isDark ? "#bfdbfe" : "#64748B" }}>&bull;</span>
                     <span
                       style={{
                         fontSize: "10.5px",
                         fontWeight: 800,
                         padding: "2px 6px",
                         borderRadius: "4px",
-                        background: "#ECFDF5",
-                        color: "#059669",
-                        border: "1px solid #A7F3D0",
+                        background: isDark ? "rgba(37, 99, 235, 0.22)" : "#EFF6FF",
+                        color: isDark ? "#93c5fd" : "#1D4ED8",
+                        border: isDark ? "1px solid rgba(96, 165, 250, 0.4)" : "1px solid #BFDBFE",
                       }}
                     >
                       OFFLINE REGISTRATION
                     </span>
-                    <span style={{ fontSize: "11px", color: "#64748B" }}>&bull;</span>
+                    <span style={{ fontSize: "11px", color: isDark ? "#bfdbfe" : "#64748B" }}>&bull;</span>
                     <span className={`cm-status-pill ${activeCustomer.status === "Active" ? "active" : "suspended"}`}>
                       {activeCustomer.status === "Active" ? "✓ Active" : "✕ Suspended"}
                     </span>
@@ -1268,8 +1272,8 @@ export default function CustomersManagement() {
             {/* Profile Overview Card */}
             <div
               style={{
-                background: "#F8FAFC",
-                border: "1px solid #E2E8F0",
+                background: isDark ? "#0d2248" : "#F8FAFC",
+                border: isDark ? "1px solid rgba(96, 165, 250, 0.28)" : "1px solid #E2E8F0",
                 borderRadius: "12px",
                 padding: "16px",
                 marginBottom: "18px",
@@ -1277,26 +1281,26 @@ export default function CustomersManagement() {
             >
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", fontSize: "12.5px" }}>
                 <div>
-                  <span style={{ color: "#64748B", display: "block", fontSize: "11px", textTransform: "uppercase" }}>
+                  <span style={{ color: isDark ? "#bfdbfe" : "#64748B", display: "block", fontSize: "11px", textTransform: "uppercase" }}>
                     Mobile Number
                   </span>
-                  <strong style={{ color: "#0F172A" }}>
+                  <strong style={{ color: isDark ? "#eff6ff" : "#0F172A" }}>
                     {activeCustomer.phone ? formatPhone(activeCustomer.phone) : "Not provided"}
                   </strong>
                 </div>
 
                 <div>
-                  <span style={{ color: "#64748B", display: "block", fontSize: "11px", textTransform: "uppercase" }}>
+                  <span style={{ color: isDark ? "#bfdbfe" : "#64748B", display: "block", fontSize: "11px", textTransform: "uppercase" }}>
                     Email Address
                   </span>
-                  <strong style={{ color: "#0F172A" }}>{activeCustomer.email || "Not registered"}</strong>
+                  <strong style={{ color: isDark ? "#eff6ff" : "#0F172A" }}>{activeCustomer.email || "Not registered"}</strong>
                 </div>
 
                 <div>
-                  <span style={{ color: "#64748B", display: "block", fontSize: "11px", textTransform: "uppercase" }}>
+                  <span style={{ color: isDark ? "#bfdbfe" : "#64748B", display: "block", fontSize: "11px", textTransform: "uppercase" }}>
                     Registration Date
                   </span>
-                  <strong style={{ color: "#0F172A" }}>
+                  <strong style={{ color: isDark ? "#eff6ff" : "#0F172A" }}>
                     {activeCustomer.registrationDate.toLocaleDateString("en-IN", {
                       day: "numeric",
                       month: "short",
@@ -1306,10 +1310,10 @@ export default function CustomersManagement() {
                 </div>
 
                 <div>
-                  <span style={{ color: "#64748B", display: "block", fontSize: "11px", textTransform: "uppercase" }}>
+                  <span style={{ color: isDark ? "#bfdbfe" : "#64748B", display: "block", fontSize: "11px", textTransform: "uppercase" }}>
                     Registration Channel
                   </span>
-                  <strong style={{ color: "#059669" }}>Offline In-Store Walk-In</strong>
+                  <strong style={{ color: isDark ? "#60a5fa" : "#2563EB" }}>Offline In-Store Walk-In</strong>
                 </div>
               </div>
 
@@ -1318,14 +1322,14 @@ export default function CustomersManagement() {
                 style={{
                   marginTop: "14px",
                   paddingTop: "12px",
-                  borderTop: "1px dashed #CBD5E1",
+                  borderTop: isDark ? "1px dashed rgba(96, 165, 250, 0.35)" : "1px dashed #CBD5E1",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
                 }}
               >
-                <span style={{ fontSize: "12px", color: "#475569" }}>
-                  Account Status: <strong>{activeCustomer.status}</strong>
+                <span style={{ fontSize: "12px", color: isDark ? "#dbeafe" : "#475569" }}>
+                  Account Status: <strong style={{ color: isDark ? "#eff6ff" : undefined }}>{activeCustomer.status}</strong>
                 </span>
                 <button
                   type="button"
@@ -1337,9 +1341,18 @@ export default function CustomersManagement() {
                     fontWeight: 700,
                     cursor: "pointer",
                     border: "1px solid",
-                    background: activeCustomer.status === "Active" ? "#FEF2F2" : "#F0FDF4",
-                    color: activeCustomer.status === "Active" ? "#DC2626" : "#16A34A",
-                    borderColor: activeCustomer.status === "Active" ? "#FECACA" : "#BBF7D0",
+                    background:
+                      activeCustomer.status === "Active"
+                        ? isDark ? "rgba(239, 68, 68, 0.16)" : "#FEF2F2"
+                        : isDark ? "rgba(37, 99, 235, 0.22)" : "#EFF6FF",
+                    color:
+                      activeCustomer.status === "Active"
+                        ? isDark ? "#fca5a5" : "#DC2626"
+                        : isDark ? "#93c5fd" : "#1D4ED8",
+                    borderColor:
+                      activeCustomer.status === "Active"
+                        ? isDark ? "rgba(248, 113, 113, 0.45)" : "#FECACA"
+                        : isDark ? "rgba(96, 165, 250, 0.45)" : "#BFDBFE",
                   }}
                 >
                   {activeCustomer.status === "Active" ? "Suspend Account" : "Reactivate Account"}
@@ -1355,14 +1368,14 @@ export default function CustomersManagement() {
               </div>
 
               <div className="cm-profile-stat-box">
-                <span className="num" style={{ color: "#059669" }}>
+                <span className="num" style={{ color: isDark ? "#60a5fa" : "#2563EB" }}>
                   ₹{activeCustomer.totalSpent.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                 </span>
                 <span className="lbl">Lifetime In-Store Spend</span>
               </div>
 
               <div className="cm-profile-stat-box">
-                <span className="num" style={{ color: "#2563EB" }}>
+                <span className="num" style={{ color: isDark ? "#60a5fa" : "#2563EB" }}>
                   ₹
                   {activeCustomer.totalOrders > 0
                     ? Math.round(activeCustomer.totalSpent / activeCustomer.totalOrders).toLocaleString("en-IN")
@@ -1378,14 +1391,14 @@ export default function CustomersManagement() {
                 margin: "18px 0 10px",
                 fontSize: "14px",
                 fontWeight: 800,
-                color: "#0F172A",
+                color: isDark ? "#eff6ff" : "#0F172A",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
               }}
             >
               <span>Offline Purchase History ({activeCustomer.orders.length} Records)</span>
-              <span style={{ fontSize: "11px", color: "#059669", fontWeight: 700 }}>
+              <span style={{ fontSize: "11px", color: isDark ? "#60a5fa" : "#2563EB", fontWeight: 700 }}>
                 In-Store Checkout Records
               </span>
             </h4>
@@ -1395,9 +1408,9 @@ export default function CustomersManagement() {
                 style={{
                   textAlign: "center",
                   padding: "24px 16px",
-                  background: "#F8FAFC",
+                  background: isDark ? "#0d2248" : "#F8FAFC",
                   borderRadius: "10px",
-                  color: "#64748B",
+                  color: isDark ? "#bfdbfe" : "#64748B",
                   fontSize: "13px",
                 }}
               >
@@ -1417,8 +1430,8 @@ export default function CustomersManagement() {
                   <div
                     key={ord.id}
                     style={{
-                      background: "#FFFFFF",
-                      border: "1px solid #E2E8F0",
+                      background: isDark ? "#0d2248" : "#FFFFFF",
+                      border: isDark ? "1px solid rgba(96, 165, 250, 0.28)" : "1px solid #E2E8F0",
                       borderRadius: "10px",
                       padding: "12px 14px",
                       display: "flex",
@@ -1428,7 +1441,7 @@ export default function CustomersManagement() {
                   >
                     <div>
                       <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                        <span style={{ fontFamily: "monospace", fontSize: "12px", fontWeight: 800, color: "#059669" }}>
+                        <span style={{ fontFamily: "monospace", fontSize: "12px", fontWeight: 800, color: isDark ? "#60a5fa" : "#2563EB" }}>
                           #{ord.id}
                         </span>
                         <span
@@ -1437,8 +1450,14 @@ export default function CustomersManagement() {
                             fontWeight: 700,
                             padding: "2px 6px",
                             borderRadius: "4px",
-                            background: ord.paymentStatus === "Completed" ? "#DCFCE7" : "#FEF3C7",
-                            color: ord.paymentStatus === "Completed" ? "#166534" : "#B45309",
+                            background:
+                              ord.paymentStatus === "Completed"
+                                ? isDark ? "rgba(37, 99, 235, 0.22)" : "#EFF6FF"
+                                : isDark ? "rgba(245, 158, 11, 0.2)" : "#FEF3C7",
+                            color:
+                              ord.paymentStatus === "Completed"
+                                ? isDark ? "#93c5fd" : "#1D4ED8"
+                                : isDark ? "#fcd34d" : "#B45309",
                           }}
                         >
                           {ord.paymentStatus}
@@ -1449,7 +1468,7 @@ export default function CustomersManagement() {
                         style={{
                           margin: "4px 0 2px",
                           fontSize: "11.5px",
-                          color: "#475569",
+                          color: isDark ? "#dbeafe" : "#475569",
                           maxWidth: "320px",
                           whiteSpace: "nowrap",
                           overflow: "hidden",
@@ -1459,16 +1478,16 @@ export default function CustomersManagement() {
                         {(ord.items || []).map((it) => `${it.name} (x${it.quantity})`).join(", ") || "General Grocery"}
                       </p>
 
-                      <span style={{ fontSize: "10.5px", color: "#94A3B8" }}>
+                      <span style={{ fontSize: "10.5px", color: isDark ? "#93c5fd" : "#94A3B8" }}>
                         {ord.date.toLocaleDateString("en-IN")} &bull; {ord.paymentMethod}
                       </span>
                     </div>
 
                     <div style={{ textAlign: "right" }}>
-                      <span style={{ fontSize: "15px", fontWeight: 800, color: "#0F172A", display: "block" }}>
+                      <span style={{ fontSize: "15px", fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A", display: "block" }}>
                         ₹{Number(ord.amount || 0).toFixed(2)}
                       </span>
-                      <span style={{ fontSize: "10.5px", color: "#64748B" }}>
+                      <span style={{ fontSize: "10.5px", color: isDark ? "#bfdbfe" : "#64748B" }}>
                         {ord.items?.length || 0} items
                       </span>
                     </div>

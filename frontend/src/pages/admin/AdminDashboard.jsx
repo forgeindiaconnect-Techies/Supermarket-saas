@@ -21,7 +21,6 @@ import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
-import { useTheme } from "../../context/ThemeContext";
 import {
   getPersistentProducts,
   updatePersistentStock,
@@ -58,8 +57,6 @@ const formatPhone = (phone) => {
 export default function AdminDashboard() {
   const navigate = useNavigate();
   const { user, currentSupermarket } = useAuth();
-  const { storeAdminTheme } = useTheme();
-  const isDark = storeAdminTheme === "dark";
   const { storeAdminTheme } = useTheme();
   const isDark = storeAdminTheme === "dark";
   const adminDisplayName = useMemo(() => {

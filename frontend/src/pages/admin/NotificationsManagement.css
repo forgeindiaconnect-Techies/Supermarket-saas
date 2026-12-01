@@ -1963,10 +1963,12 @@
    DARK SAPPHIRE BLUE THEME — LIVE OPERATIONS & NOTIFICATION CONSOLE
    =================================================================== */
 .admin-app-container[data-theme="dark"] .mission-control-ribbon,
+.admin-app-container[data-theme="dark"] .console-filter-strip,
 .admin-app-container[data-theme="dark"] .console-stream-column,
 .admin-app-container[data-theme="dark"] .console-inspector-column,
-.admin-app-container[data-theme="dark"] .console-ledger-table-wrap,
-.admin-app-container[data-theme="dark"] .kanban-board-col {
+.admin-app-container[data-theme="dark"] .inspector-panel,
+.admin-app-container[data-theme="dark"] .console-ledger-table-wrapper,
+.admin-app-container[data-theme="dark"] .kanban-column {
   background: #0b1b3a !important;
   border-color: rgba(59, 130, 246, 0.24) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38) !important;
@@ -1975,25 +1977,58 @@
 .admin-app-container[data-theme="dark"] .mc-stat-chip,
 .admin-app-container[data-theme="dark"] .view-mode-toggle-group,
 .admin-app-container[data-theme="dark"] .mc-icon-toggle,
+.admin-app-container[data-theme="dark"] .mc-icon-btn,
+.admin-app-container[data-theme="dark"] .mc-pill-btn,
+.admin-app-container[data-theme="dark"] .stream-header-bar,
 .admin-app-container[data-theme="dark"] .inspector-top-bar,
-.admin-app-container[data-theme="dark"] .console-toolbar,
 .admin-app-container[data-theme="dark"] .console-ledger-table thead th,
-.admin-app-container[data-theme="dark"] .kanban-col-header {
+.admin-app-container[data-theme="dark"] .kanban-column-header {
   background: #06122a !important;
   border-color: rgba(59, 130, 246, 0.22) !important;
   color: #bfdbfe !important;
 }
 
+.admin-app-container[data-theme="dark"] .stream-title,
+.admin-app-container[data-theme="dark"] .stream-empty-placeholder h4,
+.admin-app-container[data-theme="dark"] .order-payment-badge strong {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .stream-count-tag {
+  background: rgba(37, 99, 235, 0.24) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(96, 165, 250, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .mc-status-pill.live {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.4) !important;
+}
+
+.admin-app-container[data-theme="dark"] .mc-status-pill.sync {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fde68a !important;
+  border-color: rgba(251, 191, 36, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .mc-stat-chip .dot.green,
+.admin-app-container[data-theme="dark"] .pulse-green-dot,
+.admin-app-container[data-theme="dark"] .timeline-marker-node.completed {
+  background: #60a5fa !important;
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.65) !important;
+}
+
 .admin-app-container[data-theme="dark"] .mc-stat-chip.active,
 .admin-app-container[data-theme="dark"] .mc-icon-toggle.on,
 .admin-app-container[data-theme="dark"] .console-filter-chip.active {
-  background: rgba(37, 99, 235, 0.25) !important;
+  background: rgba(37, 99, 235, 0.28) !important;
   border-color: #3b82f6 !important;
   color: #eff6ff !important;
 }
 
 .admin-app-container[data-theme="dark"] .view-mode-btn {
-  color: #93c5fd !important;
+  color: #bfdbfe !important;
 }
 
 .admin-app-container[data-theme="dark"] .view-mode-btn.active {
@@ -2001,8 +2036,8 @@
   color: #ffffff !important;
 }
 
-.admin-app-container[data-theme="dark"] .console-search-box,
-.admin-app-container[data-theme="dark"] .console-search-box input,
+.admin-app-container[data-theme="dark"] .console-search-input-wrap,
+.admin-app-container[data-theme="dark"] .console-status-select,
 .admin-app-container[data-theme="dark"] .console-filter-chip,
 .admin-app-container[data-theme="dark"] .inspector-tool-btn,
 .admin-app-container[data-theme="dark"] .inspector-copy-btn {
@@ -2011,32 +2046,62 @@
   color: #dbeafe !important;
 }
 
+.admin-app-container[data-theme="dark"] .console-search-input-wrap input {
+  background: transparent !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .console-search-input-wrap input::placeholder {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .console-search-icon,
+.admin-app-container[data-theme="dark"] .console-search-clear {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .console-status-select option {
+  background: #06122a !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .chip-counter.success {
+  background: rgba(37, 99, 235, 0.25) !important;
+  color: #93c5fd !important;
+}
+
 /* Stream Cards — Strong Unread vs Read Distinction */
-.admin-app-container[data-theme="dark"] .stream-notification-card {
+.admin-app-container[data-theme="dark"] .stream-scroll-list .notif-card-row {
   background: #07142e !important;
   border-color: rgba(59, 130, 246, 0.16) !important;
   border-left: 4px solid transparent !important;
 }
 
-.admin-app-container[data-theme="dark"] .stream-notification-card.unread {
-  background: rgba(37, 99, 235, 0.17) !important;
-  border-color: rgba(59, 130, 246, 0.34) !important;
+.admin-app-container[data-theme="dark"] .stream-scroll-list .notif-card-row:hover {
+  background: rgba(37, 99, 235, 0.14) !important;
+}
+
+.admin-app-container[data-theme="dark"] .stream-scroll-list .notif-card-row.unread {
+  background: rgba(37, 99, 235, 0.18) !important;
+  border-color: rgba(59, 130, 246, 0.36) !important;
   border-left: 4px solid #3b82f6 !important;
 }
 
-.admin-app-container[data-theme="dark"] .stream-notification-card.read {
+.admin-app-container[data-theme="dark"] .stream-scroll-list .notif-card-row.read {
   background: #061126 !important;
   opacity: 0.92;
 }
 
-.admin-app-container[data-theme="dark"] .stream-notification-card.active {
+.admin-app-container[data-theme="dark"] .stream-scroll-list .notif-card-row.selected,
+.admin-app-container[data-theme="dark"] .stream-scroll-list .notif-card-row.unread.selected,
+.admin-app-container[data-theme="dark"] .stream-scroll-list .notif-card-row.read.selected {
   background: rgba(37, 99, 235, 0.28) !important;
   border-color: #60a5fa !important;
   box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.4) !important;
   opacity: 1 !important;
 }
 
-.admin-app-container[data-theme="dark"] .stream-notification-card .notif-card-title,
+.admin-app-container[data-theme="dark"] .stream-scroll-list .notif-card-row .notif-card-title,
 .admin-app-container[data-theme="dark"] .order-id-headline h2,
 .admin-app-container[data-theme="dark"] .inspector-status-badge,
 .admin-app-container[data-theme="dark"] .customer-dossier-card .field strong,
@@ -2047,19 +2112,25 @@
   color: #f8fafc !important;
 }
 
-.admin-app-container[data-theme="dark"] .stream-notification-card.read .notif-card-title {
+.admin-app-container[data-theme="dark"] .stream-scroll-list .notif-card-row.read .notif-card-title {
   color: #cbd5e1 !important;
 }
 
-.admin-app-container[data-theme="dark"] .stream-notification-card.read .notif-card-sub {
-  color: #93c5fd !important;
-}
-
-.admin-app-container[data-theme="dark"] .notif-card-sub,
+.admin-app-container[data-theme="dark"] .stream-scroll-list .notif-card-row.read .notif-card-desc,
+.admin-app-container[data-theme="dark"] .notif-card-desc,
+.admin-app-container[data-theme="dark"] .notif-store-tag,
+.admin-app-container[data-theme="dark"] .notif-time-tag,
+.admin-app-container[data-theme="dark"] .stream-loading-placeholder,
+.admin-app-container[data-theme="dark"] .stream-empty-placeholder,
 .admin-app-container[data-theme="dark"] .inspector-empty-state,
 .admin-app-container[data-theme="dark"] .customer-dossier-card .field .label,
 .admin-app-container[data-theme="dark"] .calc-row {
   color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .calc-row.green,
+.admin-app-container[data-theme="dark"] .terminal-command-btn.ghost {
+  color: #60a5fa !important;
 }
 
 /* Inspector Subcards & Ledger */
@@ -2084,6 +2155,39 @@
   border-bottom-color: rgba(59, 130, 246, 0.14) !important;
 }
 
+.admin-app-container[data-theme="dark"] .inspector-order-workspace::-webkit-scrollbar-track {
+  background: #050e21 !important;
+}
+
+.admin-app-container[data-theme="dark"] .inspector-order-workspace::-webkit-scrollbar-thumb {
+  background: rgba(96, 165, 250, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-status-badge.completed {
+  background: rgba(37, 99, 235, 0.24) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(96, 165, 250, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-savings-banner {
+  background: rgba(37, 99, 235, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .terminal-command-btn.success,
+.admin-app-container[data-theme="dark"] .table-mini-action-btn.success {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .restock-step-btn {
+  background: #0d2248 !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  color: #dbeafe !important;
+}
+
 /* Keep scannable optical barcode surface crisp white */
 .admin-app-container[data-theme="dark"] .barcode-render-box {
   background: #ffffff !important;
@@ -2105,4 +2209,172 @@
 
 .admin-app-container[data-theme="dark"] .console-ledger-table tbody tr:hover td {
   background: rgba(37, 99, 235, 0.14) !important;
+}
+
+/* Ledger Table Wrapper, Kanban Columns & Activity/Inventory Inspector Dark Fix */
+.admin-app-container[data-theme="dark"] .console-ledger-table-wrapper,
+.admin-app-container[data-theme="dark"] .kanban-column {
+  background: #0b1b3a !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .console-ledger-table th,
+.admin-app-container[data-theme="dark"] .kanban-column-header {
+  background: #06122a !important;
+  border-bottom-color: rgba(96, 165, 250, 0.24) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .column-title,
+.admin-app-container[data-theme="dark"] .kanban-card h4,
+.admin-app-container[data-theme="dark"] .inspector-activity-workspace h2,
+.admin-app-container[data-theme="dark"] .inventory-inspector-header h2,
+.admin-app-container[data-theme="dark"] .quick-restock-action-panel h4,
+.admin-app-container[data-theme="dark"] .telemetry-stat strong,
+.admin-app-container[data-theme="dark"] .radar-val,
+.admin-app-container[data-theme="dark"] .item-title,
+.admin-app-container[data-theme="dark"] .item-price-cell,
+.admin-app-container[data-theme="dark"] .calc-row.total {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .column-count {
+  background: rgba(37, 99, 235, 0.24) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .ledger-data-row.unread {
+  background: rgba(37, 99, 235, 0.2) !important;
+}
+
+.admin-app-container[data-theme="dark"] .ledger-data-row.unread strong {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .ledger-data-row.read {
+  background: #091836 !important;
+}
+
+.admin-app-container[data-theme="dark"] .ledger-data-row.read td {
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .ledger-data-row.read strong,
+.admin-app-container[data-theme="dark"] .ledger-items-text,
+.admin-app-container[data-theme="dark"] .ledger-data-row small,
+.admin-app-container[data-theme="dark"] .kanban-card p,
+.admin-app-container[data-theme="dark"] .kanban-card-top small,
+.admin-app-container[data-theme="dark"] .inspector-activity-workspace p,
+.admin-app-container[data-theme="dark"] .product-category-text,
+.admin-app-container[data-theme="dark"] .telemetry-stat span,
+.admin-app-container[data-theme="dark"] .radar-label {
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .ledger-data-row:hover td {
+  background: rgba(37, 99, 235, 0.16) !important;
+}
+
+.admin-app-container[data-theme="dark"] .kanban-card.read {
+  background: #071633 !important;
+  opacity: 0.94 !important;
+}
+
+.admin-app-container[data-theme="dark"] .kanban-card.read h4 {
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .kanban-card.unread {
+  background: rgba(37, 99, 235, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+.admin-app-container[data-theme="dark"] .kanban-card.urgent.unread {
+  background: rgba(217, 119, 6, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.45) !important;
+}
+
+.admin-app-container[data-theme="dark"] .kanban-val,
+.admin-app-container[data-theme="dark"] .grand-total-amount {
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .kanban-tag,
+.admin-app-container[data-theme="dark"] .kanban-tag.amber {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fde68a !important;
+}
+
+.admin-app-container[data-theme="dark"] .kanban-tag.blue {
+  background: rgba(37, 99, 235, 0.26) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .kanban-tag.purple {
+  background: rgba(139, 92, 246, 0.25) !important;
+  color: #ddd6fe !important;
+}
+
+.admin-app-container[data-theme="dark"] .kanban-tag.green {
+  background: rgba(37, 99, 235, 0.24) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .notif-card-badge.approved {
+  background: rgba(37, 99, 235, 0.24) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.4) !important;
+}
+
+.admin-app-container[data-theme="dark"] .table-mini-action-btn.ghost,
+.admin-app-container[data-theme="dark"] .restock-step-btn.link,
+.admin-app-container[data-theme="dark"] .terminal-command-btn.outline {
+  background: #0d2248 !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .activity-telemetry-box,
+.admin-app-container[data-theme="dark"] .stock-level-radar-card {
+  background: #06122a !important;
+  border-color: rgba(96, 165, 250, 0.26) !important;
+}
+
+.admin-app-container[data-theme="dark"] .shopper-live-badge {
+  background: rgba(139, 92, 246, 0.22) !important;
+  border-color: rgba(167, 139, 250, 0.42) !important;
+  color: #ddd6fe !important;
+}
+
+.admin-app-container[data-theme="dark"] .ledger-type-chip.order,
+.admin-app-container[data-theme="dark"] .ledger-type-chip.approved {
+  background: rgba(37, 99, 235, 0.24) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .ledger-type-chip.pending {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fde68a !important;
+}
+
+.admin-app-container[data-theme="dark"] .ledger-type-chip.cart,
+.admin-app-container[data-theme="dark"] .ledger-type-chip.activity {
+  background: rgba(139, 92, 246, 0.22) !important;
+  color: #ddd6fe !important;
+}
+
+.admin-app-container[data-theme="dark"] .ledger-type-chip.inventory,
+.admin-app-container[data-theme="dark"] .warning-badge-large {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: rgba(248, 113, 113, 0.4) !important;
+  color: #fca5a5 !important;
+}
+
+.admin-app-container[data-theme="dark"] .view-mode-btn {
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .stream-notification-card.read .notif-card-sub {
+  color: #bfdbfe !important;
 }

@@ -1482,8 +1482,14 @@ export default function DeliveryManagement() {
             </div>
           ) : filteredStaff.length === 0 ? (
             <div className="del-empty-card">
-              <div className="del-empty-icon-wrap" style={{ background: "#F0FDF4", borderColor: "#BBF7D0" }}>
-                <Users size={34} color="#059669" />
+              <div
+                className="del-empty-icon-wrap"
+                style={{
+                  background: isDark ? "rgba(16, 185, 129, 0.16)" : "#F0FDF4",
+                  borderColor: isDark ? "rgba(52, 211, 153, 0.35)" : "#BBF7D0",
+                }}
+              >
+                <Users size={34} color={isDark ? "#34d399" : "#059669"} />
               </div>
               <h4>No Delivery Staff Added</h4>
               <p>Add authorized delivery personnel to handle doorstep grocery delivery for this supermarket.</p>
@@ -2492,13 +2498,13 @@ export default function DeliveryManagement() {
             <div className="del-modal-header">
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <div className="del-modal-icon-circle">
-                  <Users size={18} color="#059669" />
+                  <Users size={18} color={isDark ? "#60a5fa" : "#059669"} />
                 </div>
                 <div>
                   <h3 style={{ margin: 0, fontSize: 16 }}>
                     {editingStaff ? "Edit Delivery Staff" : "Add Delivery Staff"}
                   </h3>
-                  <p style={{ margin: 0, fontSize: 12, color: "#64748B" }}>
+                  <p style={{ margin: 0, fontSize: 12, color: isDark ? "#bfdbfe" : "#64748B" }}>
                     Multi-tenant isolated to {currentSupermarket?.name || "Your Supermarket"}
                   </p>
                 </div>
@@ -2950,9 +2956,9 @@ export default function DeliveryManagement() {
 
                     {/* Failed Delivery Stage if applicable */}
                     {s === "failed delivery" || selectedOrderForTimeline.failedDeliveryAt ? (
-                      <div style={{ marginTop: 12, padding: 12, background: "#FEF2F2", border: "1px solid #FCA5A5", borderRadius: 8 }}>
-                        <strong style={{ color: "#DC2626", fontSize: "13px" }}>⚠️ Delivery Failed</strong>
-                        <p style={{ margin: "4px 0 0", color: "#991B1B", fontSize: "12px" }}>
+                      <div style={{ marginTop: 12, padding: 12, background: isDark ? "rgba(220,38,38,0.16)" : "#FEF2F2", border: `1px solid ${isDark ? "rgba(248,113,113,0.45)" : "#FCA5A5"}`, borderRadius: 8 }}>
+                        <strong style={{ color: isDark ? "#fca5a5" : "#DC2626", fontSize: "13px" }}>⚠️ Delivery Failed</strong>
+                        <p style={{ margin: "4px 0 0", color: isDark ? "#fecaca" : "#991B1B", fontSize: "12px" }}>
                           Reason: {selectedOrderForTimeline.failedReason || "Customer unreachable or address issue"}
                         </p>
                       </div>
@@ -2962,8 +2968,8 @@ export default function DeliveryManagement() {
               })()}
 
               {/* Order Products Snapshot */}
-              <div style={{ marginTop: 20, borderTop: "1px solid #E2E8F0", paddingTop: 16 }}>
-                <h4 style={{ fontSize: "14px", fontWeight: 800, color: "#1E293B", marginBottom: 10 }}>
+              <div style={{ marginTop: 20, borderTop: `1px solid ${isDark ? "rgba(96,165,250,0.22)" : "#E2E8F0"}`, paddingTop: 16 }}>
+                <h4 style={{ fontSize: "14px", fontWeight: 800, color: isDark ? "#eff6ff" : "#1E293B", marginBottom: 10 }}>
                   Purchased Products Snapshot ({selectedOrderForTimeline.items?.length || 0} items)
                 </h4>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8, maxHeight: 180, overflowY: "auto" }}>
@@ -2974,33 +2980,34 @@ export default function DeliveryManagement() {
                         display: "flex",
                         justifyContent: "space-between",
                         alignItems: "center",
-                        background: "#F8FAFC",
+                        background: isDark ? "#06122a" : "#F8FAFC",
+                        border: isDark ? "1px solid rgba(96,165,250,0.16)" : "none",
                         padding: "8px 12px",
                         borderRadius: 8,
                       }}
                     >
                       <div>
-                        <strong style={{ fontSize: "13px", color: "#1E293B" }}>{itm.name}</strong>
-                        <div style={{ fontSize: "11px", color: "#64748B" }}>
+                        <strong style={{ fontSize: "13px", color: isDark ? "#eff6ff" : "#1E293B" }}>{itm.name}</strong>
+                        <div style={{ fontSize: "11px", color: isDark ? "#93c5fd" : "#64748B" }}>
                           Qty: {itm.quantity} × ₹{Number(itm.price || 0).toFixed(2)}
                         </div>
                       </div>
-                      <strong style={{ fontSize: "13px", color: "#0F172A" }}>
+                      <strong style={{ fontSize: "13px", color: isDark ? "#dbeafe" : "#0F172A" }}>
                         ₹{Number((itm.quantity || 1) * (itm.price || 0)).toFixed(2)}
                       </strong>
                     </div>
                   ))}
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, padding: "8px 12px", background: "#EFF6FF", borderRadius: 8 }}>
-                  <strong style={{ color: "#1E40AF" }}>Total Amount</strong>
-                  <strong style={{ color: "#1E40AF", fontSize: "15px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", marginTop: 12, padding: "8px 12px", background: isDark ? "rgba(37,99,235,0.22)" : "#EFF6FF", border: isDark ? "1px solid rgba(96,165,250,0.3)" : "none", borderRadius: 8 }}>
+                  <strong style={{ color: isDark ? "#93c5fd" : "#1E40AF" }}>Total Amount</strong>
+                  <strong style={{ color: isDark ? "#eff6ff" : "#1E40AF", fontSize: "15px" }}>
                     ₹{Number(selectedOrderForTimeline.totalAmount || 0).toFixed(2)}
                   </strong>
                 </div>
               </div>
             </div>
 
-            <div className="del-modal-footer" style={{ borderTop: "1px solid #E2E8F0", padding: "12px 20px" }}>
+            <div className="del-modal-footer" style={{ borderTop: `1px solid ${isDark ? "rgba(96,165,250,0.22)" : "#E2E8F0"}`, padding: "12px 20px" }}>
               <button
                 type="button"
                 className="del-btn-secondary"
@@ -3034,13 +3041,13 @@ export default function DeliveryManagement() {
             className="pm-modal-content"
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: "#FFFFFF",
+              background: isDark ? "#091836" : "#FFFFFF",
               borderRadius: "16px",
               padding: "24px",
               width: "100%",
               maxWidth: "520px",
-              boxShadow: "0 20px 40px -15px rgba(0,0,0,0.25)",
-              border: "1px solid #E2E8F0",
+              boxShadow: isDark ? "0 20px 45px rgba(0,0,0,0.55)" : "0 20px 40px -15px rgba(0,0,0,0.25)",
+              border: `1px solid ${isDark ? "rgba(96,165,250,0.32)" : "#E2E8F0"}`,
             }}
           >
             {/* Modal Header */}
@@ -3050,7 +3057,7 @@ export default function DeliveryManagement() {
                 alignItems: "center",
                 justifyContent: "space-between",
                 marginBottom: "18px",
-                borderBottom: "1px solid #F1F5F9",
+                borderBottom: `1px solid ${isDark ? "rgba(96,165,250,0.22)" : "#F1F5F9"}`,
                 paddingBottom: "12px",
               }}
             >
@@ -3060,7 +3067,7 @@ export default function DeliveryManagement() {
                     width: "36px",
                     height: "36px",
                     borderRadius: "10px",
-                    background: "#FEF3C7",
+                    background: isDark ? "rgba(245,158,11,0.2)" : "#FEF3C7",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -3070,10 +3077,10 @@ export default function DeliveryManagement() {
                   ⭐
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 800, color: "#0F172A" }}>
+                  <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A" }}>
                     Customer Delivery Review
                   </h3>
-                  <span style={{ fontSize: "12px", color: "#64748B" }}>
+                  <span style={{ fontSize: "12px", color: isDark ? "#93c5fd" : "#64748B" }}>
                     Order #{selectedReviewOrder.orderNumber}
                   </span>
                 </div>
@@ -3082,8 +3089,8 @@ export default function DeliveryManagement() {
                 type="button"
                 onClick={() => setSelectedReviewOrder(null)}
                 style={{
-                  background: "#F1F5F9",
-                  border: "none",
+                  background: isDark ? "rgba(37,99,235,0.22)" : "#F1F5F9",
+                  border: isDark ? "1px solid rgba(96,165,250,0.3)" : "none",
                   borderRadius: "8px",
                   width: "30px",
                   height: "30px",
@@ -3091,7 +3098,7 @@ export default function DeliveryManagement() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#64748B",
+                  color: isDark ? "#dbeafe" : "#64748B",
                   fontWeight: 800,
                 }}
               >
@@ -3102,30 +3109,30 @@ export default function DeliveryManagement() {
             {/* Customer Details Box */}
             <div
               style={{
-                background: "#F8FAFC",
+                background: isDark ? "#06122a" : "#F8FAFC",
                 borderRadius: "12px",
                 padding: "12px 16px",
                 marginBottom: "16px",
-                border: "1px solid #E2E8F0",
+                border: `1px solid ${isDark ? "rgba(96,165,250,0.22)" : "#E2E8F0"}`,
               }}
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div>
-                  <span style={{ fontSize: "11px", fontWeight: 700, color: "#64748B", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "11px", fontWeight: 700, color: isDark ? "#93c5fd" : "#64748B", textTransform: "uppercase" }}>
                     Reviewed By
                   </span>
-                  <div style={{ fontSize: "15px", fontWeight: 800, color: "#0F172A", marginTop: "2px" }}>
+                  <div style={{ fontSize: "15px", fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A", marginTop: "2px" }}>
                     {selectedReviewOrder.review?.customerName ||
                       selectedReviewOrder.customer?.name ||
                       selectedReviewOrder.customerName ||
                       "Verified Customer"}
                   </div>
                   {(selectedReviewOrder.customer?.phone || selectedReviewOrder.customerPhone) && (
-                    <div style={{ fontSize: "12px", color: "#64748B", marginTop: "2px" }}>
+                    <div style={{ fontSize: "12px", color: isDark ? "#93c5fd" : "#64748B", marginTop: "2px" }}>
                       📞 {selectedReviewOrder.customer?.phone || selectedReviewOrder.customerPhone}
                     </div>
                   )}
-                  <div style={{ fontSize: "12px", color: "#334155", marginTop: "4px" }}>
+                  <div style={{ fontSize: "12px", color: isDark ? "#bfdbfe" : "#334155", marginTop: "4px" }}>
                     📍 {selectedReviewOrder.deliveryAddress || selectedReviewOrder.customer?.address || "Address"}
                   </div>
                 </div>
@@ -3133,18 +3140,18 @@ export default function DeliveryManagement() {
                   <span
                     style={{
                       display: "inline-block",
-                      background: "#DCFCE7",
-                      color: "#166534",
+                      background: isDark ? "rgba(37,99,235,0.22)" : "#EFF6FF",
+                      color: isDark ? "#93c5fd" : "#1D4ED8",
                       fontSize: "11px",
                       fontWeight: 800,
                       padding: "3px 8px",
                       borderRadius: "6px",
-                      border: "1px solid #BBF7D0",
+                      border: `1px solid ${isDark ? "rgba(96,165,250,0.38)" : "#BFDBFE"}`,
                     }}
                   >
                     ✓ Verified Delivery Buyer
                   </span>
-                  <div style={{ fontSize: "11px", color: "#94A3B8", marginTop: "4px" }}>
+                  <div style={{ fontSize: "11px", color: isDark ? "#60a5fa" : "#94A3B8", marginTop: "4px" }}>
                     {selectedReviewOrder.review?.submittedAt
                       ? new Date(selectedReviewOrder.review.submittedAt).toLocaleDateString("en-IN", {
                           day: "numeric",
@@ -3156,7 +3163,7 @@ export default function DeliveryManagement() {
                   {(selectedReviewOrder.assignedStaff?.name ||
                     selectedReviewOrder.assignedStaffName ||
                     selectedReviewOrder.deliveryStaff?.name) && (
-                    <div style={{ fontSize: "11.5px", color: "#059669", fontWeight: 700, marginTop: "4px" }}>
+                    <div style={{ fontSize: "11.5px", color: isDark ? "#60a5fa" : "#2563EB", fontWeight: 700, marginTop: "4px" }}>
                       🚚 Delivered by{" "}
                       {selectedReviewOrder.assignedStaff?.name ||
                         selectedReviewOrder.assignedStaffName ||
@@ -3170,11 +3177,11 @@ export default function DeliveryManagement() {
             {/* Star Rating & Comment Display */}
             <div
               style={{
-                background: "#FFFBEB",
+                background: isDark ? "rgba(245,158,11,0.14)" : "#FFFBEB",
                 borderRadius: "12px",
                 padding: "16px",
                 marginBottom: "18px",
-                border: "1.5px solid #FDE68A",
+                border: `1.5px solid ${isDark ? "rgba(245,158,11,0.38)" : "#FDE68A"}`,
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "8px" }}>
@@ -3183,22 +3190,22 @@ export default function DeliveryManagement() {
                     key={i}
                     style={{
                       fontSize: "20px",
-                      color: i < (selectedReviewOrder.review?.rating || 5) ? "#F59E0B" : "#CBD5E1",
+                      color: i < (selectedReviewOrder.review?.rating || 5) ? "#F59E0B" : (isDark ? "#1e3a5f" : "#CBD5E1"),
                     }}
                   >
                     ★
                   </span>
                 ))}
-                <span style={{ fontSize: "15px", fontWeight: 800, color: "#92400E", marginLeft: "6px" }}>
+                <span style={{ fontSize: "15px", fontWeight: 800, color: isDark ? "#fde68a" : "#92400E", marginLeft: "6px" }}>
                   {selectedReviewOrder.review?.rating || 5}.0 / 5
                 </span>
                 <span
                   style={{
                     fontSize: "12px",
                     fontWeight: 700,
-                    color: "#B45309",
+                    color: isDark ? "#fef3c7" : "#B45309",
                     marginLeft: "auto",
-                    background: "#FEF3C7",
+                    background: isDark ? "rgba(245,158,11,0.22)" : "#FEF3C7",
                     padding: "2px 8px",
                     borderRadius: "6px",
                   }}
@@ -3213,7 +3220,7 @@ export default function DeliveryManagement() {
               <div
                 style={{
                   fontSize: "14px",
-                  color: "#78350F",
+                  color: isDark ? "#fef3c7" : "#78350F",
                   fontStyle: "italic",
                   fontWeight: 600,
                   lineHeight: 1.5,
@@ -3225,7 +3232,7 @@ export default function DeliveryManagement() {
 
             {/* Delivered Items Purchased */}
             <div style={{ marginBottom: "18px" }}>
-              <span style={{ fontSize: "12px", fontWeight: 700, color: "#475569", textTransform: "uppercase" }}>
+              <span style={{ fontSize: "12px", fontWeight: 700, color: isDark ? "#93c5fd" : "#475569", textTransform: "uppercase" }}>
                 Delivered Items ({selectedReviewOrder.items?.length || selectedReviewOrder.totalItems || 1} items)
               </span>
               <div
@@ -3233,10 +3240,10 @@ export default function DeliveryManagement() {
                   marginTop: "6px",
                   maxHeight: "110px",
                   overflowY: "auto",
-                  border: "1px solid #F1F5F9",
+                  border: `1px solid ${isDark ? "rgba(96,165,250,0.22)" : "#F1F5F9"}`,
                   borderRadius: "8px",
                   padding: "8px 12px",
-                  background: "#FAFAFA",
+                  background: isDark ? "#06122a" : "#FAFAFA",
                 }}
               >
                 {(selectedReviewOrder.items || []).map((it, idx) => (
@@ -3247,13 +3254,13 @@ export default function DeliveryManagement() {
                       justifyContent: "space-between",
                       fontSize: "12px",
                       padding: "3px 0",
-                      color: "#334155",
+                      color: isDark ? "#bfdbfe" : "#334155",
                     }}
                   >
                     <span>
                       • {it.name} (x{it.quantity})
                     </span>
-                    <strong style={{ color: "#0F172A" }}>₹{Number(it.price * it.quantity).toFixed(2)}</strong>
+                    <strong style={{ color: isDark ? "#eff6ff" : "#0F172A" }}>₹{Number(it.price * it.quantity).toFixed(2)}</strong>
                   </div>
                 ))}
               </div>
@@ -3261,7 +3268,7 @@ export default function DeliveryManagement() {
 
             {/* Footer */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontSize: "12px", fontWeight: 700, color: "#059669" }}>
+              <span style={{ fontSize: "12px", fontWeight: 700, color: isDark ? "#60a5fa" : "#2563EB" }}>
                 Total Paid: ₹{Number(selectedReviewOrder.totalAmount || 0).toFixed(2)}
               </span>
               <button
@@ -3270,7 +3277,7 @@ export default function DeliveryManagement() {
                 style={{
                   padding: "8px 18px",
                   borderRadius: "8px",
-                  background: "#0F172A",
+                  background: isDark ? "#2563eb" : "#0F172A",
                   color: "#FFFFFF",
                   fontSize: "13px",
                   fontWeight: 700,

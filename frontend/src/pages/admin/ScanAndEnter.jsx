@@ -688,11 +688,11 @@ export default function ScanAndEnter() {
                   gap: "6px",
                 }}
               >
-                <Package size={34} strokeWidth={1.5} color={isDark ? "#60a5fa" : "#94a3b8"} />
+                <Package size={34} strokeWidth={1.5} color={isDark ? "#93c5fd" : "#94a3b8"} />
                 <span style={{ fontSize: "12.5px", fontWeight: 700, color: isDark ? "#eff6ff" : "#64748b" }}>
                   Product Image Preview
                 </span>
-                <span style={{ fontSize: "11px", color: isDark ? "#93c5fd" : "#94a3b8" }}>
+                <span style={{ fontSize: "11px", color: isDark ? "#bfdbfe" : "#94a3b8" }}>
                   Auto-fetched image or custom image URL will appear here
                 </span>
               </div>

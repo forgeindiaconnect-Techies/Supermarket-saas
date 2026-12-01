@@ -1740,8 +1740,8 @@
 }
 
 .admin-app-container[data-theme="dark"] .rm-perf-card.high {
-  background: linear-gradient(135deg, #072235 0%, #0b1b3a 100%) !important;
-  border-color: rgba(52, 211, 153, 0.38) !important;
+  background: linear-gradient(135deg, #09214d 0%, #0b1b3a 100%) !important;
+  border-color: rgba(96, 165, 250, 0.42) !important;
 }
 
 .admin-app-container[data-theme="dark"] .rm-perf-card.low {
@@ -1750,9 +1750,9 @@
 }
 
 .admin-app-container[data-theme="dark"] .rm-perf-badge.high {
-  background: rgba(16, 185, 129, 0.2) !important;
-  color: #6ee7b7 !important;
-  border: 1px solid rgba(52, 211, 153, 0.38) !important;
+  background: rgba(37, 99, 235, 0.24) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(96, 165, 250, 0.42) !important;
 }
 
 .admin-app-container[data-theme="dark"] .rm-perf-badge.low {
@@ -1768,9 +1768,9 @@
 }
 
 .admin-app-container[data-theme="dark"] .rm-perf-advice.high {
-  background: rgba(16, 185, 129, 0.14) !important;
-  border-color: rgba(52, 211, 153, 0.32) !important;
-  color: #d1fae5 !important;
+  background: rgba(37, 99, 235, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+  color: #dbeafe !important;
 }
 
 .admin-app-container[data-theme="dark"] .rm-perf-advice.low {
@@ -1796,8 +1796,8 @@
 }
 
 .admin-app-container[data-theme="dark"] .rm-pm-box.cash {
-  background: rgba(16, 185, 129, 0.15) !important;
-  border-color: rgba(52, 211, 153, 0.35) !important;
+  background: rgba(14, 165, 233, 0.16) !important;
+  border-color: rgba(56, 189, 248, 0.36) !important;
 }
 
 .admin-app-container[data-theme="dark"] .rm-pm-pct-tag {
@@ -1849,16 +1849,16 @@
 }
 
 .admin-app-container[data-theme="dark"] .rm-payment-pill.cash {
-  background: rgba(16, 185, 129, 0.18) !important;
-  color: #6ee7b7 !important;
-  border-color: rgba(52, 211, 153, 0.36) !important;
+  background: rgba(14, 165, 233, 0.18) !important;
+  color: #7dd3fc !important;
+  border-color: rgba(56, 189, 248, 0.36) !important;
 }
 
 .admin-app-container[data-theme="dark"] .rm-status-badge.completed,
 .admin-app-container[data-theme="dark"] .rm-status-badge.successful {
-  background: rgba(16, 185, 129, 0.2) !important;
-  color: #6ee7b7 !important;
-  border-color: rgba(52, 211, 153, 0.38) !important;
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.4) !important;
 }
 
 .admin-app-container[data-theme="dark"] .rm-status-badge.approved {
@@ -1888,5 +1888,86 @@
 
 .admin-app-container[data-theme="dark"] .rm-date-sep {
   color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-live-badge {
+  background: rgba(37, 99, 235, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-pulse-dot {
+  background: #60a5fa !important;
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.75) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-kpi-icon-pill.green {
+  background: rgba(37, 99, 235, 0.24) !important;
+  color: #60a5fa !important;
+  border: 1px solid rgba(96, 165, 250, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-kpi-icon-pill.blue {
+  background: rgba(59, 130, 246, 0.24) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-kpi-icon-pill.amber {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-kpi-icon-pill.red,
+.admin-app-container[data-theme="dark"] .rm-kpi-icon-pill.crimson {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-kpi-icon-pill.purple {
+  background: rgba(139, 92, 246, 0.22) !important;
+  color: #ddd6fe !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-kpi-sub.green {
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-kpi-sub.amber {
+  color: #fcd34d !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-kpi-sub.red {
+  color: #fca5a5 !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-col-bar.peak {
+  background: linear-gradient(180deg, #3b82f6 0%, #60a5fa 100%) !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-amount-tag.green {
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-amount-tag.red {
+  color: #fca5a5 !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-amount-tag.amber {
+  color: #fcd34d !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-mini-restock-btn {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #3b82f6 !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-mini-restock-btn:hover {
+  background: #1d4ed8 !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-segment.cash {
+  background: #38bdf8 !important;
 }
 

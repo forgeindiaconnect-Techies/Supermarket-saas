@@ -45,6 +45,7 @@ import {
 import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import BarcodeSVG from "../../components/BarcodeSVG";
 import ErpPageBanner from "../../components/ErpPageBanner";
 import {
@@ -116,6 +117,8 @@ const formatNotifTime = (timestamp) => {
 
 export default function NotificationsManagement() {
   const navigate = useNavigate();
+  const { storeAdminTheme } = useTheme();
+  const isDark = storeAdminTheme === "dark";
   const { user, isSuperAdmin, currentSupermarket } = useAuth();
 
   const tenantIdStr = currentSupermarket?._id
@@ -945,12 +948,12 @@ export default function NotificationsManagement() {
             <div className="stream-scroll-list">
               {loading ? (
                 <div className="stream-loading-placeholder">
-                  <RefreshCw size={24} className="spinning" color="#1455D9" />
+                  <RefreshCw size={24} className="spinning" color={isDark ? "#60a5fa" : "#1455D9"} />
                   <p>Streaming supermarket events...</p>
                 </div>
               ) : filteredNotifications.length === 0 ? (
                 <div className="stream-empty-placeholder">
-                  <Bell size={32} color="#94A3B8" />
+                  <Bell size={32} color={isDark ? "#60a5fa" : "#94A3B8"} />
                   <h4>No Notifications</h4>
                   <p>Events and alerts will appear in this live stream.</p>
                 </div>
@@ -968,11 +971,11 @@ export default function NotificationsManagement() {
                       {/* Left Circular Avatar Circle matching reference image */}
                       <div className={`notif-avatar-circle ${item.type}`}>
                         {item.type === "approved" ? (
-                          <CheckCircle2 size={19} color="#15803D" strokeWidth={2.4} />
+                          <CheckCircle2 size={19} color={isDark ? "#60a5fa" : "#2563EB"} strokeWidth={2.4} />
                         ) : item.type === "cart" ? (
-                          <ShoppingCart size={19} color="#1D4ED8" strokeWidth={2.4} />
+                          <ShoppingCart size={19} color={isDark ? "#93c5fd" : "#1D4ED8"} strokeWidth={2.4} />
                         ) : (
-                          <User size={19} color="#D97706" strokeWidth={2.4} />
+                          <User size={19} color={isDark ? "#fbbf24" : "#D97706"} strokeWidth={2.4} />
                         )}
                       </div>
 
@@ -1098,7 +1101,7 @@ export default function NotificationsManagement() {
                     {/* Customer Profile Strip */}
                     <div className="customer-dossier-card">
                       <div className="customer-avatar-badge">
-                        <User size={18} color="#1455D9" />
+                        <User size={18} color={isDark ? "#60a5fa" : "#1455D9"} />
                       </div>
                       <div className="customer-fields">
                         <div className="field">
@@ -1111,7 +1114,7 @@ export default function NotificationsManagement() {
                         </div>
                         <div className="field">
                           <span className="label">Clearance Turnstile</span>
-                          <strong style={{ color: "#059669" }}>Self-Checkout Exit #01</strong>
+                          <strong style={{ color: isDark ? "#60a5fa" : "#2563EB" }}>Self-Checkout Exit #01</strong>
                         </div>
                       </div>
                     </div>
@@ -1120,7 +1123,7 @@ export default function NotificationsManagement() {
                     {activeInspectedItem.order?.exitBarcode && (
                       <div className="exit-turnstile-barcode-terminal">
                         <div className="barcode-terminal-head">
-                          <QrCode size={16} color="#1455D9" />
+                          <QrCode size={16} color={isDark ? "#60a5fa" : "#1455D9"} />
                           <span>Turnstile Exit Barcode (Automated Gate Clearance)</span>
                         </div>
                         <div className="barcode-render-box">
@@ -1164,7 +1167,7 @@ export default function NotificationsManagement() {
                                     <span style={{ fontSize: "11px", color: isDark ? "#bfdbfe" : "#475569", marginTop: "2px" }}>
                                       MRP: <span style={{ textDecoration: "line-through" }}>₹{originalMrp.toFixed(2)}</span>
                                       {" "}• Rate: <strong style={{ color: isDark ? "#f8fafc" : "#0f172a" }}>₹{effectivePrice.toFixed(2)}</strong>
-                                      {" "}<span style={{ color: isDark ? "#6ee7b7" : "#059669", fontWeight: 700 }}>(Save ₹{(originalMrp - effectivePrice).toFixed(2)})</span>
+                                      {" "}<span style={{ color: isDark ? "#60a5fa" : "#2563EB", fontWeight: 700 }}>(Save ₹{(originalMrp - effectivePrice).toFixed(2)})</span>
                                     </span>
                                   )}
                                 </div>
@@ -1202,15 +1205,15 @@ export default function NotificationsManagement() {
                             <>
                               <div className="calc-row">
                                 <span>Subtotal</span>
-                                <strong style={{ color: "#eff6ff" }}>₹{displaySubtotal.toFixed(2)}</strong>
+                                <strong style={{ color: isDark ? "#eff6ff" : "#0f172a" }}>₹{displaySubtotal.toFixed(2)}</strong>
                               </div>
                               {discount > 0 && (
-                                <div className="calc-row green" style={{ fontWeight: 700, color: "#34d399" }}>
+                                <div className="calc-row green" style={{ fontWeight: 700, color: isDark ? "#60a5fa" : "#2563EB" }}>
                                   <span>Supermarket Promotional Savings</span>
                                   <span>-₹{discount.toFixed(2)}</span>
                                 </div>
                               )}
-                              <div className="calc-row" style={{ fontSize: "11px", color: "#93c5fd" }}>
+                              <div className="calc-row" style={{ fontSize: "11px", color: isDark ? "#93c5fd" : "#64748B" }}>
                                 <span>Taxes (CGST 2.5% + SGST 2.5% Included)</span>
                                 <span>₹{cgst} + ₹{sgst}</span>
                               </div>
@@ -1402,7 +1405,7 @@ export default function NotificationsManagement() {
                   <div className="inspector-activity-workspace">
                     <div className="activity-inspector-header">
                       <div className="shopper-live-badge">
-                        <ShoppingBag size={18} color="#7C3AED" />
+                        <ShoppingBag size={18} color={isDark ? "#c4b5fd" : "#7C3AED"} />
                         <span>Live Shopper Cart Telemetry</span>
                       </div>
                       <h2>{activeInspectedItem.title}</h2>
@@ -1418,7 +1421,7 @@ export default function NotificationsManagement() {
                       </div>
                       <div className="telemetry-stat">
                         <span>Current Basket Value</span>
-                        <strong style={{ color: "#1455D9" }}>
+                        <strong style={{ color: isDark ? "#60a5fa" : "#1455D9" }}>
                           ₹{activeInspectedItem.totalAmount.toFixed(2)}
                         </strong>
                       </div>
@@ -1439,7 +1442,7 @@ export default function NotificationsManagement() {
               </div>
             ) : (
               <div className="inspector-empty-state">
-                <Terminal size={36} color="#94A3B8" />
+                <Terminal size={36} color={isDark ? "#93c5fd" : "#94A3B8"} />
                 <h3>No Notification Selected</h3>
                 <p>Click on any event in the left stream to inspect and authorize.</p>
               </div>
@@ -1498,7 +1501,7 @@ export default function NotificationsManagement() {
                     </span>
                   </td>
                   <td>
-                    <strong style={{ color: "#1455D9" }}>
+                    <strong style={{ color: isDark ? "#60a5fa" : "#1455D9" }}>
                       {item.totalAmount > 0 ? `₹${item.totalAmount.toFixed(2)}` : "—"}
                     </strong>
                   </td>

@@ -22,12 +22,15 @@ import {
 import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import ErpPageBanner from "../../components/ErpPageBanner";
 import "./ProductManagement.css";
 import "./PickupManagement.css";
 
 export default function PickupManagement() {
   const { currentSupermarket } = useAuth();
+  const { storeAdminTheme } = useTheme();
+  const isDark = storeAdminTheme === "dark";
 
   // Orders State
   const [orders, setOrders] = useState([]);
@@ -439,8 +442,8 @@ export default function PickupManagement() {
         </div>
       ) : filteredOrders.length === 0 ? (
         <div className="del-empty-card">
-          <div className="del-empty-icon-wrap" style={{ background: "#F0FDF4", borderColor: "#BBF7D0" }}>
-            <Store size={34} color="#059669" />
+          <div className="del-empty-icon-wrap" style={{ background: isDark ? "rgba(37,99,235,0.2)" : "#EFF6FF", borderColor: isDark ? "rgba(96,165,250,0.35)" : "#BFDBFE" }}>
+            <Store size={34} color={isDark ? "#60a5fa" : "#2563EB"} />
           </div>
           <h4>{statusFilter === "reviewed" ? "No Customer Reviews Submitted Yet" : "No Store Collection Orders"}</h4>
           <p>
@@ -489,7 +492,7 @@ export default function PickupManagement() {
                 <span
                   style={{
                     fontSize: "11.5px",
-                    color: "#64748B",
+                    color: isDark ? "#93c5fd" : "#64748B",
                     fontWeight: "600",
                   }}
                 >
@@ -566,7 +569,7 @@ export default function PickupManagement() {
                             onClick={(e) => handleCopyOrderId(ord.orderNumber, e)}
                           >
                             {copiedOrderId === ord.orderNumber ? (
-                              <Check size={13} color="#16A34A" />
+                              <Check size={13} color={isDark ? "#34d399" : "#16A34A"} />
                             ) : (
                               <Copy size={13} />
                             )}
@@ -581,7 +584,7 @@ export default function PickupManagement() {
                       </td>
                       <td className="td-mobile">
                         <span className="order-mobile-text">
-                          <Phone size={12} color="#64748B" />
+                          <Phone size={12} color={isDark ? "#93c5fd" : "#64748B"} />
                           <span>{custPhone}</span>
                         </span>
                       </td>
@@ -607,10 +610,10 @@ export default function PickupManagement() {
                       {/* Pickup Time Slot Column */}
                       <td className="td-timeslot">
                         <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                          <span style={{ fontWeight: 800, color: "#1E1B4B", fontSize: "12.5px" }}>
+                          <span style={{ fontWeight: 800, color: isDark ? "#eff6ff" : "#1E1B4B", fontSize: "12.5px" }}>
                             ⏰ {ord.pickupTimeSlot || "10:00 AM – 12:00 PM"}
                           </span>
-                          <span style={{ fontSize: "11px", color: "#64748B", fontWeight: 600 }}>
+                          <span style={{ fontSize: "11px", color: isDark ? "#93c5fd" : "#64748B", fontWeight: 600 }}>
                             📅 {ord.pickupDate || "Today"}
                           </span>
                         </div>
@@ -620,15 +623,15 @@ export default function PickupManagement() {
                       <td className="td-collectiontime">
                         {ord.actualCollectionTime || ord.customerPickupCompletedAt || (isCompleted && ord.completedAt) ? (
                           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                            <span style={{ fontWeight: 800, color: "#15803D", fontSize: "12.5px", display: "flex", alignItems: "center", gap: 4 }}>
-                              <CheckCircle2 size={13} color="#16A34A" strokeWidth={2.4} />
+                            <span style={{ fontWeight: 800, color: isDark ? "#60a5fa" : "#2563EB", fontSize: "12.5px", display: "flex", alignItems: "center", gap: 4 }}>
+                              <CheckCircle2 size={13} color={isDark ? "#60a5fa" : "#2563EB"} strokeWidth={2.4} />
                               {new Date(ord.actualCollectionTime || ord.customerPickupCompletedAt || ord.completedAt).toLocaleTimeString("en-IN", {
                                 hour: "2-digit",
                                 minute: "2-digit",
                                 hour12: true,
                               })}
                             </span>
-                            <span style={{ fontSize: "10.5px", color: "#64748B" }}>
+                            <span style={{ fontSize: "10.5px", color: isDark ? "#93c5fd" : "#64748B" }}>
                               {new Date(ord.actualCollectionTime || ord.customerPickupCompletedAt || ord.completedAt).toLocaleDateString("en-IN", {
                                 day: "numeric",
                                 month: "short",
@@ -640,8 +643,8 @@ export default function PickupManagement() {
                                   padding: "1px 5px",
                                   borderRadius: 4,
                                   fontWeight: 700,
-                                  background: ord.collectionFlag === "ON_TIME" ? "#DCFCE7" : ord.collectionFlag === "EARLY" ? "#FEF3C7" : "#FEE2E2",
-                                  color: ord.collectionFlag === "ON_TIME" ? "#166534" : ord.collectionFlag === "EARLY" ? "#92400E" : "#991B1B",
+                                  background: ord.collectionFlag === "ON_TIME" ? (isDark ? "rgba(37,99,235,0.22)" : "#EFF6FF") : ord.collectionFlag === "EARLY" ? (isDark ? "rgba(245,158,11,0.2)" : "#FEF3C7") : (isDark ? "rgba(220,38,38,0.2)" : "#FEE2E2"),
+                                  color: ord.collectionFlag === "ON_TIME" ? (isDark ? "#93c5fd" : "#1D4ED8") : ord.collectionFlag === "EARLY" ? (isDark ? "#fde68a" : "#92400E") : (isDark ? "#fca5a5" : "#991B1B"),
                                 }}>
                                   {ord.collectionFlag === "ON_TIME" ? "On Time" : ord.collectionFlag === "EARLY" ? "Early" : "Late"}
                                 </span>
@@ -649,7 +652,7 @@ export default function PickupManagement() {
                             </span>
                           </div>
                         ) : (
-                          <span style={{ fontSize: "11.5px", color: "#94A3B8", fontWeight: 600, fontStyle: "italic" }}>
+                          <span style={{ fontSize: "11.5px", color: isDark ? "#60a5fa" : "#94A3B8", fontWeight: 600, fontStyle: "italic" }}>
                             Not Yet Collected
                           </span>
                         )}
@@ -663,21 +666,21 @@ export default function PickupManagement() {
                                 <span style={{ color: "#F59E0B", fontSize: 13 }}>
                                   {"★".repeat(ord.review.rating)}{"☆".repeat(5 - ord.review.rating)}
                                 </span>
-                                <strong style={{ fontSize: 12, color: "#0F172A" }}>
+                                <strong style={{ fontSize: 12, color: isDark ? "#eff6ff" : "#0F172A" }}>
                                   {ord.review.rating}.0
                                 </strong>
-                                <span style={{ fontSize: 10.5, background: "#FEF3C7", color: "#92400E", padding: "1px 6px", borderRadius: 4, fontWeight: 700 }}>
+                                <span style={{ fontSize: 10.5, background: isDark ? "rgba(245,158,11,0.2)" : "#FEF3C7", color: isDark ? "#fde68a" : "#92400E", padding: "1px 6px", borderRadius: 4, fontWeight: 700 }}>
                                   {ord.review.rating === 5 ? "5-Star" : `${ord.review.rating} Stars`}
                                 </span>
                               </div>
                               {ord.review.comment ? (
-                                <span style={{ fontSize: 11.5, color: "#334155", fontStyle: "italic", maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={ord.review.comment}>
+                                <span style={{ fontSize: 11.5, color: isDark ? "#dbeafe" : "#334155", fontStyle: "italic", maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={ord.review.comment}>
                                   "{ord.review.comment}"
                                 </span>
                               ) : (
-                                <span style={{ fontSize: 11, color: "#94A3B8", fontStyle: "italic" }}>Rating submitted</span>
+                                <span style={{ fontSize: 11, color: isDark ? "#93c5fd" : "#94A3B8", fontStyle: "italic" }}>Rating submitted</span>
                               )}
-                              <span style={{ fontSize: 10.5, color: "#64748B" }}>
+                              <span style={{ fontSize: 10.5, color: isDark ? "#93c5fd" : "#64748B" }}>
                                 Reviewed: {ord.review.submittedAt
                                   ? new Date(ord.review.submittedAt).toLocaleDateString("en-IN", {
                                       day: "numeric",
@@ -690,7 +693,7 @@ export default function PickupManagement() {
                               </span>
                             </div>
                           ) : (
-                            <span style={{ fontSize: 11, color: "#94A3B8" }}>No review</span>
+                            <span style={{ fontSize: 11, color: isDark ? "#93c5fd" : "#94A3B8" }}>No review</span>
                           )}
                         </td>
                       ) : null}
@@ -700,7 +703,7 @@ export default function PickupManagement() {
                           if (norm === "Completed") {
                             return (
                               <span className="order-status-pill status-completed">
-                                <CheckCircle2 size={13} color="#15803D" strokeWidth={2.4} />
+                                <CheckCircle2 size={13} color={isDark ? "#6ee7b7" : "#15803D"} strokeWidth={2.4} />
                                 <span>Completed</span>
                               </span>
                             );
@@ -708,7 +711,7 @@ export default function PickupManagement() {
                           if (norm === "ReadyForPickup") {
                             return (
                               <span className="order-status-pill status-ready">
-                                <Bell size={13} color="#7E22CE" strokeWidth={2.4} />
+                                <Bell size={13} color={isDark ? "#d8b4fe" : "#7E22CE"} strokeWidth={2.4} />
                                 <span>Ready</span>
                               </span>
                             );
@@ -716,14 +719,14 @@ export default function PickupManagement() {
                           if (norm === "Preparing") {
                             return (
                               <span className="order-status-pill status-preparing">
-                                <Package size={13} color="#1D4ED8" strokeWidth={2.4} />
+                                <Package size={13} color={isDark ? "#93c5fd" : "#1D4ED8"} strokeWidth={2.4} />
                                 <span>Preparing</span>
                               </span>
                             );
                           }
                           return (
                             <span className="order-status-pill status-pending">
-                              <Clock size={13} color="#C2410C" strokeWidth={2.4} />
+                              <Clock size={13} color={isDark ? "#fdba74" : "#C2410C"} strokeWidth={2.4} />
                               <span>Pending</span>
                             </span>
                           );
@@ -827,18 +830,18 @@ export default function PickupManagement() {
                     width: "40px",
                     height: "40px",
                     borderRadius: "12px",
-                    background: "#F5F3FF",
+                    background: isDark ? "rgba(37,99,235,0.22)" : "#EFF6FF",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: "#2E0854",
+                    color: isDark ? "#60a5fa" : "#2563EB",
                   }}
                 >
                   <Eye size={20} />
                 </div>
                 <div>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <h3 style={{ margin: 0, fontSize: 17, fontWeight: 800, color: "#0F172A" }}>
+                    <h3 style={{ margin: 0, fontSize: 17, fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A" }}>
                       {selectedOrderForView.orderNumber}
                     </h3>
                     <button
@@ -848,13 +851,13 @@ export default function PickupManagement() {
                       title="Copy Order ID"
                     >
                       {copiedOrderId === selectedOrderForView.orderNumber ? (
-                        <Check size={14} color="#16A34A" />
+                        <Check size={14} color={isDark ? "#60a5fa" : "#2563EB"} />
                       ) : (
                         <Copy size={14} />
                       )}
                     </button>
                   </div>
-                  <span style={{ fontSize: 12, color: "#64748B" }}>
+                  <span style={{ fontSize: 12, color: isDark ? "#93c5fd" : "#64748B" }}>
                     Placed on{" "}
                     {selectedOrderForView.createdAt
                       ? new Date(selectedOrderForView.createdAt).toLocaleString("en-IN", {
@@ -874,22 +877,22 @@ export default function PickupManagement() {
                 {selectedOrderForView.pickupStatus === "Completed" ||
                 selectedOrderForView.customerPickupConfirmed ? (
                   <span className="order-status-pill status-completed">
-                    <CheckCircle2 size={13} color="#15803D" strokeWidth={2.4} />
+                    <CheckCircle2 size={13} color={isDark ? "#93c5fd" : "#1D4ED8"} strokeWidth={2.4} />
                     <span>Completed</span>
                   </span>
                 ) : selectedOrderForView.pickupStatus === "ReadyForPickup" ? (
                   <span className="order-status-pill status-ready">
-                    <Bell size={13} color="#7E22CE" strokeWidth={2.4} />
+                    <Bell size={13} color={isDark ? "#c4b5fd" : "#7E22CE"} strokeWidth={2.4} />
                     <span>Ready</span>
                   </span>
                 ) : selectedOrderForView.pickupStatus === "Preparing" ? (
                   <span className="order-status-pill status-preparing">
-                    <Package size={13} color="#1D4ED8" strokeWidth={2.4} />
+                    <Package size={13} color={isDark ? "#93c5fd" : "#1D4ED8"} strokeWidth={2.4} />
                     <span>Preparing</span>
                   </span>
                 ) : (
                   <span className="order-status-pill status-pending">
-                    <Clock size={13} color="#C2410C" strokeWidth={2.4} />
+                    <Clock size={13} color={isDark ? "#fdba74" : "#C2410C"} strokeWidth={2.4} />
                     <span>Pending</span>
                   </span>
                 )}
@@ -911,34 +914,34 @@ export default function PickupManagement() {
                   display: "grid",
                   gridTemplateColumns: "1fr 1fr",
                   gap: "12px",
-                  background: "#F8FAFC",
+                  background: isDark ? "#06122a" : "#F8FAFC",
                   padding: "14px 16px",
                   borderRadius: "12px",
-                  border: "1px solid #E2E8F0",
+                  border: `1px solid ${isDark ? "rgba(96,165,250,0.22)" : "#E2E8F0"}`,
                   marginBottom: "16px",
                 }}
               >
                 <div>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: "#64748B", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: isDark ? "#93c5fd" : "#64748B", textTransform: "uppercase" }}>
                     Customer Details
                   </span>
-                  <div style={{ fontSize: 15, fontWeight: 800, color: "#0F172A", marginTop: 2 }}>
+                  <div style={{ fontSize: 15, fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A", marginTop: 2 }}>
                     {selectedOrderForView.customer?.name || selectedOrderForView.customerName || "Customer"}
                   </div>
-                  <div style={{ fontSize: 13, color: "#334155", marginTop: 2, display: "flex", alignItems: "center", gap: 5 }}>
-                    <Phone size={12} color="#059669" />
+                  <div style={{ fontSize: 13, color: isDark ? "#bfdbfe" : "#334155", marginTop: 2, display: "flex", alignItems: "center", gap: 5 }}>
+                    <Phone size={12} color={isDark ? "#60a5fa" : "#2563EB"} />
                     <span>{selectedOrderForView.customer?.phone || selectedOrderForView.customerPhone || "Not provided"}</span>
                   </div>
                 </div>
 
                 <div>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: "#64748B", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: isDark ? "#93c5fd" : "#64748B", textTransform: "uppercase" }}>
                     Fulfillment Channel
                   </span>
-                  <div style={{ fontSize: 13, fontWeight: 800, color: "#059669", marginTop: 2 }}>
+                  <div style={{ fontSize: 13, fontWeight: 800, color: isDark ? "#60a5fa" : "#2563EB", marginTop: 2 }}>
                     🏪 In-Store Collection Counter
                   </div>
-                  <div style={{ fontSize: 12, color: "#64748B", marginTop: 2 }}>
+                  <div style={{ fontSize: 12, color: isDark ? "#93c5fd" : "#64748B", marginTop: 2 }}>
                     Online Payment: <strong>Verified Paid</strong>
                   </div>
                 </div>
@@ -946,12 +949,12 @@ export default function PickupManagement() {
 
               {/* Order Items Table */}
               <div style={{ marginBottom: "16px" }}>
-                <span style={{ fontSize: 12, fontWeight: 800, color: "#0F172A", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                <span style={{ fontSize: 12, fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                   Order Items ({selectedOrderForView.items?.length || selectedOrderForView.totalItems || 1})
                 </span>
                 <div
                   style={{
-                    border: "1px solid #E2E8F0",
+                    border: `1px solid ${isDark ? "rgba(96,165,250,0.22)" : "#E2E8F0"}`,
                     borderRadius: "10px",
                     overflow: "hidden",
                     marginTop: 8,
@@ -959,40 +962,40 @@ export default function PickupManagement() {
                 >
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                     <thead>
-                      <tr style={{ background: "#F1F5F9", textAlign: "left" }}>
-                        <th style={{ padding: "8px 12px", fontWeight: 750, color: "#334155" }}>Item</th>
-                        <th style={{ padding: "8px 12px", textAlign: "center", fontWeight: 750, color: "#334155" }}>Qty</th>
-                        <th style={{ padding: "8px 12px", textAlign: "right", fontWeight: 750, color: "#334155" }}>Price</th>
-                        <th style={{ padding: "8px 12px", textAlign: "right", fontWeight: 750, color: "#334155" }}>Total</th>
+                      <tr style={{ background: isDark ? "#0d234d" : "#F1F5F9", textAlign: "left" }}>
+                        <th style={{ padding: "8px 12px", fontWeight: 750, color: isDark ? "#dbeafe" : "#334155" }}>Item</th>
+                        <th style={{ padding: "8px 12px", textAlign: "center", fontWeight: 750, color: isDark ? "#dbeafe" : "#334155" }}>Qty</th>
+                        <th style={{ padding: "8px 12px", textAlign: "right", fontWeight: 750, color: isDark ? "#dbeafe" : "#334155" }}>Price</th>
+                        <th style={{ padding: "8px 12px", textAlign: "right", fontWeight: 750, color: isDark ? "#dbeafe" : "#334155" }}>Total</th>
                       </tr>
                     </thead>
                     <tbody>
                       {(selectedOrderForView.items || []).map((it, idx) => (
-                        <tr key={idx} style={{ borderBottom: "1px solid #F1F5F9" }}>
+                        <tr key={idx} style={{ borderBottom: `1px solid ${isDark ? "rgba(96,165,250,0.14)" : "#F1F5F9"}` }}>
                           <td style={{ padding: "9px 12px" }}>
-                            <strong style={{ color: "#0F172A", display: "block" }}>{it.name}</strong>
+                            <strong style={{ color: isDark ? "#eff6ff" : "#0F172A", display: "block" }}>{it.name}</strong>
                             {it.barcode && (
-                              <span style={{ fontSize: 11, color: "#64748B" }}>#{it.barcode}</span>
+                              <span style={{ fontSize: 11, color: isDark ? "#93c5fd" : "#64748B" }}>#{it.barcode}</span>
                             )}
                           </td>
-                          <td style={{ padding: "9px 12px", textAlign: "center", fontWeight: 700 }}>
+                          <td style={{ padding: "9px 12px", textAlign: "center", fontWeight: 700, color: isDark ? "#dbeafe" : "#0F172A" }}>
                             {it.quantity}
                           </td>
-                          <td style={{ padding: "9px 12px", textAlign: "right", color: "#64748B" }}>
+                          <td style={{ padding: "9px 12px", textAlign: "right", color: isDark ? "#93c5fd" : "#64748B" }}>
                             ₹{Number(it.price || 0).toFixed(2)}
                           </td>
-                          <td style={{ padding: "9px 12px", textAlign: "right", fontWeight: 800, color: "#0F172A" }}>
+                          <td style={{ padding: "9px 12px", textAlign: "right", fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A" }}>
                             ₹{Number((it.price || 0) * (it.quantity || 1)).toFixed(2)}
                           </td>
                         </tr>
                       ))}
                     </tbody>
                     <tfoot>
-                      <tr style={{ background: "#F8FAFC" }}>
-                        <td colSpan="3" style={{ padding: "10px 12px", fontWeight: 800, textAlign: "right", color: "#0F172A" }}>
+                      <tr style={{ background: isDark ? "#06122a" : "#F8FAFC" }}>
+                        <td colSpan="3" style={{ padding: "10px 12px", fontWeight: 800, textAlign: "right", color: isDark ? "#eff6ff" : "#0F172A" }}>
                           Total Paid Amount:
                         </td>
-                        <td style={{ padding: "10px 12px", fontWeight: 900, textAlign: "right", color: "#059669", fontSize: 15 }}>
+                        <td style={{ padding: "10px 12px", fontWeight: 900, textAlign: "right", color: isDark ? "#60a5fa" : "#2563EB", fontSize: 15 }}>
                           ₹{Number(selectedOrderForView.totalAmount || 0).toFixed(2)}
                         </td>
                       </tr>
@@ -1004,8 +1007,8 @@ export default function PickupManagement() {
               {/* Booked Pickup Time Slot & Collection Tracking Details */}
               <div
                 style={{
-                  background: "#F8FAFC",
-                  border: "1.5px solid #E2E8F0",
+                  background: isDark ? "#06122a" : "#F8FAFC",
+                  border: `1.5px solid ${isDark ? "rgba(96,165,250,0.22)" : "#E2E8F0"}`,
                   borderRadius: "12px",
                   padding: "12px 16px",
                   marginBottom: "14px",
@@ -1015,31 +1018,31 @@ export default function PickupManagement() {
                 }}
               >
                 <div>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: "#64748B", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: isDark ? "#93c5fd" : "#64748B", textTransform: "uppercase" }}>
                     Booked Pickup Time Slot
                   </span>
-                  <div style={{ fontSize: 14, fontWeight: 800, color: "#1E1B4B", marginTop: 2 }}>
+                  <div style={{ fontSize: 14, fontWeight: 800, color: isDark ? "#eff6ff" : "#1E1B4B", marginTop: 2 }}>
                     ⏰ {selectedOrderForView.pickupTimeSlot || "10:00 AM – 12:00 PM"}
                   </div>
-                  <div style={{ fontSize: 12, color: "#64748B", marginTop: 1 }}>
+                  <div style={{ fontSize: 12, color: isDark ? "#93c5fd" : "#64748B", marginTop: 1 }}>
                     📅 {selectedOrderForView.pickupDate || "Today"}
                   </div>
                 </div>
 
                 <div>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: "#64748B", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: 11, fontWeight: 700, color: isDark ? "#93c5fd" : "#64748B", textTransform: "uppercase" }}>
                     Actual Collection Time
                   </span>
                   {selectedOrderForView.actualCollectionTime || selectedOrderForView.customerPickupCompletedAt || (selectedOrderForView.pickupStatus === "Completed" && selectedOrderForView.completedAt) ? (
                     <div>
-                      <div style={{ fontSize: 14, fontWeight: 800, color: "#15803D", marginTop: 2 }}>
+                      <div style={{ fontSize: 14, fontWeight: 800, color: isDark ? "#60a5fa" : "#2563EB", marginTop: 2 }}>
                         ✓ {new Date(selectedOrderForView.actualCollectionTime || selectedOrderForView.customerPickupCompletedAt || selectedOrderForView.completedAt).toLocaleTimeString("en-IN", {
                           hour: "2-digit",
                           minute: "2-digit",
                           hour12: true,
                         })}
                       </div>
-                      <div style={{ fontSize: 11, color: "#64748B", marginTop: 1 }}>
+                      <div style={{ fontSize: 11, color: isDark ? "#93c5fd" : "#64748B", marginTop: 1 }}>
                         {new Date(selectedOrderForView.actualCollectionTime || selectedOrderForView.customerPickupCompletedAt || selectedOrderForView.completedAt).toLocaleDateString("en-IN", {
                           day: "numeric",
                           month: "short",
@@ -1049,7 +1052,7 @@ export default function PickupManagement() {
                       </div>
                     </div>
                   ) : (
-                    <div style={{ fontSize: 13, color: "#94A3B8", fontWeight: 700, fontStyle: "italic", marginTop: 4 }}>
+                    <div style={{ fontSize: 13, color: isDark ? "#60a5fa" : "#94A3B8", fontWeight: 700, fontStyle: "italic", marginTop: 4 }}>
                       Not Yet Collected
                     </div>
                   )}
@@ -1060,8 +1063,8 @@ export default function PickupManagement() {
               {selectedOrderForView.estimatedReadyTime && (
                 <div
                   style={{
-                    background: "#ECFDF5",
-                    border: "1.5px solid #A7F3D0",
+                    background: isDark ? "rgba(37,99,235,0.2)" : "#EFF6FF",
+                    border: `1.5px solid ${isDark ? "rgba(96,165,250,0.38)" : "#BFDBFE"}`,
                     borderRadius: "10px",
                     padding: "10px 14px",
                     marginBottom: "14px",
@@ -1070,8 +1073,8 @@ export default function PickupManagement() {
                     gap: "8px",
                   }}
                 >
-                  <Bell size={16} color="#059669" />
-                  <span style={{ fontSize: 13, color: "#065F46", fontWeight: 700 }}>
+                  <Bell size={16} color={isDark ? "#60a5fa" : "#2563EB"} />
+                  <span style={{ fontSize: 13, color: isDark ? "#dbeafe" : "#1E40AF", fontWeight: 700 }}>
                     Pickup scheduled for: {selectedOrderForView.estimatedReadyTime} ({selectedOrderForView.estimatedReadyDate || "Today"})
                   </span>
                 </div>
@@ -1081,8 +1084,8 @@ export default function PickupManagement() {
               {selectedOrderForView.review?.rating ? (
                 <div
                   style={{
-                    background: "#FFFBEB",
-                    border: "1.5px solid #FDE68A",
+                    background: isDark ? "rgba(245,158,11,0.14)" : "#FFFBEB",
+                    border: `1.5px solid ${isDark ? "rgba(245,158,11,0.38)" : "#FDE68A"}`,
                     borderRadius: "10px",
                     padding: "12px 14px",
                     marginBottom: "14px",
@@ -1094,17 +1097,17 @@ export default function PickupManagement() {
                         key={i}
                         style={{
                           fontSize: "15px",
-                          color: i < (selectedOrderForView.review.rating || 5) ? "#F59E0B" : "#CBD5E1",
+                          color: i < (selectedOrderForView.review.rating || 5) ? "#F59E0B" : (isDark ? "#1e3a5f" : "#CBD5E1"),
                         }}
                       >
                         ★
                       </span>
                     ))}
-                    <strong style={{ fontSize: 13, color: "#92400E", marginLeft: 4 }}>
+                    <strong style={{ fontSize: 13, color: isDark ? "#fde68a" : "#92400E", marginLeft: 4 }}>
                       {selectedOrderForView.review.rating}.0 Customer Review
                     </strong>
                   </div>
-                  <p style={{ margin: 0, fontSize: 12.5, fontStyle: "italic", color: "#78350F" }}>
+                  <p style={{ margin: 0, fontSize: 12.5, fontStyle: "italic", color: isDark ? "#fef3c7" : "#78350F" }}>
                     "{selectedOrderForView.review.comment || "Customer submitted 5-star rating."}"
                   </p>
                 </div>
@@ -1179,11 +1182,11 @@ export default function PickupManagement() {
             <div className="pick-modal-header">
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <div className="pick-modal-icon-circle">
-                  <Bell size={18} color="#059669" />
+                  <Bell size={18} color={isDark ? "#60a5fa" : "#2563EB"} />
                 </div>
                 <div>
                   <h3 style={{ margin: 0, fontSize: 16 }}>Set Ready Time &amp; Notify Customer</h3>
-                  <p style={{ margin: 0, fontSize: 12, color: "#64748B" }}>
+                  <p style={{ margin: 0, fontSize: 12, color: isDark ? "#93c5fd" : "#64748B" }}>
                     Order {selectedOrderForReady.orderNumber} •{" "}
                     {selectedOrderForReady.customer?.name || "Customer"}
                   </p>
@@ -1323,26 +1326,26 @@ export default function PickupManagement() {
             className="pm-modal-content"
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: "#FFFFFF",
+              background: isDark ? "#091836" : "#FFFFFF",
               borderRadius: "16px",
               padding: "24px",
               width: "100%",
               maxWidth: "520px",
-              boxShadow: "0 20px 40px -15px rgba(0,0,0,0.25)",
-              border: "1px solid #E2E8F0",
+              boxShadow: isDark ? "0 20px 45px rgba(0,0,0,0.55)" : "0 20px 40px -15px rgba(0,0,0,0.25)",
+              border: `1px solid ${isDark ? "rgba(96,165,250,0.32)" : "#E2E8F0"}`,
             }}
           >
             {/* Modal Header */}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "18px", borderBottom: "1px solid #F1F5F9", paddingBottom: "12px" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "18px", borderBottom: `1px solid ${isDark ? "rgba(96,165,250,0.22)" : "#F1F5F9"}`, paddingBottom: "12px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <div style={{ width: "36px", height: "36px", borderRadius: "10px", background: "#FEF3C7", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px" }}>
+                <div style={{ width: "36px", height: "36px", borderRadius: "10px", background: isDark ? "rgba(245,158,11,0.2)" : "#FEF3C7", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px" }}>
                   ⭐
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 800, color: "#0F172A" }}>
+                  <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A" }}>
                     Customer Pickup Review
                   </h3>
-                  <span style={{ fontSize: "12px", color: "#64748B" }}>
+                  <span style={{ fontSize: "12px", color: isDark ? "#93c5fd" : "#64748B" }}>
                     Order #{selectedReviewOrder.orderNumber}
                   </span>
                 </div>
@@ -1350,31 +1353,31 @@ export default function PickupManagement() {
               <button
                 type="button"
                 onClick={() => setSelectedReviewOrder(null)}
-                style={{ background: "#F1F5F9", border: "none", borderRadius: "8px", width: "30px", height: "30px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#64748B", fontWeight: 800 }}
+                style={{ background: isDark ? "rgba(37,99,235,0.22)" : "#F1F5F9", border: isDark ? "1px solid rgba(96,165,250,0.3)" : "none", borderRadius: "8px", width: "30px", height: "30px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: isDark ? "#dbeafe" : "#64748B", fontWeight: 800 }}
               >
                 ✕
               </button>
             </div>
 
             {/* Customer Details Box */}
-            <div style={{ background: "#F8FAFC", borderRadius: "12px", padding: "12px 16px", marginBottom: "16px", border: "1px solid #E2E8F0" }}>
+            <div style={{ background: isDark ? "#06122a" : "#F8FAFC", borderRadius: "12px", padding: "12px 16px", marginBottom: "16px", border: `1px solid ${isDark ? "rgba(96,165,250,0.22)" : "#E2E8F0"}` }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div>
-                  <span style={{ fontSize: "11px", fontWeight: 700, color: "#64748B", textTransform: "uppercase" }}>Reviewed By</span>
-                  <div style={{ fontSize: "15px", fontWeight: 800, color: "#0F172A", marginTop: "2px" }}>
+                  <span style={{ fontSize: "11px", fontWeight: 700, color: isDark ? "#93c5fd" : "#64748B", textTransform: "uppercase" }}>Reviewed By</span>
+                  <div style={{ fontSize: "15px", fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A", marginTop: "2px" }}>
                     {selectedReviewOrder.review?.customerName || selectedReviewOrder.customer?.name || selectedReviewOrder.customerName || "Verified Customer"}
                   </div>
                   {(selectedReviewOrder.customer?.phone || selectedReviewOrder.customerPhone) && (
-                    <div style={{ fontSize: "12px", color: "#64748B", marginTop: "2px" }}>
+                    <div style={{ fontSize: "12px", color: isDark ? "#93c5fd" : "#64748B", marginTop: "2px" }}>
                       📞 {selectedReviewOrder.customer?.phone || selectedReviewOrder.customerPhone}
                     </div>
                   )}
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <span style={{ display: "inline-block", background: "#DCFCE7", color: "#166534", fontSize: "11px", fontWeight: 800, padding: "3px 8px", borderRadius: "6px", border: "1px solid #BBF7D0" }}>
+                  <span style={{ display: "inline-block", background: isDark ? "rgba(37,99,235,0.22)" : "#EFF6FF", color: isDark ? "#93c5fd" : "#1D4ED8", fontSize: "11px", fontWeight: 800, padding: "3px 8px", borderRadius: "6px", border: `1px solid ${isDark ? "rgba(96,165,250,0.38)" : "#BFDBFE"}` }}>
                     ✓ Verified Pickup Buyer
                   </span>
-                  <div style={{ fontSize: "11px", color: "#94A3B8", marginTop: "4px" }}>
+                  <div style={{ fontSize: "11px", color: isDark ? "#60a5fa" : "#94A3B8", marginTop: "4px" }}>
                     {selectedReviewOrder.review?.submittedAt
                       ? new Date(selectedReviewOrder.review.submittedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
                       : "Recent"}
@@ -1384,41 +1387,41 @@ export default function PickupManagement() {
             </div>
 
             {/* Star Rating & Comment Display */}
-            <div style={{ background: "#FFFBEB", borderRadius: "12px", padding: "16px", marginBottom: "18px", border: "1.5px solid #FDE68A" }}>
+            <div style={{ background: isDark ? "rgba(245,158,11,0.14)" : "#FFFBEB", borderRadius: "12px", padding: "16px", marginBottom: "18px", border: `1.5px solid ${isDark ? "rgba(245,158,11,0.38)" : "#FDE68A"}` }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "8px" }}>
                 {[...Array(5)].map((_, i) => (
                   <span
                     key={i}
                     style={{
                       fontSize: "20px",
-                      color: i < (selectedReviewOrder.review?.rating || 5) ? "#F59E0B" : "#CBD5E1",
+                      color: i < (selectedReviewOrder.review?.rating || 5) ? "#F59E0B" : (isDark ? "#1e3a5f" : "#CBD5E1"),
                     }}
                   >
                     ★
                   </span>
                 ))}
-                <span style={{ fontSize: "15px", fontWeight: 800, color: "#92400E", marginLeft: "6px" }}>
+                <span style={{ fontSize: "15px", fontWeight: 800, color: isDark ? "#fde68a" : "#92400E", marginLeft: "6px" }}>
                   {selectedReviewOrder.review?.rating || 5}.0 / 5
                 </span>
-                <span style={{ fontSize: "12px", fontWeight: 700, color: "#B45309", marginLeft: "auto", background: "#FEF3C7", padding: "2px 8px", borderRadius: "6px" }}>
+                <span style={{ fontSize: "12px", fontWeight: 700, color: isDark ? "#fef3c7" : "#B45309", marginLeft: "auto", background: isDark ? "rgba(245,158,11,0.22)" : "#FEF3C7", padding: "2px 8px", borderRadius: "6px" }}>
                   {selectedReviewOrder.review?.rating === 5 ? "Outstanding!" : selectedReviewOrder.review?.rating >= 4 ? "Very Good" : "Feedback"}
                 </span>
               </div>
-              <div style={{ fontSize: "14px", color: "#78350F", fontStyle: "italic", fontWeight: 600, lineHeight: 1.5 }}>
+              <div style={{ fontSize: "14px", color: isDark ? "#fef3c7" : "#78350F", fontStyle: "italic", fontWeight: 600, lineHeight: 1.5 }}>
                 "{selectedReviewOrder.review?.comment || "Customer submitted star rating."}"
               </div>
             </div>
 
             {/* Order Items Purchased */}
             <div style={{ marginBottom: "18px" }}>
-              <span style={{ fontSize: "12px", fontWeight: 700, color: "#475569", textTransform: "uppercase" }}>
+              <span style={{ fontSize: "12px", fontWeight: 700, color: isDark ? "#93c5fd" : "#475569", textTransform: "uppercase" }}>
                 Package Items ({selectedReviewOrder.items?.length || selectedReviewOrder.totalItems || 1} items)
               </span>
-              <div style={{ marginTop: "6px", maxHeight: "110px", overflowY: "auto", border: "1px solid #F1F5F9", borderRadius: "8px", padding: "8px 12px", background: "#FAFAFA" }}>
+              <div style={{ marginTop: "6px", maxHeight: "110px", overflowY: "auto", border: `1px solid ${isDark ? "rgba(96,165,250,0.22)" : "#F1F5F9"}`, borderRadius: "8px", padding: "8px 12px", background: isDark ? "#06122a" : "#FAFAFA" }}>
                 {(selectedReviewOrder.items || []).map((it, idx) => (
-                  <div key={idx} style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", padding: "3px 0", color: "#334155" }}>
+                  <div key={idx} style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", padding: "3px 0", color: isDark ? "#bfdbfe" : "#334155" }}>
                     <span>• {it.name} (x{it.quantity})</span>
-                    <strong style={{ color: "#0F172A" }}>₹{Number(it.price * it.quantity).toFixed(2)}</strong>
+                    <strong style={{ color: isDark ? "#eff6ff" : "#0F172A" }}>₹{Number(it.price * it.quantity).toFixed(2)}</strong>
                   </div>
                 ))}
               </div>
@@ -1432,7 +1435,7 @@ export default function PickupManagement() {
                 style={{
                   padding: "8px 18px",
                   borderRadius: "8px",
-                  background: "#0F172A",
+                  background: isDark ? "#2563eb" : "#0F172A",
                   color: "#FFFFFF",
                   fontSize: "13px",
                   fontWeight: 700,

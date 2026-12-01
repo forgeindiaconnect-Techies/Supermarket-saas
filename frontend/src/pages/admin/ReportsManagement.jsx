@@ -920,7 +920,7 @@ export default function ReportsManagement() {
           <div className="rm-weekly-chart-card">
             <div className="rm-card-header">
               <div className="rm-card-title-wrap">
-                <TrendingUp size={18} color="#1455D9" />
+                <TrendingUp size={18} color={isDark ? "#60a5fa" : "#1455D9"} />
                 <div>
                   <h3>Weekly Sales Revenue Analytics (Monday – Sunday)</h3>
                   <p>Displaying exact verified monetary amounts (₹) collected each weekday</p>
@@ -1022,7 +1022,7 @@ export default function ReportsManagement() {
                       <TrendingUp size={13} /> High-Performance Sales Periods
                     </span>
                     <h4 className="rm-perf-main-val">₹{peakDay.sales.toLocaleString("en-IN")}</h4>
-                    <small style={{ color: isDark ? "#6ee7b7" : "#059669" }}>Peak Day: {peakDay.day}</small>
+                    <small style={{ color: isDark ? "#60a5fa" : "#2563EB" }}>Peak Day: {peakDay.day}</small>
                   </div>
                 </div>
 
@@ -1030,7 +1030,7 @@ export default function ReportsManagement() {
                   {highPerformanceDays.map((d) => (
                     <div key={d.day} className="rm-perf-day-row">
                       <span>{d.day}</span>
-                      <strong style={{ color: isDark ? "#6ee7b7" : "#059669" }}>
+                      <strong style={{ color: isDark ? "#60a5fa" : "#2563EB" }}>
                         ₹{d.sales.toLocaleString("en-IN")} ({d.ordersCount} orders)
                       </strong>
                     </div>
@@ -1301,7 +1301,7 @@ export default function ReportsManagement() {
                               {ord.failureReason || "Payment declined by customer bank."}
                             </span>
                           ) : isSuccess ? (
-                            <span style={{ color: isDark ? "#6ee7b7" : "#059669" }}>
+                            <span style={{ color: isDark ? "#60a5fa" : "#2563EB" }}>
                               ✓ Payment verified. Exit turnstile code generated.
                             </span>
                           ) : (
@@ -1411,7 +1411,7 @@ export default function ReportsManagement() {
                         </td>
 
                         <td>
-                          <strong style={{ color: isOutOfStock ? (isDark ? "#fca5a5" : "#DC2626") : isLow ? (isDark ? "#fcd34d" : "#D97706") : isDark ? "#6ee7b7" : "#059669" }}>
+                          <strong style={{ color: isOutOfStock ? (isDark ? "#fca5a5" : "#DC2626") : isLow ? (isDark ? "#fcd34d" : "#D97706") : isDark ? "#60a5fa" : "#2563EB" }}>
                             {stock} Units
                           </strong>
                         </td>
@@ -1527,7 +1527,7 @@ export default function ReportsManagement() {
                       <td>{cust.phone}</td>
                       <td>{cust.ordersCount}</td>
                       <td>
-                        <strong style={{ color: isDark ? "#6ee7b7" : "#059669" }}>{cust.completedCount}</strong>
+                        <strong style={{ color: isDark ? "#60a5fa" : "#2563EB" }}>{cust.completedCount}</strong>
                       </td>
                       <td>
                         <strong style={{ color: isDark ? "#93c5fd" : "#1455D9", fontSize: "13px" }}>
