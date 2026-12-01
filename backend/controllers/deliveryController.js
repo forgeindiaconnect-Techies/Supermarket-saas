@@ -467,10 +467,28 @@ exports.assignOrderToStaff = async (req, res) => {
   }
 };
 
+// Helper: Resolve target supermarketId (supports Super Admin switching stores via x-supermarket-id / x-supermarket-code)
+async function resolveTargetSupermarketId(req) {
+  if (req.user?.role === "SUPER_ADMIN") {
+    const headerId = req.headers["x-supermarket-id"];
+    if (headerId && mongoose.Types.ObjectId.isValid(headerId)) {
+      return headerId;
+    }
+    const headerCode = req.headers["x-supermarket-code"];
+    if (headerCode) {
+      const storeByCode = await Supermarket.findOne({ code: String(headerCode).trim().toUpperCase() })
+        .select("_id")
+        .lean();
+      if (storeByCode?._id) return storeByCode._id;
+    }
+  }
+  return req.user?.supermarket?._id || req.user?.supermarket || null;
+}
+
 // 5. GET /api/delivery/staff - Store Admin lists delivery staff for their supermarket
 exports.getDeliveryStaff = async (req, res) => {
   try {
-    const supermarketId = req.user.supermarket?._id || req.user.supermarket;
+    const supermarketId = await resolveTargetSupermarketId(req);
     if (!supermarketId) {
       return res.status(400).json({
         success: false,
@@ -530,7 +548,13 @@ exports.getDeliveryStaff = async (req, res) => {
 // 6. POST /api/delivery/staff - Store Admin creates delivery staff credentials
 exports.createDeliveryStaff = async (req, res) => {
   try {
-    const supermarketId = req.user.supermarket?._id || req.user.supermarket;
+    const supermarketId = await resolveTargetSupermarketId(req);
+    if (!supermarketId) {
+      return res.status(400).json({
+        success: false,
+        message: "Supermarket ID is required to create delivery staff.",
+      });
+    }
     const { name, phone, email, username, password = "Delivery@123", status = "Active" } = req.body;
 
     if (!name || !name.trim()) {

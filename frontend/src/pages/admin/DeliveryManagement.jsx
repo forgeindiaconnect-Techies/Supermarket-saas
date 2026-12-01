@@ -381,6 +381,12 @@ export default function DeliveryManagement() {
         });
         if (res.data?.success) {
           const successMsg = res.data?.message || `✓ Delivery staff "${staffForm.name}" created successfully!`;
+          if (res.data?.staff) {
+            setStaffList((prev) => [
+              { totalAssigned: 0, activeOrders: 0, deliveredOrders: 0, ...res.data.staff },
+              ...prev.filter((s) => s._id !== res.data.staff._id),
+            ]);
+          }
           showToast(successMsg);
           setStaffModalOpen(false);
           fetchStaff();
