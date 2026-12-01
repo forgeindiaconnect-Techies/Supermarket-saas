@@ -28,11 +28,14 @@ import {
 import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import "./SuperAdmin.css";
 
 export default function SupermarketsManagement() {
   const navigate = useNavigate();
   const { supermarkets, currentSupermarket, switchSupermarket, loadSupermarkets, deleteSupermarketById } = useAuth();
+  const { superAdminTheme } = useTheme();
+  const isDark = superAdminTheme === "dark";
 
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -599,7 +602,7 @@ export default function SupermarketsManagement() {
                       style={{
                         margin: "0.65rem 0 0 0",
                         fontSize: "12px",
-                        color: "#64748b",
+                        color: isDark ? "#94b5a6" : "#64748b",
                         fontStyle: store.tagline ? "italic" : "normal",
                         whiteSpace: "nowrap",
                         overflow: "hidden",
@@ -630,14 +633,14 @@ export default function SupermarketsManagement() {
                   {/* Store Admin Login Credentials Box (Requested by user) */}
                   <div className="sa-credentials-pill-box">
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "2px" }}>
-                      <span style={{ fontSize: "11px", fontWeight: 700, color: "#1d4ed8", display: "flex", alignItems: "center", gap: "4px" }}>
+                      <span style={{ fontSize: "11px", fontWeight: 700, color: isDark ? "#93c5fd" : "#1d4ed8", display: "flex", alignItems: "center", gap: "4px" }}>
                         <Lock size={12} />
                         STORE ADMIN LOGIN CREDENTIALS
                       </span>
                       <button
                         type="button"
                         onClick={() => togglePasswordVisibility(store._id || store.code)}
-                        style={{ background: "none", border: "none", color: "#64748b", cursor: "pointer", padding: "2px" }}
+                        style={{ background: "none", border: "none", color: isDark ? "#94b5a6" : "#64748b", cursor: "pointer", padding: "2px" }}
                         title="Toggle password view"
                       >
                         {showPass ? <EyeOff size={13} /> : <Eye size={13} />}
@@ -651,10 +654,10 @@ export default function SupermarketsManagement() {
                         <button
                           type="button"
                           onClick={() => copyToClipboard(store.adminUsername || "store_admin", `u-${store.code}`)}
-                          style={{ background: "none", border: "none", color: "#64748b", cursor: "pointer", padding: "2px" }}
+                          style={{ background: "none", border: "none", color: isDark ? "#94b5a6" : "#64748b", cursor: "pointer", padding: "2px" }}
                           title="Copy username"
                         >
-                          {copiedKey === `u-${store.code}` ? <Check size={12} color="#16a34a" /> : <Copy size={12} />}
+                          {copiedKey === `u-${store.code}` ? <Check size={12} color={isDark ? "#34d399" : "#16a34a"} /> : <Copy size={12} />}
                         </button>
                       </div>
                     </div>
@@ -668,21 +671,21 @@ export default function SupermarketsManagement() {
                         <button
                           type="button"
                           onClick={() => copyToClipboard(store.adminPassword || "StoreAdmin@123", `p-${store.code}`)}
-                          style={{ background: "none", border: "none", color: "#64748b", cursor: "pointer", padding: "2px" }}
+                          style={{ background: "none", border: "none", color: isDark ? "#94b5a6" : "#64748b", cursor: "pointer", padding: "2px" }}
                           title="Copy password"
                         >
-                          {copiedKey === `p-${store.code}` ? <Check size={12} color="#16a34a" /> : <Copy size={12} />}
+                          {copiedKey === `p-${store.code}` ? <Check size={12} color={isDark ? "#34d399" : "#16a34a"} /> : <Copy size={12} />}
                         </button>
                       </div>
                     </div>
 
-                    <div className="sa-cred-row" style={{ paddingTop: "4px", borderTop: "1px dashed #cbd5e1" }}>
+                    <div className="sa-cred-row" style={{ paddingTop: "4px", borderTop: isDark ? "1px dashed rgba(52, 211, 153, 0.22)" : "1px dashed #cbd5e1" }}>
                       <span className="sa-cred-label">Admin Name:</span>
                       <span
                         style={{
                           fontSize: "11px",
                           fontWeight: 600,
-                          color: "#334155",
+                          color: isDark ? "#d1fae5" : "#334155",
                           whiteSpace: "nowrap",
                           overflow: "hidden",
                           textOverflow: "ellipsis",
@@ -702,8 +705,8 @@ export default function SupermarketsManagement() {
                       margin: "8px 0 2px 0",
                       padding: "8px 10px",
                       borderRadius: "8px",
-                      background: "#f8fafc",
-                      border: "1px solid #e2e8f0",
+                      background: isDark ? "#061811" : "#f8fafc",
+                      border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "space-between",
@@ -711,16 +714,32 @@ export default function SupermarketsManagement() {
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
-                      <span style={{ fontSize: "11px", fontWeight: 700, color: "#475569" }}>Channels:</span>
+                      <span style={{ fontSize: "11px", fontWeight: 700, color: isDark ? "#94b5a6" : "#475569" }}>Channels:</span>
                       <span
                         style={{
                           padding: "2px 7px",
                           borderRadius: "4px",
                           fontSize: "10.5px",
                           fontWeight: 700,
-                          backgroundColor: store.onlineDeliveryAvailable === true ? "#dcfce7" : store.onlineDeliveryAvailable === false ? "#fee2e2" : "#f1f5f9",
-                          color: store.onlineDeliveryAvailable === true ? "#15803d" : store.onlineDeliveryAvailable === false ? "#b91c1c" : "#64748b",
-                          border: `1px solid ${store.onlineDeliveryAvailable === true ? "#86efac" : store.onlineDeliveryAvailable === false ? "#fca5a5" : "#cbd5e1"}`,
+                          backgroundColor:
+                            store.onlineDeliveryAvailable === true
+                              ? isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7"
+                              : store.onlineDeliveryAvailable === false
+                              ? isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2"
+                              : isDark ? "rgba(148, 163, 184, 0.14)" : "#f1f5f9",
+                          color:
+                            store.onlineDeliveryAvailable === true
+                              ? isDark ? "#6ee7b7" : "#15803d"
+                              : store.onlineDeliveryAvailable === false
+                              ? isDark ? "#fca5a5" : "#b91c1c"
+                              : isDark ? "#94b5a6" : "#64748b",
+                          border: `1px solid ${
+                            store.onlineDeliveryAvailable === true
+                              ? isDark ? "rgba(52, 211, 153, 0.35)" : "#86efac"
+                              : store.onlineDeliveryAvailable === false
+                              ? isDark ? "rgba(248, 113, 113, 0.35)" : "#fca5a5"
+                              : isDark ? "rgba(148, 163, 184, 0.25)" : "#cbd5e1"
+                          }`,
                         }}
                       >
                         Delivery: {store.onlineDeliveryAvailable === true ? "Available" : store.onlineDeliveryAvailable === false ? "Not Available" : "Not Configured"}
@@ -731,9 +750,25 @@ export default function SupermarketsManagement() {
                           borderRadius: "4px",
                           fontSize: "10.5px",
                           fontWeight: 700,
-                          backgroundColor: store.selfPickupAvailable === true ? "#dcfce7" : store.selfPickupAvailable === false ? "#fee2e2" : "#f1f5f9",
-                          color: store.selfPickupAvailable === true ? "#15803d" : store.selfPickupAvailable === false ? "#b91c1c" : "#64748b",
-                          border: `1px solid ${store.selfPickupAvailable === true ? "#86efac" : store.selfPickupAvailable === false ? "#fca5a5" : "#cbd5e1"}`,
+                          backgroundColor:
+                            store.selfPickupAvailable === true
+                              ? isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7"
+                              : store.selfPickupAvailable === false
+                              ? isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2"
+                              : isDark ? "rgba(148, 163, 184, 0.14)" : "#f1f5f9",
+                          color:
+                            store.selfPickupAvailable === true
+                              ? isDark ? "#6ee7b7" : "#15803d"
+                              : store.selfPickupAvailable === false
+                              ? isDark ? "#fca5a5" : "#b91c1c"
+                              : isDark ? "#94b5a6" : "#64748b",
+                          border: `1px solid ${
+                            store.selfPickupAvailable === true
+                              ? isDark ? "rgba(52, 211, 153, 0.35)" : "#86efac"
+                              : store.selfPickupAvailable === false
+                              ? isDark ? "rgba(248, 113, 113, 0.35)" : "#fca5a5"
+                              : isDark ? "rgba(148, 163, 184, 0.25)" : "#cbd5e1"
+                          }`,
                         }}
                       >
                         Pickup: {store.selfPickupAvailable === true ? "Available" : store.selfPickupAvailable === false ? "Not Available" : "Not Configured"}
@@ -744,13 +779,13 @@ export default function SupermarketsManagement() {
                       type="button"
                       onClick={() => handleOpenAvailabilityModal(store)}
                       style={{
-                        background: "#ffffff",
-                        border: "1px solid #cbd5e1",
+                        background: isDark ? "#092017" : "#ffffff",
+                        border: isDark ? "1px solid rgba(52, 211, 153, 0.28)" : "1px solid #cbd5e1",
                         borderRadius: "6px",
                         padding: "3px 8px",
                         fontSize: "11px",
                         fontWeight: 600,
-                        color: "#1e293b",
+                        color: isDark ? "#d1fae5" : "#1e293b",
                         cursor: "pointer",
                         display: "flex",
                         alignItems: "center",
@@ -759,7 +794,7 @@ export default function SupermarketsManagement() {
                       }}
                       title="Super Admin: Toggle Online / Offline Availability"
                     >
-                      <Sliders size={11} color="#0284c7" />
+                      <Sliders size={11} color={isDark ? "#38bdf8" : "#0284c7"} />
                       <span>Configure</span>
                     </button>
                   </div>
@@ -861,9 +896,9 @@ export default function SupermarketsManagement() {
                 {formError && (
                   <div
                     style={{
-                      background: "#fef2f2",
-                      border: "1px solid #fecaca",
-                      color: "#991b1b",
+                      background: isDark ? "rgba(220, 38, 38, 0.16)" : "#fef2f2",
+                      border: isDark ? "1px solid rgba(248, 113, 113, 0.35)" : "1px solid #fecaca",
+                      color: isDark ? "#fca5a5" : "#991b1b",
                       padding: "10px 14px",
                       borderRadius: "10px",
                       fontSize: "13px",
@@ -965,7 +1000,7 @@ export default function SupermarketsManagement() {
                     <KeyRound size={16} />
                     <span>STORE ADMIN LOGIN CREDENTIALS (ISOLATED ACCESS)</span>
                   </div>
-                  <p style={{ margin: 0, fontSize: "12px", color: "#1e40af" }}>
+                  <p style={{ margin: 0, fontSize: "12px", color: isDark ? "#93c5fd" : "#1e40af" }}>
                     The Store Admin will use these credentials to log in. They will ONLY have access to this supermarket's inventory, barcodes, and orders.
                   </p>
 
@@ -1012,12 +1047,20 @@ export default function SupermarketsManagement() {
                 </div>
 
                 {/* Section 3: Super Admin Purchase Mode Availability Configuration */}
-                <div style={{ marginTop: "14px", padding: "14px", background: "#f8fafc", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
+                <div
+                  style={{
+                    marginTop: "14px",
+                    padding: "14px",
+                    background: isDark ? "#061811" : "#f8fafc",
+                    borderRadius: "10px",
+                    border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
+                  }}
+                >
                   <label className="sa-form-label" style={{ marginBottom: "6px", display: "flex", alignItems: "center", gap: "6px" }}>
-                    <Sliders size={14} color="#16a34a" />
+                    <Sliders size={14} color={isDark ? "#34d399" : "#16a34a"} />
                     <span>Purchase Mode Availability (Configured by Super Admin)</span>
                   </label>
-                  <p style={{ margin: "0 0 10px 0", fontSize: "12px", color: "#64748b" }}>
+                  <p style={{ margin: "0 0 10px 0", fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>
                     Select which purchase modes are enabled for this supermarket. You can choose either one or both options.
                   </p>
 
@@ -1029,9 +1072,11 @@ export default function SupermarketsManagement() {
                       style={{
                         padding: "10px 14px",
                         borderRadius: "8px",
-                        border: formValues.onlineAvailable ? "2px solid #16a34a" : "1.5px solid #cbd5e1",
-                        background: formValues.onlineAvailable ? "#f0fdf4" : "#ffffff",
-                        color: formValues.onlineAvailable ? "#15803d" : "#64748b",
+                        border: formValues.onlineAvailable
+                          ? isDark ? "2px solid #10b981" : "2px solid #16a34a"
+                          : isDark ? "1.5px solid rgba(52, 211, 153, 0.25)" : "1.5px solid #cbd5e1",
+                        background: formValues.onlineAvailable ? (isDark ? "rgba(16, 185, 129, 0.16)" : "#f0fdf4") : isDark ? "#092017" : "#ffffff",
+                        color: formValues.onlineAvailable ? (isDark ? "#6ee7b7" : "#15803d") : isDark ? "#94b5a6" : "#64748b",
                         fontWeight: 700,
                         fontSize: "13px",
                         cursor: "pointer",
@@ -1048,7 +1093,7 @@ export default function SupermarketsManagement() {
                           fontSize: "11px",
                           padding: "2px 6px",
                           borderRadius: "4px",
-                          background: formValues.onlineAvailable ? "#dcfce7" : "#f1f5f9",
+                          background: formValues.onlineAvailable ? (isDark ? "rgba(16, 185, 129, 0.24)" : "#dcfce7") : isDark ? "rgba(148, 163, 184, 0.14)" : "#f1f5f9",
                         }}
                       >
                         {formValues.onlineAvailable ? "Enabled" : "Disabled"}
@@ -1062,9 +1107,11 @@ export default function SupermarketsManagement() {
                       style={{
                         padding: "10px 14px",
                         borderRadius: "8px",
-                        border: formValues.offlineAvailable ? "2px solid #16a34a" : "1.5px solid #cbd5e1",
-                        background: formValues.offlineAvailable ? "#f0fdf4" : "#ffffff",
-                        color: formValues.offlineAvailable ? "#15803d" : "#64748b",
+                        border: formValues.offlineAvailable
+                          ? isDark ? "2px solid #10b981" : "2px solid #16a34a"
+                          : isDark ? "1.5px solid rgba(52, 211, 153, 0.25)" : "1.5px solid #cbd5e1",
+                        background: formValues.offlineAvailable ? (isDark ? "rgba(16, 185, 129, 0.16)" : "#f0fdf4") : isDark ? "#092017" : "#ffffff",
+                        color: formValues.offlineAvailable ? (isDark ? "#6ee7b7" : "#15803d") : isDark ? "#94b5a6" : "#64748b",
                         fontWeight: 700,
                         fontSize: "13px",
                         cursor: "pointer",
@@ -1081,7 +1128,7 @@ export default function SupermarketsManagement() {
                           fontSize: "11px",
                           padding: "2px 6px",
                           borderRadius: "4px",
-                          background: formValues.offlineAvailable ? "#dcfce7" : "#f1f5f9",
+                          background: formValues.offlineAvailable ? (isDark ? "rgba(16, 185, 129, 0.24)" : "#dcfce7") : isDark ? "rgba(148, 163, 184, 0.14)" : "#f1f5f9",
                         }}
                       >
                         {formValues.offlineAvailable ? "Enabled" : "Disabled"}
@@ -1134,9 +1181,16 @@ export default function SupermarketsManagement() {
 
             <form onSubmit={handleResetPasswordSubmit}>
               <div className="sa-modal-body">
-                <div style={{ background: "#f8fafc", padding: "12px", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-                  <span style={{ fontSize: "12px", color: "#64748b" }}>Admin Username:</span>
-                  <strong style={{ display: "block", fontSize: "14px", color: "#0f172a", marginTop: "2px" }}>
+                <div
+                  style={{
+                    background: isDark ? "#061811" : "#f8fafc",
+                    padding: "12px",
+                    borderRadius: "10px",
+                    border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
+                  }}
+                >
+                  <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>Admin Username:</span>
+                  <strong style={{ display: "block", fontSize: "14px", color: isDark ? "#ecfdf5" : "#0f172a", marginTop: "2px" }}>
                     {selectedStoreForReset.adminUsername}
                   </strong>
                 </div>
@@ -1198,7 +1252,7 @@ export default function SupermarketsManagement() {
 
             <form onSubmit={handleSaveAvailability}>
               <div className="sa-modal-body">
-                <p style={{ margin: 0, fontSize: "13px", color: "#475569", lineHeight: 1.5 }}>
+                <p style={{ margin: 0, fontSize: "13px", color: isDark ? "#94b5a6" : "#475569", lineHeight: 1.5 }}>
                   The Super Admin determines which channels are available for this supermarket. Store Admins cannot enable options that you disable.
                 </p>
 
@@ -1209,8 +1263,10 @@ export default function SupermarketsManagement() {
                     style={{
                       padding: "14px",
                       borderRadius: "10px",
-                      border: onlineAvailForm ? "2px solid #16a34a" : "1.5px solid #cbd5e1",
-                      background: onlineAvailForm ? "#f0fdf4" : "#ffffff",
+                      border: onlineAvailForm
+                        ? isDark ? "2px solid #10b981" : "2px solid #16a34a"
+                        : isDark ? "1.5px solid rgba(52, 211, 153, 0.22)" : "1.5px solid #cbd5e1",
+                      background: onlineAvailForm ? (isDark ? "rgba(16, 185, 129, 0.14)" : "#f0fdf4") : isDark ? "#061811" : "#ffffff",
                       cursor: "pointer",
                       display: "flex",
                       alignItems: "center",
@@ -1223,8 +1279,8 @@ export default function SupermarketsManagement() {
                           width: "36px",
                           height: "36px",
                           borderRadius: "8px",
-                          background: onlineAvailForm ? "#dcfce7" : "#f1f5f9",
-                          color: onlineAvailForm ? "#15803d" : "#64748b",
+                          background: onlineAvailForm ? (isDark ? "rgba(16, 185, 129, 0.22)" : "#dcfce7") : isDark ? "rgba(148, 163, 184, 0.14)" : "#f1f5f9",
+                          color: onlineAvailForm ? (isDark ? "#6ee7b7" : "#15803d") : isDark ? "#94b5a6" : "#64748b",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -1233,10 +1289,10 @@ export default function SupermarketsManagement() {
                         <Globe size={18} />
                       </div>
                       <div>
-                        <div style={{ fontWeight: 700, fontSize: "14px", color: "#0f172a" }}>
+                        <div style={{ fontWeight: 700, fontSize: "14px", color: isDark ? "#ecfdf5" : "#0f172a" }}>
                           Online Delivery
                         </div>
-                        <div style={{ fontSize: "12px", color: "#64748b" }}>
+                        <div style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>
                           Catalog browsing, digital carts &amp; dedicated doorstep delivery
                         </div>
                       </div>
@@ -1247,9 +1303,9 @@ export default function SupermarketsManagement() {
                         borderRadius: "20px",
                         fontSize: "12px",
                         fontWeight: 700,
-                        background: onlineAvailForm ? "#dcfce7" : "#fee2e2",
-                        color: onlineAvailForm ? "#15803d" : "#b91c1c",
-                        border: `1px solid ${onlineAvailForm ? "#86efac" : "#fca5a5"}`,
+                        background: onlineAvailForm ? (isDark ? "rgba(16, 185, 129, 0.22)" : "#dcfce7") : isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2",
+                        color: onlineAvailForm ? (isDark ? "#6ee7b7" : "#15803d") : isDark ? "#fca5a5" : "#b91c1c",
+                        border: `1px solid ${onlineAvailForm ? (isDark ? "rgba(52, 211, 153, 0.35)" : "#86efac") : isDark ? "rgba(248, 113, 113, 0.35)" : "#fca5a5"}`,
                       }}
                     >
                       {onlineAvailForm ? "Available" : "Not Available"}
@@ -1262,8 +1318,10 @@ export default function SupermarketsManagement() {
                     style={{
                       padding: "14px",
                       borderRadius: "10px",
-                      border: offlineAvailForm ? "2px solid #16a34a" : "1.5px solid #cbd5e1",
-                      background: offlineAvailForm ? "#f0fdf4" : "#ffffff",
+                      border: offlineAvailForm
+                        ? isDark ? "2px solid #10b981" : "2px solid #16a34a"
+                        : isDark ? "1.5px solid rgba(52, 211, 153, 0.22)" : "1.5px solid #cbd5e1",
+                      background: offlineAvailForm ? (isDark ? "rgba(16, 185, 129, 0.14)" : "#f0fdf4") : isDark ? "#061811" : "#ffffff",
                       cursor: "pointer",
                       display: "flex",
                       alignItems: "center",
@@ -1276,8 +1334,8 @@ export default function SupermarketsManagement() {
                           width: "36px",
                           height: "36px",
                           borderRadius: "8px",
-                          background: offlineAvailForm ? "#dcfce7" : "#f1f5f9",
-                          color: offlineAvailForm ? "#15803d" : "#64748b",
+                          background: offlineAvailForm ? (isDark ? "rgba(16, 185, 129, 0.22)" : "#dcfce7") : isDark ? "rgba(148, 163, 184, 0.14)" : "#f1f5f9",
+                          color: offlineAvailForm ? (isDark ? "#6ee7b7" : "#15803d") : isDark ? "#94b5a6" : "#64748b",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -1286,10 +1344,10 @@ export default function SupermarketsManagement() {
                         <Building2 size={18} />
                       </div>
                       <div>
-                        <div style={{ fontWeight: 700, fontSize: "14px", color: "#0f172a" }}>
+                        <div style={{ fontWeight: 700, fontSize: "14px", color: isDark ? "#ecfdf5" : "#0f172a" }}>
                           Self Pickup
                         </div>
-                        <div style={{ fontSize: "12px", color: "#64748b" }}>
+                        <div style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>
                           In-store barcode scanning, store pickup &amp; instant self-checkout
                         </div>
                       </div>
@@ -1300,9 +1358,9 @@ export default function SupermarketsManagement() {
                         borderRadius: "20px",
                         fontSize: "12px",
                         fontWeight: 700,
-                        background: offlineAvailForm ? "#dcfce7" : "#fee2e2",
-                        color: offlineAvailForm ? "#15803d" : "#b91c1c",
-                        border: `1px solid ${offlineAvailForm ? "#86efac" : "#fca5a5"}`,
+                        background: offlineAvailForm ? (isDark ? "rgba(16, 185, 129, 0.22)" : "#dcfce7") : isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2",
+                        color: offlineAvailForm ? (isDark ? "#6ee7b7" : "#15803d") : isDark ? "#fca5a5" : "#b91c1c",
+                        border: `1px solid ${offlineAvailForm ? (isDark ? "rgba(52, 211, 153, 0.35)" : "#86efac") : isDark ? "rgba(248, 113, 113, 0.35)" : "#fca5a5"}`,
                       }}
                     >
                       {offlineAvailForm ? "Available" : "Not Available"}
@@ -1316,10 +1374,10 @@ export default function SupermarketsManagement() {
                     marginTop: "14px",
                     padding: "10px 14px",
                     borderRadius: "8px",
-                    background: "#f1f5f9",
-                    border: "1px solid #cbd5e1",
+                    background: isDark ? "#061811" : "#f1f5f9",
+                    border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #cbd5e1",
                     fontSize: "12px",
-                    color: "#334155",
+                    color: isDark ? "#d1fae5" : "#334155",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
@@ -1378,14 +1436,25 @@ export default function SupermarketsManagement() {
 
             <div className="sa-modal-body">
               {/* Logo Preview Box */}
-              <div style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "16px", padding: "12px", background: "#f8fafc", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "16px",
+                  marginBottom: "16px",
+                  padding: "12px",
+                  background: isDark ? "#061811" : "#f8fafc",
+                  borderRadius: "12px",
+                  border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
+                }}
+              >
                 <div
                   style={{
                     width: "64px",
                     height: "64px",
                     borderRadius: "14px",
-                    background: "#ffffff",
-                    border: "2px solid #cbd5e1",
+                    background: isDark ? "#04120d" : "#ffffff",
+                    border: isDark ? "2px solid rgba(52, 211, 153, 0.35)" : "2px solid #cbd5e1",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -1403,16 +1472,16 @@ export default function SupermarketsManagement() {
                       onLoad={() => setLogoPreviewError(false)}
                     />
                   ) : (
-                    <span style={{ fontSize: "24px", fontWeight: 800, color: "#16a34a" }}>
+                    <span style={{ fontSize: "24px", fontWeight: 800, color: isDark ? "#34d399" : "#16a34a" }}>
                       {selectedStoreForLogo.name ? selectedStoreForLogo.name[0].toUpperCase() : "S"}
                     </span>
                   )}
                 </div>
                 <div>
-                  <strong style={{ display: "block", fontSize: "14px", color: "#0f172a" }}>
+                  <strong style={{ display: "block", fontSize: "14px", color: isDark ? "#ecfdf5" : "#0f172a" }}>
                     {selectedStoreForLogo.name}
                   </strong>
-                  <span style={{ fontSize: "12px", color: "#64748b" }}>
+                  <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>
                     {logoInputUrl ? (logoPreviewError ? "⚠️ Image URL failed to load" : "✓ Logo preview loaded") : "No custom logo set"}
                   </span>
                 </div>
@@ -1467,7 +1536,7 @@ export default function SupermarketsManagement() {
 
               {/* Quick Preset Supermarket Logos */}
               <div style={{ marginTop: "16px" }}>
-                <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: "#334155", marginBottom: "8px" }}>
+                <label style={{ display: "block", fontSize: "12px", fontWeight: 700, color: isDark ? "#d1fae5" : "#334155", marginBottom: "8px" }}>
                   Or pick a ready-made supermarket logo:
                 </label>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px" }}>
@@ -1484,8 +1553,14 @@ export default function SupermarketsManagement() {
                       style={{
                         padding: "6px 8px",
                         borderRadius: "8px",
-                        border: logoInputUrl === preset.url ? "2px solid #16a34a" : "1px solid #cbd5e1",
-                        background: logoInputUrl === preset.url ? "#f0fdf4" : "#ffffff",
+                        border:
+                          logoInputUrl === preset.url
+                            ? isDark ? "2px solid #10b981" : "2px solid #16a34a"
+                            : isDark ? "1px solid rgba(52, 211, 153, 0.25)" : "1px solid #cbd5e1",
+                        background:
+                          logoInputUrl === preset.url
+                            ? isDark ? "rgba(16, 185, 129, 0.16)" : "#f0fdf4"
+                            : isDark ? "#061811" : "#ffffff",
                         cursor: "pointer",
                         display: "flex",
                         flexDirection: "column",
@@ -1494,7 +1569,7 @@ export default function SupermarketsManagement() {
                       }}
                     >
                       <img src={preset.url} alt={preset.label} style={{ width: "28px", height: "28px", borderRadius: "6px", objectFit: "cover" }} />
-                      <span style={{ fontSize: "10px", fontWeight: 600, color: "#334155" }}>{preset.label}</span>
+                      <span style={{ fontSize: "10px", fontWeight: 600, color: isDark ? "#d1fae5" : "#334155" }}>{preset.label}</span>
                     </button>
                   ))}
                 </div>
@@ -1527,14 +1602,24 @@ export default function SupermarketsManagement() {
       {isDeleteModalOpen && selectedStoreForDelete && (
         <div className="sa-modal-overlay" onClick={() => !isDeleting && setIsDeleteModalOpen(false)}>
           <div className="sa-modal-card" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "460px" }}>
-            <div className="sa-modal-header" style={{ borderBottomColor: "#fee2e2" }}>
+            <div className="sa-modal-header" style={{ borderBottomColor: isDark ? "rgba(248, 113, 113, 0.25)" : "#fee2e2" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <div style={{ width: "36px", height: "36px", borderRadius: "8px", background: "#fef2f2", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <Trash2 size={18} color="#dc2626" />
+                <div
+                  style={{
+                    width: "36px",
+                    height: "36px",
+                    borderRadius: "8px",
+                    background: isDark ? "rgba(220, 38, 38, 0.18)" : "#fef2f2",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Trash2 size={18} color={isDark ? "#fca5a5" : "#dc2626"} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, color: "#991b1b" }}>Delete Supermarket</h3>
-                  <p style={{ margin: 0, fontSize: "12px", color: "#64748b" }}>Permanent database removal</p>
+                  <h3 style={{ margin: 0, color: isDark ? "#fca5a5" : "#991b1b" }}>Delete Supermarket</h3>
+                  <p style={{ margin: 0, fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>Permanent database removal</p>
                 </div>
               </div>
               <button
@@ -1547,10 +1632,21 @@ export default function SupermarketsManagement() {
             </div>
 
             <div className="sa-modal-body" style={{ padding: "20px" }}>
-              <p style={{ fontSize: "14px", color: "#334155", margin: "0 0 12px 0", lineHeight: 1.5 }}>
+              <p style={{ fontSize: "14px", color: isDark ? "#d1fae5" : "#334155", margin: "0 0 12px 0", lineHeight: 1.5 }}>
                 Are you sure you want to permanently delete <strong>{selectedStoreForDelete.name}</strong> ({selectedStoreForDelete.code})?
               </p>
-              <div style={{ background: "#fef2f2", border: "1px solid #fecaca", borderRadius: "10px", padding: "12px", fontSize: "12.5px", color: "#991b1b", display: "flex", gap: "8px" }}>
+              <div
+                style={{
+                  background: isDark ? "rgba(220, 38, 38, 0.16)" : "#fef2f2",
+                  border: isDark ? "1px solid rgba(248, 113, 113, 0.35)" : "1px solid #fecaca",
+                  borderRadius: "10px",
+                  padding: "12px",
+                  fontSize: "12.5px",
+                  color: isDark ? "#fca5a5" : "#991b1b",
+                  display: "flex",
+                  gap: "8px",
+                }}
+              >
                 <AlertCircle size={16} style={{ flexShrink: 0, marginTop: "2px" }} />
                 <span>
                   This will permanently delete the supermarket, its store admin credentials (<code>{selectedStoreForDelete.adminUsername}</code>), catalog products, orders, and all related records from the database. This action cannot be undone.

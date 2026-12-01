@@ -27,6 +27,7 @@ import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../../services/api";
 import BarcodeSVG from "../../components/BarcodeSVG";
 import ErpPageBanner from "../../components/ErpPageBanner";
+import { useTheme } from "../../context/ThemeContext";
 import bannerCartImg from "../../assets/banner-cart.png";
 import {
   getPersistentProducts,
@@ -53,6 +54,8 @@ const CATEGORIES = [
 export default function ProductManagement() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { storeAdminTheme } = useTheme();
+  const isDark = storeAdminTheme === "dark";
 
   // Initialize immediately from persistent storage so changes never vanish on F5/refresh
   const [products, setProducts] = useState(getPersistentProducts);
@@ -648,7 +651,7 @@ export default function ProductManagement() {
             <tbody>
               {displayedProducts.length === 0 ? (
                 <tr>
-                  <td colSpan={8} style={{ textAlign: "center", padding: "40px 20px", color: "#64748B", fontSize: "14px" }}>
+                  <td colSpan={8} style={{ textAlign: "center", padding: "40px 20px", color: isDark ? "#bfdbfe" : "#64748B", fontSize: "14px" }}>
                     No products matched your search or filter criteria.
                   </td>
                 </tr>
@@ -865,13 +868,13 @@ export default function ProductManagement() {
                   width: "42px",
                   height: "28px",
                   textAlign: "center",
-                  border: "1px solid #cbd5e1",
+                  border: isDark ? "1px solid rgba(59, 130, 246, 0.35)" : "1px solid #cbd5e1",
                   borderRadius: "6px",
                   fontWeight: 700,
                   fontSize: "13px",
-                  color: "#0f172a",
+                  color: isDark ? "#eff6ff" : "#0f172a",
                   outline: "none",
-                  background: viewAll ? "#f1f5f9" : "#ffffff",
+                  background: isDark ? "#06122a" : viewAll ? "#f1f5f9" : "#ffffff",
                 }}
               />
             </div>
@@ -924,19 +927,19 @@ export default function ProductManagement() {
                 </div>
               </div>
 
-              <h4 style={{ fontSize: 18, color: "#0F172A", margin: "0 0 4px" }}>
+              <h4 style={{ fontSize: 18, color: isDark ? "#eff6ff" : "#0F172A", margin: "0 0 4px" }}>
                 {viewProduct.name}
               </h4>
-              <p style={{ color: "#64748B", fontSize: 14, margin: "0 0 16px" }}>
+              <p style={{ color: isDark ? "#bfdbfe" : "#64748B", fontSize: 14, margin: "0 0 16px" }}>
                 Brand: {viewProduct.brand || "Standard"} • Category: {viewProduct.category}
               </p>
 
               <div
                 style={{
-                  background: "#F8FAFC",
+                  background: isDark ? "#ffffff" : "#F8FAFC",
                   padding: "16px 20px",
                   borderRadius: 12,
-                  border: "1px dashed #CBD5E1",
+                  border: isDark ? "1.5px solid rgba(96, 165, 250, 0.45)" : "1px dashed #CBD5E1",
                   display: "inline-block",
                   marginBottom: 16,
                 }}
@@ -953,9 +956,9 @@ export default function ProductManagement() {
                   type="button"
                   style={{
                     marginTop: "10px",
-                    background: "#F0FDF4",
-                    border: "1px solid #BBF7D0",
-                    color: "#166534",
+                    background: "#EFF6FF",
+                    border: "1px solid #BFDBFE",
+                    color: "#1D4ED8",
                     borderRadius: "8px",
                     padding: "6px 14px",
                     fontSize: "12px",
@@ -975,14 +978,14 @@ export default function ProductManagement() {
 
               <div style={{ display: "flex", justifyContent: "space-around", marginBottom: 20 }}>
                 <div>
-                  <span style={{ fontSize: 12, color: "#64748B" }}>Selling Price</span>
-                  <div style={{ fontSize: 18, fontWeight: 800, color: "#0F172A" }}>
+                  <span style={{ fontSize: 12, color: isDark ? "#bfdbfe" : "#64748B" }}>Selling Price</span>
+                  <div style={{ fontSize: 18, fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A" }}>
                     ₹{Number(viewProduct.price).toFixed(2)}
                   </div>
                 </div>
                 <div>
-                  <span style={{ fontSize: 12, color: "#64748B" }}>Available Stock</span>
-                  <div style={{ fontSize: 18, fontWeight: 800, color: "#16A34A" }}>
+                  <span style={{ fontSize: 12, color: isDark ? "#bfdbfe" : "#64748B" }}>Available Stock</span>
+                  <div style={{ fontSize: 18, fontWeight: 800, color: isDark ? "#60a5fa" : "#2563EB" }}>
                     {viewProduct.stock} units
                   </div>
                 </div>

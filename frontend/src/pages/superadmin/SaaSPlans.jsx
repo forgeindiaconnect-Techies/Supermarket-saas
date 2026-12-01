@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import API from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import "./SuperAdmin.css";
 
 const DEFAULT_PLANS = [
@@ -126,6 +127,8 @@ export default function SaaSPlans({ defaultTab = "manage" }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { supermarkets: authSupermarkets, loadSupermarkets } = useAuth();
+  const { superAdminTheme } = useTheme();
+  const isDark = superAdminTheme === "dark";
 
   // Tab State: strictly route-driven (no in-page switcher buttons)
   const searchParams = new URLSearchParams(location.search);
@@ -773,15 +776,27 @@ GrocerEase Platform Super Admin Operations`
             <div
               className="sa-kpi-card"
               style={{
-                border: metrics.urgent > 0 ? "1.5px solid #f87171" : "1px solid #e2e8f0",
-                background: metrics.urgent > 0 ? "#fff5f5" : "#ffffff",
+                border:
+                  metrics.urgent > 0
+                    ? isDark ? "1.5px solid rgba(248, 113, 113, 0.45)" : "1.5px solid #f87171"
+                    : isDark ? "1px solid rgba(52, 211, 153, 0.22)" : "1px solid #e2e8f0",
+                background:
+                  metrics.urgent > 0
+                    ? isDark ? "rgba(127, 29, 29, 0.28)" : "#fff5f5"
+                    : isDark ? "#092017" : "#ffffff",
               }}
             >
               <div
                 className="sa-kpi-icon-pill"
                 style={{
-                  background: metrics.urgent > 0 ? "#fee2e2" : "#f1f5f9",
-                  color: metrics.urgent > 0 ? "#dc2626" : "#64748b",
+                  background:
+                    metrics.urgent > 0
+                      ? isDark ? "rgba(220, 38, 38, 0.22)" : "#fee2e2"
+                      : isDark ? "rgba(16, 185, 129, 0.16)" : "#f1f5f9",
+                  color:
+                    metrics.urgent > 0
+                      ? isDark ? "#fca5a5" : "#dc2626"
+                      : isDark ? "#bce3d3" : "#64748b",
                 }}
               >
                 <AlertTriangle size={22} strokeWidth={2.4} />
@@ -789,7 +804,12 @@ GrocerEase Platform Super Admin Operations`
               <div className="sa-kpi-details">
                 <h3
                   className="sa-kpi-number"
-                  style={{ color: metrics.urgent > 0 ? "#dc2626" : "#0f172a" }}
+                  style={{
+                    color:
+                      metrics.urgent > 0
+                        ? isDark ? "#fca5a5" : "#dc2626"
+                        : isDark ? "#ecfdf5" : "#0f172a",
+                  }}
                 >
                   {metrics.urgent}
                 </h3>
@@ -797,7 +817,10 @@ GrocerEase Platform Super Admin Operations`
                 <div
                   className="sa-kpi-badge"
                   style={{
-                    color: metrics.urgent > 0 ? "#b91c1c" : "#64748b",
+                    color:
+                      metrics.urgent > 0
+                        ? isDark ? "#fca5a5" : "#b91c1c"
+                        : isDark ? "#bce3d3" : "#64748b",
                     fontWeight: 750,
                   }}
                 >
@@ -945,8 +968,12 @@ GrocerEase Platform Super Admin Operations`
                           key={store._id || store.code}
                           className={`sa-sub-row ${isExpired ? "expired" : isUrgent ? "urgent" : ""}`}
                           style={{
-                            borderBottom: "1px solid #f1f5f9",
-                            background: isExpired ? "#fef2f2" : isUrgent ? "#fffafa" : "#ffffff",
+                            borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.14)" : "1px solid #f1f5f9",
+                            background: isExpired
+                              ? isDark ? "rgba(127, 29, 29, 0.25)" : "#fef2f2"
+                              : isUrgent
+                              ? isDark ? "rgba(180, 83, 9, 0.22)" : "#fffafa"
+                              : isDark ? "#092017" : "#ffffff",
                           }}
                         >
                           {/* 1. Supermarket Name, Code & Logo */}
@@ -957,8 +984,10 @@ GrocerEase Platform Super Admin Operations`
                                   width: "40px",
                                   height: "40px",
                                   borderRadius: "10px",
-                                  background: "#ffffff",
-                                  border: isUrgent ? "1.5px solid #f87171" : "1px solid #e2e8f0",
+                                  background: isDark ? "#061811" : "#ffffff",
+                                  border: isUrgent
+                                    ? isDark ? "1.5px solid rgba(248, 113, 113, 0.45)" : "1.5px solid #f87171"
+                                    : isDark ? "1px solid rgba(52, 211, 153, 0.22)" : "1px solid #e2e8f0",
                                   display: "flex",
                                   alignItems: "center",
                                   justifyContent: "center",
@@ -984,7 +1013,7 @@ GrocerEase Platform Super Admin Operations`
                                     display: store.logoUrl ? "none" : "flex",
                                     fontWeight: 800,
                                     fontSize: "14px",
-                                    color: isUrgent ? "#dc2626" : "#16a34a",
+                                    color: isUrgent ? (isDark ? "#fca5a5" : "#dc2626") : isDark ? "#34d399" : "#16a34a",
                                   }}
                                 >
                                   {store.name ? store.name[0].toUpperCase() : "S"}
@@ -996,7 +1025,7 @@ GrocerEase Platform Super Admin Operations`
                                   <strong
                                     style={{
                                       fontSize: "13.5px",
-                                      color: isUrgent ? "#991b1b" : "#0f172a",
+                                      color: isUrgent ? (isDark ? "#fca5a5" : "#991b1b") : isDark ? "#ecfdf5" : "#0f172a",
                                     }}
                                   >
                                     {store.name}
@@ -1006,17 +1035,21 @@ GrocerEase Platform Super Admin Operations`
                                       fontSize: "10px",
                                       fontWeight: 800,
                                       fontFamily: "monospace",
-                                      color: isUrgent ? "#dc2626" : "#16a34a",
-                                      background: isUrgent ? "#fee2e2" : "#f0fdf4",
+                                      color: isUrgent ? (isDark ? "#fca5a5" : "#dc2626") : isDark ? "#6ee7b7" : "#16a34a",
+                                      background: isUrgent
+                                        ? isDark ? "rgba(220, 38, 38, 0.2)" : "#fee2e2"
+                                        : isDark ? "rgba(16, 185, 129, 0.16)" : "#f0fdf4",
                                       padding: "1px 6px",
                                       borderRadius: "4px",
-                                      border: isUrgent ? "1px solid #fca5a5" : "1px solid #bbf7d0",
+                                      border: isUrgent
+                                        ? isDark ? "1px solid rgba(248, 113, 113, 0.35)" : "1px solid #fca5a5"
+                                        : isDark ? "1px solid rgba(52, 211, 153, 0.3)" : "1px solid #bbf7d0",
                                     }}
                                   >
                                     {store.code}
                                   </span>
                                 </div>
-                                <span style={{ fontSize: "11.5px", color: "#64748b" }}>
+                                <span style={{ fontSize: "11.5px", color: isDark ? "#bce3d3" : "#64748b" }}>
                                   {store.city || "Bangalore"}, {store.state || "Karnataka"} &bull;{" "}
                                   Manager: {store.adminName || "Store Admin"}
                                 </span>
@@ -1031,12 +1064,12 @@ GrocerEase Platform Super Admin Operations`
                                 style={{
                                   fontSize: "12.5px",
                                   fontWeight: 800,
-                                  color: "#063d2e",
+                                  color: isDark ? "#6ee7b7" : "#063d2e",
                                 }}
                               >
                                 {store.plan || "Premium Suite"}
                               </span>
-                              <span style={{ fontSize: "11px", color: "#64748b" }}>
+                              <span style={{ fontSize: "11px", color: isDark ? "#bce3d3" : "#64748b" }}>
                                 ₹{Number(store.subscriptionAmount || 19999).toLocaleString("en-IN")}/
                                 {store.billingCycle === "Yearly" ? "yr" : "mo"}
                               </span>
@@ -1046,8 +1079,8 @@ GrocerEase Platform Super Admin Operations`
                           {/* 3. Subscription Start Date */}
                           <td style={{ padding: "14px 16px", verticalAlign: "middle", whiteSpace: "nowrap" }}>
                             <div style={{ display: "flex", alignItems: "center", gap: "6px", whiteSpace: "nowrap" }}>
-                              <Calendar size={13} color="#64748b" style={{ flexShrink: 0 }} />
-                              <span style={{ fontSize: "12.5px", color: "#334155", fontWeight: 600, whiteSpace: "nowrap" }}>
+                              <Calendar size={13} color={isDark ? "#bce3d3" : "#64748b"} style={{ flexShrink: 0 }} />
+                              <span style={{ fontSize: "12.5px", color: isDark ? "#d1fae5" : "#334155", fontWeight: 600, whiteSpace: "nowrap" }}>
                                 {info.formattedStart}
                               </span>
                             </div>
@@ -1059,13 +1092,13 @@ GrocerEase Platform Super Admin Operations`
                               <div style={{ display: "flex", alignItems: "center", gap: "6px", whiteSpace: "nowrap" }}>
                                 <Clock
                                   size={13}
-                                  color={isUrgent ? "#dc2626" : "#64748b"}
+                                  color={isUrgent ? (isDark ? "#fca5a5" : "#dc2626") : isDark ? "#bce3d3" : "#64748b"}
                                   style={{ flexShrink: 0 }}
                                 />
                                 <strong
                                   style={{
                                     fontSize: "12.5px",
-                                    color: isUrgent ? "#dc2626" : "#0f172a",
+                                    color: isUrgent ? (isDark ? "#fca5a5" : "#dc2626") : isDark ? "#ecfdf5" : "#0f172a",
                                     whiteSpace: "nowrap",
                                   }}
                                 >
@@ -1076,7 +1109,7 @@ GrocerEase Platform Super Admin Operations`
                                 style={{
                                   fontSize: "11px",
                                   fontWeight: isUrgent ? 800 : 600,
-                                  color: isUrgent ? "#dc2626" : "#64748b",
+                                  color: isUrgent ? (isDark ? "#fca5a5" : "#dc2626") : isDark ? "#bce3d3" : "#64748b",
                                   marginTop: "2px",
                                   whiteSpace: "nowrap",
                                 }}
@@ -1242,10 +1275,10 @@ GrocerEase Platform Super Admin Operations`
                     ? Math.max(12, templateMenu.rect.top - 366)
                     : templateMenu.rect.bottom + 6,
                   right: Math.max(16, window.innerWidth - templateMenu.rect.right),
-                  background: "#092017",
-                  border: "1.5px solid rgba(52, 211, 153, 0.3)",
+                  background: isDark ? "#092017" : "#ffffff",
+                  border: isDark ? "1.5px solid rgba(52, 211, 153, 0.3)" : "1.5px solid #e2e8f0",
                   borderRadius: "12px",
-                  boxShadow: "0 18px 45px rgba(0, 0, 0, 0.55)",
+                  boxShadow: isDark ? "0 18px 45px rgba(0, 0, 0, 0.55)" : "0 14px 36px rgba(15, 23, 42, 0.14)",
                   zIndex: 99999,
                   minWidth: "260px",
                   maxHeight: "360px",
@@ -1262,9 +1295,9 @@ GrocerEase Platform Super Admin Operations`
                   style={{
                     fontSize: "11px",
                     fontWeight: 800,
-                    color: "#6ee7b7",
+                    color: isDark ? "#6ee7b7" : "#059669",
                     padding: "6px 10px",
-                    borderBottom: "1px solid rgba(52, 211, 153, 0.16)",
+                    borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.16)" : "1px solid #f1f5f9",
                     textTransform: "uppercase",
                     letterSpacing: "0.04em",
                   }}
@@ -1285,17 +1318,17 @@ GrocerEase Platform Super Admin Operations`
                     textAlign: "left",
                     fontSize: "12.5px",
                     fontWeight: 700,
-                    color: "#34d399",
+                    color: isDark ? "#34d399" : "#059669",
                     borderRadius: "6px",
                     cursor: "pointer",
                     display: "flex",
                     alignItems: "center",
                     gap: "8px",
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(16, 185, 129, 0.16)")}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = isDark ? "rgba(16, 185, 129, 0.16)" : "#ecfdf5")}
                   onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                 >
-                  <Sparkles size={13} color="#34d399" />
+                  <Sparkles size={13} color={isDark ? "#34d399" : "#059669"} />
                   <span>⚡ Auto-Detect by Status</span>
                 </button>
                 <button
@@ -1312,11 +1345,11 @@ GrocerEase Platform Super Admin Operations`
                     textAlign: "left",
                     fontSize: "12.5px",
                     fontWeight: 600,
-                    color: "#ecfdf5",
+                    color: isDark ? "#ecfdf5" : "#0f172a",
                     borderRadius: "6px",
                     cursor: "pointer",
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(16, 185, 129, 0.12)")}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = isDark ? "rgba(16, 185, 129, 0.12)" : "#f8fafc")}
                   onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                 >
                   ⏳ Trial Expiry Reminder
@@ -1335,11 +1368,11 @@ GrocerEase Platform Super Admin Operations`
                     textAlign: "left",
                     fontSize: "12.5px",
                     fontWeight: 600,
-                    color: "#ecfdf5",
+                    color: isDark ? "#ecfdf5" : "#0f172a",
                     borderRadius: "6px",
                     cursor: "pointer",
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(16, 185, 129, 0.12)")}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = isDark ? "rgba(16, 185, 129, 0.12)" : "#f8fafc")}
                   onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                 >
                   ⚠️ Subscription Expiring Soon
@@ -1358,11 +1391,11 @@ GrocerEase Platform Super Admin Operations`
                     textAlign: "left",
                     fontSize: "12.5px",
                     fontWeight: 600,
-                    color: "#fca5a5",
+                    color: isDark ? "#fca5a5" : "#dc2626",
                     borderRadius: "6px",
                     cursor: "pointer",
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(239, 68, 68, 0.14)")}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = isDark ? "rgba(239, 68, 68, 0.14)" : "#fef2f2")}
                   onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                 >
                   🚨 Subscription Expired Notice
@@ -1381,11 +1414,11 @@ GrocerEase Platform Super Admin Operations`
                     textAlign: "left",
                     fontSize: "12.5px",
                     fontWeight: 600,
-                    color: "#ecfdf5",
+                    color: isDark ? "#ecfdf5" : "#0f172a",
                     borderRadius: "6px",
                     cursor: "pointer",
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(16, 185, 129, 0.12)")}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = isDark ? "rgba(16, 185, 129, 0.12)" : "#f8fafc")}
                   onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                 >
                   📅 Subscription Renewal Reminder
@@ -1404,16 +1437,16 @@ GrocerEase Platform Super Admin Operations`
                     textAlign: "left",
                     fontSize: "12.5px",
                     fontWeight: 600,
-                    color: "#6ee7b7",
+                    color: isDark ? "#6ee7b7" : "#15803d",
                     borderRadius: "6px",
                     cursor: "pointer",
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(16, 185, 129, 0.14)")}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = isDark ? "rgba(16, 185, 129, 0.14)" : "#f0fdf4")}
                   onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                 >
                   ✅ Renewal Confirmation
                 </button>
-                <div style={{ height: "1px", background: "rgba(52, 211, 153, 0.16)", margin: "3px 0" }} />
+                <div style={{ height: "1px", background: isDark ? "rgba(52, 211, 153, 0.16)" : "#f1f5f9", margin: "3px 0" }} />
                 <button
                   type="button"
                   onClick={() => {
@@ -1428,11 +1461,11 @@ GrocerEase Platform Super Admin Operations`
                     textAlign: "left",
                     fontSize: "12px",
                     fontWeight: 600,
-                    color: "#a7f3d0",
+                    color: isDark ? "#a7f3d0" : "#475569",
                     borderRadius: "6px",
                     cursor: "pointer",
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(16, 185, 129, 0.12)")}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = isDark ? "rgba(16, 185, 129, 0.12)" : "#f8fafc")}
                   onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                 >
                   ✏️ Custom Compose Modal...
@@ -1716,7 +1749,7 @@ GrocerEase Platform Super Admin Operations`
 
               {/* Popular Choice Checkbox */}
               <div style={{ marginTop: "1rem" }}>
-                <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", cursor: "pointer", fontSize: "0.85rem", fontWeight: 700, color: "#334155" }}>
+                <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", cursor: "pointer", fontSize: "0.85rem", fontWeight: 700, color: isDark ? "#d1fae5" : "#334155" }}>
                   <input
                     type="checkbox"
                     checked={planFormData.isPopular}
@@ -1786,10 +1819,10 @@ GrocerEase Platform Super Admin Operations`
           {/* Configured Plans Gallery */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem", flexWrap: "wrap", gap: "8px" }}>
             <div>
-              <h3 style={{ fontSize: "1.15rem", fontWeight: 800, color: "#ecfdf5", margin: 0 }}>
+              <h3 style={{ fontSize: "1.15rem", fontWeight: 800, color: isDark ? "#ecfdf5" : "#0f172a", margin: 0 }}>
                 Currently Configured Subscription Plans ({plans.length})
               </h3>
-              <p style={{ margin: "2px 0 0 0", fontSize: "0.82rem", color: "#86efac", opacity: 0.8 }}>
+              <p style={{ margin: "2px 0 0 0", fontSize: "0.82rem", color: isDark ? "#86efac" : "#64748b", opacity: isDark ? 0.85 : 1 }}>
                 Active pricing tiers and hardware entitlement packages configured for supermarkets
               </p>
             </div>
@@ -1797,9 +1830,9 @@ GrocerEase Platform Super Admin Operations`
               style={{
                 fontSize: "12px",
                 fontWeight: 700,
-                color: "#6ee7b7",
-                background: "rgba(16, 185, 129, 0.16)",
-                border: "1px solid rgba(52, 211, 153, 0.3)",
+                color: isDark ? "#6ee7b7" : "#15803d",
+                background: isDark ? "rgba(16, 185, 129, 0.16)" : "#dcfce7",
+                border: isDark ? "1px solid rgba(52, 211, 153, 0.3)" : "1px solid #bbf7d0",
                 padding: "4px 12px",
                 borderRadius: "9999px",
                 display: "inline-flex",
@@ -1938,8 +1971,8 @@ GrocerEase Platform Super Admin Operations`
                     width: "36px",
                     height: "36px",
                     borderRadius: "8px",
-                    background: "#ecfdf5",
-                    color: "#16a34a",
+                    background: isDark ? "rgba(16, 185, 129, 0.18)" : "#ecfdf5",
+                    color: isDark ? "#34d399" : "#16a34a",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -1962,12 +1995,23 @@ GrocerEase Platform Super Admin Operations`
             </div>
 
             <div className="sa-modal-body">
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#f8fafc", padding: "10px 14px", borderRadius: "8px", border: "1px solid #e2e8f0", marginBottom: "12px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  background: isDark ? "#061811" : "#f8fafc",
+                  padding: "10px 14px",
+                  borderRadius: "8px",
+                  border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
+                  marginBottom: "12px",
+                }}
+              >
                 <div>
-                  <span style={{ fontSize: "11px", color: "#64748b", display: "block" }}>
+                  <span style={{ fontSize: "11px", color: isDark ? "#bce3d3" : "#64748b", display: "block" }}>
                     Recipient Email:
                   </span>
-                  <strong style={{ fontSize: "13px", color: "#0f172a" }}>
+                  <strong style={{ fontSize: "13px", color: isDark ? "#ecfdf5" : "#0f172a" }}>
                     {emailModalStore.email || `${emailModalStore.adminUsername}@grocerease.store`}
                   </strong>
                 </div>
@@ -1975,11 +2019,11 @@ GrocerEase Platform Super Admin Operations`
                   style={{
                     fontSize: "11px",
                     fontWeight: 700,
-                    color: "#16a34a",
-                    background: "#f0fdf4",
+                    color: isDark ? "#6ee7b7" : "#16a34a",
+                    background: isDark ? "rgba(16, 185, 129, 0.18)" : "#f0fdf4",
                     padding: "3px 8px",
                     borderRadius: "6px",
-                    border: "1px solid #bbf7d0",
+                    border: isDark ? "1px solid rgba(52, 211, 153, 0.3)" : "1px solid #bbf7d0",
                   }}
                 >
                   {emailModalStore.plan || "Premium"}
@@ -2052,8 +2096,8 @@ GrocerEase Platform Super Admin Operations`
                     width: "36px",
                     height: "36px",
                     borderRadius: "8px",
-                    background: "#dbeafe",
-                    color: "#2563eb",
+                    background: isDark ? "rgba(59, 130, 246, 0.2)" : "#dbeafe",
+                    color: isDark ? "#60a5fa" : "#2563eb",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -2076,20 +2120,31 @@ GrocerEase Platform Super Admin Operations`
             </div>
 
             <div className="sa-modal-body">
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "rgba(6, 40, 26, 0.7)", padding: "10px 14px", borderRadius: "8px", border: "1px solid rgba(52, 211, 153, 0.22)", marginBottom: "12px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  background: isDark ? "rgba(6, 40, 26, 0.7)" : "#f8fafc",
+                  padding: "10px 14px",
+                  borderRadius: "8px",
+                  border: isDark ? "1px solid rgba(52, 211, 153, 0.22)" : "1px solid #e2e8f0",
+                  marginBottom: "12px",
+                }}
+              >
                 <div>
-                  <span style={{ fontSize: "11px", color: "#86efac", opacity: 0.8, display: "block" }}>
+                  <span style={{ fontSize: "11px", color: isDark ? "#86efac" : "#64748b", opacity: isDark ? 0.85 : 1, display: "block" }}>
                     Contact Phone:
                   </span>
-                  <strong style={{ fontSize: "13px", color: "#ecfdf5" }}>
+                  <strong style={{ fontSize: "13px", color: isDark ? "#ecfdf5" : "#0f172a" }}>
                     {chatModalStore.phone || "+91 98765 43210"}
                   </strong>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <span style={{ fontSize: "11px", color: "#86efac", opacity: 0.8, display: "block" }}>
+                  <span style={{ fontSize: "11px", color: isDark ? "#86efac" : "#64748b", opacity: isDark ? 0.85 : 1, display: "block" }}>
                     Store Manager:
                   </span>
-                  <span style={{ fontSize: "12px", fontWeight: 700, color: "#d1fae5" }}>
+                  <span style={{ fontSize: "12px", fontWeight: 700, color: isDark ? "#d1fae5" : "#334155" }}>
                     {chatModalStore.adminName || "Store Admin"}
                   </span>
                 </div>
@@ -2149,8 +2204,8 @@ GrocerEase Platform Super Admin Operations`
                     width: "36px",
                     height: "36px",
                     borderRadius: "8px",
-                    background: "#ecfdf5",
-                    color: "#16a34a",
+                    background: isDark ? "rgba(16, 185, 129, 0.18)" : "#ecfdf5",
+                    color: isDark ? "#34d399" : "#16a34a",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -2174,9 +2229,17 @@ GrocerEase Platform Super Admin Operations`
 
             <form onSubmit={handleExtendSubmit}>
               <div className="sa-modal-body">
-                <div style={{ background: "rgba(6, 40, 26, 0.7)", padding: "12px", borderRadius: "10px", border: "1px solid rgba(52, 211, 153, 0.22)", marginBottom: "14px" }}>
-                  <span style={{ fontSize: "12px", color: "#86efac", opacity: 0.8 }}>Current Expiry Date:</span>
-                  <strong style={{ display: "block", fontSize: "14px", color: "#ecfdf5", marginTop: "2px" }}>
+                <div
+                  style={{
+                    background: isDark ? "rgba(6, 40, 26, 0.7)" : "#f8fafc",
+                    padding: "12px",
+                    borderRadius: "10px",
+                    border: isDark ? "1px solid rgba(52, 211, 153, 0.22)" : "1px solid #e2e8f0",
+                    marginBottom: "14px",
+                  }}
+                >
+                  <span style={{ fontSize: "12px", color: isDark ? "#86efac" : "#64748b", opacity: isDark ? 0.85 : 1 }}>Current Expiry Date:</span>
+                  <strong style={{ display: "block", fontSize: "14px", color: isDark ? "#ecfdf5" : "#0f172a", marginTop: "2px" }}>
                     {getSubscriptionInfo(extendModalStore).formattedExpiry}
                   </strong>
                 </div>

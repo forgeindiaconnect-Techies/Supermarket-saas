@@ -41,6 +41,7 @@ import {
 import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import "./SuperAdmin.css";
 
 // Universal phone formatter: guarantees standard '+91 XXXXXXXXXX' without duplicated '+91 +91'
@@ -58,6 +59,8 @@ export default function RegisteredSupermarkets() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { supermarkets: authSupermarkets, loadSupermarkets } = useAuth();
+  const { superAdminTheme } = useTheme();
+  const isDark = superAdminTheme === "dark";
 
   // List View States
   const [loadingList, setLoadingList] = useState(false);
@@ -534,9 +537,25 @@ export default function RegisteredSupermarkets() {
                         borderRadius: "6px",
                         fontSize: "12px",
                         fontWeight: 700,
-                        backgroundColor: store.onlineAvailable === true ? "#dcfce7" : store.onlineAvailable === false ? "#fee2e2" : "#f1f5f9",
-                        color: store.onlineAvailable === true ? "#15803d" : store.onlineAvailable === false ? "#b91c1c" : "#64748b",
-                        border: `1px solid ${store.onlineAvailable === true ? "#86efac" : store.onlineAvailable === false ? "#fca5a5" : "#cbd5e1"}`,
+                        backgroundColor:
+                          store.onlineAvailable === true
+                            ? isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7"
+                            : store.onlineAvailable === false
+                            ? isDark ? "rgba(220, 38, 38, 0.2)" : "#fee2e2"
+                            : isDark ? "rgba(148, 163, 184, 0.14)" : "#f1f5f9",
+                        color:
+                          store.onlineAvailable === true
+                            ? isDark ? "#6ee7b7" : "#15803d"
+                            : store.onlineAvailable === false
+                            ? isDark ? "#fca5a5" : "#b91c1c"
+                            : isDark ? "#bce3d3" : "#64748b",
+                        border: `1px solid ${
+                          store.onlineAvailable === true
+                            ? isDark ? "rgba(52, 211, 153, 0.35)" : "#86efac"
+                            : store.onlineAvailable === false
+                            ? isDark ? "rgba(248, 113, 113, 0.35)" : "#fca5a5"
+                            : isDark ? "rgba(148, 163, 184, 0.25)" : "#cbd5e1"
+                        }`,
                       }}
                     >
                       Online: {store.onlineAvailable === true ? "Available" : store.onlineAvailable === false ? "Not Available" : "Not Configured"}
@@ -547,9 +566,25 @@ export default function RegisteredSupermarkets() {
                         borderRadius: "6px",
                         fontSize: "12px",
                         fontWeight: 700,
-                        backgroundColor: store.offlineAvailable === true ? "#dcfce7" : store.offlineAvailable === false ? "#fee2e2" : "#f1f5f9",
-                        color: store.offlineAvailable === true ? "#15803d" : store.offlineAvailable === false ? "#b91c1c" : "#64748b",
-                        border: `1px solid ${store.offlineAvailable === true ? "#86efac" : store.offlineAvailable === false ? "#fca5a5" : "#cbd5e1"}`,
+                        backgroundColor:
+                          store.offlineAvailable === true
+                            ? isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7"
+                            : store.offlineAvailable === false
+                            ? isDark ? "rgba(220, 38, 38, 0.2)" : "#fee2e2"
+                            : isDark ? "rgba(148, 163, 184, 0.14)" : "#f1f5f9",
+                        color:
+                          store.offlineAvailable === true
+                            ? isDark ? "#6ee7b7" : "#15803d"
+                            : store.offlineAvailable === false
+                            ? isDark ? "#fca5a5" : "#b91c1c"
+                            : isDark ? "#bce3d3" : "#64748b",
+                        border: `1px solid ${
+                          store.offlineAvailable === true
+                            ? isDark ? "rgba(52, 211, 153, 0.35)" : "#86efac"
+                            : store.offlineAvailable === false
+                            ? isDark ? "rgba(248, 113, 113, 0.35)" : "#fca5a5"
+                            : isDark ? "rgba(148, 163, 184, 0.25)" : "#cbd5e1"
+                        }`,
                       }}
                     >
                       Offline: {store.offlineAvailable === true ? "Available" : store.offlineAvailable === false ? "Not Available" : "Not Configured"}
@@ -605,7 +640,11 @@ export default function RegisteredSupermarkets() {
                   <button
                     type="button"
                     className="sa-btn-hero-export"
-                    style={{ background: "#fef2f2", color: "#dc2626", borderColor: "#fecaca" }}
+                    style={{
+                      background: isDark ? "rgba(220, 38, 38, 0.2)" : "#fef2f2",
+                      color: isDark ? "#fca5a5" : "#dc2626",
+                      borderColor: isDark ? "rgba(248, 113, 113, 0.38)" : "#fecaca",
+                    }}
                     onClick={() => handleDeleteStore(store)}
                     title={`Permanently delete ${store.name}`}
                   >
@@ -869,11 +908,11 @@ export default function RegisteredSupermarkets() {
                                 y1={yPos}
                                 x2="540"
                                 y2={yPos}
-                                stroke="#f1f5f9"
+                                stroke={isDark ? "rgba(52, 211, 153, 0.14)" : "#f1f5f9"}
                                 strokeDasharray="3 3"
                                 strokeWidth="1"
                               />
-                              <text x="12" y={yPos + 4} fill="#94a3b8" fontSize="10" fontWeight="600">
+                              <text x="12" y={yPos + 4} fill={isDark ? "#94b5a6" : "#94a3b8"} fontSize="10" fontWeight="600">
                                 ₹{val}
                               </text>
                             </g>
@@ -946,8 +985,8 @@ export default function RegisteredSupermarkets() {
                                 cx={x}
                                 cy={y}
                                 r="4.5"
-                                fill="#ffffff"
-                                stroke="#16a34a"
+                                fill={isDark ? "#092017" : "#ffffff"}
+                                stroke={isDark ? "#34d399" : "#16a34a"}
                                 strokeWidth="2.5"
                               />
                             </g>
@@ -968,7 +1007,7 @@ export default function RegisteredSupermarkets() {
                 ) : (
                   <div className="sa-chart-bars-list" style={{ padding: "16px 8px" }}>
                     {(analytics?.monthlySalesReports || []).length === 0 ? (
-                      <div style={{ textAlign: "center", padding: "40px 10px", color: "#64748b", fontSize: "13px" }}>
+                      <div style={{ textAlign: "center", padding: "40px 10px", color: isDark ? "#bce3d3" : "#64748b", fontSize: "13px" }}>
                         No monthly billing history recorded yet for this supermarket.
                       </div>
                     ) : (
@@ -981,10 +1020,10 @@ export default function RegisteredSupermarkets() {
                         return (
                           <div key={m.month} className="sa-chart-bar-row">
                             <div className="sa-chart-bar-labels">
-                              <span style={{ color: "#334155", fontWeight: 700 }}>{m.month}</span>
-                              <span style={{ color: "#166534", fontWeight: 800 }}>
+                              <span style={{ color: isDark ? "#d1fae5" : "#334155", fontWeight: 700 }}>{m.month}</span>
+                              <span style={{ color: isDark ? "#34d399" : "#166534", fontWeight: 800 }}>
                                 ₹{(m.sales || 0).toLocaleString("en-IN")}{" "}
-                                <small style={{ color: "#64748b", fontWeight: 500 }}>
+                                <small style={{ color: isDark ? "#bce3d3" : "#64748b", fontWeight: 500 }}>
                                   ({m.orders || 0} orders, {m.units || 0} items)
                                 </small>
                               </span>
@@ -1034,12 +1073,12 @@ export default function RegisteredSupermarkets() {
                     <div className="sa-empty-state-box">
                       <div className="sa-empty-cart-art">
                         <svg width="68" height="68" viewBox="0 0 72 72" fill="none">
-                          <rect width="72" height="72" rx="36" fill="#f0fdf4" />
-                          <circle cx="28" cy="50" r="3.5" fill="#16a34a" />
-                          <circle cx="48" cy="50" r="3.5" fill="#16a34a" />
+                          <rect width="72" height="72" rx="36" fill={isDark ? "rgba(16, 185, 129, 0.14)" : "#f0fdf4"} />
+                          <circle cx="28" cy="50" r="3.5" fill={isDark ? "#34d399" : "#16a34a"} />
+                          <circle cx="48" cy="50" r="3.5" fill={isDark ? "#34d399" : "#16a34a"} />
                           <path
                             d="M18 20h6l4.5 22h24l4-16H27"
-                            stroke="#94a3b8"
+                            stroke={isDark ? "#6ee7b7" : "#94a3b8"}
                             strokeWidth="2.4"
                             strokeLinecap="round"
                             strokeLinejoin="round"
@@ -1058,20 +1097,20 @@ export default function RegisteredSupermarkets() {
                           <div className="sa-top-product-info">
                             <div className="sa-top-product-rank">#{idx + 1}</div>
                             <div style={{ minWidth: 0 }}>
-                              <strong style={{ display: "block", fontSize: "13px", color: "#0f172a", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                              <strong style={{ display: "block", fontSize: "13px", color: isDark ? "#ecfdf5" : "#0f172a", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                                 {prod.name}
                               </strong>
-                              <small style={{ color: "#64748b" }}>
+                              <small style={{ color: isDark ? "#bce3d3" : "#64748b" }}>
                                 {prod.category} • ₹{prod.price}
                               </small>
                             </div>
                           </div>
 
                           <div style={{ textAlign: "right", flexShrink: 0 }}>
-                            <span style={{ display: "block", fontWeight: 800, color: "#166534", fontSize: "13px" }}>
+                            <span style={{ display: "block", fontWeight: 800, color: isDark ? "#34d399" : "#166534", fontSize: "13px" }}>
                               {prod.soldQuantity} sold
                             </span>
-                            <small style={{ color: "#64748b" }}>
+                            <small style={{ color: isDark ? "#bce3d3" : "#64748b" }}>
                               ₹{(prod.totalRevenue || 0).toLocaleString("en-IN")}
                             </small>
                           </div>
@@ -1082,7 +1121,7 @@ export default function RegisteredSupermarkets() {
                 ) : (
                   <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                     {(analytics?.lowStockProducts || []).length === 0 ? (
-                      <div style={{ textAlign: "center", padding: "36px 12px", color: "#059669", fontSize: "13px", fontWeight: 600 }}>
+                      <div style={{ textAlign: "center", padding: "36px 12px", color: isDark ? "#34d399" : "#059669", fontSize: "13px", fontWeight: 600 }}>
                         ✓ All products have healthy inventory levels above their reorder thresholds.
                       </div>
                     ) : (
@@ -1094,17 +1133,33 @@ export default function RegisteredSupermarkets() {
                             alignItems: "center",
                             justifyContent: "space-between",
                             padding: "10px 12px",
-                            background: prod.remainingStock === 0 ? "#fef2f2" : "#fffbeb",
-                            border: `1px solid ${prod.remainingStock === 0 ? "#fecaca" : "#fef08a"}`,
+                            background:
+                              prod.remainingStock === 0
+                                ? isDark ? "rgba(220, 38, 38, 0.16)" : "#fef2f2"
+                                : isDark ? "rgba(245, 158, 11, 0.16)" : "#fffbeb",
+                            border: `1px solid ${
+                              prod.remainingStock === 0
+                                ? isDark ? "rgba(248, 113, 113, 0.35)" : "#fecaca"
+                                : isDark ? "rgba(251, 191, 36, 0.35)" : "#fef08a"
+                            }`,
                             borderRadius: "10px",
                             gap: "10px",
                           }}
                         >
                           <div style={{ minWidth: 0 }}>
-                            <strong style={{ display: "block", fontSize: "13px", color: prod.remainingStock === 0 ? "#991b1b" : "#92400e" }}>
+                            <strong
+                              style={{
+                                display: "block",
+                                fontSize: "13px",
+                                color:
+                                  prod.remainingStock === 0
+                                    ? isDark ? "#fca5a5" : "#991b1b"
+                                    : isDark ? "#fcd34d" : "#92400e",
+                              }}
+                            >
                               {prod.name}
                             </strong>
-                            <small style={{ color: "#64748b" }}>
+                            <small style={{ color: isDark ? "#bce3d3" : "#64748b" }}>
                               Barcode: {prod.barcode || "N/A"} • Reorder Threshold: {prod.lowStockThreshold || 10}
                             </small>
                           </div>
@@ -1133,7 +1188,13 @@ export default function RegisteredSupermarkets() {
 
               {/* Right: Supermarket Product & Inventory Tracking */}
               <div className="sa-table-card sa-product-tracking-card">
-                <div className="sa-table-header" style={{ padding: "14px 18px", borderBottom: "1px solid #e2e8f0" }}>
+                <div
+                  className="sa-table-header"
+                  style={{
+                    padding: "14px 18px",
+                    borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.18)" : "1px solid #e2e8f0",
+                  }}
+                >
                   <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                     <Package size={18} color="#16a34a" />
                     <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 800 }}>
@@ -1220,14 +1281,14 @@ export default function RegisteredSupermarkets() {
                     <tbody>
                       {filteredProducts.length === 0 ? (
                         <tr>
-                          <td colSpan="10" style={{ textAlign: "center", padding: "40px", color: "#64748b" }}>
+                          <td colSpan="10" style={{ textAlign: "center", padding: "40px", color: isDark ? "#bce3d3" : "#64748b" }}>
                             No products found in this supermarket's catalog matching your query.
                           </td>
                         </tr>
                       ) : (
                         filteredProducts.map((p, idx) => (
                           <tr key={p._id || idx}>
-                            <td style={{ color: "#64748b", fontWeight: 700, textAlign: "center" }}>{idx + 1}</td>
+                            <td style={{ color: isDark ? "#bce3d3" : "#64748b", fontWeight: 700, textAlign: "center" }}>{idx + 1}</td>
 
                             <td>
                               <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
@@ -1241,9 +1302,9 @@ export default function RegisteredSupermarkets() {
                                       height: "36px",
                                       borderRadius: "8px",
                                       objectFit: "cover",
-                                      border: "1px solid #e2e8f0",
+                                      border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
                                       flexShrink: 0,
-                                      background: "#ffffff",
+                                      background: isDark ? "#061811" : "#ffffff",
                                     }}
                                     onError={(e) => {
                                       e.currentTarget.style.display = "none";
@@ -1255,8 +1316,8 @@ export default function RegisteredSupermarkets() {
                                       width: "36px",
                                       height: "36px",
                                       borderRadius: "8px",
-                                      background: "#f1f5f9",
-                                      border: "1px solid #e2e8f0",
+                                      background: isDark ? "#061811" : "#f1f5f9",
+                                      border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
                                       display: "flex",
                                       alignItems: "center",
                                       justifyContent: "center",
@@ -1271,7 +1332,7 @@ export default function RegisteredSupermarkets() {
                                   <strong
                                     title={p.name}
                                     style={{
-                                      color: "#0F172A",
+                                      color: isDark ? "#ecfdf5" : "#0F172A",
                                       display: "block",
                                       fontSize: "13px",
                                       fontWeight: 750,
@@ -1286,7 +1347,7 @@ export default function RegisteredSupermarkets() {
                                     <small
                                       title={p.brand}
                                       style={{
-                                        color: "#64748B",
+                                        color: isDark ? "#94b5a6" : "#64748B",
                                         fontSize: "11.5px",
                                         display: "block",
                                         whiteSpace: "nowrap",
@@ -1312,9 +1373,9 @@ export default function RegisteredSupermarkets() {
                                   textOverflow: "ellipsis",
                                   fontSize: "11.5px",
                                   fontWeight: 650,
-                                  color: "#166534",
-                                  background: "#f0fdf4",
-                                  border: "1px solid #bbf7d0",
+                                  color: isDark ? "#6ee7b7" : "#166534",
+                                  background: isDark ? "rgba(16, 185, 129, 0.16)" : "#f0fdf4",
+                                  border: isDark ? "1px solid rgba(52, 211, 153, 0.3)" : "1px solid #bbf7d0",
                                   padding: "2.5px 8px",
                                   borderRadius: "6px",
                                 }}
@@ -1331,9 +1392,9 @@ export default function RegisteredSupermarkets() {
                                   fontFamily: "ui-monospace, monospace",
                                   fontSize: "11.5px",
                                   fontWeight: 700,
-                                  color: "#334155",
-                                  background: "#f8fafc",
-                                  border: "1px solid #e2e8f0",
+                                  color: isDark ? "#d1fae5" : "#334155",
+                                  background: isDark ? "#061811" : "#f8fafc",
+                                  border: isDark ? "1px solid rgba(52, 211, 153, 0.22)" : "1px solid #e2e8f0",
                                   padding: "3px 8px",
                                   borderRadius: "6px",
                                   display: "inline-block",
@@ -1348,7 +1409,9 @@ export default function RegisteredSupermarkets() {
                             </td>
 
                             <td style={{ textAlign: "right", paddingRight: "20px" }}>
-                              <strong style={{ color: "#1e293b", fontSize: "13px" }}>₹{Number(p.price || 0).toLocaleString("en-IN")}</strong>
+                              <strong style={{ color: isDark ? "#ecfdf5" : "#1e293b", fontSize: "13px" }}>
+                                ₹{Number(p.price || 0).toLocaleString("en-IN")}
+                              </strong>
                             </td>
 
                             <td style={{ textAlign: "center" }}>
@@ -1357,11 +1420,11 @@ export default function RegisteredSupermarkets() {
                                   display: "inline-block",
                                   padding: "2px 8px",
                                   borderRadius: "9999px",
-                                  background: "#f0fdf4",
-                                  color: "#166534",
+                                  background: isDark ? "rgba(16, 185, 129, 0.18)" : "#f0fdf4",
+                                  color: isDark ? "#6ee7b7" : "#166534",
                                   fontWeight: 800,
                                   fontSize: "12px",
-                                  border: "1px solid #bbf7d0",
+                                  border: isDark ? "1px solid rgba(52, 211, 153, 0.3)" : "1px solid #bbf7d0",
                                 }}
                               >
                                 {p.soldQuantity || 0}
@@ -1369,7 +1432,7 @@ export default function RegisteredSupermarkets() {
                             </td>
 
                             <td style={{ textAlign: "center" }}>
-                              <span style={{ fontWeight: 650, color: "#334155", fontSize: "12.5px" }}>
+                              <span style={{ fontWeight: 650, color: isDark ? "#d1fae5" : "#334155", fontSize: "12.5px" }}>
                                 {p.availableStock ?? 0}
                               </span>
                             </td>
@@ -1379,7 +1442,10 @@ export default function RegisteredSupermarkets() {
                                 style={{
                                   fontWeight: 800,
                                   fontSize: "12.5px",
-                                  color: (p.remainingStock ?? 0) <= (p.lowStockThreshold || 5) ? "#c2410c" : "#15803d",
+                                  color:
+                                    (p.remainingStock ?? 0) <= (p.lowStockThreshold || 5)
+                                      ? isDark ? "#fb923c" : "#c2410c"
+                                      : isDark ? "#34d399" : "#15803d",
                                 }}
                               >
                                 {p.remainingStock ?? 0}
@@ -1401,7 +1467,7 @@ export default function RegisteredSupermarkets() {
                             </td>
 
                             <td style={{ textAlign: "right", paddingRight: "20px" }}>
-                              <strong style={{ color: "#166534", fontSize: "13px", fontWeight: 800 }}>
+                              <strong style={{ color: isDark ? "#34d399" : "#166534", fontSize: "13px", fontWeight: 800 }}>
                                 ₹{(p.totalRevenue || 0).toLocaleString("en-IN")}
                               </strong>
                             </td>
@@ -1433,7 +1499,7 @@ export default function RegisteredSupermarkets() {
               <div className="sa-table-responsive" style={{ width: "100%", overflowX: "auto", display: "block", WebkitOverflowScrolling: "touch" }}>
                 <table className="sa-data-table" style={{ width: "100%", minWidth: "100%", tableLayout: "fixed", borderCollapse: "collapse" }}>
                   <thead>
-                    <tr style={{ background: "#f8fafc" }}>
+                    <tr style={{ background: isDark ? "#061811" : "#f8fafc" }}>
                       <th style={{ width: "18%", textAlign: "left", paddingLeft: "20px", whiteSpace: "nowrap" }}>Order #</th>
                       <th style={{ width: "24%", textAlign: "left", whiteSpace: "nowrap" }}>Customer Details</th>
                       <th style={{ width: "12%", textAlign: "left", whiteSpace: "nowrap" }}>Items Count</th>
@@ -1450,12 +1516,21 @@ export default function RegisteredSupermarkets() {
                           <div className="sa-empty-receipt-box">
                             <div className="sa-empty-receipt-art">
                               <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                                <rect x="10" y="6" width="28" height="36" rx="4" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2"/>
-                                <line x1="16" y1="14" x2="32" y2="14" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round"/>
-                                <line x1="16" y1="20" x2="28" y2="20" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round"/>
-                                <line x1="16" y1="26" x2="24" y2="26" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round"/>
-                                <circle cx="34" cy="34" r="8" fill="#16a34a"/>
-                                <path d="M31 34l2 2 4-4" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                <rect
+                                  x="10"
+                                  y="6"
+                                  width="28"
+                                  height="36"
+                                  rx="4"
+                                  fill={isDark ? "#061811" : "#f8fafc"}
+                                  stroke={isDark ? "#34d399" : "#cbd5e1"}
+                                  strokeWidth="2"
+                                />
+                                <line x1="16" y1="14" x2="32" y2="14" stroke={isDark ? "#6ee7b7" : "#94a3b8"} strokeWidth="2" strokeLinecap="round" />
+                                <line x1="16" y1="20" x2="28" y2="20" stroke={isDark ? "#6ee7b7" : "#94a3b8"} strokeWidth="2" strokeLinecap="round" />
+                                <line x1="16" y1="26" x2="24" y2="26" stroke={isDark ? "#6ee7b7" : "#94a3b8"} strokeWidth="2" strokeLinecap="round" />
+                                <circle cx="34" cy="34" r="8" fill="#16a34a" />
+                                <path d="M31 34l2 2 4-4" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                               </svg>
                             </div>
                             <p className="sa-empty-msg-title" style={{ marginTop: "12px" }}>
@@ -1469,18 +1544,18 @@ export default function RegisteredSupermarkets() {
                       recentOrders.map((ord) => (
                         <tr key={ord._id || ord.orderNumber}>
                           <td style={{ paddingLeft: "20px" }}>
-                            <strong style={{ fontFamily: "monospace", color: "#166534" }}>
+                            <strong style={{ fontFamily: "monospace", color: isDark ? "#6ee7b7" : "#166534" }}>
                               {ord.orderNumber}
                             </strong>
                           </td>
 
                           <td>
                             <div>
-                              <strong style={{ display: "block", fontSize: "13px", color: "#0f172a" }}>
+                              <strong style={{ display: "block", fontSize: "13px", color: isDark ? "#ecfdf5" : "#0f172a" }}>
                                 {ord.customerName}
                               </strong>
                               {ord.customerPhone && (
-                                <small style={{ color: "#64748b" }}>{formatPhone(ord.customerPhone)}</small>
+                                <small style={{ color: isDark ? "#bce3d3" : "#64748b" }}>{formatPhone(ord.customerPhone)}</small>
                               )}
                             </div>
                           </td>
@@ -1490,7 +1565,7 @@ export default function RegisteredSupermarkets() {
                           </td>
 
                           <td>
-                            <strong style={{ color: "#1e293b" }}>
+                            <strong style={{ color: isDark ? "#ecfdf5" : "#1e293b" }}>
                               ₹{(ord.totalAmount || 0).toLocaleString("en-IN")}
                             </strong>
                           </td>
@@ -1514,7 +1589,7 @@ export default function RegisteredSupermarkets() {
                           </td>
 
                           <td style={{ textAlign: "right", paddingRight: "20px" }}>
-                            <span style={{ fontSize: "12px", color: "#64748b" }}>
+                            <span style={{ fontSize: "12px", color: isDark ? "#bce3d3" : "#64748b" }}>
                               {ord.createdAt
                                 ? new Date(ord.createdAt).toLocaleString("en-IN", {
                                     month: "short",
@@ -1627,11 +1702,10 @@ export default function RegisteredSupermarkets() {
       <div
         className="sa-table-card"
         style={{
-          background: "#ffffff",
-          backgroundColor: "#ffffff",
+          background: isDark ? "#092017" : "#ffffff",
           borderRadius: "16px",
-          border: "1px solid #e2e8f0",
-          boxShadow: "0 4px 16px rgba(0, 0, 0, 0.05)",
+          border: isDark ? "1px solid rgba(52, 211, 153, 0.2)" : "1px solid #e2e8f0",
+          boxShadow: isDark ? "0 8px 24px rgba(0, 0, 0, 0.35)" : "0 4px 16px rgba(0, 0, 0, 0.05)",
           overflow: "hidden",
         }}
       >
@@ -1644,14 +1718,13 @@ export default function RegisteredSupermarkets() {
             flexWrap: "wrap",
             gap: "12px",
             padding: "16px 20px",
-            background: "#ffffff",
-            backgroundColor: "#ffffff",
-            borderBottom: "1px solid #f1f5f9",
+            background: isDark ? "#061811" : "#ffffff",
+            borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.18)" : "1px solid #f1f5f9",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <Building2 size={18} color="#16a34a" />
-            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 800 }}>
+            <Building2 size={18} color={isDark ? "#34d399" : "#16a34a"} />
+            <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 800, color: isDark ? "#ecfdf5" : "#0f172a" }}>
               Supermarket Registration Registry ({filteredStores.length})
             </h3>
           </div>
@@ -1690,8 +1763,7 @@ export default function RegisteredSupermarkets() {
             width: "100%",
             overflowX: "auto",
             WebkitOverflowScrolling: "touch",
-            background: "#ffffff",
-            backgroundColor: "#ffffff",
+            background: isDark ? "#092017" : "#ffffff",
           }}
         >
           <table
@@ -1699,8 +1771,7 @@ export default function RegisteredSupermarkets() {
             style={{
               width: "100%",
               minWidth: "940px",
-              background: "#ffffff",
-              backgroundColor: "#ffffff",
+              background: isDark ? "#092017" : "#ffffff",
             }}
           >
             <thead>
@@ -1719,7 +1790,7 @@ export default function RegisteredSupermarkets() {
             <tbody>
               {filteredStores.length === 0 ? (
                 <tr>
-                  <td colSpan="9" style={{ textAlign: "center", padding: "40px", color: "#64748b" }}>
+                  <td colSpan="9" style={{ textAlign: "center", padding: "40px", color: isDark ? "#bce3d3" : "#64748b" }}>
                     No registered supermarkets match the selected filters.
                   </td>
                 </tr>
@@ -1727,9 +1798,9 @@ export default function RegisteredSupermarkets() {
                 filteredStores.map((store, idx) => (
                   <tr
                     key={store._id || store.code}
-                    style={{ background: "#ffffff", backgroundColor: "#ffffff" }}
+                    style={{ background: isDark ? "#092017" : "#ffffff" }}
                   >
-                    <td style={{ textAlign: "center" }}><strong>{idx + 1}</strong></td>
+                    <td style={{ textAlign: "center", color: isDark ? "#ecfdf5" : "#0f172a" }}><strong>{idx + 1}</strong></td>
 
                     <td>
                       <div
@@ -1742,13 +1813,13 @@ export default function RegisteredSupermarkets() {
                             width: "36px",
                             height: "36px",
                             borderRadius: "9px",
-                            background: "#ECFDF5",
-                            color: "#059669",
+                            background: isDark ? "rgba(16, 185, 129, 0.18)" : "#ECFDF5",
+                            color: isDark ? "#6ee7b7" : "#059669",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
                             fontWeight: 800,
-                            border: "1px solid #A7F3D0",
+                            border: isDark ? "1px solid rgba(52, 211, 153, 0.35)" : "1px solid #A7F3D0",
                             overflow: "hidden",
                             flexShrink: 0,
                           }}
@@ -1769,10 +1840,10 @@ export default function RegisteredSupermarkets() {
                           </span>
                         </div>
                         <div>
-                          <strong style={{ color: "#0F172A", display: "block", fontSize: "13px" }}>
+                          <strong style={{ color: isDark ? "#ecfdf5" : "#0F172A", display: "block", fontSize: "13px" }}>
                             {store.name}
                           </strong>
-                          <small style={{ color: "#64748B" }}>
+                          <small style={{ color: isDark ? "#94b5a6" : "#64748B" }}>
                             {store.email || `${store.adminUsername}@store.com`}
                           </small>
                           <div style={{ display: "flex", gap: "4px", marginTop: "3px", flexWrap: "wrap" }}>
@@ -1782,9 +1853,19 @@ export default function RegisteredSupermarkets() {
                                 padding: "1px 6px",
                                 borderRadius: "4px",
                                 fontWeight: 700,
-                                background: (store.onlineDeliveryAvailable === true || store.onlineAvailable === true) ? "#dcfce7" : "#fee2e2",
-                                color: (store.onlineDeliveryAvailable === true || store.onlineAvailable === true) ? "#15803d" : "#b91c1c",
-                                border: `1px solid ${(store.onlineDeliveryAvailable === true || store.onlineAvailable === true) ? "#86efac" : "#fca5a5"}`,
+                                background:
+                                  (store.onlineDeliveryAvailable === true || store.onlineAvailable === true)
+                                    ? isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7"
+                                    : isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2",
+                                color:
+                                  (store.onlineDeliveryAvailable === true || store.onlineAvailable === true)
+                                    ? isDark ? "#6ee7b7" : "#15803d"
+                                    : isDark ? "#fca5a5" : "#b91c1c",
+                                border: `1px solid ${
+                                  (store.onlineDeliveryAvailable === true || store.onlineAvailable === true)
+                                    ? isDark ? "rgba(52, 211, 153, 0.35)" : "#86efac"
+                                    : isDark ? "rgba(248, 113, 113, 0.35)" : "#fca5a5"
+                                }`,
                               }}
                             >
                               Online Delivery: {(store.onlineDeliveryAvailable === true || store.onlineAvailable === true) ? "Available" : "Disabled"}
@@ -1795,9 +1876,19 @@ export default function RegisteredSupermarkets() {
                                 padding: "1px 6px",
                                 borderRadius: "4px",
                                 fontWeight: 700,
-                                background: (store.selfPickupAvailable === true || store.offlineAvailable === true) ? "#dcfce7" : "#fee2e2",
-                                color: (store.selfPickupAvailable === true || store.offlineAvailable === true) ? "#15803d" : "#b91c1c",
-                                border: `1px solid ${(store.selfPickupAvailable === true || store.offlineAvailable === true) ? "#86efac" : "#fca5a5"}`,
+                                background:
+                                  (store.selfPickupAvailable === true || store.offlineAvailable === true)
+                                    ? isDark ? "rgba(16, 185, 129, 0.2)" : "#dcfce7"
+                                    : isDark ? "rgba(220, 38, 38, 0.18)" : "#fee2e2",
+                                color:
+                                  (store.selfPickupAvailable === true || store.offlineAvailable === true)
+                                    ? isDark ? "#6ee7b7" : "#15803d"
+                                    : isDark ? "#fca5a5" : "#b91c1c",
+                                border: `1px solid ${
+                                  (store.selfPickupAvailable === true || store.offlineAvailable === true)
+                                    ? isDark ? "rgba(52, 211, 153, 0.35)" : "#86efac"
+                                    : isDark ? "rgba(248, 113, 113, 0.35)" : "#fca5a5"
+                                }`,
                               }}
                             >
                               Self Pickup: {(store.selfPickupAvailable === true || store.offlineAvailable === true) ? "Available" : "Disabled"}
@@ -1809,9 +1900,9 @@ export default function RegisteredSupermarkets() {
                                   padding: "1px 6px",
                                   borderRadius: "4px",
                                   fontWeight: 700,
-                                  background: "#ede9fe",
-                                  color: "#6d28d9",
-                                  border: "1px solid #c4b5fd",
+                                  background: isDark ? "rgba(139, 92, 246, 0.2)" : "#ede9fe",
+                                  color: isDark ? "#c4b5fd" : "#6d28d9",
+                                  border: isDark ? "1px solid rgba(196, 181, 253, 0.35)" : "1px solid #c4b5fd",
                                 }}
                                 title="Dedicated Delivery Dashboard enabled in Mobile App"
                               >
@@ -1828,13 +1919,13 @@ export default function RegisteredSupermarkets() {
                     </td>
 
                     <td>
-                      <span style={{ fontSize: "12px", color: "#334155" }}>
+                      <span style={{ fontSize: "12px", color: isDark ? "#d1fae5" : "#334155" }}>
                         {store.city || "Bangalore"}, {store.state || "Karnataka"}
                       </span>
                     </td>
 
                     <td>
-                      <span style={{ fontWeight: 700, color: "#166534", fontFamily: "monospace" }}>
+                      <span style={{ fontWeight: 700, color: isDark ? "#6ee7b7" : "#166534", fontFamily: "monospace" }}>
                         {store.adminUsername}
                       </span>
                     </td>
@@ -1872,7 +1963,7 @@ export default function RegisteredSupermarkets() {
                     </td>
 
                     <td>
-                      <span style={{ fontSize: "12px", color: "#64748B" }}>
+                      <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748B" }}>
                         {store.createdAt
                           ? new Date(store.createdAt).toLocaleDateString("en-IN", {
                               year: "numeric",
@@ -1924,17 +2015,17 @@ export default function RegisteredSupermarkets() {
                           gap: "4px",
                           padding: "6px 10px",
                           borderRadius: "8px",
-                          background: "#fef2f2",
-                          color: "#dc2626",
+                          background: isDark ? "rgba(220, 38, 38, 0.18)" : "#fef2f2",
+                          color: isDark ? "#fca5a5" : "#dc2626",
                           fontWeight: "750",
                           fontSize: "12px",
-                          border: "1px solid #fecaca",
+                          border: isDark ? "1px solid rgba(248, 113, 113, 0.35)" : "1px solid #fecaca",
                           cursor: "pointer",
                           marginLeft: "6px",
                           whiteSpace: "nowrap",
                         }}
                       >
-                        <Trash2 size={13} color="#dc2626" />
+                        <Trash2 size={13} color={isDark ? "#fca5a5" : "#dc2626"} />
                         <span>Delete</span>
                       </button>
                     </td>

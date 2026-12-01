@@ -36,6 +36,7 @@ import {
 import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import BarcodeSVG from "../../components/BarcodeSVG";
 import ErpPageBanner from "../../components/ErpPageBanner";
 import bannerCartImg from "../../assets/banner-cart.png";
@@ -71,6 +72,8 @@ const formatPhone = (phone) => {
 export default function OrdersManagement() {
   const [searchParams] = useSearchParams();
   const { user, isSuperAdmin, currentSupermarket } = useAuth();
+  const { storeAdminTheme } = useTheme();
+  const isDark = storeAdminTheme === "dark";
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState(() => searchParams.get("search") || "");
@@ -708,9 +711,9 @@ export default function OrdersManagement() {
       {actionMessage && (
         <div
           style={{
-            background: "#DCFCE7",
-            border: "1px solid #86EFAC",
-            color: "#166534",
+            background: isDark ? "rgba(37, 99, 235, 0.2)" : "#EFF6FF",
+            border: isDark ? "1px solid rgba(96, 165, 250, 0.38)" : "1px solid #BFDBFE",
+            color: isDark ? "#dbeafe" : "#1D4ED8",
             padding: "12px 18px",
             borderRadius: "14px",
             fontSize: "13.5px",
@@ -719,7 +722,7 @@ export default function OrdersManagement() {
             display: "flex",
             alignItems: "center",
             gap: "8px",
-            boxShadow: "0 4px 12px rgba(22, 101, 52, 0.08)",
+            boxShadow: isDark ? "0 4px 12px rgba(0, 0, 0, 0.35)" : "0 4px 12px rgba(37, 99, 235, 0.1)",
           }}
         >
           <CheckCircle2 size={18} />
@@ -822,22 +825,22 @@ export default function OrdersManagement() {
         {fulfillmentScenario === "CASE_4_NEITHER" ? (
           <div
             style={{
-              background: "#FEF2F2",
-              border: "1.5px solid #FCA5A5",
+              background: isDark ? "rgba(220, 38, 38, 0.16)" : "#FEF2F2",
+              border: isDark ? "1.5px solid rgba(248, 113, 113, 0.38)" : "1.5px solid #FCA5A5",
               borderRadius: "14px",
               padding: "16px 20px",
               display: "flex",
               alignItems: "center",
               gap: "12px",
-              color: "#991B1B",
+              color: isDark ? "#fca5a5" : "#991B1B",
             }}
           >
-            <AlertTriangle size={24} color="#DC2626" />
+            <AlertTriangle size={24} color={isDark ? "#fca5a5" : "#DC2626"} />
             <div>
               <h4 style={{ margin: "0 0 4px 0", fontSize: "14px", fontWeight: 800 }}>
                 Online Ordering &amp; Fulfillment Disabled by Super Admin
               </h4>
-              <p style={{ margin: 0, fontSize: "12.5px", color: "#B91C1C", lineHeight: 1.4 }}>
+              <p style={{ margin: 0, fontSize: "12.5px", color: isDark ? "#fecaca" : "#B91C1C", lineHeight: 1.4 }}>
                 Neither <strong>Online Delivery</strong> nor <strong>Self Pickup</strong> is currently enabled for this supermarket.
                 Purchase order management tabs are hidden until permissions are configured by Super Admin.
               </p>
@@ -869,6 +872,8 @@ export default function OrdersManagement() {
                     style={
                       fulfillmentTab === "PICKUP"
                         ? { background: "#7C3AED", borderColor: "#7C3AED", color: "#FFFFFF" }
+                        : isDark
+                        ? { borderColor: "rgba(167, 139, 250, 0.35)", color: "#c4b5fd" }
                         : { borderColor: "#DDD6FE", color: "#6D28D9" }
                     }
                   >
@@ -885,6 +890,8 @@ export default function OrdersManagement() {
                     style={
                       fulfillmentTab === "DELIVERY"
                         ? { background: "#0284C7", borderColor: "#0284C7", color: "#FFFFFF" }
+                        : isDark
+                        ? { borderColor: "rgba(56, 189, 248, 0.35)", color: "#7dd3fc" }
                         : { borderColor: "#BAE6FD", color: "#0369A1" }
                     }
                   >
@@ -904,6 +911,8 @@ export default function OrdersManagement() {
                 style={
                   fulfillmentTab === "OFFLINE"
                     ? { background: "#D97706", borderColor: "#D97706", color: "#FFFFFF" }
+                    : isDark
+                    ? { borderColor: "rgba(251, 191, 36, 0.35)", color: "#fcd34d" }
                     : { borderColor: "#FDE68A", color: "#B45309" }
                 }
               >
@@ -958,7 +967,7 @@ export default function OrdersManagement() {
 
             {/* Status Filter Sub-Strip */}
             <div style={{ display: "flex", gap: "6px", alignItems: "center", flexWrap: "wrap", paddingTop: "2px" }}>
-              <span style={{ fontSize: "11.5px", fontWeight: 700, color: "#64748B", marginRight: "4px" }}>
+              <span style={{ fontSize: "11.5px", fontWeight: 700, color: isDark ? "#bfdbfe" : "#64748B", marginRight: "4px" }}>
                 Filter Status:
               </span>
               {[
@@ -974,9 +983,18 @@ export default function OrdersManagement() {
                   style={{
                     padding: "4px 12px",
                     borderRadius: "16px",
-                    border: statusFilter === st.key ? "1.5px solid #2563EB" : "1px solid #E2E8F0",
-                    background: statusFilter === st.key ? "#EFF6FF" : "#FFFFFF",
-                    color: statusFilter === st.key ? "#1D4ED8" : "#475569",
+                    border:
+                      statusFilter === st.key
+                        ? isDark ? "1.5px solid #3b82f6" : "1.5px solid #2563EB"
+                        : isDark ? "1px solid rgba(59, 130, 246, 0.28)" : "1px solid #E2E8F0",
+                    background:
+                      statusFilter === st.key
+                        ? isDark ? "rgba(37, 99, 235, 0.28)" : "#EFF6FF"
+                        : isDark ? "#06122a" : "#FFFFFF",
+                    color:
+                      statusFilter === st.key
+                        ? isDark ? "#eff6ff" : "#1D4ED8"
+                        : isDark ? "#93c5fd" : "#475569",
                     fontWeight: 700,
                     fontSize: "11px",
                     cursor: "pointer",
@@ -1064,7 +1082,7 @@ export default function OrdersManagement() {
           </div>
 
           <div className="om-ledger-actions" style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
-            <span style={{ fontSize: "12px", color: "#64748B", fontWeight: 600, marginRight: "6px" }}>
+            <span style={{ fontSize: "12px", color: isDark ? "#bfdbfe" : "#64748B", fontWeight: 600, marginRight: "6px" }}>
               Showing {filteredOrders.length} of {orders.length}
             </span>
 
@@ -1102,9 +1120,9 @@ export default function OrdersManagement() {
                 borderRadius: "8px",
                 fontSize: "12px",
                 fontWeight: 700,
-                background: "#F1F5F9",
-                color: "#1E293B",
-                border: "1px solid #CBD5E1",
+                background: isDark ? "#06122a" : "#F1F5F9",
+                color: isDark ? "#bfdbfe" : "#1E293B",
+                border: isDark ? "1px solid rgba(59, 130, 246, 0.3)" : "1px solid #CBD5E1",
                 cursor: "pointer",
               }}
             >
@@ -1128,9 +1146,9 @@ export default function OrdersManagement() {
                   borderRadius: "8px",
                   fontSize: "12px",
                   fontWeight: 700,
-                  background: "#FEF3C7",
-                  color: "#92400E",
-                  border: "1px solid #FCD34D",
+                  background: isDark ? "rgba(245, 158, 11, 0.18)" : "#FEF3C7",
+                  color: isDark ? "#fcd34d" : "#92400E",
+                  border: isDark ? "1px solid rgba(251, 191, 36, 0.35)" : "1px solid #FCD34D",
                   cursor: "pointer",
                 }}
                 title="View customer ratings and reviews"
@@ -1153,9 +1171,9 @@ export default function OrdersManagement() {
                 borderRadius: "8px",
                 fontSize: "12px",
                 fontWeight: 700,
-                background: "#F1F5F9",
-                color: "#1E293B",
-                border: "1px solid #CBD5E1",
+                background: isDark ? "#06122a" : "#F1F5F9",
+                color: isDark ? "#bfdbfe" : "#1E293B",
+                border: isDark ? "1px solid rgba(59, 130, 246, 0.3)" : "1px solid #CBD5E1",
                 cursor: "pointer",
               }}
             >
@@ -1171,11 +1189,11 @@ export default function OrdersManagement() {
               style={{
                 textAlign: "center",
                 padding: "48px 20px",
-                color: "#64748B",
+                color: isDark ? "#bfdbfe" : "#64748B",
               }}
             >
-              <ShoppingCart size={36} color="#CBD5E1" style={{ margin: "0 auto 12px" }} />
-              <p style={{ margin: "0 0 6px", fontSize: "15px", fontWeight: 700, color: "#0F172A" }}>
+              <ShoppingCart size={36} color={isDark ? "#60a5fa" : "#CBD5E1"} style={{ margin: "0 auto 12px" }} />
+              <p style={{ margin: "0 0 6px", fontSize: "15px", fontWeight: 700, color: isDark ? "#eff6ff" : "#0F172A" }}>
                 No customer orders match the current filter.
               </p>
               <span style={{ fontSize: "13px" }}>
@@ -1231,11 +1249,11 @@ export default function OrdersManagement() {
                                 fontSize: "13px",
                                 fontWeight: 800,
                                 letterSpacing: "0.2px",
-                                color: "#1D4ED8",
-                                background: "#EFF6FF",
+                                color: isDark ? "#93c5fd" : "#1D4ED8",
+                                background: isDark ? "rgba(37, 99, 235, 0.22)" : "#EFF6FF",
                                 padding: "4px 9px",
                                 borderRadius: "6px",
-                                border: "1px solid #DBEAFE",
+                                border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #DBEAFE",
                                 whiteSpace: "nowrap",
                                 display: "inline-block",
                               }}
@@ -1250,7 +1268,7 @@ export default function OrdersManagement() {
                                 background: "none",
                                 border: "none",
                                 cursor: "pointer",
-                                color: copiedId === ord.orderNumber ? "#16A34A" : "#94A3B8",
+                                color: copiedId === ord.orderNumber ? (isDark ? "#60a5fa" : "#2563EB") : "#94A3B8",
                                 padding: "2px",
                                 display: "inline-flex",
                               }}
@@ -1259,7 +1277,7 @@ export default function OrdersManagement() {
                             </button>
                           </div>
                           <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
-                            <span style={{ fontSize: "11px", color: "#64748B", whiteSpace: "nowrap" }}>
+                            <span style={{ fontSize: "11px", color: isDark ? "#bfdbfe" : "#64748B", whiteSpace: "nowrap" }}>
                               {formattedDate} &bull; {formattedTime}
                             </span>
                             <span
@@ -1269,9 +1287,19 @@ export default function OrdersManagement() {
                                 padding: "1px 6px",
                                 borderRadius: "4px",
                                 width: "fit-content",
-                                background: ord.purchaseMode === "OFFLINE" ? "#FEF3C7" : "#EFF6FF",
-                                color: ord.purchaseMode === "OFFLINE" ? "#B45309" : "#1D4ED8",
-                                border: `1px solid ${ord.purchaseMode === "OFFLINE" ? "#FCD34D" : "#BFDBFE"}`,
+                                background:
+                                  ord.purchaseMode === "OFFLINE"
+                                    ? isDark ? "rgba(245, 158, 11, 0.18)" : "#FEF3C7"
+                                    : isDark ? "rgba(37, 99, 235, 0.2)" : "#EFF6FF",
+                                color:
+                                  ord.purchaseMode === "OFFLINE"
+                                    ? isDark ? "#fcd34d" : "#B45309"
+                                    : isDark ? "#93c5fd" : "#1D4ED8",
+                                border: `1px solid ${
+                                  ord.purchaseMode === "OFFLINE"
+                                    ? isDark ? "rgba(251, 191, 36, 0.35)" : "#FCD34D"
+                                    : isDark ? "rgba(96, 165, 250, 0.35)" : "#BFDBFE"
+                                }`,
                               }}
                             >
                               {ord.purchaseMode === "OFFLINE" ? "⚡ OFFLINE" : "🌐 ONLINE"}
@@ -1284,7 +1312,7 @@ export default function OrdersManagement() {
                       <td>
                         <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                            <strong style={{ fontSize: "13px", color: "#0F172A", whiteSpace: "nowrap" }}>
+                            <strong style={{ fontSize: "13px", color: isDark ? "#eff6ff" : "#0F172A", whiteSpace: "nowrap" }}>
                               {ord.customer?.name || "Customer"}
                             </strong>
                             <span
@@ -1293,9 +1321,15 @@ export default function OrdersManagement() {
                                 fontWeight: 800,
                                 padding: "1px 6px",
                                 borderRadius: "4px",
-                                background: isOffline ? "#F0FDF4" : "#EFF6FF",
-                                color: isOffline ? "#16A34A" : "#1D4ED8",
-                                border: isOffline ? "1px solid #BBF7D0" : "1px solid #BFDBFE",
+                                background: isOffline
+                                  ? isDark ? "rgba(245, 158, 11, 0.18)" : "#FEF3C7"
+                                  : isDark ? "rgba(37, 99, 235, 0.2)" : "#EFF6FF",
+                                color: isOffline
+                                  ? isDark ? "#fcd34d" : "#B45309"
+                                  : isDark ? "#93c5fd" : "#1D4ED8",
+                                border: isOffline
+                                  ? isDark ? "1px solid rgba(251, 191, 36, 0.35)" : "1px solid #FDE68A"
+                                  : isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #BFDBFE",
                                 letterSpacing: "0.3px",
                               }}
                             >
@@ -1303,12 +1337,12 @@ export default function OrdersManagement() {
                             </span>
                           </div>
                           {ord.customer?.phone && (
-                            <span style={{ fontSize: "11px", color: "#64748B", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
+                            <span style={{ fontSize: "11px", color: isDark ? "#bfdbfe" : "#64748B", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap" }}>
                               <Phone size={11} /> {formatPhone(ord.customer.phone)}
                             </span>
                           )}
                           {ord.customer?.email && (
-                            <span style={{ fontSize: "10.5px", color: "#2563EB", fontWeight: 600, whiteSpace: "nowrap" }}>
+                            <span style={{ fontSize: "10.5px", color: isDark ? "#60a5fa" : "#2563EB", fontWeight: 600, whiteSpace: "nowrap" }}>
                               ✉️ {ord.customer.email}
                             </span>
                           )}
@@ -1324,9 +1358,9 @@ export default function OrdersManagement() {
                                 marginTop: "3px",
                                 padding: "2px 7px",
                                 borderRadius: "6px",
-                                background: "#FEF3C7",
-                                border: "1px solid #FCD34D",
-                                color: "#92400E",
+                                background: isDark ? "rgba(245, 158, 11, 0.18)" : "#FEF3C7",
+                                border: isDark ? "1px solid rgba(251, 191, 36, 0.35)" : "1px solid #FCD34D",
+                                color: isDark ? "#fcd34d" : "#92400E",
                                 fontSize: "10.5px",
                                 fontWeight: 700,
                                 cursor: "pointer",
@@ -1337,7 +1371,7 @@ export default function OrdersManagement() {
                               <span style={{ maxWidth: "80px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                                 "{ord.review.comment || "Rated"}"
                               </span>
-                              <span style={{ fontSize: "9.5px", color: "#B45309", textDecoration: "underline", marginLeft: "2px" }}>
+                              <span style={{ fontSize: "9.5px", color: isDark ? "#fbbf24" : "#B45309", textDecoration: "underline", marginLeft: "2px" }}>
                                 View
                               </span>
                             </button>
@@ -1352,8 +1386,8 @@ export default function OrdersManagement() {
                             style={{
                               fontSize: "11.5px",
                               fontWeight: 800,
-                              background: "#F1F5F9",
-                              color: "#334155",
+                              background: isDark ? "rgba(37, 99, 235, 0.2)" : "#F1F5F9",
+                              color: isDark ? "#bfdbfe" : "#334155",
                               padding: "2px 7px",
                               borderRadius: "6px",
                               width: "fit-content",
@@ -1365,7 +1399,7 @@ export default function OrdersManagement() {
                           <span
                             style={{
                               fontSize: "12px",
-                              color: "#475569",
+                              color: isDark ? "#93c5fd" : "#475569",
                               maxWidth: "180px",
                               whiteSpace: "nowrap",
                               overflow: "hidden",
@@ -1387,9 +1421,9 @@ export default function OrdersManagement() {
                               style={{
                                 fontSize: "11px",
                                 fontWeight: 800,
-                                background: "#F5F3FF",
-                                color: "#7C3AED",
-                                border: "1px solid #DDD6FE",
+                                background: isDark ? "rgba(139, 92, 246, 0.2)" : "#F5F3FF",
+                                color: isDark ? "#c4b5fd" : "#7C3AED",
+                                border: isDark ? "1px solid rgba(167, 139, 250, 0.35)" : "1px solid #DDD6FE",
                                 padding: "2px 7px",
                                 borderRadius: "5px",
                                 width: "fit-content",
@@ -1398,7 +1432,7 @@ export default function OrdersManagement() {
                             >
                               🏪 Self Pickup
                             </span>
-                            <span style={{ fontSize: "11px", color: "#1E293B", fontWeight: 700, whiteSpace: "nowrap" }}>
+                            <span style={{ fontSize: "11px", color: isDark ? "#dbeafe" : "#1E293B", fontWeight: 700, whiteSpace: "nowrap" }}>
                               📅 {ord.pickupDate || "Today"} &bull; ⏰ {ord.pickupTimeSlot || "Standard"}
                             </span>
                             <div style={{ display: "flex", alignItems: "center", gap: "5px", marginTop: "2px" }}>
@@ -1410,16 +1444,16 @@ export default function OrdersManagement() {
                                   borderRadius: "4px",
                                   background:
                                     ord.pickupStatus === "Completed"
-                                      ? "#DCFCE7"
+                                      ? isDark ? "rgba(37, 99, 235, 0.22)" : "#DCFCE7"
                                       : ord.pickupStatus === "ReadyForPickup"
-                                      ? "#DBEAFE"
-                                      : "#FEF3C7",
+                                      ? isDark ? "rgba(56, 189, 248, 0.2)" : "#DBEAFE"
+                                      : isDark ? "rgba(245, 158, 11, 0.2)" : "#FEF3C7",
                                   color:
                                     ord.pickupStatus === "Completed"
-                                      ? "#166534"
+                                      ? isDark ? "#93c5fd" : "#166534"
                                       : ord.pickupStatus === "ReadyForPickup"
-                                      ? "#1E40AF"
-                                      : "#92400E",
+                                      ? isDark ? "#7dd3fc" : "#1E40AF"
+                                      : isDark ? "#fcd34d" : "#92400E",
                                   whiteSpace: "nowrap",
                                 }}
                               >
@@ -1437,8 +1471,9 @@ export default function OrdersManagement() {
                                     fontSize: "10px",
                                     padding: "2px 4px",
                                     borderRadius: "4px",
-                                    border: "1px solid #CBD5E1",
-                                    background: "#FFFFFF",
+                                    border: isDark ? "1px solid rgba(59, 130, 246, 0.35)" : "1px solid #CBD5E1",
+                                    background: isDark ? "#06122a" : "#FFFFFF",
+                                    color: isDark ? "#eff6ff" : "#0f172a",
                                     cursor: "pointer",
                                   }}
                                 >
@@ -1455,9 +1490,9 @@ export default function OrdersManagement() {
                               style={{
                                 fontSize: "11px",
                                 fontWeight: 800,
-                                background: "#EFF6FF",
-                                color: "#0284C7",
-                                border: "1px solid #BAE6FD",
+                                background: isDark ? "rgba(14, 165, 233, 0.2)" : "#EFF6FF",
+                                color: isDark ? "#7dd3fc" : "#0284C7",
+                                border: isDark ? "1px solid rgba(56, 189, 248, 0.35)" : "1px solid #BAE6FD",
                                 padding: "2px 7px",
                                 borderRadius: "5px",
                                 width: "fit-content",
@@ -1469,7 +1504,7 @@ export default function OrdersManagement() {
                             <span
                               style={{
                                 fontSize: "11px",
-                                color: "#334155",
+                                color: isDark ? "#dbeafe" : "#334155",
                                 maxWidth: "180px",
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
@@ -1488,16 +1523,16 @@ export default function OrdersManagement() {
                                   borderRadius: "4px",
                                   background:
                                     ord.deliveryStatus === "Delivered"
-                                      ? "#DCFCE7"
+                                      ? isDark ? "rgba(37, 99, 235, 0.22)" : "#DCFCE7"
                                       : ord.deliveryStatus === "OutForDelivery"
-                                      ? "#DBEAFE"
-                                      : "#FEF3C7",
+                                      ? isDark ? "rgba(56, 189, 248, 0.2)" : "#DBEAFE"
+                                      : isDark ? "rgba(245, 158, 11, 0.2)" : "#FEF3C7",
                                   color:
                                     ord.deliveryStatus === "Delivered"
-                                      ? "#166534"
+                                      ? isDark ? "#93c5fd" : "#166534"
                                       : ord.deliveryStatus === "OutForDelivery"
-                                      ? "#1E40AF"
-                                      : "#92400E",
+                                      ? isDark ? "#7dd3fc" : "#1E40AF"
+                                      : isDark ? "#fcd34d" : "#92400E",
                                   whiteSpace: "nowrap",
                                 }}
                               >
@@ -1511,8 +1546,9 @@ export default function OrdersManagement() {
                                     fontSize: "10px",
                                     padding: "2px 4px",
                                     borderRadius: "4px",
-                                    border: "1px solid #CBD5E1",
-                                    background: "#FFFFFF",
+                                    border: isDark ? "1px solid rgba(59, 130, 246, 0.35)" : "1px solid #CBD5E1",
+                                    background: isDark ? "#06122a" : "#FFFFFF",
+                                    color: isDark ? "#eff6ff" : "#0f172a",
                                     cursor: "pointer",
                                   }}
                                 >
@@ -1530,9 +1566,9 @@ export default function OrdersManagement() {
                               style={{
                                 fontSize: "11px",
                                 fontWeight: 800,
-                                background: "#F0FDF4",
-                                color: "#16A34A",
-                                border: "1px solid #BBF7D0",
+                                background: isDark ? "rgba(37, 99, 235, 0.2)" : "#EFF6FF",
+                                color: isDark ? "#93c5fd" : "#1D4ED8",
+                                border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #BFDBFE",
                                 padding: "2px 7px",
                                 borderRadius: "5px",
                                 width: "fit-content",
@@ -1541,7 +1577,7 @@ export default function OrdersManagement() {
                             >
                               🛒 In-Store POS
                             </span>
-                            <span style={{ fontSize: "10.5px", color: "#64748B" }}>
+                            <span style={{ fontSize: "10.5px", color: isDark ? "#bfdbfe" : "#64748B" }}>
                               Self Clearance
                             </span>
                           </div>
@@ -1570,7 +1606,7 @@ export default function OrdersManagement() {
                             ₹{Number(ord.totalAmount).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                           </span>
                           {ord.discountAmount > 0 && (
-                            <span style={{ fontSize: "10.5px", color: "#059669", fontWeight: 700 }}>
+                            <span style={{ fontSize: "10.5px", color: isDark ? "#60a5fa" : "#2563EB", fontWeight: 700 }}>
                               Saved ₹{Number(ord.discountAmount).toFixed(2)}
                             </span>
                           )}
@@ -1598,14 +1634,14 @@ export default function OrdersManagement() {
                               fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
                               fontSize: "12.5px",
                               fontWeight: 700,
-                              color: "#0F172A",
+                              color: isDark ? "#eff6ff" : "#0F172A",
                               letterSpacing: "0.4px",
                               whiteSpace: "nowrap",
                             }}
                           >
                             {ord.exitBarcode}
                           </span>
-                          <span style={{ fontSize: "10px", color: isCompleted ? "#059669" : "#D97706", fontWeight: 700, whiteSpace: "nowrap" }}>
+                          <span style={{ fontSize: "10px", color: isCompleted ? (isDark ? "#60a5fa" : "#2563EB") : isDark ? "#fbbf24" : "#D97706", fontWeight: 700, whiteSpace: "nowrap" }}>
                             {isCompleted ? "● Gate Pass Active" : "● Requires Payment"}
                           </span>
                         </div>
@@ -1686,9 +1722,19 @@ export default function OrdersManagement() {
                             className="pm-action-circle"
                             onClick={() => handleDeleteOrder(ord._id, ord.orderNumber)}
                             title={`Permanently delete Order #${ord.orderNumber}`}
-                            style={{ width: "30px", height: "30px", background: "#fef2f2", border: "1px solid #fecaca", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
+                            style={{
+                              width: "30px",
+                              height: "30px",
+                              background: isDark ? "rgba(220, 38, 38, 0.18)" : "#fef2f2",
+                              border: isDark ? "1px solid rgba(248, 113, 113, 0.35)" : "1px solid #fecaca",
+                              borderRadius: "50%",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              cursor: "pointer",
+                            }}
                           >
-                            <Trash2 size={13} color="#dc2626" />
+                            <Trash2 size={13} color={isDark ? "#fca5a5" : "#dc2626"} />
                           </button>
                         </div>
                       </td>
@@ -1851,11 +1897,11 @@ export default function OrdersManagement() {
                 <tbody>
                   {(selectedOrder.items || []).map((it, idx) => (
                     <tr key={idx}>
-                      <td style={{ textAlign: "center", color: "#64748B", fontSize: "11px" }}>{idx + 1}</td>
+                      <td style={{ textAlign: "center", color: isDark ? "#bfdbfe" : "#64748B", fontSize: "11px" }}>{idx + 1}</td>
                       <td>
                         <strong>{it.name}</strong>
                         {it.brand && (
-                          <span style={{ fontSize: "11px", color: "#64748B", display: "block" }}>
+                          <span style={{ fontSize: "11px", color: isDark ? "#bfdbfe" : "#64748B", display: "block" }}>
                             {it.brand}
                           </span>
                         )}
@@ -1881,7 +1927,7 @@ export default function OrdersManagement() {
                   <span>₹{Number(selectedOrder.subtotalAmount || selectedOrder.totalAmount).toFixed(2)}</span>
                 </div>
                 {selectedOrder.discountAmount > 0 && (
-                  <div className="om-receipt-row" style={{ color: "#059669", fontWeight: 700 }}>
+                  <div className="om-receipt-row" style={{ color: isDark ? "#60a5fa" : "#2563EB", fontWeight: 700 }}>
                     <span>Supermarket Promotional Savings:</span>
                     <span>-₹{Number(selectedOrder.discountAmount).toFixed(2)}</span>
                   </div>
@@ -1893,7 +1939,7 @@ export default function OrdersManagement() {
                   const cgst = (gst / 2).toFixed(2);
                   const sgst = (gst / 2).toFixed(2);
                   return (
-                    <div className="om-receipt-row" style={{ fontSize: "11px", color: "#64748B" }}>
+                    <div className="om-receipt-row" style={{ fontSize: "11px", color: isDark ? "#bfdbfe" : "#64748B" }}>
                       <span>Taxes (CGST 2.5% + SGST 2.5% Included):</span>
                       <span>₹{cgst} + ₹{sgst}</span>
                     </div>
@@ -1901,7 +1947,7 @@ export default function OrdersManagement() {
                 })()}
                 <div className="om-receipt-grand-total">
                   <span>NET AMOUNT PAID:</span>
-                  <span style={{ color: "#15803D" }}>
+                  <span style={{ color: isDark ? "#60a5fa" : "#1D4ED8" }}>
                     ₹{Number(selectedOrder.totalAmount).toFixed(2)}
                   </span>
                 </div>
@@ -1910,12 +1956,12 @@ export default function OrdersManagement() {
               {selectedOrder.discountAmount > 0 && (
                 <div
                   style={{
-                    background: "#ECFDF5",
-                    border: "1px dashed #10B981",
+                    background: isDark ? "rgba(37, 99, 235, 0.2)" : "#EFF6FF",
+                    border: isDark ? "1px dashed #60a5fa" : "1px dashed #3B82F6",
                     borderRadius: "8px",
                     padding: "8px 12px",
                     textAlign: "center",
-                    color: "#047857",
+                    color: isDark ? "#dbeafe" : "#1D4ED8",
                     fontWeight: 800,
                     fontSize: "12px",
                     margin: "12px 0 6px",
@@ -1929,11 +1975,11 @@ export default function OrdersManagement() {
               <div
                 style={{
                   textAlign: "center",
-                  borderTop: "1px dashed #CBD5E1",
+                  borderTop: isDark ? "1px dashed rgba(59, 130, 246, 0.3)" : "1px dashed #CBD5E1",
                   paddingTop: "12px",
                   marginTop: "12px",
                   fontSize: "11px",
-                  color: "#64748B",
+                  color: isDark ? "#bfdbfe" : "#64748B",
                   lineHeight: 1.5,
                 }}
               >
@@ -2038,7 +2084,7 @@ export default function OrdersManagement() {
             <div className="pm-modal-header" style={{ marginBottom: "16px" }}>
               <div>
                 <h3 className="pm-modal-title">Top Selling Products Intelligence</h3>
-                <span style={{ fontSize: "12px", color: "#64748B" }}>
+                <span style={{ fontSize: "12px", color: isDark ? "#bfdbfe" : "#64748B" }}>
                   Aggregated from all verified completed customer orders
                 </span>
               </div>
@@ -2052,7 +2098,7 @@ export default function OrdersManagement() {
             </div>
 
             {topSellingProducts.length === 0 ? (
-              <div style={{ textAlign: "center", padding: "30px 20px", color: "#64748B" }}>
+              <div style={{ textAlign: "center", padding: "30px 20px", color: isDark ? "#bfdbfe" : "#64748B" }}>
                 No completed order line items found yet. Once customer orders are completed, sales rankings will appear here.
               </div>
             ) : (
@@ -2072,7 +2118,7 @@ export default function OrdersManagement() {
                         <td>
                           <strong>{p.name}</strong>
                           {p.brand && (
-                            <span style={{ fontSize: "11px", color: "#64748B", display: "block" }}>
+                            <span style={{ fontSize: "11px", color: isDark ? "#bfdbfe" : "#64748B", display: "block" }}>
                               {p.brand}
                             </span>
                           )}
@@ -2083,8 +2129,8 @@ export default function OrdersManagement() {
                         <td style={{ textAlign: "center" }}>
                           <span
                             style={{
-                              background: "#EFF6FF",
-                              color: "#1D4ED8",
+                              background: isDark ? "rgba(37, 99, 235, 0.22)" : "#EFF6FF",
+                              color: isDark ? "#93c5fd" : "#1D4ED8",
                               padding: "3px 8px",
                               borderRadius: "6px",
                               fontWeight: 800,
@@ -2094,7 +2140,7 @@ export default function OrdersManagement() {
                             {p.unitsSold} units
                           </span>
                         </td>
-                        <td style={{ textAlign: "right", fontWeight: 800, color: "#0F172A" }}>
+                        <td style={{ textAlign: "right", fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A" }}>
                           ₹{p.revenue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                         </td>
                       </tr>
@@ -2125,7 +2171,7 @@ export default function OrdersManagement() {
           style={{
             position: "fixed",
             inset: 0,
-            background: "rgba(15, 23, 42, 0.6)",
+            background: isDark ? "rgba(3, 10, 26, 0.78)" : "rgba(15, 23, 42, 0.6)",
             backdropFilter: "blur(4px)",
             display: "flex",
             alignItems: "center",
@@ -2138,26 +2184,46 @@ export default function OrdersManagement() {
             className="pm-modal-content"
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: "#FFFFFF",
+              background: isDark ? "#091836" : "#FFFFFF",
               borderRadius: "16px",
               padding: "24px",
               width: "100%",
               maxWidth: "520px",
-              boxShadow: "0 20px 40px -15px rgba(0,0,0,0.25)",
-              border: "1px solid #E2E8F0",
+              boxShadow: isDark ? "0 24px 48px rgba(0,0,0,0.65)" : "0 20px 40px -15px rgba(0,0,0,0.25)",
+              border: isDark ? "1.5px solid rgba(59, 130, 246, 0.32)" : "1px solid #E2E8F0",
             }}
           >
             {/* Modal Header */}
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "18px", borderBottom: "1px solid #F1F5F9", paddingBottom: "12px" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                marginBottom: "18px",
+                borderBottom: isDark ? "1px solid rgba(59, 130, 246, 0.22)" : "1px solid #F1F5F9",
+                paddingBottom: "12px",
+              }}
+            >
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <div style={{ width: "36px", height: "36px", borderRadius: "10px", background: "#FEF3C7", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px" }}>
+                <div
+                  style={{
+                    width: "36px",
+                    height: "36px",
+                    borderRadius: "10px",
+                    background: isDark ? "rgba(245, 158, 11, 0.2)" : "#FEF3C7",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "18px",
+                  }}
+                >
                   ⭐
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 800, color: "#0F172A" }}>
+                  <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A" }}>
                     Customer Review & Feedback
                   </h3>
-                  <span style={{ fontSize: "12px", color: "#64748B" }}>
+                  <span style={{ fontSize: "12px", color: isDark ? "#bfdbfe" : "#64748B" }}>
                     Order #{selectedReviewOrder.orderNumber}
                   </span>
                 </div>
@@ -2165,31 +2231,64 @@ export default function OrdersManagement() {
               <button
                 type="button"
                 onClick={() => setSelectedReviewOrder(null)}
-                style={{ background: "#F1F5F9", border: "none", borderRadius: "8px", width: "30px", height: "30px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", color: "#64748B", fontWeight: 800 }}
+                style={{
+                  background: isDark ? "rgba(37, 99, 235, 0.2)" : "#F1F5F9",
+                  border: "none",
+                  borderRadius: "8px",
+                  width: "30px",
+                  height: "30px",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: isDark ? "#bfdbfe" : "#64748B",
+                  fontWeight: 800,
+                }}
               >
                 ✕
               </button>
             </div>
 
             {/* Customer Details Box */}
-            <div style={{ background: "#F8FAFC", borderRadius: "12px", padding: "12px 16px", marginBottom: "16px", border: "1px solid #E2E8F0" }}>
+            <div
+              style={{
+                background: isDark ? "#06122a" : "#F8FAFC",
+                borderRadius: "12px",
+                padding: "12px 16px",
+                marginBottom: "16px",
+                border: isDark ? "1px solid rgba(59, 130, 246, 0.24)" : "1px solid #E2E8F0",
+              }}
+            >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div>
-                  <span style={{ fontSize: "11px", fontWeight: 700, color: "#64748B", textTransform: "uppercase" }}>Review Author</span>
-                  <div style={{ fontSize: "15px", fontWeight: 800, color: "#0F172A", marginTop: "2px" }}>
+                  <span style={{ fontSize: "11px", fontWeight: 700, color: isDark ? "#bfdbfe" : "#64748B", textTransform: "uppercase" }}>
+                    Review Author
+                  </span>
+                  <div style={{ fontSize: "15px", fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A", marginTop: "2px" }}>
                     {selectedReviewOrder.review?.customerName || selectedReviewOrder.customer?.name || "Verified Customer"}
                   </div>
                   {selectedReviewOrder.customer?.phone && (
-                    <div style={{ fontSize: "12px", color: "#64748B", marginTop: "2px" }}>
+                    <div style={{ fontSize: "12px", color: isDark ? "#bfdbfe" : "#64748B", marginTop: "2px" }}>
                       📞 {formatPhone(selectedReviewOrder.customer.phone)}
                     </div>
                   )}
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <span style={{ display: "inline-block", background: "#DCFCE7", color: "#166534", fontSize: "11px", fontWeight: 800, padding: "3px 8px", borderRadius: "6px", border: "1px solid #BBF7D0" }}>
+                  <span
+                    style={{
+                      display: "inline-block",
+                      background: isDark ? "rgba(37, 99, 235, 0.22)" : "#EFF6FF",
+                      color: isDark ? "#93c5fd" : "#1D4ED8",
+                      fontSize: "11px",
+                      fontWeight: 800,
+                      padding: "3px 8px",
+                      borderRadius: "6px",
+                      border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #BFDBFE",
+                    }}
+                  >
                     ✓ Verified Customer
                   </span>
-                  <div style={{ fontSize: "11px", color: "#94A3B8", marginTop: "4px" }}>
+                  <div style={{ fontSize: "11px", color: isDark ? "#93c5fd" : "#94A3B8", marginTop: "4px" }}>
                     {selectedReviewOrder.review?.submittedAt
                       ? new Date(selectedReviewOrder.review.submittedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
                       : "Recent"}
@@ -2199,41 +2298,69 @@ export default function OrdersManagement() {
             </div>
 
             {/* Star Rating & Comment Display */}
-            <div style={{ background: "#FFFBEB", borderRadius: "12px", padding: "16px", marginBottom: "18px", border: "1.5px solid #FDE68A" }}>
+            <div
+              style={{
+                background: isDark ? "rgba(245, 158, 11, 0.14)" : "#FFFBEB",
+                borderRadius: "12px",
+                padding: "16px",
+                marginBottom: "18px",
+                border: isDark ? "1.5px solid rgba(251, 191, 36, 0.32)" : "1.5px solid #FDE68A",
+              }}
+            >
               <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "8px" }}>
                 {[...Array(5)].map((_, i) => (
                   <span
                     key={i}
                     style={{
                       fontSize: "20px",
-                      color: i < (selectedReviewOrder.review?.rating || 5) ? "#F59E0B" : "#CBD5E1",
+                      color: i < (selectedReviewOrder.review?.rating || 5) ? "#F59E0B" : isDark ? "#334155" : "#CBD5E1",
                     }}
                   >
                     ★
                   </span>
                 ))}
-                <span style={{ fontSize: "15px", fontWeight: 800, color: "#92400E", marginLeft: "6px" }}>
+                <span style={{ fontSize: "15px", fontWeight: 800, color: isDark ? "#fcd34d" : "#92400E", marginLeft: "6px" }}>
                   {selectedReviewOrder.review?.rating || 5}.0 / 5
                 </span>
-                <span style={{ fontSize: "12px", fontWeight: 700, color: "#B45309", marginLeft: "auto", background: "#FEF3C7", padding: "2px 8px", borderRadius: "6px" }}>
+                <span
+                  style={{
+                    fontSize: "12px",
+                    fontWeight: 700,
+                    color: isDark ? "#fcd34d" : "#B45309",
+                    marginLeft: "auto",
+                    background: isDark ? "rgba(245, 158, 11, 0.22)" : "#FEF3C7",
+                    padding: "2px 8px",
+                    borderRadius: "6px",
+                  }}
+                >
                   {selectedReviewOrder.review?.rating === 5 ? "Outstanding!" : selectedReviewOrder.review?.rating >= 4 ? "Very Good" : "Feedback"}
                 </span>
               </div>
-              <div style={{ fontSize: "14px", color: "#78350F", fontStyle: "italic", fontWeight: 600, lineHeight: 1.5 }}>
+              <div style={{ fontSize: "14px", color: isDark ? "#fef3c7" : "#78350F", fontStyle: "italic", fontWeight: 600, lineHeight: 1.5 }}>
                 "{selectedReviewOrder.review?.comment || "Customer submitted star rating."}"
               </div>
             </div>
 
             {/* Order Items Purchased */}
             <div style={{ marginBottom: "18px" }}>
-              <span style={{ fontSize: "12px", fontWeight: 700, color: "#475569", textTransform: "uppercase" }}>
+              <span style={{ fontSize: "12px", fontWeight: 700, color: isDark ? "#bfdbfe" : "#475569", textTransform: "uppercase" }}>
                 Purchased Package ({selectedReviewOrder.items?.length || 1} items)
               </span>
-              <div style={{ marginTop: "6px", maxHeight: "110px", overflowY: "auto", border: "1px solid #F1F5F9", borderRadius: "8px", padding: "8px 12px", background: "#FAFAFA" }}>
+              <div
+                style={{
+                  marginTop: "6px",
+                  maxHeight: "110px",
+                  overflowY: "auto",
+                  border: isDark ? "1px solid rgba(59, 130, 246, 0.24)" : "1px solid #F1F5F9",
+                  borderRadius: "8px",
+                  padding: "8px 12px",
+                  background: isDark ? "#06122a" : "#FAFAFA",
+                }}
+              >
                 {(selectedReviewOrder.items || []).map((it, idx) => (
-                  <div key={idx} style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", padding: "3px 0", color: "#334155" }}>
+                  <div key={idx} style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", padding: "3px 0", color: isDark ? "#dbeafe" : "#334155" }}>
                     <span>• {it.name} (x{it.quantity})</span>
-                    <strong style={{ color: "#0F172A" }}>₹{Number(it.price * it.quantity).toFixed(2)}</strong>
+                    <strong style={{ color: isDark ? "#eff6ff" : "#0F172A" }}>₹{Number(it.price * it.quantity).toFixed(2)}</strong>
                   </div>
                 ))}
               </div>
@@ -2247,7 +2374,7 @@ export default function OrdersManagement() {
                 style={{
                   padding: "8px 18px",
                   borderRadius: "8px",
-                  background: "#0F172A",
+                  background: isDark ? "#2563eb" : "#0F172A",
                   color: "#FFFFFF",
                   fontSize: "13px",
                   fontWeight: 700,

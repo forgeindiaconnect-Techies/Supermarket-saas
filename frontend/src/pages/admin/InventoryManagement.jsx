@@ -23,6 +23,7 @@ import {
 import API from "../../services/api";
 import BarcodeSVG from "../../components/BarcodeSVG";
 import ErpPageBanner from "../../components/ErpPageBanner";
+import { useTheme } from "../../context/ThemeContext";
 import bannerCartImg from "../../assets/banner-cart.png";
 import {
   getPersistentProducts,
@@ -58,6 +59,8 @@ const SORT_OPTIONS = [
 ];
 
 export default function InventoryManagement() {
+  const { storeAdminTheme } = useTheme();
+  const isDark = storeAdminTheme === "dark";
   const [products, setProducts] = useState(getPersistentProducts);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -307,9 +310,9 @@ export default function InventoryManagement() {
       {toastMessage && (
         <div
           style={{
-            background: "#DCFCE7",
-            border: "1px solid #86EFAC",
-            color: "#166534",
+            background: isDark ? "rgba(37, 99, 235, 0.2)" : "#EFF6FF",
+            border: isDark ? "1px solid rgba(96, 165, 250, 0.38)" : "1px solid #BFDBFE",
+            color: isDark ? "#dbeafe" : "#1D4ED8",
             padding: "12px 18px",
             borderRadius: "14px",
             fontSize: "13.5px",
@@ -318,7 +321,7 @@ export default function InventoryManagement() {
             display: "flex",
             alignItems: "center",
             gap: "8px",
-            boxShadow: "0 4px 12px rgba(22, 101, 52, 0.08)",
+            boxShadow: isDark ? "0 4px 12px rgba(0, 0, 0, 0.35)" : "0 4px 12px rgba(37, 99, 235, 0.1)",
           }}
         >
           <CheckCircle2 size={18} />
@@ -501,7 +504,7 @@ export default function InventoryManagement() {
             <tbody>
               {filteredProducts.length === 0 ? (
                 <tr>
-                  <td colSpan={8} style={{ textAlign: "center", padding: "40px", color: "#64748B" }}>
+                  <td colSpan={8} style={{ textAlign: "center", padding: "40px", color: isDark ? "#93c5fd" : "#64748B" }}>
                     No products matched your search or stock filter.
                   </td>
                 </tr>
@@ -614,11 +617,25 @@ export default function InventoryManagement() {
                       {/* Status Badges */}
                       <td>
                         {isOut ? (
-                          <span className="pm-status-pill low" style={{ background: "#FEE2E2", color: "#DC2626" }}>
+                          <span
+                            className="pm-status-pill low"
+                            style={{
+                              background: isDark ? "rgba(239, 68, 68, 0.2)" : "#FEE2E2",
+                              color: isDark ? "#fca5a5" : "#DC2626",
+                              border: isDark ? "1px solid rgba(248, 113, 113, 0.35)" : "none",
+                            }}
+                          >
                             <span>✖ Out of Stock</span>
                           </span>
                         ) : isLow ? (
-                          <span className="pm-status-pill low" style={{ background: "#FEF3C7", color: "#D97706" }}>
+                          <span
+                            className="pm-status-pill low"
+                            style={{
+                              background: isDark ? "rgba(245, 158, 11, 0.2)" : "#FEF3C7",
+                              color: isDark ? "#fcd34d" : "#D97706",
+                              border: isDark ? "1px solid rgba(251, 191, 36, 0.35)" : "none",
+                            }}
+                          >
                             <span className="pm-status-warn">▲</span>
                             <span>Stock Low</span>
                           </span>
@@ -646,11 +663,11 @@ export default function InventoryManagement() {
                             onClick={() => setHistoryProduct(p)}
                             title="View stock movement history"
                             style={{
-                              background: "none",
-                              border: "1px solid #E2E8F0",
+                              background: isDark ? "#06122a" : "none",
+                              border: isDark ? "1px solid rgba(59, 130, 246, 0.3)" : "1px solid #E2E8F0",
                               borderRadius: "8px",
                               padding: "5px 8px",
-                              color: "#64748B",
+                              color: isDark ? "#93c5fd" : "#64748B",
                               cursor: "pointer",
                             }}
                           >
@@ -688,16 +705,16 @@ export default function InventoryManagement() {
               {/* Product summary */}
               <div className="inv-summary-box">
                 <div>
-                  <strong style={{ fontSize: "14px", color: "#0F172A", display: "block" }}>
+                  <strong style={{ fontSize: "14px", color: isDark ? "#eff6ff" : "#0F172A", display: "block" }}>
                     {restockProduct.name}
                   </strong>
-                  <span style={{ fontSize: "12px", color: "#64748B" }}>
+                  <span style={{ fontSize: "12px", color: isDark ? "#93c5fd" : "#64748B" }}>
                     Barcode: {restockProduct.barcode || "N/A"}
                   </span>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <span style={{ fontSize: "11px", color: "#64748B", display: "block" }}>Current Stock</span>
-                  <strong style={{ fontSize: "16px", color: restockProduct.stock === 0 ? "#DC2626" : "#2563EB" }}>
+                  <span style={{ fontSize: "11px", color: isDark ? "#93c5fd" : "#64748B", display: "block" }}>Current Stock</span>
+                  <strong style={{ fontSize: "16px", color: restockProduct.stock === 0 ? (isDark ? "#fca5a5" : "#DC2626") : isDark ? "#60a5fa" : "#2563EB" }}>
                     {restockProduct.stock} units
                   </strong>
                 </div>
@@ -744,7 +761,7 @@ export default function InventoryManagement() {
                   className="pm-form-input"
                   placeholder="Example: 5 units"
                 />
-                <small style={{ color: "#64748B", fontSize: "11px" }}>
+                <small style={{ color: isDark ? "#93c5fd" : "#64748B", fontSize: "11px" }}>
                   Alert triggers when stock drops to or below this quantity.
                 </small>
               </div>
@@ -752,13 +769,13 @@ export default function InventoryManagement() {
               {/* New Stock Preview */}
               <div
                 style={{
-                  background: "#EFF6FF",
-                  border: "1px solid #BFDBFE",
+                  background: isDark ? "rgba(37, 99, 235, 0.18)" : "#EFF6FF",
+                  border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #BFDBFE",
                   padding: "10px 14px",
                   borderRadius: "10px",
                   marginBottom: "20px",
                   fontSize: "13px",
-                  color: "#1E3A8A",
+                  color: isDark ? "#dbeafe" : "#1E3A8A",
                   display: "flex",
                   justifyContent: "space-between",
                 }}
@@ -809,12 +826,20 @@ export default function InventoryManagement() {
             </div>
 
             <div style={{ padding: "16px 20px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "16px", paddingBottom: "12px", borderBottom: "1px solid #EEF2F6" }}>
-                <span>Available On Shelves: <strong style={{ color: "#0F172A" }}>{historyProduct.stock} units</strong></span>
-                <span>Threshold: <strong style={{ color: "#D97706" }}>{historyProduct.lowStockThreshold || 5} units</strong></span>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  marginBottom: "16px",
+                  paddingBottom: "12px",
+                  borderBottom: isDark ? "1px solid rgba(59, 130, 246, 0.22)" : "1px solid #EEF2F6",
+                }}
+              >
+                <span>Available On Shelves: <strong style={{ color: isDark ? "#eff6ff" : "#0F172A" }}>{historyProduct.stock} units</strong></span>
+                <span>Threshold: <strong style={{ color: isDark ? "#fbbf24" : "#D97706" }}>{historyProduct.lowStockThreshold || 5} units</strong></span>
               </div>
 
-              <h4 style={{ margin: "0 0 10px", fontSize: "13px", color: "#64748B", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+              <h4 style={{ margin: "0 0 10px", fontSize: "13px", color: isDark ? "#93c5fd" : "#64748B", textTransform: "uppercase", letterSpacing: "0.5px" }}>
                 Recent Inventory Transactions
               </h4>
 
@@ -827,23 +852,23 @@ export default function InventoryManagement() {
                       alignItems: "center",
                       justifyContent: "space-between",
                       padding: "10px 14px",
-                      background: "#F8FAFC",
+                      background: isDark ? "#06122a" : "#F8FAFC",
                       borderRadius: "10px",
-                      border: "1px solid #EEF2F6",
+                      border: isDark ? "1px solid rgba(59, 130, 246, 0.22)" : "1px solid #EEF2F6",
                     }}
                   >
                     <div>
-                      <span style={{ fontSize: "12.5px", fontWeight: 700, color: "#0F172A", display: "block" }}>
+                      <span style={{ fontSize: "12.5px", fontWeight: 700, color: isDark ? "#eff6ff" : "#0F172A", display: "block" }}>
                         {log.type === "SALE" ? `Self-Checkout Sale (${log.reference})` : log.reference}
                       </span>
-                      <span style={{ fontSize: "11px", color: "#64748B" }}>
+                      <span style={{ fontSize: "11px", color: isDark ? "#93c5fd" : "#64748B" }}>
                         {log.customer} &bull; {log.date}
                       </span>
                     </div>
                     <strong
                       style={{
                         fontSize: "14px",
-                        color: log.amount < 0 ? "#DC2626" : "#059669",
+                        color: log.amount < 0 ? (isDark ? "#fca5a5" : "#DC2626") : isDark ? "#60a5fa" : "#2563EB",
                       }}
                     >
                       {log.amount > 0 ? `+${log.amount}` : log.amount} units

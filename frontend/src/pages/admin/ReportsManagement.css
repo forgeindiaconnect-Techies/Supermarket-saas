@@ -1642,12 +1642,251 @@
 
 .admin-app-container[data-theme="dark"] .rm-table-section-card table th {
   background: #06122a !important;
-  color: #93c5fd !important;
+  color: #bfdbfe !important;
   border-bottom-color: rgba(59, 130, 246, 0.24) !important;
 }
 
 .admin-app-container[data-theme="dark"] .rm-table-section-card table td {
-  color: #dbeafe !important;
+  color: #e2e8f0 !important;
   border-bottom-color: rgba(59, 130, 246, 0.14) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-card-title-wrap h3,
+.admin-app-container[data-theme="dark"] .rm-perf-main-val,
+.admin-app-container[data-theme="dark"] .rm-pm-amt,
+.admin-app-container[data-theme="dark"] .rm-pm-title,
+.admin-app-container[data-theme="dark"] .rm-col-amount-label,
+.admin-app-container[data-theme="dark"] .rm-chart-footer-stats strong {
+  color: #f8fafc !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-card-title-wrap p,
+.admin-app-container[data-theme="dark"] .rm-yaxis-labels,
+.admin-app-container[data-theme="dark"] .rm-col-day-name,
+.admin-app-container[data-theme="dark"] .rm-chart-footer-stats,
+.admin-app-container[data-theme="dark"] .rm-pm-meta,
+.admin-app-container[data-theme="dark"] .rm-kpi-label,
+.admin-app-container[data-theme="dark"] .rm-kpi-sub {
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-col-amount-label.empty {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-kpi-value {
+  color: #f8fafc !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-chart-meta-pill,
+.admin-app-container[data-theme="dark"] .rm-quick-chip,
+.admin-app-container[data-theme="dark"] .rm-btn.secondary,
+.admin-app-container[data-theme="dark"] .rm-date-chip,
+.admin-app-container[data-theme="dark"] .rm-filter-btn,
+.admin-app-container[data-theme="dark"] .rm-copy-inline-btn {
+  background: #06122a !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-date-chip.active,
+.admin-app-container[data-theme="dark"] .rm-filter-btn.active,
+.admin-app-container[data-theme="dark"] .rm-nav-tab.active {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-filter-btn.alert.active {
+  background: #dc2626 !important;
+  border-color: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-filter-btn.warning.active {
+  background: #d97706 !important;
+  border-color: #f59e0b !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-nav-tab {
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-nav-tab:hover:not(.active),
+.admin-app-container[data-theme="dark"] .rm-date-chip:hover:not(.active),
+.admin-app-container[data-theme="dark"] .rm-filter-btn:hover:not(.active) {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-weekday-graph-wrapper {
+  border-bottom-color: rgba(59, 130, 246, 0.25) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-bars-track-area {
+  border-color: rgba(59, 130, 246, 0.22) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-col-bar.empty {
+  background: rgba(59, 130, 246, 0.25) !important;
+}
+
+/* Performance Split Cards */
+.admin-app-container[data-theme="dark"] .rm-perf-card {
+  background: #0b1b3a !important;
+  border-color: rgba(59, 130, 246, 0.28) !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-perf-card.high {
+  background: linear-gradient(135deg, #072235 0%, #0b1b3a 100%) !important;
+  border-color: rgba(52, 211, 153, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-perf-card.low {
+  background: linear-gradient(135deg, #241916 0%, #0b1b3a 100%) !important;
+  border-color: rgba(251, 191, 36, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-perf-badge.high {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-perf-badge.low {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+  border: 1px solid rgba(251, 191, 36, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-perf-day-row {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.22) !important;
+  color: #e2e8f0 !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-perf-advice.high {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(52, 211, 153, 0.32) !important;
+  color: #d1fae5 !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-perf-advice.low {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(251, 191, 36, 0.32) !important;
+  color: #fef3c7 !important;
+}
+
+/* Payment Method Boxes */
+.admin-app-container[data-theme="dark"] .rm-pm-box {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.28) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-pm-box.upi {
+  background: rgba(37, 99, 235, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-pm-box.card {
+  background: rgba(124, 58, 237, 0.16) !important;
+  border-color: rgba(167, 139, 250, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-pm-box.cash {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-pm-pct-tag {
+  background: #0b1b3a !important;
+  color: #eff6ff !important;
+  border: 1px solid rgba(96, 165, 250, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-pm-segmented-bar {
+  background: #050e21 !important;
+}
+
+/* Tables Toolbar, Search, Pills & Badges */
+.admin-app-container[data-theme="dark"] .rm-table-toolbar,
+.admin-app-container[data-theme="dark"] .rm-custom-date-box {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.24) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-search-box,
+.admin-app-container[data-theme="dark"] .rm-custom-date-box input {
+  background: #050e21 !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+  color: #f8fafc !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-search-box input {
+  color: #f8fafc !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-search-box input::placeholder {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-data-table tr:hover td {
+  background: rgba(37, 99, 235, 0.14) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-payment-pill {
+  background: rgba(37, 99, 235, 0.18) !important;
+  color: #dbeafe !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-payment-pill.card {
+  background: rgba(139, 92, 246, 0.2) !important;
+  color: #ddd6fe !important;
+  border-color: rgba(167, 139, 250, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-payment-pill.cash {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-status-badge.completed,
+.admin-app-container[data-theme="dark"] .rm-status-badge.successful {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-status-badge.approved {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-status-badge.pending {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+  border-color: rgba(251, 191, 36, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-status-badge.failed,
+.admin-app-container[data-theme="dark"] .rm-status-badge.network-error {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(248, 113, 113, 0.4) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-reorder-tag {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+  border: 1px solid rgba(251, 191, 36, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .rm-date-sep {
+  color: #bfdbfe !important;
 }
 

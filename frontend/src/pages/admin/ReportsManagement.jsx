@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import { io } from "socket.io-client";
 import API from "../../services/api";
+import { useTheme } from "../../context/ThemeContext";
 import ErpPageBanner from "../../components/ErpPageBanner";
 import {
   mergeApiWithStorage,
@@ -101,6 +102,8 @@ const parseLocalDate = (dateStr, isEnd = false) => {
 };
 
 export default function ReportsManagement() {
+  const { storeAdminTheme } = useTheme();
+  const isDark = storeAdminTheme === "dark";
   // Navigation tabs: "sales" | "payments" | "inventory" | "customers"
   const [activeTab, setActiveTab] = useState("sales");
   const [datePreset, setDatePreset] = useState("all");
@@ -987,7 +990,7 @@ export default function ReportsManagement() {
                   </span>
                 </>
               ) : (
-                <span style={{ color: "#64748B" }}>
+                <span style={{ color: isDark ? "#bfdbfe" : "#475569" }}>
                   Awaiting real-time customer checkouts. Verified weekday sales will plot here automatically.
                 </span>
               )}
@@ -1001,10 +1004,10 @@ export default function ReportsManagement() {
                 <span className="rm-perf-badge high" style={{ margin: "0 auto 8px auto", width: "fit-content" }}>
                   <TrendingUp size={13} /> Real-Time Demand Intelligence
                 </span>
-                <h4 style={{ margin: "6px 0", color: "#1E293B", fontSize: "15px", fontWeight: 700 }}>
+                <h4 style={{ margin: "6px 0", color: isDark ? "#f8fafc" : "#1E293B", fontSize: "15px", fontWeight: 700 }}>
                   Awaiting Customer Checkout Transactions
                 </h4>
-                <p style={{ margin: 0, color: "#64748B", fontSize: "12.5px" }}>
+                <p style={{ margin: 0, color: isDark ? "#bfdbfe" : "#64748B", fontSize: "12.5px" }}>
                   Peak demand surges, weekday velocity trends, and restocking lift strategies will compute automatically once sales are recorded.
                 </p>
               </div>
@@ -1019,7 +1022,7 @@ export default function ReportsManagement() {
                       <TrendingUp size={13} /> High-Performance Sales Periods
                     </span>
                     <h4 className="rm-perf-main-val">₹{peakDay.sales.toLocaleString("en-IN")}</h4>
-                    <small style={{ color: "#059669" }}>Peak Day: {peakDay.day}</small>
+                    <small style={{ color: isDark ? "#6ee7b7" : "#059669" }}>Peak Day: {peakDay.day}</small>
                   </div>
                 </div>
 
@@ -1027,7 +1030,7 @@ export default function ReportsManagement() {
                   {highPerformanceDays.map((d) => (
                     <div key={d.day} className="rm-perf-day-row">
                       <span>{d.day}</span>
-                      <strong style={{ color: "#059669" }}>
+                      <strong style={{ color: isDark ? "#6ee7b7" : "#059669" }}>
                         ₹{d.sales.toLocaleString("en-IN")} ({d.ordersCount} orders)
                       </strong>
                     </div>
@@ -1047,7 +1050,7 @@ export default function ReportsManagement() {
                       <TrendingDown size={13} /> Low-Performance Sales Periods
                     </span>
                     <h4 className="rm-perf-main-val">₹{lowestDay.sales.toLocaleString("en-IN")}</h4>
-                    <small style={{ color: "#b45309" }}>Lowest Day: {lowestDay.day}</small>
+                    <small style={{ color: isDark ? "#fcd34d" : "#b45309" }}>Lowest Day: {lowestDay.day}</small>
                   </div>
                 </div>
 
@@ -1055,7 +1058,7 @@ export default function ReportsManagement() {
                   {lowPerformanceDays.map((d) => (
                     <div key={d.day} className="rm-perf-day-row">
                       <span>{d.day}</span>
-                      <strong style={{ color: "#d97706" }}>
+                      <strong style={{ color: isDark ? "#fcd34d" : "#d97706" }}>
                         ₹{d.sales.toLocaleString("en-IN")} ({d.ordersCount} orders)
                       </strong>
                     </div>
@@ -1167,7 +1170,7 @@ export default function ReportsManagement() {
 
             {/* Search Box */}
             <div className="rm-search-box">
-              <Search size={14} color="#64748B" />
+              <Search size={14} color={isDark ? "#93c5fd" : "#64748B"} />
               <input
                 type="text"
                 placeholder="Search customer, phone, order ID, amount..."
@@ -1194,7 +1197,7 @@ export default function ReportsManagement() {
               <tbody>
                 {filteredPaymentLedger.length === 0 ? (
                   <tr>
-                    <td colSpan="7" style={{ textAlign: "center", padding: "32px", color: "#64748B" }}>
+                    <td colSpan="7" style={{ textAlign: "center", padding: "32px", color: isDark ? "#bfdbfe" : "#64748B" }}>
                       No transaction records match the selected filter.
                     </td>
                   </tr>
@@ -1223,10 +1226,10 @@ export default function ReportsManagement() {
 
                         <td>
                           <div style={{ display: "flex", flexDirection: "column" }}>
-                            <strong style={{ color: "#0F172A" }}>
+                            <strong style={{ color: isDark ? "#f8fafc" : "#0F172A" }}>
                               {ord.customer?.name || "Mobile Shopper"}
                             </strong>
-                            <small style={{ color: "#64748B" }}>
+                            <small style={{ color: isDark ? "#bfdbfe" : "#64748B" }}>
                               {ord.customer?.phone || "No phone provided"}
                             </small>
                           </div>
@@ -1290,19 +1293,19 @@ export default function ReportsManagement() {
 
                         <td>
                           {isNetwork ? (
-                            <span style={{ color: "#BE123C", fontWeight: 600 }}>
+                            <span style={{ color: isDark ? "#fda4af" : "#BE123C", fontWeight: 600 }}>
                               ⚠️ Network timeout during gateway callback. Transaction interrupted.
                             </span>
                           ) : isFailed ? (
-                            <span style={{ color: "#DC2626", fontWeight: 600 }}>
+                            <span style={{ color: isDark ? "#fca5a5" : "#DC2626", fontWeight: 600 }}>
                               {ord.failureReason || "Payment declined by customer bank."}
                             </span>
                           ) : isSuccess ? (
-                            <span style={{ color: "#059669" }}>
+                            <span style={{ color: isDark ? "#6ee7b7" : "#059669" }}>
                               ✓ Payment verified. Exit turnstile code generated.
                             </span>
                           ) : (
-                            <span style={{ color: "#D97706" }}>
+                            <span style={{ color: isDark ? "#fcd34d" : "#D97706" }}>
                               Awaiting cashier / POS payment confirmation.
                             </span>
                           )}
@@ -1350,7 +1353,7 @@ export default function ReportsManagement() {
             </div>
 
             <div className="rm-search-box">
-              <Search size={14} color="#64748B" />
+              <Search size={14} color={isDark ? "#93c5fd" : "#64748B"} />
               <input
                 type="text"
                 placeholder="Search product, category, barcode..."
@@ -1378,7 +1381,7 @@ export default function ReportsManagement() {
               <tbody>
                 {filteredStockReport.length === 0 ? (
                   <tr>
-                    <td colSpan="9" style={{ textAlign: "center", padding: "32px", color: "#64748B" }}>
+                    <td colSpan="9" style={{ textAlign: "center", padding: "32px", color: isDark ? "#bfdbfe" : "#64748B" }}>
                       No inventory items match the current stock filter.
                     </td>
                   </tr>
@@ -1398,7 +1401,7 @@ export default function ReportsManagement() {
                       <tr key={prod._id || prod.barcode}>
                         <td>
                           <strong>{prod.name}</strong>
-                          <small style={{ display: "block", color: "#64748B" }}>
+                          <small style={{ display: "block", color: isDark ? "#bfdbfe" : "#64748B" }}>
                             Barcode: {prod.barcode || "N/A"}
                           </small>
                         </td>
@@ -1408,7 +1411,7 @@ export default function ReportsManagement() {
                         </td>
 
                         <td>
-                          <strong style={{ color: isOutOfStock ? "#DC2626" : isLow ? "#D97706" : "#059669" }}>
+                          <strong style={{ color: isOutOfStock ? (isDark ? "#fca5a5" : "#DC2626") : isLow ? (isDark ? "#fcd34d" : "#D97706") : isDark ? "#6ee7b7" : "#059669" }}>
                             {stock} Units
                           </strong>
                         </td>
@@ -1508,7 +1511,7 @@ export default function ReportsManagement() {
                   if (sorted.length === 0) {
                     return (
                       <tr>
-                        <td colSpan="8" style={{ textAlign: "center", padding: "32px", color: "#64748B" }}>
+                        <td colSpan="8" style={{ textAlign: "center", padding: "32px", color: isDark ? "#bfdbfe" : "#64748B" }}>
                           No customer transactions recorded yet.
                         </td>
                       </tr>
@@ -1524,10 +1527,10 @@ export default function ReportsManagement() {
                       <td>{cust.phone}</td>
                       <td>{cust.ordersCount}</td>
                       <td>
-                        <strong style={{ color: "#059669" }}>{cust.completedCount}</strong>
+                        <strong style={{ color: isDark ? "#6ee7b7" : "#059669" }}>{cust.completedCount}</strong>
                       </td>
                       <td>
-                        <strong style={{ color: "#1455D9", fontSize: "13px" }}>
+                        <strong style={{ color: isDark ? "#93c5fd" : "#1455D9", fontSize: "13px" }}>
                           ₹{cust.totalSpent.toLocaleString("en-IN")}
                         </strong>
                       </td>

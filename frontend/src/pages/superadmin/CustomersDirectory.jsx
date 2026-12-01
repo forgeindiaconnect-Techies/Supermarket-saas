@@ -89,7 +89,7 @@ export default function CustomersDirectory() {
         <div className="sa-page-header-content">
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
             <span className="sa-badge active">Shopper Intelligence</span>
-            <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>Multi-Tenant Customer Directory</span>
+            <span style={{ fontSize: "12px", color: isDark ? "#bce3d3" : "#64748b" }}>Multi-Tenant Customer Directory</span>
           </div>
           <h1>Centralized Customer Directory</h1>
           <p>
@@ -145,7 +145,7 @@ export default function CustomersDirectory() {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: "center", padding: "2.5rem", color: isDark ? "#94b5a6" : "#64748b" }}>
+                  <td colSpan={7} style={{ textAlign: "center", padding: "2.5rem", color: isDark ? "#bce3d3" : "#64748b" }}>
                     No customer records found matching your search.
                   </td>
                 </tr>
@@ -181,7 +181,7 @@ export default function CustomersDirectory() {
                     <td>
                       <div>
                         <strong style={{ fontSize: "13px", color: isDark ? "#ecfdf5" : "#0f172a" }}>{c.supermarketName}</strong>
-                        <span style={{ display: "block", fontSize: "11px", color: isDark ? "#94b5a6" : "#64748b" }}>
+                        <span style={{ display: "block", fontSize: "11px", color: isDark ? "#bce3d3" : "#64748b" }}>
                           {c.supermarketCode}
                         </span>
                       </div>
@@ -193,7 +193,7 @@ export default function CustomersDirectory() {
                     </td>
                     <td>
                       <span style={{ fontWeight: 700, color: isDark ? "#ecfdf5" : "#0f172a" }}>{c.totalOrders}</span>
-                      <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b", marginLeft: "4px" }}>orders</span>
+                      <span style={{ fontSize: "12px", color: isDark ? "#bce3d3" : "#64748b", marginLeft: "4px" }}>orders</span>
                     </td>
                     <td>
                       <span
@@ -208,7 +208,7 @@ export default function CustomersDirectory() {
                       </span>
                     </td>
                     <td>
-                      <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>{c.lastVisit}</span>
+                      <span style={{ fontSize: "12px", color: isDark ? "#bce3d3" : "#64748b" }}>{c.lastVisit}</span>
                     </td>
                   </tr>
                 ))

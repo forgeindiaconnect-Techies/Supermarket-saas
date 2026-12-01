@@ -134,7 +134,7 @@ export default function TurnstileManagement() {
         <div className="sa-page-header-content">
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
             <span className="sa-badge active">Loss Prevention Hub</span>
-            <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>IoT Turnstile Monitoring</span>
+            <span style={{ fontSize: "12px", color: isDark ? "#bce3d3" : "#64748b" }}>IoT Turnstile Monitoring</span>
           </div>
           <h1>Loss Prevention & QR Turnstile Gates</h1>
           <p>
@@ -145,7 +145,7 @@ export default function TurnstileManagement() {
 
       {/* 2. Turnstile Status Cards */}
       {gates.length === 0 ? (
-        <div className="sa-section-card" style={{ padding: "40px 20px", textAlign: "center", color: isDark ? "#94b5a6" : "#64748b" }}>
+        <div className="sa-section-card" style={{ padding: "40px 20px", textAlign: "center", color: isDark ? "#bce3d3" : "#64748b" }}>
           <ShieldCheck size={36} color={isDark ? "#34d399" : "#94a3b8"} style={{ margin: "0 auto 10px auto", opacity: 0.7 }} />
           <div style={{ fontWeight: 700, fontSize: "14px", color: isDark ? "#ecfdf5" : "#1e293b", marginBottom: "4px" }}>
             No Active Turnstile Gates Registered
@@ -176,7 +176,7 @@ export default function TurnstileManagement() {
                   </div>
                   <div>
                     <strong style={{ display: "block", fontSize: "14px", color: isDark ? "#ecfdf5" : "#0f172a" }}>{g.gateName}</strong>
-                    <span style={{ fontSize: "11px", color: isDark ? "#94b5a6" : "#64748b" }}>{g.supermarketName}</span>
+                    <span style={{ fontSize: "11px", color: isDark ? "#bce3d3" : "#64748b" }}>{g.supermarketName}</span>
                   </div>
                 </div>
                 <span className="sa-badge active">Online</span>
@@ -195,15 +195,15 @@ export default function TurnstileManagement() {
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: isDark ? "#94b5a6" : "#64748b" }}>Turnstiles Cleared Today:</span>
+                  <span style={{ color: isDark ? "#bce3d3" : "#64748b" }}>Turnstiles Cleared Today:</span>
                   <strong style={{ color: isDark ? "#ecfdf5" : "#0f172a" }}>{g.todayPasses} shoppers</strong>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: isDark ? "#94b5a6" : "#64748b" }}>Last Activity:</span>
+                  <span style={{ color: isDark ? "#bce3d3" : "#64748b" }}>Last Activity:</span>
                   <span style={{ color: isDark ? "#d1fae5" : "#1e293b", fontWeight: 600 }}>{g.lastPassTime}</span>
                 </div>
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: isDark ? "#94b5a6" : "#64748b" }}>Security Mode:</span>
+                  <span style={{ color: isDark ? "#bce3d3" : "#64748b" }}>Security Mode:</span>
                   <span style={{ color: isDark ? "#60a5fa" : "#2563eb", fontWeight: 700 }}>QR Exit Pass Verified</span>
                 </div>
               </div>
@@ -237,7 +237,7 @@ export default function TurnstileManagement() {
             <tbody>
               {logs.length === 0 ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: "center", padding: "36px 20px", color: isDark ? "#94b5a6" : "#64748b" }}>
+                  <td colSpan="7" style={{ textAlign: "center", padding: "36px 20px", color: isDark ? "#bce3d3" : "#64748b" }}>
                     No turnstile exit scans recorded yet. Events will appear here in real time when shoppers scan exit QR barcodes.
                   </td>
                 </tr>
@@ -245,7 +245,7 @@ export default function TurnstileManagement() {
                 logs.map((log) => (
                   <tr key={log.id}>
                     <td>
-                      <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>
+                      <span style={{ fontSize: "12px", color: isDark ? "#bce3d3" : "#64748b" }}>
                         {new Date(log.timestamp).toLocaleTimeString("en-IN")}
                       </span>
                     </td>

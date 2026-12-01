@@ -1161,10 +1161,10 @@ export default function NotificationsManagement() {
                                     <span className="item-qty-tag">× {qty}</span>
                                   </div>
                                   {hasDiscount && (
-                                    <span style={{ fontSize: "11px", color: "#93c5fd", marginTop: "2px" }}>
+                                    <span style={{ fontSize: "11px", color: isDark ? "#bfdbfe" : "#475569", marginTop: "2px" }}>
                                       MRP: <span style={{ textDecoration: "line-through" }}>₹{originalMrp.toFixed(2)}</span>
-                                      {" "}• Rate: <strong style={{ color: "#eff6ff" }}>₹{effectivePrice.toFixed(2)}</strong>
-                                      {" "}<span style={{ color: "#34d399", fontWeight: 700 }}>(Save ₹{(originalMrp - effectivePrice).toFixed(2)})</span>
+                                      {" "}• Rate: <strong style={{ color: isDark ? "#f8fafc" : "#0f172a" }}>₹{effectivePrice.toFixed(2)}</strong>
+                                      {" "}<span style={{ color: isDark ? "#6ee7b7" : "#059669", fontWeight: 700 }}>(Save ₹{(originalMrp - effectivePrice).toFixed(2)})</span>
                                     </span>
                                   )}
                                 </div>

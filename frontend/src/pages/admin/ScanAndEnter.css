@@ -1352,24 +1352,119 @@
   color: #ffffff !important;
 }
 
-.admin-app-container[data-theme="dark"] .se-input-box {
+.admin-app-container[data-theme="dark"] .se-input-box,
+.admin-app-container[data-theme="dark"] .se-field-input-box {
   background: #050e21 !important;
   border-color: rgba(59, 130, 246, 0.3) !important;
 }
 
+.admin-app-container[data-theme="dark"] .se-field-input-box:focus-within {
+  background: #050e21 !important;
+  border-color: #3b82f6 !important;
+}
+
 .admin-app-container[data-theme="dark"] .se-input-box input,
-.admin-app-container[data-theme="dark"] .se-input-box select {
+.admin-app-container[data-theme="dark"] .se-input-box select,
+.admin-app-container[data-theme="dark"] .se-field-input-box input,
+.admin-app-container[data-theme="dark"] .se-field-input-box select,
+.admin-app-container[data-theme="dark"] .se-field-input-box textarea {
   background: transparent !important;
   color: #eff6ff !important;
 }
 
-.admin-app-container[data-theme="dark"] .se-input-box select option {
+.admin-app-container[data-theme="dark"] .se-input-box select option,
+.admin-app-container[data-theme="dark"] .se-field-input-box select option {
   background: #0b1b3a;
   color: #eff6ff;
 }
 
-.admin-app-container[data-theme="dark"] .se-input-box input::placeholder {
-  color: rgba(147, 197, 253, 0.48) !important;
+.admin-app-container[data-theme="dark"] .se-input-box input::placeholder,
+.admin-app-container[data-theme="dark"] .se-field-input-box input::placeholder,
+.admin-app-container[data-theme="dark"] .se-field-input-box textarea::placeholder {
+  color: #93c5fd !important;
+  opacity: 0.78 !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-field-label,
+.admin-app-container[data-theme="dark"] .se-hint-label,
+.admin-app-container[data-theme="dark"] .se-sample-label,
+.admin-app-container[data-theme="dark"] .se-input-icon {
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-uploaded-barcode-clear {
+  background: #06122a !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-pill-badge.category {
+  background: rgba(59, 130, 246, 0.2) !important;
+  color: #bfdbfe !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-pill-badge.price,
+.admin-app-container[data-theme="dark"] .se-pill-badge.stock {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-pill-badge.brand {
+  background: rgba(236, 72, 153, 0.2) !important;
+  color: #fbcfe8 !important;
+  border-color: rgba(244, 114, 182, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-img-preview-wrap,
+.admin-app-container[data-theme="dark"] .se-live-preview-box,
+.admin-app-container[data-theme="dark"] .se-sample-picker,
+.admin-app-container[data-theme="dark"] .se-summary-card,
+.admin-app-container[data-theme="dark"] .se-checkbox-row {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.25) !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-checkbox-text {
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-card-header {
+  border-bottom-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-live-url-pill,
+.admin-app-container[data-theme="dark"] .se-fetched-badge,
+.admin-app-container[data-theme="dark"] .se-pill-badge.info {
+  background: rgba(37, 99, 235, 0.22) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-hint-btn {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.28) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-btn-cancel {
+  background: rgba(220, 38, 38, 0.16) !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
+  color: #fca5a5 !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-notice.success {
+  background: rgba(37, 99, 235, 0.18) !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .se-notice.error {
+  background: rgba(220, 38, 38, 0.18) !important;
+  border-color: rgba(248, 113, 113, 0.36) !important;
+  color: #fca5a5 !important;
 }
 
 .admin-app-container[data-theme="dark"] .se-info-pill {

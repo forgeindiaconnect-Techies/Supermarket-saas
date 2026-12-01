@@ -35,12 +35,15 @@ import {
 import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import ErpPageBanner from "../../components/ErpPageBanner";
 import "./ProductManagement.css";
 import "./DeliveryManagement.css";
 
 export default function DeliveryManagement() {
   const { currentSupermarket } = useAuth();
+  const { storeAdminTheme } = useTheme();
+  const isDark = storeAdminTheme === "dark";
 
   // Top Level View Switch: "orders" | "staff"
   const [activeView, setActiveView] = useState("orders");
@@ -853,7 +856,7 @@ export default function DeliveryManagement() {
                               <td className="td-idx">{index + 1}</td>
                               <td className="td-orderid">
                                 <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                                  <span style={{ fontWeight: 800, color: "#0F172A" }}>{ord.orderNumber}</span>
+                                  <span style={{ fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A" }}>{ord.orderNumber}</span>
                                   <button
                                     type="button"
                                     className="order-id-copy-btn"
@@ -861,7 +864,7 @@ export default function DeliveryManagement() {
                                     title="Copy Order ID"
                                   >
                                     {copiedOrderId === ord.orderNumber ? (
-                                      <Check size={12} color="#16A34A" />
+                                      <Check size={12} color={isDark ? "#60a5fa" : "#2563EB"} />
                                     ) : (
                                       <Copy size={12} />
                                     )}
@@ -869,23 +872,23 @@ export default function DeliveryManagement() {
                                 </div>
                               </td>
                               <td className="td-datetime">{formattedDate}</td>
-                              <td style={{ fontSize: "12px", color: "#059669", fontWeight: 700 }}>
+                              <td style={{ fontSize: "12px", color: isDark ? "#60a5fa" : "#2563EB", fontWeight: 700 }}>
                                 <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
                                   <Clock size={12} />
                                   <span>{formattedDeliveredAt}</span>
                                 </div>
                               </td>
                               <td className="td-customer">
-                                <span style={{ fontWeight: 700, color: "#0F172A" }}>{custName}</span>
-                                <div style={{ fontSize: "11px", color: "#64748B" }}>{custPhone}</div>
+                                <span style={{ fontWeight: 700, color: isDark ? "#eff6ff" : "#0F172A" }}>{custName}</span>
+                                <div style={{ fontSize: "11px", color: isDark ? "#93c5fd" : "#64748B" }}>{custPhone}</div>
                               </td>
                               <td className="td-address">
                                 <span title={deliveryAddress}>{deliveryAddress}</span>
                               </td>
                               <td className="td-partner">
                                 <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                                  <Truck size={13} color="#059669" />
-                                  <span style={{ fontWeight: 700, color: "#0F172A" }}>
+                                  <Truck size={13} color={isDark ? "#60a5fa" : "#2563EB"} />
+                                  <span style={{ fontWeight: 700, color: isDark ? "#eff6ff" : "#0F172A" }}>
                                     {staffAssigned?.name || ord.assignedStaffName || "Fleet Partner"}
                                   </span>
                                 </div>
@@ -894,14 +897,14 @@ export default function DeliveryManagement() {
                                 <span style={{ fontWeight: 700 }}>
                                   {itemCount} {itemCount === 1 ? "item" : "items"}
                                 </span>
-                                <div style={{ fontSize: "11px", color: "#64748B" }}>({firstItemName})</div>
+                                <div style={{ fontSize: "11px", color: isDark ? "#93c5fd" : "#64748B" }}>({firstItemName})</div>
                               </td>
-                              <td className="td-amount" style={{ fontWeight: 800, color: "#059669" }}>
+                              <td className="td-amount" style={{ fontWeight: 800, color: isDark ? "#60a5fa" : "#2563EB" }}>
                                 ₹{Number(ord.totalAmount || 0).toFixed(2)}
                               </td>
                               <td className="td-status">
                                 <span className="order-status-pill status-completed">
-                                  <CheckCircle2 size={13} color="#15803D" strokeWidth={2.4} />
+                                  <CheckCircle2 size={13} color={isDark ? "#93c5fd" : "#1D4ED8"} strokeWidth={2.4} />
                                   <span>Delivered</span>
                                 </span>
                               </td>
@@ -978,23 +981,23 @@ export default function DeliveryManagement() {
                   width: 58,
                   height: 58,
                   borderRadius: "50%",
-                  background: "#F0FDF4",
+                  background: isDark ? "rgba(37, 99, 235, 0.2)" : "#EFF6FF",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   margin: "0 auto 14px",
                 }}
               >
-                <CheckCircle2 size={30} color="#16A34A" />
+                <CheckCircle2 size={30} color={isDark ? "#60a5fa" : "#2563EB"} />
               </div>
-              <h4 style={{ fontSize: 17, fontWeight: 850, color: "#0F172A", margin: "0 0 6px" }}>
+              <h4 style={{ fontSize: 17, fontWeight: 850, color: isDark ? "#eff6ff" : "#0F172A", margin: "0 0 6px" }}>
                 {orderStatusFilter === "reviewed"
                   ? "No Customer Reviews Submitted Yet"
                   : orderStatusFilter === "all_active"
                   ? "All Current Deliveries Fulfilled!"
                   : "No Delivery Orders in this Category"}
               </h4>
-              <p style={{ maxWidth: 460, margin: "0 auto 18px", color: "#64748B", fontSize: 13, lineHeight: 1.5 }}>
+              <p style={{ maxWidth: 460, margin: "0 auto 18px", color: isDark ? "#93c5fd" : "#64748B", fontSize: 13, lineHeight: 1.5 }}>
                 {orderSearch
                   ? `No delivery orders matched "${orderSearch}". Try searching with a different term.`
                   : orderStatusFilter === "reviewed"
@@ -1239,21 +1242,30 @@ export default function DeliveryManagement() {
                                     <span style={{ color: "#F59E0B", fontSize: 13 }}>
                                       {"★".repeat(ord.review.rating)}{"☆".repeat(5 - ord.review.rating)}
                                     </span>
-                                    <strong style={{ fontSize: 12, color: "#0F172A" }}>
+                                    <strong style={{ fontSize: 12, color: isDark ? "#eff6ff" : "#0F172A" }}>
                                       {ord.review.rating}.0
                                     </strong>
-                                    <span style={{ fontSize: 10.5, background: "#FEF3C7", color: "#92400E", padding: "1px 6px", borderRadius: 4, fontWeight: 700 }}>
+                                    <span
+                                      style={{
+                                        fontSize: 10.5,
+                                        background: isDark ? "rgba(245, 158, 11, 0.2)" : "#FEF3C7",
+                                        color: isDark ? "#fcd34d" : "#92400E",
+                                        padding: "1px 6px",
+                                        borderRadius: 4,
+                                        fontWeight: 700,
+                                      }}
+                                    >
                                       {ord.review.rating === 5 ? "5-Star" : `${ord.review.rating} Stars`}
                                     </span>
                                   </div>
                                   {ord.review.comment ? (
-                                    <span style={{ fontSize: 11.5, color: "#334155", fontStyle: "italic", maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={ord.review.comment}>
+                                    <span style={{ fontSize: 11.5, color: isDark ? "#dbeafe" : "#334155", fontStyle: "italic", maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={ord.review.comment}>
                                       "{ord.review.comment}"
                                     </span>
                                   ) : (
-                                    <span style={{ fontSize: 11, color: "#94A3B8", fontStyle: "italic" }}>Rating submitted</span>
+                                    <span style={{ fontSize: 11, color: isDark ? "#93c5fd" : "#94A3B8", fontStyle: "italic" }}>Rating submitted</span>
                                   )}
-                                  <span style={{ fontSize: 10.5, color: "#64748B" }}>
+                                  <span style={{ fontSize: 10.5, color: isDark ? "#93c5fd" : "#64748B" }}>
                                     Reviewed: {ord.review.submittedAt
                                       ? new Date(ord.review.submittedAt).toLocaleDateString("en-IN", {
                                           day: "numeric",
@@ -1618,11 +1630,11 @@ export default function DeliveryManagement() {
                       width: "44px",
                       height: "44px",
                       borderRadius: "14px",
-                      background: "linear-gradient(135deg, #F3E8FF, #EDE9FE)",
+                      background: isDark ? "rgba(139, 92, 246, 0.22)" : "linear-gradient(135deg, #F3E8FF, #EDE9FE)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      color: "#6D28D9",
+                      color: isDark ? "#c4b5fd" : "#6D28D9",
                       boxShadow: "0 2px 8px rgba(109, 40, 217, 0.15)",
                     }}
                   >
@@ -1630,7 +1642,7 @@ export default function DeliveryManagement() {
                   </div>
                   <div>
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: "#0F172A" }}>
+                      <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A" }}>
                         {selectedOrderForView.orderNumber}
                       </h3>
                       <button
@@ -1640,14 +1652,14 @@ export default function DeliveryManagement() {
                         title="Copy Order ID"
                       >
                         {copiedOrderId === selectedOrderForView.orderNumber ? (
-                          <Check size={14} color="#16A34A" />
+                          <Check size={14} color={isDark ? "#60a5fa" : "#2563EB"} />
                         ) : (
                           <Copy size={14} />
                         )}
                       </button>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 3 }}>
-                      <span style={{ fontSize: 12, color: "#64748B" }}>
+                      <span style={{ fontSize: 12, color: isDark ? "#93c5fd" : "#64748B" }}>
                         Placed on{" "}
                         {selectedOrderForView.createdAt
                           ? new Date(selectedOrderForView.createdAt).toLocaleString("en-IN", {
@@ -1660,8 +1672,8 @@ export default function DeliveryManagement() {
                             })
                           : "Recent"}
                       </span>
-                      <span style={{ color: "#CBD5E1" }}>•</span>
-                      <span style={{ fontSize: 11, fontWeight: 700, color: "#059669" }}>
+                      <span style={{ color: isDark ? "#334155" : "#CBD5E1" }}>•</span>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: isDark ? "#60a5fa" : "#2563EB" }}>
                         💳 Paid Online (₹{Number(selectedOrderForView.totalAmount || 0).toFixed(2)})
                       </span>
                     </div>
@@ -1671,7 +1683,7 @@ export default function DeliveryManagement() {
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   {normStatus === "Delivered" ? (
                     <span className="order-status-pill status-completed">
-                      <CheckCircle2 size={13} color="#15803D" strokeWidth={2.4} />
+                      <CheckCircle2 size={13} color={isDark ? "#93c5fd" : "#1D4ED8"} strokeWidth={2.4} />
                       <span>Delivered</span>
                     </span>
                   ) : normStatus === "Out for Delivery" ? (
@@ -1767,7 +1779,7 @@ export default function DeliveryManagement() {
                 {/* 2. Direct Stage Action Bar */}
                 <div className="del-action-control-card">
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <span style={{ fontSize: 12, fontWeight: 800, color: "#166534", textTransform: "uppercase" }}>
+                    <span style={{ fontSize: 12, fontWeight: 800, color: isDark ? "#93c5fd" : "#1D4ED8", textTransform: "uppercase" }}>
                       Next Action:
                     </span>
                     {normStatus === "Order Confirmed" ? (
@@ -1818,7 +1830,7 @@ export default function DeliveryManagement() {
                       <button
                         type="button"
                         className="del-action-cta-btn"
-                        style={{ background: "#16A34A" }}
+                        style={{ background: "#2563EB" }}
                         onClick={() => handleUpdateOrderStatus(selectedOrderForView._id, "Delivered")}
                       >
                         <CheckCircle2 size={15} />
@@ -1826,7 +1838,7 @@ export default function DeliveryManagement() {
                         <ArrowRight size={14} />
                       </button>
                     ) : (
-                      <span style={{ fontSize: 13, fontWeight: 800, color: "#15803D", display: "flex", alignItems: "center", gap: 5 }}>
+                      <span style={{ fontSize: 13, fontWeight: 800, color: isDark ? "#60a5fa" : "#1D4ED8", display: "flex", alignItems: "center", gap: 5 }}>
                         <CheckCircle2 size={16} />
                         Order Fully Delivered &amp; Completed!
                       </span>
@@ -1834,7 +1846,7 @@ export default function DeliveryManagement() {
                   </div>
 
                   <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                    <span style={{ fontSize: 11.5, fontWeight: 700, color: "#64748B" }}>
+                    <span style={{ fontSize: 11.5, fontWeight: 700, color: isDark ? "#93c5fd" : "#64748B" }}>
                       Jump Stage:
                     </span>
                     <select
@@ -1860,8 +1872,8 @@ export default function DeliveryManagement() {
                     <div className="del-info-primary">
                       {selectedOrderForView.customer?.name || selectedOrderForView.customerName || "Customer"}
                     </div>
-                    <div style={{ fontSize: 13, color: "#334155", marginTop: 4, display: "flex", alignItems: "center", gap: 5 }}>
-                      <Phone size={13} color="#059669" />
+                    <div style={{ fontSize: 13, color: isDark ? "#dbeafe" : "#334155", marginTop: 4, display: "flex", alignItems: "center", gap: 5 }}>
+                      <Phone size={13} color={isDark ? "#60a5fa" : "#2563EB"} />
                       <strong>{customerPhone || "Not provided"}</strong>
                     </div>
                     {customerPhone && (
@@ -1885,14 +1897,14 @@ export default function DeliveryManagement() {
 
                   <div className="del-info-card">
                     <span className="del-info-header">Delivery Destination</span>
-                    <div style={{ fontSize: 13.5, fontWeight: 700, color: "#0F172A", marginTop: 2, display: "flex", alignItems: "flex-start", gap: 6 }}>
-                      <MapPin size={15} color="#059669" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <div style={{ fontSize: 13.5, fontWeight: 700, color: isDark ? "#eff6ff" : "#0F172A", marginTop: 2, display: "flex", alignItems: "flex-start", gap: 6 }}>
+                      <MapPin size={15} color={isDark ? "#60a5fa" : "#2563EB"} style={{ flexShrink: 0, marginTop: 2 }} />
                       <span style={{ lineHeight: 1.4 }}>
                         {selectedOrderForView.deliveryAddress || selectedOrderForView.customer?.address || "Address not provided"}
                       </span>
                     </div>
                     {selectedOrderForView.deliveryNotes && (
-                      <div style={{ fontSize: 12, color: "#64748B", marginTop: 6, fontStyle: "italic" }}>
+                      <div style={{ fontSize: 12, color: isDark ? "#93c5fd" : "#64748B", marginTop: 6, fontStyle: "italic" }}>
                         Note: {selectedOrderForView.deliveryNotes}
                       </div>
                     )}
@@ -1908,24 +1920,24 @@ export default function DeliveryManagement() {
                           width: 38,
                           height: 38,
                           borderRadius: "10px",
-                          background: assignedStaffObj ? "#DCFCE7" : "#FEF3C7",
+                          background: assignedStaffObj ? (isDark ? "rgba(37, 99, 235, 0.24)" : "#DBEAFE") : isDark ? "rgba(245, 158, 11, 0.2)" : "#FEF3C7",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          color: assignedStaffObj ? "#059669" : "#D97706",
+                          color: assignedStaffObj ? (isDark ? "#93c5fd" : "#1D4ED8") : isDark ? "#fcd34d" : "#D97706",
                         }}
                       >
                         <Truck size={20} />
                       </div>
                       <div>
-                        <span style={{ fontSize: 11, fontWeight: 800, color: assignedStaffObj ? "#166534" : "#92400E", textTransform: "uppercase" }}>
+                        <span style={{ fontSize: 11, fontWeight: 800, color: assignedStaffObj ? (isDark ? "#93c5fd" : "#1D4ED8") : isDark ? "#fcd34d" : "#92400E", textTransform: "uppercase" }}>
                           Assigned Delivery Driver
                         </span>
-                        <div style={{ fontSize: 14.5, fontWeight: 800, color: assignedStaffObj ? "#064E3B" : "#B45309", marginTop: 1 }}>
+                        <div style={{ fontSize: 14.5, fontWeight: 800, color: assignedStaffObj ? (isDark ? "#eff6ff" : "#1E3A8A") : isDark ? "#fde68a" : "#B45309", marginTop: 1 }}>
                           {assignedStaffObj?.name || "Unassigned (No Driver Assigned Yet)"}
                         </div>
                         {assignedStaffObj?.phone && (
-                          <span style={{ fontSize: 12, color: "#047857", fontWeight: 600 }}>
+                          <span style={{ fontSize: 12, color: isDark ? "#60a5fa" : "#2563EB", fontWeight: 600 }}>
                             📞 {assignedStaffObj.phone}
                           </span>
                         )}
@@ -1953,7 +1965,7 @@ export default function DeliveryManagement() {
                       <button
                         type="button"
                         className="del-assign-btn"
-                        style={{ padding: "7px 14px", fontSize: "12px", background: "#059669", color: "#fff", border: "none" }}
+                        style={{ padding: "7px 14px", fontSize: "12px", background: "#2563EB", color: "#fff", border: "none" }}
                         onClick={() => {
                           if (inlineStaffId) {
                             handleInlineAssignStaff(selectedOrderForView._id, inlineStaffId);
@@ -1973,59 +1985,59 @@ export default function DeliveryManagement() {
                 {/* 5. Items Purchased Table */}
                 <div>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-                    <span style={{ fontSize: 12, fontWeight: 800, color: "#0F172A", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                    <span style={{ fontSize: 12, fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A", textTransform: "uppercase", letterSpacing: "0.04em" }}>
                       Items Purchased ({selectedOrderForView.items?.length || selectedOrderForView.totalItems || 1})
                     </span>
-                    <span style={{ fontSize: 12, color: "#64748B", fontWeight: 600 }}>
-                      Payment: <strong style={{ color: "#059669" }}>{selectedOrderForView.paymentStatus || "Completed"} ({selectedOrderForView.paymentMethod || "UPI"})</strong>
+                    <span style={{ fontSize: 12, color: isDark ? "#93c5fd" : "#64748B", fontWeight: 600 }}>
+                      Payment: <strong style={{ color: isDark ? "#60a5fa" : "#2563EB" }}>{selectedOrderForView.paymentStatus || "Completed"} ({selectedOrderForView.paymentMethod || "UPI"})</strong>
                     </span>
                   </div>
 
                   <div
                     style={{
-                      border: "1px solid #E2E8F0",
+                      border: isDark ? "1px solid rgba(59, 130, 246, 0.25)" : "1px solid #E2E8F0",
                       borderRadius: "12px",
                       overflow: "hidden",
                     }}
                   >
                     <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
                       <thead>
-                        <tr style={{ background: "#F8FAFC", textAlign: "left", borderBottom: "1px solid #E2E8F0" }}>
-                          <th style={{ padding: "10px 14px", fontWeight: 800, color: "#334155" }}>Item</th>
-                          <th style={{ padding: "10px 14px", textAlign: "center", fontWeight: 800, color: "#334155" }}>Qty</th>
-                          <th style={{ padding: "10px 14px", textAlign: "right", fontWeight: 800, color: "#334155" }}>Price</th>
-                          <th style={{ padding: "10px 14px", textAlign: "right", fontWeight: 800, color: "#334155" }}>Total</th>
+                        <tr style={{ background: isDark ? "#06122a" : "#F8FAFC", textAlign: "left", borderBottom: isDark ? "1px solid rgba(59, 130, 246, 0.24)" : "1px solid #E2E8F0" }}>
+                          <th style={{ padding: "10px 14px", fontWeight: 800, color: isDark ? "#93c5fd" : "#334155" }}>Item</th>
+                          <th style={{ padding: "10px 14px", textAlign: "center", fontWeight: 800, color: isDark ? "#93c5fd" : "#334155" }}>Qty</th>
+                          <th style={{ padding: "10px 14px", textAlign: "right", fontWeight: 800, color: isDark ? "#93c5fd" : "#334155" }}>Price</th>
+                          <th style={{ padding: "10px 14px", textAlign: "right", fontWeight: 800, color: isDark ? "#93c5fd" : "#334155" }}>Total</th>
                         </tr>
                       </thead>
                       <tbody>
                         {(selectedOrderForView.items || []).map((it, idx) => (
-                          <tr key={idx} style={{ borderBottom: "1px solid #F1F5F9" }}>
+                          <tr key={idx} style={{ borderBottom: isDark ? "1px solid rgba(59, 130, 246, 0.14)" : "1px solid #F1F5F9" }}>
                             <td style={{ padding: "10px 14px" }}>
-                              <strong style={{ color: "#0F172A", display: "block" }}>{it.name}</strong>
+                              <strong style={{ color: isDark ? "#eff6ff" : "#0F172A", display: "block" }}>{it.name}</strong>
                               {it.barcode && (
-                                <span style={{ fontSize: 11, color: "#64748B", fontFamily: "monospace" }}>#{it.barcode}</span>
+                                <span style={{ fontSize: 11, color: isDark ? "#93c5fd" : "#64748B", fontFamily: "monospace" }}>#{it.barcode}</span>
                               )}
                             </td>
                             <td style={{ padding: "10px 14px", textAlign: "center", fontWeight: 800 }}>
-                              <span style={{ background: "#F1F5F9", padding: "2px 8px", borderRadius: "6px" }}>
+                              <span style={{ background: isDark ? "rgba(37, 99, 235, 0.2)" : "#F1F5F9", color: isDark ? "#dbeafe" : "#0f172a", padding: "2px 8px", borderRadius: "6px" }}>
                                 {it.quantity}
                               </span>
                             </td>
-                            <td style={{ padding: "10px 14px", textAlign: "right", color: "#64748B", fontWeight: 600 }}>
+                            <td style={{ padding: "10px 14px", textAlign: "right", color: isDark ? "#93c5fd" : "#64748B", fontWeight: 600 }}>
                               ₹{Number(it.price || 0).toFixed(2)}
                             </td>
-                            <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 800, color: "#0F172A" }}>
+                            <td style={{ padding: "10px 14px", textAlign: "right", fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A" }}>
                               ₹{Number((it.price || 0) * (it.quantity || 1)).toFixed(2)}
                             </td>
                           </tr>
                         ))}
                       </tbody>
                       <tfoot>
-                        <tr style={{ background: "#F8FAFC", borderTop: "1.5px solid #E2E8F0" }}>
-                          <td colSpan="3" style={{ padding: "12px 14px", fontWeight: 800, textAlign: "right", color: "#0F172A" }}>
+                        <tr style={{ background: isDark ? "#06122a" : "#F8FAFC", borderTop: isDark ? "1.5px solid rgba(59, 130, 246, 0.25)" : "1.5px solid #E2E8F0" }}>
+                          <td colSpan="3" style={{ padding: "12px 14px", fontWeight: 800, textAlign: "right", color: isDark ? "#eff6ff" : "#0F172A" }}>
                             Grand Total (Online Paid):
                           </td>
-                          <td style={{ padding: "12px 14px", fontWeight: 900, textAlign: "right", color: "#059669", fontSize: 16 }}>
+                          <td style={{ padding: "12px 14px", fontWeight: 900, textAlign: "right", color: isDark ? "#60a5fa" : "#2563EB", fontSize: 16 }}>
                             ₹{Number(selectedOrderForView.totalAmount || 0).toFixed(2)}
                           </td>
                         </tr>
@@ -2038,10 +2050,10 @@ export default function DeliveryManagement() {
                 {selectedOrderForView.review?.rating ? (
                   <div
                     style={{
-                      background: "#FFFBEB",
+                      background: isDark ? "rgba(245, 158, 11, 0.14)" : "#FFFBEB",
                       borderRadius: "14px",
                       padding: "16px 20px",
-                      border: "1.5px solid #FDE68A",
+                      border: isDark ? "1.5px solid rgba(251, 191, 36, 0.35)" : "1.5px solid #FDE68A",
                       display: "flex",
                       flexDirection: "column",
                       gap: "8px",
@@ -2154,27 +2166,49 @@ export default function DeliveryManagement() {
                   </button>
 
                   {showModalTimeline && (
-                    <div style={{ marginTop: 10, background: "#F8FAFC", border: "1px solid #E2E8F0", borderRadius: 12, padding: "12px 16px" }}>
+                    <div
+                      style={{
+                        marginTop: 10,
+                        background: isDark ? "#06122a" : "#F8FAFC",
+                        border: isDark ? "1px solid rgba(59, 130, 246, 0.24)" : "1px solid #E2E8F0",
+                        borderRadius: 12,
+                        padding: "12px 16px",
+                      }}
+                    >
                       {Array.isArray(selectedOrderForView.trackingTimeline) && selectedOrderForView.trackingTimeline.length > 0 ? (
                         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                           {selectedOrderForView.trackingTimeline.map((tl, i) => (
-                            <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: 10, borderBottom: i < selectedOrderForView.trackingTimeline.length - 1 ? "1px solid #E2E8F0" : "none", paddingBottom: 8 }}>
-                              <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#10B981", marginTop: 5 }} />
+                            <div
+                              key={i}
+                              style={{
+                                display: "flex",
+                                alignItems: "flex-start",
+                                gap: 10,
+                                borderBottom:
+                                  i < selectedOrderForView.trackingTimeline.length - 1
+                                    ? isDark ? "1px solid rgba(59, 130, 246, 0.2)" : "1px solid #E2E8F0"
+                                    : "none",
+                                paddingBottom: 8,
+                              }}
+                            >
+                              <div style={{ width: 8, height: 8, borderRadius: "50%", background: isDark ? "#60a5fa" : "#2563EB", marginTop: 5 }} />
                               <div style={{ flex: 1 }}>
                                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                                  <strong style={{ fontSize: 13, color: "#0F172A" }}>{tl.title || tl.stage}</strong>
-                                  <span style={{ fontSize: 11, color: "#64748B", fontWeight: 600 }}>
+                                  <strong style={{ fontSize: 13, color: isDark ? "#eff6ff" : "#0F172A" }}>{tl.title || tl.stage}</strong>
+                                  <span style={{ fontSize: 11, color: isDark ? "#93c5fd" : "#64748B", fontWeight: 600 }}>
                                     {tl.timestamp ? new Date(tl.timestamp).toLocaleString("en-IN") : ""}
                                   </span>
                                 </div>
-                                <p style={{ margin: "2px 0 0 0", fontSize: 12, color: "#475569" }}>{tl.description}</p>
-                                <span style={{ fontSize: 11, color: "#94A3B8" }}>Updated by: {tl.updatedBy || "System"} ({tl.role || "SYSTEM"})</span>
+                                <p style={{ margin: "2px 0 0 0", fontSize: 12, color: isDark ? "#dbeafe" : "#475569" }}>{tl.description}</p>
+                                <span style={{ fontSize: 11, color: isDark ? "#93c5fd" : "#94A3B8" }}>Updated by: {tl.updatedBy || "System"} ({tl.role || "SYSTEM"})</span>
                               </div>
                             </div>
                           ))}
                         </div>
                       ) : (
-                        <span style={{ fontSize: 12, color: "#64748B" }}>Order Confirmed at {new Date(selectedOrderForView.createdAt).toLocaleString("en-IN")}</span>
+                        <span style={{ fontSize: 12, color: isDark ? "#93c5fd" : "#64748B" }}>
+                          Order Confirmed at {new Date(selectedOrderForView.createdAt).toLocaleString("en-IN")}
+                        </span>
                       )}
                     </div>
                   )}
@@ -2191,8 +2225,8 @@ export default function DeliveryManagement() {
                   justifyContent: "space-between",
                   gap: 12,
                   padding: "16px 24px",
-                  background: "#ffffff",
-                  borderTop: "1px solid #F1F5F9",
+                  background: isDark ? "#06122a" : "#ffffff",
+                  borderTop: isDark ? "1px solid rgba(59, 130, 246, 0.24)" : "1px solid #F1F5F9",
                 }}
               >
                 <button
@@ -2688,17 +2722,20 @@ export default function DeliveryManagement() {
             style={{ maxWidth: 650, maxHeight: "90vh", overflowY: "auto" }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="del-modal-header" style={{ borderBottom: "1px solid #E2E8F0", paddingBottom: 16 }}>
+            <div
+              className="del-modal-header"
+              style={{ borderBottom: isDark ? "1px solid rgba(59, 130, 246, 0.24)" : "1px solid #E2E8F0", paddingBottom: 16 }}
+            >
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 800, color: "#0F172A" }}>
+                  <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 800, color: isDark ? "#eff6ff" : "#0F172A" }}>
                     Order Delivery Progress
                   </h3>
                   <span className={`del-badge-status status-${(selectedOrderForTimeline.deliveryStatus || "new").toLowerCase()}`}>
                     {selectedOrderForTimeline.deliveryStatus || "New"}
                   </span>
                 </div>
-                <p style={{ margin: "4px 0 0", color: "#64748B", fontSize: "13px" }}>
+                <p style={{ margin: "4px 0 0", color: isDark ? "#93c5fd" : "#64748B", fontSize: "13px" }}>
                   Order #{selectedOrderForTimeline.orderNumber} • Placed {new Date(selectedOrderForTimeline.createdAt).toLocaleString("en-IN")}
                 </p>
               </div>
@@ -2715,8 +2752,8 @@ export default function DeliveryManagement() {
               {/* Delivery Partner Details Card */}
               <div
                 style={{
-                  background: "#F8FAFC",
-                  border: "1px solid #E2E8F0",
+                  background: isDark ? "#06122a" : "#F8FAFC",
+                  border: isDark ? "1px solid rgba(59, 130, 246, 0.24)" : "1px solid #E2E8F0",
                   borderRadius: 12,
                   padding: "14px 16px",
                   marginBottom: 20,
@@ -2728,43 +2765,43 @@ export default function DeliveryManagement() {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: "11px", fontWeight: 800, color: "#64748B", textTransform: "uppercase" }}>
+                  <div style={{ fontSize: "11px", fontWeight: 800, color: isDark ? "#93c5fd" : "#64748B", textTransform: "uppercase" }}>
                     Assigned Delivery Partner
                   </div>
                   {selectedOrderForTimeline.assignedStaff || selectedOrderForTimeline.assignedStaffName ? (
                     <div style={{ marginTop: 4 }}>
-                      <strong style={{ fontSize: "15px", color: "#0F172A" }}>
+                      <strong style={{ fontSize: "15px", color: isDark ? "#eff6ff" : "#0F172A" }}>
                         {selectedOrderForTimeline.assignedStaff?.name || selectedOrderForTimeline.assignedStaffName}
                       </strong>
-                      <div style={{ fontSize: "13px", color: "#059669", display: "flex", alignItems: "center", gap: 4, marginTop: 2 }}>
+                      <div style={{ fontSize: "13px", color: isDark ? "#60a5fa" : "#2563EB", display: "flex", alignItems: "center", gap: 4, marginTop: 2 }}>
                         <Phone size={13} />
                         <span>{selectedOrderForTimeline.assignedStaff?.phone || selectedOrderForTimeline.assignedStaffPhone || "Phone not provided"}</span>
                       </div>
                       {selectedOrderForTimeline.assignedAt && (
-                        <div style={{ fontSize: "12px", color: "#64748B", marginTop: 4 }}>
+                        <div style={{ fontSize: "12px", color: isDark ? "#93c5fd" : "#64748B", marginTop: 4 }}>
                           Assigned: {new Date(selectedOrderForTimeline.assignedAt).toLocaleString("en-IN")}
                         </div>
                       )}
                     </div>
                   ) : (
-                    <div style={{ color: "#D97706", fontWeight: 600, fontSize: "13px", marginTop: 4 }}>
+                    <div style={{ color: isDark ? "#fcd34d" : "#D97706", fontWeight: 600, fontSize: "13px", marginTop: 4 }}>
                       ⚠️ No delivery partner assigned yet
                     </div>
                   )}
                 </div>
 
                 <div style={{ textAlign: "right" }}>
-                  <div style={{ fontSize: "11px", fontWeight: 800, color: "#64748B", textTransform: "uppercase" }}>
+                  <div style={{ fontSize: "11px", fontWeight: 800, color: isDark ? "#93c5fd" : "#64748B", textTransform: "uppercase" }}>
                     Delivery Address
                   </div>
-                  <div style={{ fontSize: "13px", color: "#334155", maxWidth: 260, marginTop: 2 }}>
+                  <div style={{ fontSize: "13px", color: isDark ? "#dbeafe" : "#334155", maxWidth: 260, marginTop: 2 }}>
                     {selectedOrderForTimeline.deliveryAddress || selectedOrderForTimeline.customer?.address || "Address not provided"}
                   </div>
                 </div>
               </div>
 
               {/* 6-Stage Timeline */}
-              <h4 style={{ fontSize: "14px", fontWeight: 800, color: "#1E293B", marginBottom: 16 }}>
+              <h4 style={{ fontSize: "14px", fontWeight: 800, color: isDark ? "#eff6ff" : "#1E293B", marginBottom: 16 }}>
                 Delivery Stages Timeline
               </h4>
 

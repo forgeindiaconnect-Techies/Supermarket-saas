@@ -7099,7 +7099,7 @@ input[type="password"]::-ms-clear,
 .super-admin-container[data-theme="dark"] .sa-bc-link,
 .super-admin-container[data-theme="dark"] .sa-add-page-subtitle,
 .super-admin-container[data-theme="dark"] .sa-form-subtitle {
-  color: #94b5a6 !important;
+  color: #bde2d3 !important;
 }
 
 .super-admin-container[data-theme="dark"] .sa-bc-current,
@@ -7149,7 +7149,7 @@ input[type="password"]::-ms-clear,
 }
 
 .super-admin-container[data-theme="dark"] .sa-sub-tab-btn {
-  color: #94b5a6;
+  color: #bde2d3;
 }
 .super-admin-container[data-theme="dark"] .sa-sub-tab-btn:hover {
   background: rgba(16, 185, 129, 0.14);
@@ -7235,7 +7235,7 @@ input[type="password"]::-ms-clear,
 .super-admin-container[data-theme="dark"] .sa-search-wrap input::placeholder,
 .super-admin-container[data-theme="dark"] .sa-form-input::placeholder,
 .super-admin-container[data-theme="dark"] .sa-text-input-clean::placeholder {
-  color: #6b9181 !important;
+  color: #8cc4ae !important;
 }
 
 .super-admin-container[data-theme="dark"] .sa-search-input:focus,
@@ -8300,7 +8300,7 @@ input[type="password"]::-ms-clear,
 .super-admin-container[data-theme="dark"] .sa-settings-tab-btn {
   background: #092017;
   border-color: rgba(52, 211, 153, 0.25);
-  color: #94b5a6;
+  color: #bde2d3;
 }
 
 .super-admin-container[data-theme="dark"] .sa-settings-tab-btn.active {
@@ -8388,7 +8388,7 @@ input[type="password"]::-ms-clear,
 }
 
 .super-admin-container[data-theme="dark"] .sa-settings-pass-eye-btn {
-  color: #94b5a6;
+  color: #bde2d3;
 }
 
 .super-admin-container[data-theme="dark"] .sa-settings-update-pass-btn:disabled {
@@ -8435,4 +8435,318 @@ input[type="password"]::-ms-clear,
   background: rgba(239, 68, 68, 0.16);
   color: #fca5a5;
   border-color: rgba(248, 113, 113, 0.35);
+}
+
+/* =========================================================================
+   ADDITIONAL SUPER ADMIN DARK EMERALD OVERRIDES (DETAIL VIEW, CARDS & MODALS)
+   ========================================================================= */
+.sa-chart-dot-circle {
+  stroke: #ffffff;
+}
+.super-admin-container[data-theme="dark"] .sa-chart-dot-circle {
+  stroke: #092017;
+}
+.sa-empty-activity-cell {
+  text-align: center;
+  padding: 36px 20px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+.super-admin-container[data-theme="dark"] .sa-empty-activity-cell {
+  color: #b4dbcb;
+}
+
+.super-admin-container[data-theme="dark"] .sa-select-input option,
+.super-admin-container[data-theme="dark"] .sa-filter-select option,
+.super-admin-container[data-theme="dark"] .sa-form-input option {
+  background: #092017;
+  color: #ecfdf5;
+}
+
+.super-admin-container[data-theme="dark"] .sa-settings-input::placeholder {
+  color: #8cc4ae;
+}
+
+.super-admin-container[data-theme="dark"] .sa-section-header h2,
+.super-admin-container[data-theme="dark"] .sa-section-header h3 {
+  color: #ecfdf5;
+}
+
+.super-admin-container[data-theme="dark"] .sa-kpi-icon-pill.green {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+.super-admin-container[data-theme="dark"] .sa-kpi-icon-pill.blue {
+  background: rgba(59, 130, 246, 0.18);
+  color: #60a5fa;
+}
+.super-admin-container[data-theme="dark"] .sa-kpi-icon-pill.purple {
+  background: rgba(168, 85, 247, 0.18);
+  color: #c084fc;
+}
+.super-admin-container[data-theme="dark"] .sa-kpi-icon-pill.amber,
+.super-admin-container[data-theme="dark"] .sa-kpi-icon-pill.orange {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+}
+.super-admin-container[data-theme="dark"] .sa-kpi-icon-pill.cyan {
+  background: rgba(6, 182, 212, 0.18);
+  color: #22d3ee;
+}
+
+.super-admin-container[data-theme="dark"] .sa-store-card-actions {
+  border-top-color: rgba(52, 211, 153, 0.16);
+}
+.super-admin-container[data-theme="dark"] .sa-card-action-btn {
+  background: #061811;
+  color: #d1fae5;
+  border-color: rgba(52, 211, 153, 0.22);
+}
+.super-admin-container[data-theme="dark"] .sa-card-action-btn:hover {
+  background: #0c2b1f;
+  border-color: #34d399;
+}
+.super-admin-container[data-theme="dark"] .sa-card-action-btn.email {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.3);
+}
+.super-admin-container[data-theme="dark"] .sa-card-action-btn.suspend {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.3);
+}
+.super-admin-container[data-theme="dark"] .sa-card-action-btn.activate {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+.super-admin-container[data-theme="dark"] .sa-card-action-btn.delete {
+  background: rgba(220, 38, 38, 0.16);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.32);
+}
+
+.super-admin-container[data-theme="dark"] .sa-credential-highlight-card {
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+.super-admin-container[data-theme="dark"] .sa-credential-highlight-title {
+  color: #93c5fd;
+}
+
+/* RegisteredSupermarkets Detail View A Dark Emerald */
+.super-admin-container[data-theme="dark"] .sa-store-hero-banner-card {
+  background: #092017;
+  border-color: rgba(52, 211, 153, 0.22);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+.super-admin-container[data-theme="dark"] .sa-hero-profile-side,
+.super-admin-container[data-theme="dark"] .sa-hero-title-group h1,
+.super-admin-container[data-theme="dark"] .sa-info-card-header h3 {
+  color: #ecfdf5;
+}
+.super-admin-container[data-theme="dark"] .sa-hero-store-tagline,
+.super-admin-container[data-theme="dark"] .sa-hero-meta-item,
+.super-admin-container[data-theme="dark"] .sa-coord-label,
+.super-admin-container[data-theme="dark"] .sa-empty-msg-sub,
+.super-admin-container[data-theme="dark"] .sa-chart-x-labels {
+  color: #bde2d3;
+}
+.super-admin-container[data-theme="dark"] .sa-hero-storefront-mask {
+  background: linear-gradient(90deg, #092017 0%, rgba(9, 32, 23, 0.72) 45%, rgba(9, 32, 23, 0.2) 100%);
+}
+.super-admin-container[data-theme="dark"] .sa-hero-avatar-box {
+  background: #061811;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+.super-admin-container[data-theme="dark"] .sa-hero-avatar-fallback {
+  color: #34d399;
+}
+.super-admin-container[data-theme="dark"] .sa-hero-plan-pill,
+.super-admin-container[data-theme="dark"] .sa-hero-status-pill,
+.super-admin-container[data-theme="dark"] .sa-badge-verified-profile,
+.super-admin-container[data-theme="dark"] .sa-isolated-badge {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+.super-admin-container[data-theme="dark"] .sa-btn-hero-export {
+  background: #061811;
+  color: #d1fae5;
+  border-color: rgba(52, 211, 153, 0.28);
+}
+.super-admin-container[data-theme="dark"] .sa-btn-hero-export:hover {
+  background: #0c2b1f;
+  border-color: #34d399;
+}
+.super-admin-container[data-theme="dark"] .sa-info-card-header {
+  border-bottom-color: rgba(52, 211, 153, 0.18);
+}
+.super-admin-container[data-theme="dark"] .sa-owner-coord-item,
+.super-admin-container[data-theme="dark"] .sa-subscription-dates-box {
+  background: #061811;
+  border-color: rgba(52, 211, 153, 0.18);
+}
+.super-admin-container[data-theme="dark"] .sa-coord-val,
+.super-admin-container[data-theme="dark"] .sa-empty-msg-title,
+.super-admin-container[data-theme="dark"] .sa-chart-legend {
+  color: #ecfdf5;
+}
+.super-admin-container[data-theme="dark"] .sa-coord-val.code-highlight,
+.super-admin-container[data-theme="dark"] .sa-code-badge {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+.super-admin-container[data-theme="dark"] .sa-gstin-pill {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+.super-admin-container[data-theme="dark"] .sa-chart-view-pills {
+  background: #061811;
+  border: 1px solid rgba(52, 211, 153, 0.2);
+}
+.super-admin-container[data-theme="dark"] .sa-chart-view-btn {
+  color: #bde2d3;
+}
+.super-admin-container[data-theme="dark"] .sa-chart-view-btn.active {
+  background: #059669;
+  color: #ffffff;
+}
+.super-admin-container[data-theme="dark"] .sa-chart-bar-track {
+  background: #061811;
+}
+.super-admin-container[data-theme="dark"] .sa-top-product-rank {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+.super-admin-container[data-theme="dark"] .sa-stock-status-tag.in-stock,
+.super-admin-container[data-theme="dark"] .sa-status-badge.active {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+.super-admin-container[data-theme="dark"] .sa-stock-status-tag.low-stock,
+.super-admin-container[data-theme="dark"] .sa-status-badge.trial {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+.super-admin-container[data-theme="dark"] .sa-stock-status-tag.out-of-stock,
+.super-admin-container[data-theme="dark"] .sa-status-badge.suspended {
+  background: rgba(220, 38, 38, 0.2);
+  color: #fca5a5;
+}
+.super-admin-container[data-theme="dark"] .sa-plan-badge.enterprise {
+  background: rgba(168, 85, 247, 0.2);
+  color: #d8b4fe;
+}
+.super-admin-container[data-theme="dark"] .sa-plan-badge.premium {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+.super-admin-container[data-theme="dark"] .sa-plan-badge.basic,
+.super-admin-container[data-theme="dark"] .sa-plan-badge.standard {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+/* SaaSPlans Dark Emerald Extras */
+.super-admin-container[data-theme="dark"] .sa-filter-pill-btn.alert {
+  background: rgba(220, 38, 38, 0.16) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
+}
+.super-admin-container[data-theme="dark"] .sa-filter-pill-btn.alert.active {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: #ef4444 !important;
+}
+.super-admin-container[data-theme="dark"] .sa-expiry-warning-banner.expired {
+  background: rgba(220, 38, 38, 0.18);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+.super-admin-container[data-theme="dark"] .sa-expiry-warning-banner.tomorrow {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+.super-admin-container[data-theme="dark"] .sa-badge.urgent-tomorrow {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+.super-admin-container[data-theme="dark"] .sa-badge.urgent-expired {
+  background: rgba(220, 38, 38, 0.2) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
+}
+.super-admin-container[data-theme="dark"] .sa-plan-price-wrap,
+.super-admin-container[data-theme="dark"] .sa-plan-footer {
+  border-color: rgba(52, 211, 153, 0.16);
+}
+.super-admin-container[data-theme="dark"] .sa-plan-btn-delete {
+  background: rgba(220, 38, 38, 0.18);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.32);
+}
+
+/* =========================================================================
+   UNIVERSAL SUPER ADMIN DARK EMERALD POLISH & HIGH-CONTRAST TEXT FLOOR
+   ========================================================================= */
+.super-admin-container[data-theme="dark"] .sa-page-header-card,
+.super-admin-container[data-theme="dark"] .sa-section-card,
+.super-admin-container[data-theme="dark"] .sa-kpi-card,
+.super-admin-container[data-theme="dark"] .sa-kpi-v2-card,
+.super-admin-container[data-theme="dark"] .sa-modal-box,
+.super-admin-container[data-theme="dark"] .sa-modal-card,
+.super-admin-container[data-theme="dark"] .sa-empty-state-box {
+  background: #092017 !important;
+  border-color: rgba(52, 211, 153, 0.24) !important;
+  color: #ecfdf5 !important;
+}
+
+.super-admin-container[data-theme="dark"] .sa-page-header-content h1,
+.super-admin-container[data-theme="dark"] .sa-kpi-number,
+.super-admin-container[data-theme="dark"] .sa-kpi-v2-val,
+.super-admin-container[data-theme="dark"] .sa-modal-header h3,
+.super-admin-container[data-theme="dark"] .sa-settings-header-card h1,
+.super-admin-container[data-theme="dark"] .sa-telemetry-banner-title,
+.super-admin-container[data-theme="dark"] .sa-telemetry-metric-val,
+.super-admin-container[data-theme="dark"] .sa-telemetry-infra-header h3,
+.super-admin-container[data-theme="dark"] .sa-telemetry-infra-val {
+  color: #f0fdf4 !important;
+}
+
+.super-admin-container[data-theme="dark"] .sa-notif-kpi-label,
+.super-admin-container[data-theme="dark"] .sa-telemetry-banner-sub,
+.super-admin-container[data-theme="dark"] .sa-telemetry-metric-label,
+.super-admin-container[data-theme="dark"] .sa-telemetry-infra-key,
+.super-admin-container[data-theme="dark"] .sa-profile-detail-key,
+.super-admin-container[data-theme="dark"] .sa-settings-header-card p,
+.super-admin-container[data-theme="dark"] .sa-search-icon {
+  color: #bce3d3 !important;
+}
+
+.super-admin-container[data-theme="dark"] .sa-form-input::placeholder,
+.super-admin-container[data-theme="dark"] .sa-search-input::placeholder,
+.super-admin-container[data-theme="dark"] input::placeholder,
+.super-admin-container[data-theme="dark"] textarea::placeholder {
+  color: #8cc4ae !important;
+  opacity: 1 !important;
+}
+
+.super-admin-container[data-theme="dark"] .sa-modal-body textarea,
+.super-admin-container[data-theme="dark"] .sa-modal-body select,
+.super-admin-container[data-theme="dark"] .sa-modal-body input {
+  background: #04120d !important;
+  color: #ecfdf5 !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+}
+
+.super-admin-container[data-theme="dark"] .sa-svg-axis-label,
+.super-admin-container[data-theme="dark"] .sa-svg-date-label,
+.super-admin-container[data-theme="dark"] .sa-exact-chart-box svg text {
+  fill: #bce3d3 !important;
 }

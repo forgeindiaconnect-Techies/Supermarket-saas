@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTheme } from "../../context/ThemeContext";
 import {
   Barcode,
   Camera,
@@ -30,6 +31,8 @@ import "./ScanAndEnter.css";
 
 export default function ScanAndEnter() {
   const navigate = useNavigate();
+  const { storeAdminTheme } = useTheme();
+  const isDark = storeAdminTheme === "dark";
 
   // Mode: "generate" (Auto-GenerateScan / Enter), "upload", "camera"
   const [activeMode, setActiveMode] = useState("generate");
@@ -528,7 +531,7 @@ export default function ScanAndEnter() {
           {/* Barcode Input Group */}
           <div className="se-input-section">
             <label className="se-input-label">
-              <Tag size={13} fill="#0f172a" stroke="#0f172a" />
+              <Tag size={13} fill={isDark ? "#60a5fa" : "#0f172a"} stroke={isDark ? "#60a5fa" : "#0f172a"} />
               <span>Manufacturer Barcode (EAN / UPC / Code-128)</span>
             </label>
             <div className="se-input-row">
@@ -678,18 +681,18 @@ export default function ScanAndEnter() {
                   flexDirection: "column",
                   alignItems: "center",
                   justifyContent: "center",
-                  background: "#f8fafc",
+                  background: isDark ? "#050e21" : "#f8fafc",
                   borderRadius: "12px",
-                  border: "1.5px dashed #cbd5e1",
-                  color: "#94a3b8",
+                  border: isDark ? "1.5px dashed rgba(59, 130, 246, 0.3)" : "1.5px dashed #cbd5e1",
+                  color: isDark ? "#93c5fd" : "#94a3b8",
                   gap: "6px",
                 }}
               >
-                <Package size={34} strokeWidth={1.5} color="#94a3b8" />
-                <span style={{ fontSize: "12.5px", fontWeight: 700, color: "#64748b" }}>
+                <Package size={34} strokeWidth={1.5} color={isDark ? "#60a5fa" : "#94a3b8"} />
+                <span style={{ fontSize: "12.5px", fontWeight: 700, color: isDark ? "#eff6ff" : "#64748b" }}>
                   Product Image Preview
                 </span>
-                <span style={{ fontSize: "11px", color: "#94a3b8" }}>
+                <span style={{ fontSize: "11px", color: isDark ? "#93c5fd" : "#94a3b8" }}>
                   Auto-fetched image or custom image URL will appear here
                 </span>
               </div>

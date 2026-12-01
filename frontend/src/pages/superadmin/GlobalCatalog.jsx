@@ -123,7 +123,7 @@ export default function GlobalCatalog() {
         <div className="sa-page-header-content">
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
             <span className="sa-badge active">Centralized Master Directory</span>
-            <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>Multi-Tenant Catalog</span>
+            <span style={{ fontSize: "12px", color: isDark ? "#bce3d3" : "#64748b" }}>Multi-Tenant Catalog</span>
           </div>
           <h1>Global Product Catalog Across Supermarkets</h1>
           <p>
@@ -205,7 +205,7 @@ export default function GlobalCatalog() {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={9} style={{ textAlign: "center", padding: "2.5rem", color: isDark ? "#94b5a6" : "#64748b" }}>
+                  <td colSpan={9} style={{ textAlign: "center", padding: "2.5rem", color: isDark ? "#bce3d3" : "#64748b" }}>
                     No products matching your search criteria.
                   </td>
                 </tr>
@@ -252,7 +252,7 @@ export default function GlobalCatalog() {
                         </div>
                         <div>
                           <strong style={{ display: "block", color: isDark ? "#ecfdf5" : "#0f172a" }}>{item.name}</strong>
-                          <span style={{ fontSize: "11px", color: isDark ? "#94b5a6" : "#64748b" }}>Brand: {item.brand}</span>
+                          <span style={{ fontSize: "11px", color: isDark ? "#bce3d3" : "#64748b" }}>Brand: {item.brand}</span>
                         </div>
                       </div>
                     </td>
@@ -277,7 +277,7 @@ export default function GlobalCatalog() {
                     <td>
                       <div>
                         <strong style={{ fontSize: "13px", color: isDark ? "#ecfdf5" : "#1e293b" }}>{item.supermarketName}</strong>
-                        <span style={{ display: "block", fontSize: "11px", color: isDark ? "#94b5a6" : "#64748b" }}>
+                        <span style={{ display: "block", fontSize: "11px", color: isDark ? "#bce3d3" : "#64748b" }}>
                           {item.supermarketCode} &bull; {item.city}
                         </span>
                       </div>
@@ -286,7 +286,7 @@ export default function GlobalCatalog() {
                       <strong style={{ color: isDark ? "#ecfdf5" : "#0f172a", fontSize: "14px" }}>₹{item.price}</strong>
                     </td>
                     <td>
-                      <span style={{ color: isDark ? "#94b5a6" : "#64748b", fontSize: "13px" }}>₹{item.costPrice}</span>
+                      <span style={{ color: isDark ? "#bce3d3" : "#64748b", fontSize: "13px" }}>₹{item.costPrice}</span>
                     </td>
                     <td>
                       <strong style={{ color: item.stock < 15 ? (isDark ? "#fca5a5" : "#dc2626") : (isDark ? "#34d399" : "#059669") }}>

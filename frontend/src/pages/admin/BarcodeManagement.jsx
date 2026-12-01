@@ -25,6 +25,7 @@ import JsBarcode from "jsbarcode";
 import API from "../../services/api";
 import BarcodeSVG from "../../components/BarcodeSVG";
 import ErpPageBanner from "../../components/ErpPageBanner";
+import { useTheme } from "../../context/ThemeContext";
 import bannerCartImg from "../../assets/banner-cart.png";
 import {
   getPersistentProducts,
@@ -48,6 +49,8 @@ const CATEGORIES = [
 
 export default function BarcodeManagement() {
   const [searchParams] = useSearchParams();
+  const { storeAdminTheme } = useTheme();
+  const isDark = storeAdminTheme === "dark";
   const [products, setProducts] = useState(getPersistentProducts);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState(() => searchParams.get("search") || "");
@@ -521,9 +524,9 @@ export default function BarcodeManagement() {
       {toastMessage && (
         <div
           style={{
-            background: "#DCFCE7",
-            border: "1px solid #86EFAC",
-            color: "#166534",
+            background: isDark ? "rgba(37, 99, 235, 0.2)" : "#EFF6FF",
+            border: isDark ? "1px solid rgba(96, 165, 250, 0.38)" : "1px solid #BFDBFE",
+            color: isDark ? "#dbeafe" : "#1D4ED8",
             padding: "12px 18px",
             borderRadius: "14px",
             fontSize: "13.5px",
@@ -532,7 +535,7 @@ export default function BarcodeManagement() {
             display: "flex",
             alignItems: "center",
             gap: "8px",
-            boxShadow: "0 4px 12px rgba(22, 101, 52, 0.08)",
+            boxShadow: isDark ? "0 4px 12px rgba(0, 0, 0, 0.35)" : "0 4px 12px rgba(37, 99, 235, 0.1)",
           }}
         >
           <CheckCircle2 size={18} />
@@ -641,15 +644,15 @@ export default function BarcodeManagement() {
             padding: "8px 18px",
             fontSize: "13px",
             fontWeight: 700,
-            background: "#059669",
+            background: "linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%)",
             color: "#ffffff",
-            border: "1px solid #047857",
+            border: "1px solid #1D4ED8",
             borderRadius: "9999px",
             display: "inline-flex",
             alignItems: "center",
             gap: "7px",
             cursor: filteredProducts.length === 0 ? "not-allowed" : "pointer",
-            boxShadow: "0 2px 8px rgba(5, 150, 105, 0.25)",
+            boxShadow: "0 2px 8px rgba(37, 99, 235, 0.3)",
             whiteSpace: "nowrap",
             boxSizing: "border-box",
             lineHeight: 1.4,
@@ -738,9 +741,10 @@ export default function BarcodeManagement() {
                 gridColumn: "1 / -1",
                 textAlign: "center",
                 padding: "48px 20px",
-                background: "#FFFFFF",
+                background: isDark ? "#0b1b3a" : "#FFFFFF",
+                border: isDark ? "1.5px solid rgba(59, 130, 246, 0.24)" : "none",
                 borderRadius: "16px",
-                color: "#64748B",
+                color: isDark ? "#bfdbfe" : "#64748B",
               }}
             >
               No product barcodes found matching your criteria.
@@ -881,8 +885,17 @@ export default function BarcodeManagement() {
                             fontWeight: 700,
                             padding: "4px 8px",
                             borderRadius: "6px",
-                            background: isInternal ? "#EFF6FF" : "#F3E8FF",
-                            color: isInternal ? "#1D4ED8" : "#6B21A8",
+                            background: isInternal
+                              ? isDark ? "rgba(37, 99, 235, 0.22)" : "#EFF6FF"
+                              : isDark ? "rgba(139, 92, 246, 0.22)" : "#F3E8FF",
+                            color: isInternal
+                              ? isDark ? "#93c5fd" : "#1D4ED8"
+                              : isDark ? "#ddd6fe" : "#6B21A8",
+                            border: `1px solid ${
+                              isInternal
+                                ? isDark ? "rgba(96, 165, 250, 0.35)" : "transparent"
+                                : isDark ? "rgba(167, 139, 250, 0.35)" : "transparent"
+                            }`,
                             display: "inline-block",
                           }}
                         >
@@ -901,7 +914,7 @@ export default function BarcodeManagement() {
                       </td>
 
                       <td style={{ textAlign: "center" }}>
-                        <strong style={{ color: p.stock === 0 ? "#DC2626" : "#0F172A" }}>
+                        <strong style={{ color: p.stock === 0 ? (isDark ? "#fca5a5" : "#DC2626") : isDark ? "#eff6ff" : "#0F172A" }}>
                           {p.stock} units
                         </strong>
                       </td>
@@ -968,9 +981,9 @@ export default function BarcodeManagement() {
                 {modalError && (
                   <div
                     style={{
-                      background: "#FEF2F2",
-                      border: "1px solid #FECACA",
-                      color: "#991B1B",
+                      background: isDark ? "rgba(220, 38, 38, 0.18)" : "#FEF2F2",
+                      border: isDark ? "1px solid rgba(248, 113, 113, 0.35)" : "1px solid #FECACA",
+                      color: isDark ? "#fca5a5" : "#991B1B",
                       padding: "10px 14px",
                       borderRadius: "10px",
                       fontSize: "12.5px",
@@ -1007,9 +1020,9 @@ export default function BarcodeManagement() {
                       disabled={isGenerating}
                       style={{
                         padding: "0 16px",
-                        background: "#EFF6FF",
-                        color: "#2563EB",
-                        border: "1.5px solid #BFDBFE",
+                        background: isDark ? "rgba(37, 99, 235, 0.22)" : "#EFF6FF",
+                        color: isDark ? "#93c5fd" : "#2563EB",
+                        border: isDark ? "1.5px solid rgba(96, 165, 250, 0.38)" : "1.5px solid #BFDBFE",
                         borderRadius: "12px",
                         fontSize: "13px",
                         fontWeight: 700,
@@ -1026,7 +1039,7 @@ export default function BarcodeManagement() {
                       <span>{isGenerating ? "..." : "Auto EAN"}</span>
                     </button>
                   </div>
-                  <small style={{ color: "#64748B", fontSize: "11px", marginTop: "6px", display: "block" }}>
+                  <small style={{ color: isDark ? "#bfdbfe" : "#64748B", fontSize: "11px", marginTop: "6px", display: "block" }}>
                     Valid EAN-13 prefixed with 200 for internal store distribution.
                   </small>
                 </div>
@@ -1035,8 +1048,8 @@ export default function BarcodeManagement() {
                 {barcodeFormValue && (
                   <div
                     style={{
-                      background: "#F8FAFC",
-                      border: "1.5px dashed #CBD5E1",
+                      background: isDark ? "#ffffff" : "#F8FAFC",
+                      border: isDark ? "1.5px solid rgba(96, 165, 250, 0.45)" : "1.5px dashed #CBD5E1",
                       borderRadius: "12px",
                       padding: "16px 20px",
                       textAlign: "center",
@@ -1048,7 +1061,7 @@ export default function BarcodeManagement() {
                       boxSizing: "border-box",
                     }}
                   >
-                    <span style={{ fontSize: "11px", color: "#64748B", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: "8px" }}>
+                    <span style={{ fontSize: "11px", color: "#475569", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px", display: "block", marginBottom: "8px" }}>
                       Scannable Preview
                     </span>
                     <div style={{ width: "100%", display: "flex", justifyContent: "center" }}>
@@ -1067,21 +1080,25 @@ export default function BarcodeManagement() {
                   flexWrap: "wrap",
                   gap: "10px",
                   padding: "16px 24px",
-                  borderTop: "1px solid #f1f5f9",
-                  background: "#ffffff",
+                  borderTop: isDark ? "1px solid rgba(59, 130, 246, 0.22)" : "1px solid #f1f5f9",
+                  background: isDark ? "#06122a" : "#ffffff",
                   boxSizing: "border-box",
                 }}
               >
                 <button
                   type="button"
-                  className="pm-btn-cancel"
                   style={{
+                    padding: "9px 16px",
+                    borderRadius: "10px",
+                    fontSize: "13px",
+                    fontWeight: 700,
+                    cursor: "pointer",
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "6px",
-                    color: "#059669",
-                    borderColor: "#a7f3d0",
-                    background: "#f0fdf4",
+                    color: isDark ? "#93c5fd" : "#1D4ED8",
+                    border: isDark ? "1px solid rgba(96, 165, 250, 0.38)" : "1px solid #BFDBFE",
+                    background: isDark ? "rgba(37, 99, 235, 0.2)" : "#EFF6FF",
                   }}
                   onClick={() => handleDownloadBarcode({ ...editingBarcodeProduct, barcode: barcodeFormValue })}
                   title="Download barcode image (PNG)"

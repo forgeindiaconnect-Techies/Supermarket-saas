@@ -2026,7 +2026,7 @@
 
 .admin-app-container[data-theme="dark"] .stream-notification-card.read {
   background: #061126 !important;
-  opacity: 0.72;
+  opacity: 0.92;
 }
 
 .admin-app-container[data-theme="dark"] .stream-notification-card.active {
@@ -2044,19 +2044,22 @@
 .admin-app-container[data-theme="dark"] .item-price-cell,
 .admin-app-container[data-theme="dark"] .grand-total-amount,
 .admin-app-container[data-theme="dark"] .inspector-empty-state h3 {
-  color: #eff6ff !important;
+  color: #f8fafc !important;
 }
 
-.admin-app-container[data-theme="dark"] .stream-notification-card.read .notif-card-title,
+.admin-app-container[data-theme="dark"] .stream-notification-card.read .notif-card-title {
+  color: #cbd5e1 !important;
+}
+
 .admin-app-container[data-theme="dark"] .stream-notification-card.read .notif-card-sub {
-  color: #64748b !important;
+  color: #93c5fd !important;
 }
 
 .admin-app-container[data-theme="dark"] .notif-card-sub,
 .admin-app-container[data-theme="dark"] .inspector-empty-state,
 .admin-app-container[data-theme="dark"] .customer-dossier-card .field .label,
 .admin-app-container[data-theme="dark"] .calc-row {
-  color: #93c5fd !important;
+  color: #bfdbfe !important;
 }
 
 /* Inspector Subcards & Ledger */

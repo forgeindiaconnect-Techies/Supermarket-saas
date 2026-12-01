@@ -1658,7 +1658,7 @@ input[type="password"]::-ms-clear,
 .super-admin-container[data-theme="dark"] .asm-review-key,
 .super-admin-container[data-theme="dark"] .asm-cred-label,
 .super-admin-container[data-theme="dark"] .asm-success-subtitle {
-  color: rgba(167, 243, 208, 0.76);
+  color: #bce3d3;
 }
 
 .super-admin-container[data-theme="dark"] .asm-label,
@@ -1716,7 +1716,7 @@ input[type="password"]::-ms-clear,
 }
 
 .super-admin-container[data-theme="dark"] .asm-input::placeholder {
-  color: rgba(134, 239, 172, 0.42);
+  color: #8cc4ae;
 }
 
 .super-admin-container[data-theme="dark"] .asm-badge-icon,

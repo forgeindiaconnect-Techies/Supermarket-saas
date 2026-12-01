@@ -869,7 +869,7 @@ export default function SuperAdminChat() {
                           >
                             {store.supermarketCode}
                           </span>
-                          <span style={{ fontSize: "0.72rem", color: isDark ? "#86efac" : "#64748b", opacity: isDark ? 0.78 : 1 }}>
+                          <span style={{ fontSize: "0.72rem", color: isDark ? "#bce3d3" : "#64748b" }}>
                             {store.plan} Plan
                           </span>
                         </div>
@@ -1074,8 +1074,7 @@ export default function SuperAdminChat() {
                         alignItems: "center",
                         gap: "12px",
                         fontSize: "0.8rem",
-                        color: isDark ? "#86efac" : "#475569",
-                        opacity: isDark ? 0.85 : 1,
+                        color: isDark ? "#bce3d3" : "#475569",
                         marginTop: "4px",
                         flexWrap: "wrap",
                       }}

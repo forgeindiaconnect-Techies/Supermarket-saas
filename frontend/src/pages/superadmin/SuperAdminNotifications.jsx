@@ -367,7 +367,7 @@ export default function SuperAdminNotifications() {
                 {socketConnected ? "Real-Time Active" : "Polling"}
               </span>
             </div>
-            <p style={{ margin: "2px 0 0 0", fontSize: "0.86rem", color: isDark ? "#94b5a6" : "#64748b" }}>
+            <p style={{ margin: "2px 0 0 0", fontSize: "0.86rem", color: isDark ? "#bce3d3" : "#64748b" }}>
               Dynamic tenant password updates, credential change tracking and platform event logs
             </p>
           </div>
@@ -859,7 +859,7 @@ export default function SuperAdminNotifications() {
               borderRadius: "16px",
               textAlign: "center",
               border: isDark ? "1.5px solid rgba(52, 211, 153, 0.25)" : "1.5px solid #a7f3d0",
-              color: isDark ? "#94b5a6" : "#64748b",
+              color: isDark ? "#bce3d3" : "#64748b",
             }}
           >
             <Bell size={40} color={isDark ? "#34d399" : "#a7f3d0"} style={{ margin: "0 auto 12px auto" }} />
@@ -1246,7 +1246,7 @@ export default function SuperAdminNotifications() {
                       <span
                         style={{
                           background: isDark ? "#061811" : "#f1f5f9",
-                          color: isDark ? "#94b5a6" : "#64748b",
+                          color: isDark ? "#bce3d3" : "#64748b",
                           padding: "3px 10px",
                           borderRadius: "20px",
                           fontSize: "0.72rem",
@@ -1263,7 +1263,7 @@ export default function SuperAdminNotifications() {
                         alignItems: "center",
                         gap: "6px",
                         fontSize: "0.78rem",
-                        color: isDark ? "#94b5a6" : "#64748b",
+                        color: isDark ? "#bce3d3" : "#64748b",
                         fontWeight: 600,
                         background: isDark ? "#061811" : "#f8fafc",
                         padding: "4px 10px",

@@ -199,7 +199,7 @@ export default function ConsolidatedOrders() {
         <div className="sa-page-header-content">
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
             <span className="sa-badge active">Unified Feed</span>
-            <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>Multi-Tenant Order Ledger</span>
+            <span style={{ fontSize: "12px", color: isDark ? "#bce3d3" : "#64748b" }}>Multi-Tenant Order Ledger</span>
           </div>
           <h1>Consolidated Customer Orders</h1>
           <p>
@@ -275,7 +275,7 @@ export default function ConsolidatedOrders() {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={9} style={{ textAlign: "center", padding: "2.5rem", color: isDark ? "#94b5a6" : "#64748b" }}>
+                  <td colSpan={9} style={{ textAlign: "center", padding: "2.5rem", color: isDark ? "#bce3d3" : "#64748b" }}>
                     No customer orders found matching your search.
                   </td>
                 </tr>
@@ -290,7 +290,7 @@ export default function ConsolidatedOrders() {
                     <td>
                       <div>
                         <strong style={{ fontSize: "13px", color: isDark ? "#ecfdf5" : "#0f172a" }}>{order.supermarketName}</strong>
-                        <span style={{ display: "block", fontSize: "11px", color: isDark ? "#94b5a6" : "#64748b" }}>
+                        <span style={{ display: "block", fontSize: "11px", color: isDark ? "#bce3d3" : "#64748b" }}>
                           {order.supermarketCode}
                         </span>
                       </div>
@@ -298,12 +298,12 @@ export default function ConsolidatedOrders() {
                     <td>
                       <div>
                         <strong style={{ display: "block", color: isDark ? "#ecfdf5" : "#0f172a" }}>{order.customerName}</strong>
-                        <span style={{ fontSize: "11px", color: isDark ? "#94b5a6" : "#64748b" }}>{order.customerPhone}</span>
+                        <span style={{ fontSize: "11px", color: isDark ? "#bce3d3" : "#64748b" }}>{order.customerPhone}</span>
                       </div>
                     </td>
                     <td>
                       <span style={{ fontWeight: 700, color: isDark ? "#ecfdf5" : "#0f172a" }}>{order.itemsCount}</span>
-                      <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b", marginLeft: "4px" }}>
+                      <span style={{ fontSize: "12px", color: isDark ? "#bce3d3" : "#64748b", marginLeft: "4px" }}>
                         {order.itemsCount === 1 ? "item" : "items"}
                       </span>
                     </td>
@@ -322,7 +322,7 @@ export default function ConsolidatedOrders() {
                       </div>
                     </td>
                     <td>
-                      <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>
+                      <span style={{ fontSize: "12px", color: isDark ? "#bce3d3" : "#64748b" }}>
                         {new Date(order.createdAt).toLocaleString("en-IN", {
                           dateStyle: "medium",
                           timeStyle: "short",
@@ -399,12 +399,12 @@ export default function ConsolidatedOrders() {
                 }}
               >
                 <div>
-                  <small style={{ color: isDark ? "#94b5a6" : "#64748b" }}>Customer</small>
+                  <small style={{ color: isDark ? "#bce3d3" : "#64748b" }}>Customer</small>
                   <strong style={{ display: "block", color: isDark ? "#ecfdf5" : "#0f172a" }}>{activeModalOrder.customerName}</strong>
-                  <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>{activeModalOrder.customerPhone}</span>
+                  <span style={{ fontSize: "12px", color: isDark ? "#bce3d3" : "#64748b" }}>{activeModalOrder.customerPhone}</span>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <small style={{ color: isDark ? "#94b5a6" : "#64748b" }}>Payment Mode</small>
+                  <small style={{ color: isDark ? "#bce3d3" : "#64748b" }}>Payment Mode</small>
                   <strong style={{ display: "block", color: isDark ? "#60a5fa" : "#2563eb" }}>{activeModalOrder.paymentMethod}</strong>
                   <span style={{ fontSize: "12px", color: isDark ? "#34d399" : "#16a34a", fontWeight: 700 }}>✓ Verified</span>
                 </div>
@@ -430,7 +430,7 @@ export default function ConsolidatedOrders() {
                     >
                       <div>
                         <strong style={{ fontSize: "13px", color: isDark ? "#ecfdf5" : "#0f172a" }}>{it.name}</strong>
-                        <div style={{ fontSize: "11px", color: isDark ? "#94b5a6" : "#64748b" }}>
+                        <div style={{ fontSize: "11px", color: isDark ? "#bce3d3" : "#64748b" }}>
                           Qty: {it.quantity} &times; ₹{it.price}
                         </div>
                       </div>

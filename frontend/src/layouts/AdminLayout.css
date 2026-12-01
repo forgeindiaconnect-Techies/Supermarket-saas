@@ -3654,17 +3654,32 @@ body:has(.admin-app-container[data-theme="dark"]) {
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22) !important;
 }
 
-.admin-app-container[data-theme="dark"] .header-search-input {
+.admin-app-container[data-theme="dark"] .header-search-input,
+.admin-app-container[data-theme="dark"] .header-search-box input {
   color: #eff6ff !important;
   background: transparent !important;
 }
 
-.admin-app-container[data-theme="dark"] .header-search-input::placeholder {
+.admin-app-container[data-theme="dark"] .header-search-input::placeholder,
+.admin-app-container[data-theme="dark"] .header-search-box input::placeholder {
   color: rgba(147, 197, 253, 0.55) !important;
 }
 
-.admin-app-container[data-theme="dark"] .header-search-icon {
+.admin-app-container[data-theme="dark"] .header-search-icon,
+.admin-app-container[data-theme="dark"] .header-search-box .search-icon {
   color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .search-clear-btn {
+  background: rgba(37, 99, 235, 0.2) !important;
+  color: #93c5fd !important;
+}
+.admin-app-container[data-theme="dark"] .search-clear-btn:hover {
+  background: rgba(37, 99, 235, 0.35) !important;
+  color: #ffffff !important;
+}
+.admin-app-container[data-theme="dark"] .mobile-search-close-btn {
+  color: #93c5fd !important;
 }
 
 .admin-app-container[data-theme="dark"] .kbd-shortcut-pill {
@@ -3906,20 +3921,24 @@ body:has(.admin-app-container[data-theme="dark"]) {
   box-shadow: none !important;
 }
 
+.admin-app-container[data-theme="dark"] .notif-card-row.read {
+  opacity: 0.94;
+}
+
 .admin-app-container[data-theme="dark"] .notif-card-title {
-  color: #eff6ff !important;
+  color: #f8fafc !important;
 }
 
 .admin-app-container[data-theme="dark"] .notif-card-row.read .notif-card-title {
-  color: #64748b !important;
+  color: #cbd5e1 !important;
 }
 
 .admin-app-container[data-theme="dark"] .notif-card-row.unread .notif-card-desc {
-  color: #dbeafe !important;
+  color: #e2e8f0 !important;
 }
 
 .admin-app-container[data-theme="dark"] .notif-card-row.read .notif-card-desc {
-  color: #475569 !important;
+  color: #93c5fd !important;
 }
 
 .admin-app-container[data-theme="dark"] .notif-store-tag {
@@ -3927,7 +3946,7 @@ body:has(.admin-app-container[data-theme="dark"]) {
 }
 
 .admin-app-container[data-theme="dark"] .notif-card-row.read .notif-store-tag {
-  color: #475569 !important;
+  color: #bfdbfe !important;
 }
 
 .admin-app-container[data-theme="dark"] .notif-card-row.unread .notif-time-tag {
@@ -4026,6 +4045,55 @@ body:has(.admin-app-container[data-theme="dark"]) {
   background: #0b1b3a !important;
   border-color: rgba(59, 130, 246, 0.25) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38) !important;
+}
+
+/* Additional Store Admin Dark Sapphire Header/Notification/Banner Rules */
+.admin-app-container[data-theme="dark"] .notification-dropdown-panel {
+  background: #091836 !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65) !important;
+}
+.admin-app-container[data-theme="dark"] .notification-dropdown-header,
+.admin-app-container[data-theme="dark"] .notification-dropdown-footer {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.22) !important;
+  color: #eff6ff !important;
+}
+.admin-app-container[data-theme="dark"] .notification-list-item {
+  background: #091836 !important;
+  border-color: rgba(59, 130, 246, 0.14) !important;
+  color: #eff6ff !important;
+}
+.admin-app-container[data-theme="dark"] .notification-list-item:hover {
+  background: #0f254f !important;
+}
+.admin-app-container[data-theme="dark"] .notif-avatar-circle.pending {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+}
+.admin-app-container[data-theme="dark"] .notif-avatar-circle.cart {
+  background: rgba(37, 99, 235, 0.2) !important;
+  color: #93c5fd !important;
+}
+.admin-app-container[data-theme="dark"] .notif-avatar-circle.approved {
+  background: rgba(56, 189, 248, 0.2) !important;
+  color: #38bdf8 !important;
+}
+.admin-app-container[data-theme="dark"] .notif-read-state-tag,
+.admin-app-container[data-theme="dark"] .notif-time-row,
+.admin-app-container[data-theme="dark"] .notif-modal-empty {
+  color: #93c5fd !important;
+}
+.admin-app-container[data-theme="dark"] .notif-panel-open-link {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+}
+.admin-app-container[data-theme="dark"] .notif-panel-open-link:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+.admin-app-container[data-theme="dark"] .erp-banner-pill-badge .erp-check {
+  color: #60a5fa !important;
 }
 
 /* Store Admin Sidebar & Profile Logout Buttons — Solid Red Background + White Text */

@@ -189,14 +189,14 @@ export default function StoreChat() {
                 width: "40px",
                 height: "40px",
                 borderRadius: "50%",
-                background: "#065f46",
+                background: isDark ? "#1d4ed8" : "#1e40af",
                 color: "#ffffff",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontWeight: 800,
                 fontSize: "14px",
-                boxShadow: "0 2px 6px rgba(6, 95, 70, 0.2)",
+                boxShadow: "0 2px 6px rgba(37, 99, 235, 0.25)",
                 flexShrink: 0,
               }}
             >

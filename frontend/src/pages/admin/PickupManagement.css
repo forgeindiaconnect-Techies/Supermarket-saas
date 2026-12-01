@@ -1069,14 +1069,18 @@
 .admin-app-container[data-theme="dark"] .pick-order-num,
 .admin-app-container[data-theme="dark"] .pick-page-container h3,
 .admin-app-container[data-theme="dark"] .pick-page-container h4,
-.admin-app-container[data-theme="dark"] .pick-page-container strong {
+.admin-app-container[data-theme="dark"] .pick-page-container strong,
+.admin-app-container[data-theme="dark"] .grocer-page-container .pick-form-label,
+.admin-app-container[data-theme="dark"] .grocer-page-container .pick-modal-header h3 {
   color: #eff6ff !important;
 }
 
 .admin-app-container[data-theme="dark"] .pick-header-titles p,
 .admin-app-container[data-theme="dark"] .pick-empty-card p,
-.admin-app-container[data-theme="dark"] .pick-order-date {
-  color: #93c5fd !important;
+.admin-app-container[data-theme="dark"] .pick-order-date,
+.admin-app-container[data-theme="dark"] .pick-cust-phone,
+.admin-app-container[data-theme="dark"] .pick-items-preview {
+  color: #bfdbfe !important;
 }
 
 .admin-app-container[data-theme="dark"] .pick-status-chip,
@@ -1085,11 +1089,22 @@
 .admin-app-container[data-theme="dark"] .pick-empty-card,
 .admin-app-container[data-theme="dark"] .pick-order-card,
 .admin-app-container[data-theme="dark"] .pick-table-card,
+.admin-app-container[data-theme="dark"] .orders-table-card,
 .admin-app-container[data-theme="dark"] .pick-modal-card,
 .admin-app-container[data-theme="dark"] .pick-modal-box {
   background: #0b1b3a !important;
-  border-color: rgba(59, 130, 246, 0.25) !important;
-  color: #dbeafe !important;
+  border-color: rgba(59, 130, 246, 0.26) !important;
+  color: #e2e8f0 !important;
+}
+
+.admin-app-container[data-theme="dark"] .pick-items-summary {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.24) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pick-cust-name,
+.admin-app-container[data-theme="dark"] .pick-items-list {
+  color: #f8fafc !important;
 }
 
 .admin-app-container[data-theme="dark"] .pick-status-chip.active {
@@ -1100,7 +1115,7 @@
 
 .admin-app-container[data-theme="dark"] .pick-status-badge {
   background: rgba(37, 99, 235, 0.22) !important;
-  color: #bfdbfe !important;
+  color: #dbeafe !important;
 }
 
 .admin-app-container[data-theme="dark"] .pick-status-chip.active .pick-status-badge {
@@ -1113,13 +1128,16 @@
 }
 
 .admin-app-container[data-theme="dark"] .pick-search-box input::placeholder {
-  color: rgba(147, 197, 253, 0.5) !important;
+  color: #93c5fd !important;
+  opacity: 0.78 !important;
 }
 
-.admin-app-container[data-theme="dark"] .order-action-view-btn {
-  background: rgba(37, 99, 235, 0.2) !important;
-  color: #93c5fd !important;
-  border-color: rgba(96, 165, 250, 0.35) !important;
+.admin-app-container[data-theme="dark"] .order-action-view-btn,
+.admin-app-container[data-theme="dark"] .pick-btn-secondary,
+.admin-app-container[data-theme="dark"] .pick-modal-close {
+  background: #06122a !important;
+  color: #dbeafe !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
 }
 
 .admin-app-container[data-theme="dark"] .order-action-view-btn:hover {
@@ -1127,24 +1145,104 @@
   color: #ffffff !important;
 }
 
-.admin-app-container[data-theme="dark"] .pick-page-container table th {
+.admin-app-container[data-theme="dark"] .pick-modal-header,
+.admin-app-container[data-theme="dark"] .pick-modal-footer {
   background: #06122a !important;
-  color: #93c5fd !important;
+  border-color: rgba(59, 130, 246, 0.24) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pick-page-container table th,
+.admin-app-container[data-theme="dark"] .grocer-page-container .orders-table th {
+  background: #06122a !important;
+  color: #bfdbfe !important;
   border-bottom-color: rgba(59, 130, 246, 0.24) !important;
 }
 
-.admin-app-container[data-theme="dark"] .pick-page-container table td {
-  color: #dbeafe !important;
+.admin-app-container[data-theme="dark"] .pick-page-container table td,
+.admin-app-container[data-theme="dark"] .grocer-page-container .orders-table td {
+  color: #e2e8f0 !important;
   border-bottom-color: rgba(59, 130, 246, 0.14) !important;
 }
 
-.admin-app-container[data-theme="dark"] .pick-page-container table tbody tr:hover td {
+.admin-app-container[data-theme="dark"] .grocer-page-container .orders-table tbody tr {
+  background: #0b1b3a !important;
+}
+
+.admin-app-container[data-theme="dark"] .pick-page-container table tbody tr:hover td,
+.admin-app-container[data-theme="dark"] .grocer-page-container .orders-table tbody tr:hover td {
   background: rgba(37, 99, 235, 0.14) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pick-quick-action-btn.prepare {
+  background: rgba(139, 92, 246, 0.22) !important;
+  color: #ddd6fe !important;
+  border-color: rgba(167, 139, 250, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pick-quick-action-btn.ready {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+  border-color: rgba(251, 191, 36, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pick-quick-action-btn.complete {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pick-quick-action-btn.review {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fde68a !important;
+  border-color: rgba(251, 191, 36, 0.38) !important;
 }
 
 .admin-app-container[data-theme="dark"] .pick-badge-status.status-completed {
   background: rgba(59, 130, 246, 0.2) !important;
+  color: #dbeafe !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pick-page-container input,
+.admin-app-container[data-theme="dark"] .pick-page-container select,
+.admin-app-container[data-theme="dark"] .pick-form-input,
+.admin-app-container[data-theme="dark"] .pick-form-select,
+.admin-app-container[data-theme="dark"] .pick-form-textarea {
+  background: #050e21 !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .pick-modal-icon-circle,
+.admin-app-container[data-theme="dark"] .pick-time-chip {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.26) !important;
   color: #bfdbfe !important;
-  border-color: rgba(96, 165, 250, 0.32) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pick-time-chip.active {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .pick-preview-box {
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+  color: #fcd34d !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-id-link {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-datetime-text,
+.admin-app-container[data-theme="dark"] .order-items-preview {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-customer-name,
+.admin-app-container[data-theme="dark"] .order-mobile-text {
+  color: #eff6ff !important;
 }
 

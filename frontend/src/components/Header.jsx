@@ -216,6 +216,7 @@ export default function Header({ onMenuClick }) {
   const location = useLocation();
   const { user, isSuperAdmin, currentSupermarket, logout } = useAuth();
   const { storeAdminTheme, setStoreAdminTheme } = useTheme();
+  const isDark = storeAdminTheme === "dark";
 
   const headerAdminName = useMemo(() => {
     if (isSuperAdmin) return "Super Admin";
@@ -542,18 +543,18 @@ export default function Header({ onMenuClick }) {
               let title = "In-Store Payment Successful";
               let badge = "PAYMENT SUCCESSFUL";
               let message = `${custName} successfully paid ₹${formattedAmount} for an In-Store purchase.`;
-              let dotColor = "#16A34A";
+              let dotColor = "#2563EB";
 
               if (isDelivery) {
                 title = "Online Delivery Payment Successful";
                 badge = "PAYMENT SUCCESSFUL";
                 message = `${custName} successfully paid ₹${formattedAmount} for an Online Delivery order.`;
-                dotColor = "#16A34A";
+                dotColor = "#2563EB";
               } else if (isStorePickup) {
                 title = "Store Pickup Payment Successful";
                 badge = "PAYMENT SUCCESSFUL";
                 message = `${custName} successfully paid ₹${formattedAmount} for a Store Pickup order.`;
-                dotColor = "#16A34A";
+                dotColor = "#2563EB";
               }
 
               items.push({
@@ -908,7 +909,7 @@ export default function Header({ onMenuClick }) {
         </button>
 
         <div className="mobile-brand-wrap">
-          <ShoppingCart size={18} color="#1455D9" />
+          <ShoppingCart size={18} color={isDark ? "#60a5fa" : "#1455D9"} />
           <span className="mobile-brand-title">GrocerEase</span>
         </div>
 
@@ -930,7 +931,7 @@ export default function Header({ onMenuClick }) {
         {/* Full-width Mobile Search Bar (when active) */}
         {mobileSearchOpen && (
           <div className="header-mobile-search-bar">
-            <Search size={16} className="search-icon" color="#2563EB" />
+            <Search size={16} className="search-icon" color={isDark ? "#60a5fa" : "#2563EB"} />
             <input
               ref={mobileSearchInputRef}
               type="text"
@@ -1039,7 +1040,7 @@ export default function Header({ onMenuClick }) {
                 {matchingNavPages.length > 0 && (
                   <div className="search-section">
                     <div className="search-section-label">
-                      <Compass size={13} color="#1455D9" />
+                      <Compass size={13} color={isDark ? "#60a5fa" : "#1455D9"} />
                       <span>Sidebar Navigation Pages ({matchingNavPages.length})</span>
                     </div>
                     {matchingNavPages.map((nav) => {
@@ -1050,8 +1051,8 @@ export default function Header({ onMenuClick }) {
                           className="search-result-row nav-page"
                           onClick={() => handleSelectNavPage(nav)}
                           style={{
-                            background: "rgba(37, 99, 235, 0.14)",
-                            borderLeft: "3px solid #3b82f6",
+                            background: isDark ? "rgba(37, 99, 235, 0.14)" : nav.bgColor || "#eff6ff",
+                            borderLeft: `3px solid ${isDark ? "#3b82f6" : nav.color || "#2563eb"}`,
                             marginBottom: "2px",
                           }}
                         >
@@ -1060,12 +1061,12 @@ export default function Header({ onMenuClick }) {
                               width: "32px",
                               height: "32px",
                               borderRadius: "8px",
-                              background: "rgba(37, 99, 235, 0.18)",
-                              border: "1px solid rgba(96, 165, 250, 0.35)",
+                              background: isDark ? "rgba(37, 99, 235, 0.18)" : "#ffffff",
+                              border: `1px solid ${isDark ? "rgba(96, 165, 250, 0.35)" : nav.borderColor || "#bfdbfe"}`,
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              color: "#60a5fa",
+                              color: isDark ? "#60a5fa" : nav.color || "#2563eb",
                               flexShrink: 0,
                             }}
                           >
@@ -1073,15 +1074,15 @@ export default function Header({ onMenuClick }) {
                           </div>
                           <div className="search-info">
                             <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                              <strong className="search-name" style={{ color: "#eff6ff" }}>
+                              <strong className="search-name" style={{ color: isDark ? "#eff6ff" : "#0f172a" }}>
                                 {nav.label}
                               </strong>
                               <span
                                 style={{
                                   fontSize: "9.5px",
                                   fontWeight: 800,
-                                  color: "#93c5fd",
-                                  background: "rgba(37, 99, 235, 0.25)",
+                                  color: isDark ? "#93c5fd" : "#1d4ed8",
+                                  background: isDark ? "rgba(37, 99, 235, 0.25)" : "#dbeafe",
                                   padding: "1px 6px",
                                   borderRadius: "4px",
                                   textTransform: "uppercase",
@@ -1102,11 +1103,11 @@ export default function Header({ onMenuClick }) {
                               gap: "4px",
                               fontSize: "11px",
                               fontWeight: 700,
-                              color: "#93c5fd",
-                              background: "rgba(37, 99, 235, 0.18)",
+                              color: isDark ? "#93c5fd" : "#1d4ed8",
+                              background: isDark ? "rgba(37, 99, 235, 0.18)" : "#ffffff",
                               padding: "4px 8px",
                               borderRadius: "6px",
-                              border: "1px solid rgba(96, 165, 250, 0.35)",
+                              border: `1px solid ${isDark ? "rgba(96, 165, 250, 0.35)" : "#bfdbfe"}`,
                               flexShrink: 0,
                             }}
                           >
@@ -1200,7 +1201,7 @@ export default function Header({ onMenuClick }) {
                 {matchingCustomers.length > 0 && (
                   <div className="search-section">
                     <div className="search-section-label">
-                      <Users size={13} color="#059669" />
+                      <Users size={13} color={isDark ? "#60a5fa" : "#2563eb"} />
                       <span>Customers ({matchingCustomers.length})</span>
                     </div>
                     {matchingCustomers.map((c, idx) => (
@@ -1360,9 +1361,10 @@ export default function Header({ onMenuClick }) {
                         className="notif-status-dot"
                         style={{
                           backgroundColor: item.read
-                            ? "#334155"
-                            : item.dotColor ||
-                              (item.type === "cart" ? "#3b82f6" : "#34d399"),
+                            ? isDark ? "#334155" : "#cbd5e1"
+                            : item.dotColor === "#16A34A" || !item.dotColor
+                            ? isDark ? "#60a5fa" : "#2563eb"
+                            : item.dotColor,
                         }}
                       />
 

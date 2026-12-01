@@ -183,7 +183,8 @@
 }
 
 .admin-app-container[data-theme="dark"] .store-chat-input::placeholder {
-  color: rgba(147, 197, 253, 0.5);
+  color: #93c5fd;
+  opacity: 0.78;
 }
 
 .admin-app-container[data-theme="dark"] .store-chat-input:focus {

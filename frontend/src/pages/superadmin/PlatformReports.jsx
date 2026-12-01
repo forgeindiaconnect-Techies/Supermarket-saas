@@ -151,12 +151,12 @@ export default function PlatformReports() {
         <div className="sa-page-header-content">
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
             <span className="sa-badge active">Multi-Tenant Platform Reports</span>
-            <span style={{ fontSize: "12px", color: isDark ? "#94b5a6" : "#64748b" }}>Live SaaS Performance Analytics</span>
+            <span style={{ fontSize: "12px", color: isDark ? "#bce3d3" : "#64748b" }}>Live SaaS Performance Analytics</span>
           </div>
           <h1 style={{ margin: "0 0 4px 0", fontSize: "1.45rem", fontWeight: 800, color: isDark ? "#ecfdf5" : "#0f172a" }}>
             SaaS Analytics &amp; Platform Reports
           </h1>
-          <p style={{ margin: 0, fontSize: "0.85rem", color: isDark ? "#94b5a6" : "#64748b" }}>
+          <p style={{ margin: 0, fontSize: "0.85rem", color: isDark ? "#bce3d3" : "#64748b" }}>
             Real-time fiscal reporting, subscription recurring revenue, supermarket GMV velocity, and isolated store performance.
           </p>
         </div>
@@ -500,7 +500,7 @@ export default function PlatformReports() {
               <h3 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 800, color: isDark ? "#ecfdf5" : "#0f172a" }}>
                 Supermarket GMV Contribution &amp; Fiscal Summary
               </h3>
-              <p style={{ margin: "2px 0 0 0", fontSize: "0.8rem", color: isDark ? "#94b5a6" : "#64748b" }}>
+              <p style={{ margin: "2px 0 0 0", fontSize: "0.8rem", color: isDark ? "#bce3d3" : "#64748b" }}>
                 Multi-tenant isolated metrics, real-time revenue velocity, and orders cleared per grocery store
               </p>
             </div>
@@ -528,7 +528,7 @@ export default function PlatformReports() {
                 <tbody>
                   {filteredPerformance.length === 0 ? (
                     <tr>
-                      <td colSpan={8} style={{ padding: "2rem", textAlign: "center", color: isDark ? "#94b5a6" : "#64748b" }}>
+                      <td colSpan={8} style={{ padding: "2rem", textAlign: "center", color: isDark ? "#bce3d3" : "#64748b" }}>
                         No matching supermarkets found.
                       </td>
                     </tr>
@@ -548,7 +548,7 @@ export default function PlatformReports() {
                           <td style={{ padding: "14px 18px", color: isDark ? "#34d399" : "#059669", fontWeight: 700 }}>
                             {s.code}
                           </td>
-                          <td style={{ padding: "14px 18px", color: isDark ? "#94b5a6" : "#64748b" }}>
+                          <td style={{ padding: "14px 18px", color: isDark ? "#bce3d3" : "#64748b" }}>
                             {s.city || "Bangalore"}
                           </td>
                           <td style={{ padding: "14px 18px" }}>
@@ -655,7 +655,7 @@ export default function PlatformReports() {
               <h3 style={{ margin: 0, fontSize: "1.05rem", fontWeight: 800, color: isDark ? "#ecfdf5" : "#0f172a" }}>
                 Product-Wise Sales &amp; Quantity Breakdown Per Supermarket
               </h3>
-              <p style={{ margin: "2px 0 0 0", fontSize: "0.8rem", color: isDark ? "#94b5a6" : "#64748b" }}>
+              <p style={{ margin: "2px 0 0 0", fontSize: "0.8rem", color: isDark ? "#bce3d3" : "#64748b" }}>
                 Separately tracks each supermarket's item units sold, revenue, and checkout volume
               </p>
             </div>
@@ -700,7 +700,7 @@ export default function PlatformReports() {
               <tbody>
                 {filteredProductSales.length === 0 ? (
                   <tr>
-                    <td colSpan={9} style={{ padding: "3rem 2rem", textAlign: "center", color: isDark ? "#94b5a6" : "#64748b" }}>
+                    <td colSpan={9} style={{ padding: "3rem 2rem", textAlign: "center", color: isDark ? "#bce3d3" : "#64748b" }}>
                       <PackageSearch size={36} color={isDark ? "#6ee7b7" : "#94a3b8"} style={{ margin: "0 auto 10px", display: "block" }} />
                       <div style={{ fontWeight: 700, fontSize: "0.95rem", color: isDark ? "#ecfdf5" : "#334155" }}>
                         No product sales records found matching query
@@ -718,7 +718,7 @@ export default function PlatformReports() {
                         borderBottom: isDark ? "1px solid rgba(52, 211, 153, 0.12)" : "1px solid #f1f5f9",
                       }}
                     >
-                      <td style={{ padding: "14px 18px", color: isDark ? "#94b5a6" : "#64748b", fontWeight: 600, textAlign: "center" }}>
+                      <td style={{ padding: "14px 18px", color: isDark ? "#bce3d3" : "#64748b", fontWeight: 600, textAlign: "center" }}>
                         {idx + 1}
                       </td>
                       <td style={{ padding: "14px 18px", fontWeight: 700, color: isDark ? "#ecfdf5" : "#0f172a" }}>
@@ -780,10 +780,10 @@ export default function PlatformReports() {
                           {item.supermarketCode || "N/A"}
                         </span>
                       </td>
-                      <td style={{ padding: "14px 18px", color: isDark ? "#94b5a6" : "#64748b" }}>
+                      <td style={{ padding: "14px 18px", color: isDark ? "#bce3d3" : "#64748b" }}>
                         {item.category || "Groceries"}
                       </td>
-                      <td style={{ padding: "14px 18px", color: isDark ? "#94b5a6" : "#64748b", fontFamily: "monospace", fontSize: "0.82rem" }}>
+                      <td style={{ padding: "14px 18px", color: isDark ? "#bce3d3" : "#64748b", fontFamily: "monospace", fontSize: "0.82rem" }}>
                         {item.barcode || "—"}
                       </td>
                       <td style={{ padding: "14px 18px", fontWeight: 800, color: isDark ? "#ecfdf5" : "#0f172a" }}>
@@ -803,7 +803,7 @@ export default function PlatformReports() {
                       <td style={{ padding: "14px 18px", fontWeight: 800, color: isDark ? "#34d399" : "#16a34a" }}>
                         &#8377;{Number(item.totalRevenue || 0).toLocaleString("en-IN")}
                       </td>
-                      <td style={{ padding: "14px 18px", color: isDark ? "#94b5a6" : "#64748b", fontWeight: 600 }}>
+                      <td style={{ padding: "14px 18px", color: isDark ? "#bce3d3" : "#64748b", fontWeight: 600 }}>
                         {item.ordersCount || (item.unitsSold > 0 ? 1 : 0)}
                       </td>
                     </tr>

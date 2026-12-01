@@ -1493,7 +1493,7 @@ export default function AddSupermarket() {
                 )}
                 {/* Quick Preset Logos */}
                 <div style={{ marginTop: "8px", display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                  <span style={{ fontSize: "11px", fontWeight: 700, color: isDark ? "#94b5a6" : "#64748b" }}>Or quick preset:</span>
+                  <span style={{ fontSize: "11px", fontWeight: 700, color: isDark ? "#bce3d3" : "#64748b" }}>Or quick preset:</span>
                   {[
                     { label: "Fresh Market", url: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=200&auto=format&fit=crop&q=80" },
                     { label: "Organic Mart", url: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=200&auto=format&fit=crop&q=80" },
@@ -1816,7 +1816,7 @@ export default function AddSupermarket() {
               <Sliders size={16} />
               <span>Purchase Availability Configuration (Super Admin Policy)</span>
             </div>
-            <p className="asm-section-desc" style={{ fontSize: "13px", color: isDark ? "#94b5a6" : "#64748b", margin: "-6px 0 16px 0" }}>
+            <p className="asm-section-desc" style={{ fontSize: "13px", color: isDark ? "#bce3d3" : "#64748b", margin: "-6px 0 16px 0" }}>
               Configure purchase availability options for this supermarket. You can independently enable or disable <strong>Online Delivery</strong> and <strong>Self Pickup</strong>. Only options enabled here will be available to customers.
             </p>
 
@@ -1862,7 +1862,7 @@ export default function AddSupermarket() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      color: onlineDeliveryAvailable ? "#ffffff" : isDark ? "#94b5a6" : "#64748b",
+                      color: onlineDeliveryAvailable ? "#ffffff" : isDark ? "#bce3d3" : "#64748b",
                     }}
                   >
                     <Truck size={22} />
@@ -1871,7 +1871,7 @@ export default function AddSupermarket() {
                     <div style={{ fontSize: "15px", fontWeight: 800, color: onlineDeliveryAvailable ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#ecfdf5" : "#1e293b" }}>
                       Online Delivery
                     </div>
-                    <div style={{ fontSize: "12px", color: onlineDeliveryAvailable ? (isDark ? "#a7f3d0" : "#15803d") : isDark ? "#94b5a6" : "#64748b", marginTop: "2px" }}>
+                    <div style={{ fontSize: "12px", color: onlineDeliveryAvailable ? (isDark ? "#a7f3d0" : "#15803d") : isDark ? "#bce3d3" : "#64748b", marginTop: "2px" }}>
                       Doorstep delivery • Dedicated Delivery Dashboard
                     </div>
                   </div>
@@ -1884,7 +1884,7 @@ export default function AddSupermarket() {
                     fontSize: "12px",
                     fontWeight: 700,
                     background: onlineDeliveryAvailable ? (isDark ? "rgba(16, 185, 129, 0.22)" : "#dcfce7") : isDark ? "rgba(148, 163, 184, 0.12)" : "#f1f5f9",
-                    color: onlineDeliveryAvailable ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#94b5a6" : "#64748b",
+                    color: onlineDeliveryAvailable ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#bce3d3" : "#64748b",
                     display: "flex",
                     alignItems: "center",
                     gap: "6px",
@@ -1949,7 +1949,7 @@ export default function AddSupermarket() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      color: selfPickupAvailable ? "#ffffff" : isDark ? "#94b5a6" : "#64748b",
+                      color: selfPickupAvailable ? "#ffffff" : isDark ? "#bce3d3" : "#64748b",
                     }}
                   >
                     <Store size={22} />
@@ -1958,7 +1958,7 @@ export default function AddSupermarket() {
                     <div style={{ fontSize: "15px", fontWeight: 800, color: selfPickupAvailable ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#ecfdf5" : "#1e293b" }}>
                       Self Pickup
                     </div>
-                    <div style={{ fontSize: "12px", color: selfPickupAvailable ? (isDark ? "#a7f3d0" : "#15803d") : isDark ? "#94b5a6" : "#64748b", marginTop: "2px" }}>
+                    <div style={{ fontSize: "12px", color: selfPickupAvailable ? (isDark ? "#a7f3d0" : "#15803d") : isDark ? "#bce3d3" : "#64748b", marginTop: "2px" }}>
                       Online Shopping (app) &amp; Offline Shopping (scan &amp; go)
                     </div>
                   </div>
@@ -1971,7 +1971,7 @@ export default function AddSupermarket() {
                     fontSize: "12px",
                     fontWeight: 700,
                     background: selfPickupAvailable ? (isDark ? "rgba(16, 185, 129, 0.22)" : "#dcfce7") : isDark ? "rgba(148, 163, 184, 0.12)" : "#f1f5f9",
-                    color: selfPickupAvailable ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#94b5a6" : "#64748b",
+                    color: selfPickupAvailable ? (isDark ? "#6ee7b7" : "#166534") : isDark ? "#bce3d3" : "#64748b",
                     display: "flex",
                     alignItems: "center",
                     gap: "6px",
@@ -2080,7 +2080,7 @@ export default function AddSupermarket() {
                       <button
                         type="button"
                         onClick={() => setShowDeliveryPassword((prev) => !prev)}
-                        style={{ background: "none", border: "none", cursor: "pointer", padding: 0, color: isDark ? "#94b5a6" : "#64748b" }}
+                        style={{ background: "none", border: "none", cursor: "pointer", padding: 0, color: isDark ? "#bce3d3" : "#64748b" }}
                       >
                         {showDeliveryPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                       </button>
@@ -2827,7 +2827,7 @@ export default function AddSupermarket() {
             {/* Channels & Policy Status */}
             <div className="asm-review-hero-right">
               <div style={{ display: "flex", flexDirection: "column", gap: "4px", alignItems: "flex-end" }}>
-                <span style={{ fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", color: isDark ? "#94b5a6" : "#64748b", letterSpacing: "0.5px" }}>
+                <span style={{ fontSize: "0.72rem", fontWeight: 800, textTransform: "uppercase", color: isDark ? "#bce3d3" : "#64748b", letterSpacing: "0.5px" }}>
                   Store Availability Channels
                 </span>
                 <div style={{ display: "flex", gap: "6px" }}>
@@ -3023,7 +3023,7 @@ export default function AddSupermarket() {
                           border: "1px solid #cbd5e1",
                         }}
                       />
-                      <span style={{ fontSize: "0.76rem", color: isDark ? "#94b5a6" : "#64748b" }}>Configured for receipts &amp; store portal</span>
+                      <span style={{ fontSize: "0.76rem", color: isDark ? "#bce3d3" : "#64748b" }}>Configured for receipts &amp; store portal</span>
                     </span>
                   </div>
                 )}
@@ -3163,7 +3163,7 @@ export default function AddSupermarket() {
                   <span className="asm-review-key">
                     <Mail size={14} /> Dispatch Email:
                   </span>
-                  <span className="asm-review-val" style={{ color: sendCredentialsEmail ? (isDark ? "#34d399" : "#16a34a") : isDark ? "#94b5a6" : "#64748b" }}>
+                  <span className="asm-review-val" style={{ color: sendCredentialsEmail ? (isDark ? "#34d399" : "#16a34a") : isDark ? "#bce3d3" : "#64748b" }}>
                     {sendCredentialsEmail ? "Yes (Brevo SMTP Enabled)" : "No"}
                   </span>
                 </div>
@@ -3171,7 +3171,7 @@ export default function AddSupermarket() {
                   <span className="asm-review-key">
                     <ShieldCheck size={14} /> First Login:
                   </span>
-                  <span className="asm-review-val" style={{ color: forcePasswordChange ? (isDark ? "#34d399" : "#16a34a") : isDark ? "#94b5a6" : "#64748b" }}>
+                  <span className="asm-review-val" style={{ color: forcePasswordChange ? (isDark ? "#34d399" : "#16a34a") : isDark ? "#bce3d3" : "#64748b" }}>
                     {forcePasswordChange ? "Mandatory Password Change" : "Optional"}
                   </span>
                 </div>
@@ -3257,7 +3257,7 @@ export default function AddSupermarket() {
                   </span>
                   <span className="asm-review-val" style={{ fontSize: "1.05rem", color: isDark ? "#34d399" : "#16a34a", fontWeight: 850 }}>
                     ₹{Number(customAmount).toLocaleString("en-IN")}
-                    <small style={{ fontSize: "0.75rem", color: isDark ? "#94b5a6" : "#64748b", fontWeight: 600 }}> / {billingCycle}</small>
+                    <small style={{ fontSize: "0.75rem", color: isDark ? "#bce3d3" : "#64748b", fontWeight: 600 }}> / {billingCycle}</small>
                   </span>
                 </div>
                 <div className="asm-review-row">
@@ -3284,7 +3284,7 @@ export default function AddSupermarket() {
                   <span className="asm-review-key">
                     <RefreshCw size={14} /> Auto Renewal:
                   </span>
-                  <span className="asm-review-val" style={{ color: autoRenewal ? (isDark ? "#34d399" : "#16a34a") : isDark ? "#94b5a6" : "#64748b" }}>
+                  <span className="asm-review-val" style={{ color: autoRenewal ? (isDark ? "#34d399" : "#16a34a") : isDark ? "#bce3d3" : "#64748b" }}>
                     {autoRenewal ? "Yes (Automatic Renewal)" : "No (Manual Renewal)"}
                   </span>
                 </div>
@@ -3329,7 +3329,7 @@ export default function AddSupermarket() {
                       fontSize: "0.76rem",
                       fontWeight: 800,
                       backgroundColor: taxEnabled ? (isDark ? "rgba(59, 130, 246, 0.2)" : "#dbeafe") : isDark ? "rgba(148, 163, 184, 0.14)" : "#f1f5f9",
-                      color: taxEnabled ? (isDark ? "#93c5fd" : "#1e40af") : isDark ? "#94b5a6" : "#64748b",
+                      color: taxEnabled ? (isDark ? "#93c5fd" : "#1e40af") : isDark ? "#bce3d3" : "#64748b",
                       border: `1px solid ${taxEnabled ? (isDark ? "rgba(96, 165, 250, 0.35)" : "#bfdbfe") : isDark ? "rgba(148, 163, 184, 0.25)" : "#cbd5e1"}`,
                     }}
                   >
@@ -3397,7 +3397,7 @@ export default function AddSupermarket() {
                   </>
                 )}
               </button>
-              <span style={{ fontSize: "0.74rem", color: isDark ? "#94b5a6" : "#64748b" }}>
+              <span style={{ fontSize: "0.74rem", color: isDark ? "#bce3d3" : "#64748b" }}>
                 Creates dedicated tenant database isolation &amp; dispatches admin credentials
               </span>
             </div>

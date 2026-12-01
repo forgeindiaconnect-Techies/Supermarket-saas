@@ -2089,9 +2089,13 @@
 .admin-app-container[data-theme="dark"] .del-loading-box,
 .admin-app-container[data-theme="dark"] .del-empty-card,
 .admin-app-container[data-theme="dark"] .del-table-card,
+.admin-app-container[data-theme="dark"] .orders-table-card,
+.admin-app-container[data-theme="dark"] .del-order-card,
 .admin-app-container[data-theme="dark"] .del-driver-card,
+.admin-app-container[data-theme="dark"] .del-staff-card,
 .admin-app-container[data-theme="dark"] .del-driver-section-card,
 .admin-app-container[data-theme="dark"] .del-modal-card,
+.admin-app-container[data-theme="dark"] .del-modal-view-card,
 .admin-app-container[data-theme="dark"] .del-modal-box {
   background: #0b1b3a !important;
   border-color: rgba(59, 130, 246, 0.25) !important;
@@ -2103,6 +2107,7 @@
 .admin-app-container[data-theme="dark"] .del-status-chip,
 .admin-app-container[data-theme="dark"] .del-secondary-btn,
 .admin-app-container[data-theme="dark"] .del-search-count-pill,
+.admin-app-container[data-theme="dark"] .del-modal-view-header,
 .admin-app-container[data-theme="dark"] .del-modal-view-footer,
 .admin-app-container[data-theme="dark"] .del-modal-header,
 .admin-app-container[data-theme="dark"] .del-modal-footer {
@@ -2142,40 +2147,270 @@
 }
 
 .admin-app-container[data-theme="dark"] .del-search-box input::placeholder {
-  color: rgba(147, 197, 253, 0.52) !important;
+  color: #93c5fd !important;
+  opacity: 0.78 !important;
 }
 
-.admin-app-container[data-theme="dark"] .del-page-container table th {
+.admin-app-container[data-theme="dark"] .del-page-container table th,
+.admin-app-container[data-theme="dark"] .grocer-page-container table th {
   background: #06122a !important;
-  color: #93c5fd !important;
+  color: #bfdbfe !important;
   border-bottom-color: rgba(59, 130, 246, 0.24) !important;
 }
 
-.admin-app-container[data-theme="dark"] .del-page-container table td {
-  color: #dbeafe !important;
+.admin-app-container[data-theme="dark"] .del-page-container table td,
+.admin-app-container[data-theme="dark"] .grocer-page-container table td {
+  color: #e2e8f0 !important;
   border-bottom-color: rgba(59, 130, 246, 0.14) !important;
 }
 
-.admin-app-container[data-theme="dark"] .del-page-container table tbody tr:hover td {
+.admin-app-container[data-theme="dark"] .del-page-container table tbody tr:hover td,
+.admin-app-container[data-theme="dark"] .grocer-page-container table tbody tr:hover td {
   background: rgba(37, 99, 235, 0.14) !important;
 }
 
 .admin-app-container[data-theme="dark"] .del-page-container h2,
 .admin-app-container[data-theme="dark"] .del-page-container h3,
 .admin-app-container[data-theme="dark"] .del-page-container h4,
-.admin-app-container[data-theme="dark"] .del-page-container strong {
-  color: #eff6ff !important;
+.admin-app-container[data-theme="dark"] .del-page-container strong,
+.admin-app-container[data-theme="dark"] .grocer-page-container h2,
+.admin-app-container[data-theme="dark"] .grocer-page-container h3,
+.admin-app-container[data-theme="dark"] .grocer-page-container h4,
+.admin-app-container[data-theme="dark"] .grocer-page-container strong {
+  color: #f8fafc !important;
 }
 
 .admin-app-container[data-theme="dark"] .del-page-container input,
 .admin-app-container[data-theme="dark"] .del-page-container select,
-.admin-app-container[data-theme="dark"] .del-page-container textarea {
+.admin-app-container[data-theme="dark"] .del-page-container textarea,
+.admin-app-container[data-theme="dark"] .grocer-page-container input,
+.admin-app-container[data-theme="dark"] .grocer-page-container select,
+.admin-app-container[data-theme="dark"] .grocer-page-container textarea {
   background: #050e21;
   border-color: rgba(59, 130, 246, 0.28);
   color: #eff6ff;
 }
 
-.admin-app-container[data-theme="dark"] .del-page-container select option {
+.admin-app-container[data-theme="dark"] .del-page-container select option,
+.admin-app-container[data-theme="dark"] .grocer-page-container select option {
   background: #0b1b3a;
   color: #eff6ff;
+}
+
+/* Complete Delivery Fleet & Table Dark Coverage */
+.admin-app-container[data-theme="dark"] .orders-table tbody tr {
+  background: #0b1b3a !important;
+}
+
+.admin-app-container[data-theme="dark"] .orders-table tbody tr:hover {
+  background: rgba(37, 99, 235, 0.14) !important;
+}
+
+.admin-app-container[data-theme="dark"] .orders-table tbody tr.row-completed-highlight {
+  background: rgba(16, 185, 129, 0.11) !important;
+}
+
+.admin-app-container[data-theme="dark"] .orders-table tbody tr.row-completed-highlight:hover {
+  background: rgba(16, 185, 129, 0.18) !important;
+}
+
+.admin-app-container[data-theme="dark"] .orders-table tbody td {
+  border-bottom-color: rgba(59, 130, 246, 0.16) !important;
+  color: #e2e8f0 !important;
+}
+
+.admin-app-container[data-theme="dark"] .orders-table tbody td.td-idx,
+.admin-app-container[data-theme="dark"] .order-datetime-text,
+.admin-app-container[data-theme="dark"] .order-items-preview {
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-customer-name,
+.admin-app-container[data-theme="dark"] .order-mobile-text {
+  color: #f8fafc !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-id-link {
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-items-count-badge {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #dbeafe !important;
+  border: 1px solid rgba(96, 165, 250, 0.32) !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-amount-text {
+  color: #6ee7b7 !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-status-pill.status-completed {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-status-pill.status-pending,
+.admin-app-container[data-theme="dark"] .order-status-pill.status-new {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+  border-color: rgba(251, 191, 36, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-status-pill.status-preparing,
+.admin-app-container[data-theme="dark"] .order-status-pill.status-outfordelivery {
+  background: rgba(37, 99, 235, 0.24) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.4) !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-status-pill.status-ready,
+.admin-app-container[data-theme="dark"] .order-status-pill.status-readyforpickup,
+.admin-app-container[data-theme="dark"] .order-status-pill.status-assigned {
+  background: rgba(139, 92, 246, 0.24) !important;
+  color: #ddd6fe !important;
+  border-color: rgba(167, 139, 250, 0.4) !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-filter-pill,
+.admin-app-container[data-theme="dark"] .del-btn-secondary,
+.admin-app-container[data-theme="dark"] .del-modal-close {
+  background: #06122a !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-filter-pill.active,
+.admin-app-container[data-theme="dark"] .del-btn-primary {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-staff-card {
+  background: #0b1b3a !important;
+  border-color: rgba(59, 130, 246, 0.26) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-staff-avatar-box,
+.admin-app-container[data-theme="dark"] .del-staff-contact-list,
+.admin-app-container[data-theme="dark"] .del-staff-stats-strip,
+.admin-app-container[data-theme="dark"] .del-staff-pick-item,
+.admin-app-container[data-theme="dark"] .del-empty-icon-wrap {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.25) !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-staff-name,
+.admin-app-container[data-theme="dark"] .del-stat-cell strong,
+.admin-app-container[data-theme="dark"] .del-form-label,
+.admin-app-container[data-theme="dark"] .del-pick-name {
+  color: #f8fafc !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-staff-user,
+.admin-app-container[data-theme="dark"] .del-contact-item,
+.admin-app-container[data-theme="dark"] .del-stat-cell span,
+.admin-app-container[data-theme="dark"] .del-field-hint,
+.admin-app-container[data-theme="dark"] .del-pick-meta,
+.admin-app-container[data-theme="dark"] .del-empty-card p {
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-driver-section-card.assigned {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(52, 211, 153, 0.34) !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-driver-section-card.unassigned {
+  background: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(251, 191, 36, 0.34) !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-quick-action-btn.prepare {
+  background: rgba(139, 92, 246, 0.22) !important;
+  color: #ddd6fe !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-quick-action-btn.assign {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-quick-action-btn.dispatch {
+  background: rgba(14, 165, 233, 0.22) !important;
+  color: #7dd3fc !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-quick-action-btn.deliver {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-quick-action-btn.review {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fde68a !important;
+  border-color: rgba(251, 191, 36, 0.38) !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-order-num,
+.admin-app-container[data-theme="dark"] .del-cust-name,
+.admin-app-container[data-theme="dark"] .del-amount-val {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-address-box,
+.admin-app-container[data-theme="dark"] .del-items-summary,
+.admin-app-container[data-theme="dark"] .del-order-mini-summary,
+.admin-app-container[data-theme="dark"] .del-stepper-container,
+.admin-app-container[data-theme="dark"] .del-action-control-card,
+.admin-app-container[data-theme="dark"] .del-info-card,
+.admin-app-container[data-theme="dark"] .del-phone-prefix,
+.admin-app-container[data-theme="dark"] .del-username-at,
+.admin-app-container[data-theme="dark"] .del-modal-icon-circle,
+.admin-app-container[data-theme="dark"] .del-assign-btn,
+.admin-app-container[data-theme="dark"] .del-staff-action-btn {
+  background: #06122a !important;
+  border-color: rgba(59, 130, 246, 0.26) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-address-text {
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-assigned-chip {
+  background: rgba(37, 99, 235, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-form-input,
+.admin-app-container[data-theme="dark"] .del-form-select,
+.admin-app-container[data-theme="dark"] .del-phone-input-wrap,
+.admin-app-container[data-theme="dark"] .del-username-input-wrap,
+.admin-app-container[data-theme="dark"] .del-quick-stage-select {
+  background: #050e21 !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .del-staff-pick-item.selected {
+  background: rgba(37, 99, 235, 0.22) !important;
+  border-color: #3b82f6 !important;
+}
+
+.admin-app-container[data-theme="dark"] .orders-table tbody tr.row-completed-highlight {
+  background: rgba(37, 99, 235, 0.14) !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-amount-text {
+  color: #60a5fa !important;
+}
+
+.admin-app-container[data-theme="dark"] .order-status-pill.status-completed {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.38) !important;
 }

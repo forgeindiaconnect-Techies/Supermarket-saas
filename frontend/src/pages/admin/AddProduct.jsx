@@ -1231,7 +1231,7 @@ export default function AddProduct() {
 
           {/* Auto-Generate Barcode Display */}
           <div className="ap-success-notice">
-            <CheckCircle size={15} color="#16A34A" />
+            <CheckCircle size={15} color="#2563EB" />
             <span>Generates an official, standard 1D EAN-13 collision-free barcode for store items without manufacturer codes.</span>
           </div>
 

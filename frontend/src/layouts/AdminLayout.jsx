@@ -22,15 +22,16 @@ class ErrorBoundary extends React.Component {
 
   render() {
     if (this.state.hasError) {
+      const isDark = this.props.theme === "dark";
       return (
         <div
           style={{
             padding: "48px 32px",
             textAlign: "center",
-            background: "#FFFFFF",
-            border: "1px solid #E2E8F0",
+            background: isDark ? "#0b1b3a" : "#FFFFFF",
+            border: isDark ? "1px solid rgba(59, 130, 246, 0.25)" : "1px solid #E2E8F0",
             borderRadius: "20px",
-            boxShadow: "0 6px 24px rgba(0,0,0,0.04)",
+            boxShadow: isDark ? "0 8px 28px rgba(0, 0, 0, 0.45)" : "0 6px 24px rgba(0,0,0,0.04)",
             margin: "24px 0",
           }}
         >
@@ -39,8 +40,8 @@ class ErrorBoundary extends React.Component {
               width: "50px",
               height: "50px",
               borderRadius: "50%",
-              background: "#FEE2E2",
-              color: "#EF4444",
+              background: isDark ? "rgba(220, 38, 38, 0.2)" : "#FEE2E2",
+              color: isDark ? "#fca5a5" : "#EF4444",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -50,10 +51,10 @@ class ErrorBoundary extends React.Component {
           >
             ⚠️
           </div>
-          <h2 style={{ color: "#0F172A", margin: "0 0 8px 0", fontSize: "20px", fontWeight: "800" }}>
+          <h2 style={{ color: isDark ? "#eff6ff" : "#0F172A", margin: "0 0 8px 0", fontSize: "20px", fontWeight: "800" }}>
             Workspace Refresh Required
           </h2>
-          <p style={{ color: "#64748B", margin: "0 0 20px 0", fontSize: "14px" }}>
+          <p style={{ color: isDark ? "#93c5fd" : "#64748B", margin: "0 0 20px 0", fontSize: "14px" }}>
             {this.state.error?.message || "A temporary rendering issue occurred in this section."}
           </p>
           <button
@@ -116,7 +117,7 @@ export default function AdminLayout() {
       <div className={`admin-main-wrapper ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
         <Header onMenuClick={handleToggleMenu} />
         <main className="admin-main-canvas">
-          <ErrorBoundary>
+          <ErrorBoundary theme={storeAdminTheme}>
             <Outlet />
           </ErrorBoundary>
         </main>

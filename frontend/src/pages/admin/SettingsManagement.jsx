@@ -819,7 +819,7 @@ export default function SettingsManagement() {
                         marginTop: "3px",
                         display: "block",
                         fontWeight: 700,
-                        color: newPassword === confirmPassword ? "#10b981" : "#ef4444",
+                        color: newPassword === confirmPassword ? (isDark ? "#60a5fa" : "#2563eb") : "#ef4444",
                       }}
                     >
                       {newPassword === confirmPassword ? "✓ Passwords match" : "✕ Passwords do not match"}

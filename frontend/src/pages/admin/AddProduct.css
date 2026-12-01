@@ -1186,26 +1186,145 @@
 .admin-app-container[data-theme="dark"] .ap-chip-btn,
 .admin-app-container[data-theme="dark"] .ap-barcode-mode-btn,
 .admin-app-container[data-theme="dark"] .ap-img-action-btn,
-.admin-app-container[data-theme="dark"] .ap-btn-cancel-main {
+.admin-app-container[data-theme="dark"] .ap-btn-cancel,
+.admin-app-container[data-theme="dark"] .ap-btn-cancel-main,
+.admin-app-container[data-theme="dark"] .ap-paste-link-btn,
+.admin-app-container[data-theme="dark"] .ap-preview-reset-btn,
+.admin-app-container[data-theme="dark"] .ap-upload-link-btn,
+.admin-app-container[data-theme="dark"] .ap-preset-btn,
+.admin-app-container[data-theme="dark"] .ap-regen-btn {
   background: #06122a !important;
   border-color: rgba(59, 130, 246, 0.28) !important;
   color: #bfdbfe !important;
 }
 
+.admin-app-container[data-theme="dark"] .ap-btn-cancel:hover,
+.admin-app-container[data-theme="dark"] .ap-paste-link-btn:hover,
+.admin-app-container[data-theme="dark"] .ap-preset-btn:hover,
+.admin-app-container[data-theme="dark"] .ap-regen-btn:hover {
+  background: rgba(37, 99, 235, 0.22) !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+
 .admin-app-container[data-theme="dark"] .ap-chip-btn.active,
-.admin-app-container[data-theme="dark"] .ap-barcode-mode-btn.active {
+.admin-app-container[data-theme="dark"] .ap-barcode-mode-btn.active,
+.admin-app-container[data-theme="dark"] .ap-tab-btn.active {
   background: #2563eb !important;
   border-color: #3b82f6 !important;
   color: #ffffff !important;
 }
 
 .admin-app-container[data-theme="dark"] .ap-preview-box,
-.admin-app-container[data-theme="dark"] .ap-instant-card {
+.admin-app-container[data-theme="dark"] .ap-preview-card,
+.admin-app-container[data-theme="dark"] .ap-preview-img-wrap,
+.admin-app-container[data-theme="dark"] .ap-instant-card,
+.admin-app-container[data-theme="dark"] .ap-instant-store-card,
+.admin-app-container[data-theme="dark"] .ap-manual-scan-box,
+.admin-app-container[data-theme="dark"] .ap-waiting-box,
+.admin-app-container[data-theme="dark"] .ap-barcode-tabs,
+.admin-app-container[data-theme="dark"] .ap-autostore-row {
   background: #06122a !important;
   border-color: rgba(59, 130, 246, 0.25) !important;
+  color: #eff6ff !important;
 }
 
-.admin-app-container[data-theme="dark"] .ap-barcode-preview-box {
+.admin-app-container[data-theme="dark"] .ap-preview-header,
+.admin-app-container[data-theme="dark"] .ap-actions-footer,
+.admin-app-container[data-theme="dark"] .ap-preview-card-footer {
+  border-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-preview-header-left,
+.admin-app-container[data-theme="dark"] .ap-broken-title {
+  color: #eff6ff !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-presets-label,
+.admin-app-container[data-theme="dark"] .ap-broken-sub,
+.admin-app-container[data-theme="dark"] .ap-tab-btn,
+.admin-app-container[data-theme="dark"] .ap-error-preview-box {
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-input-box input::placeholder,
+.admin-app-container[data-theme="dark"] .ap-input-box textarea::placeholder {
+  color: #93c5fd !important;
+  opacity: 0.78 !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-paste-link-btn,
+.admin-app-container[data-theme="dark"] .ap-upload-link-btn,
+.admin-app-container[data-theme="dark"] .ap-preset-btn,
+.admin-app-container[data-theme="dark"] .ap-preview-reset-btn,
+.admin-app-container[data-theme="dark"] .ap-regen-btn,
+.admin-app-container[data-theme="dark"] .ap-btn-cancel,
+.admin-app-container[data-theme="dark"] .ap-clear-url-btn {
+  background: #06122a !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  color: #dbeafe !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-paste-link-btn:hover,
+.admin-app-container[data-theme="dark"] .ap-upload-link-btn:hover,
+.admin-app-container[data-theme="dark"] .ap-preset-btn:hover,
+.admin-app-container[data-theme="dark"] .ap-regen-btn:hover,
+.admin-app-container[data-theme="dark"] .ap-btn-cancel:hover {
+  background: rgba(37, 99, 235, 0.26) !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-tab-btn.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-broken-overlay {
+  background: rgba(6, 18, 42, 0.94) !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-info-pill,
+.admin-app-container[data-theme="dark"] .ap-success-notice,
+.admin-app-container[data-theme="dark"] .ap-manual-notice {
+  background: rgba(37, 99, 235, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  color: #bfdbfe !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-preview-error-note {
+  background: rgba(220, 38, 38, 0.16) !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
+  color: #fca5a5 !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-badge-status.loaded {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-badge-status.loading {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #fcd34d !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-badge-status.error {
+  background: rgba(220, 38, 38, 0.2) !important;
+  color: #fca5a5 !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-badge-status.default {
+  background: rgba(59, 130, 246, 0.16) !important;
+  color: #93c5fd !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-barcode-upload-btn {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.admin-app-container[data-theme="dark"] .ap-barcode-preview-box,
+.admin-app-container[data-theme="dark"] .ap-barcode-box {
   background: #ffffff !important;
   border: 2px solid rgba(59, 130, 246, 0.35) !important;
 }
@@ -1217,9 +1336,9 @@
 }
 
 .admin-app-container[data-theme="dark"] .ap-banner-notice.success {
-  background: rgba(16, 185, 129, 0.16) !important;
-  border-color: rgba(52, 211, 153, 0.38) !important;
-  color: #6ee7b7 !important;
+  background: rgba(37, 99, 235, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.42) !important;
+  color: #dbeafe !important;
 }
 
 .admin-app-container[data-theme="dark"] .ap-banner-notice.error {
