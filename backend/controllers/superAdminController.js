@@ -283,6 +283,14 @@ exports.createSupermarket = async (req, res) => {
     let finalOnlineAvailable = Boolean(finalOnlineDeliveryAvailable || finalSelfPickupAvailable);
     let finalOfflineAvailable = Boolean(finalSelfPickupAvailable);
 
+    // 0. Database Connection Check
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        success: false,
+        message: "Database connection is not ready. Please try again in a moment.",
+      });
+    }
+
     // 1. Validation - Required fields
     if (!name || !name.trim()) {
       return res.status(400).json({
@@ -293,7 +301,7 @@ exports.createSupermarket = async (req, res) => {
 
     const trimmedName = name.trim();
 
-    // 2. Strict Lowercase Email Validation
+    // 2. Strict Lowercase Email Validation (Store Email & Admin Email)
     const rawEmail = (email || `${adminUsername || "store"}@grocerease.store`).trim();
     if (/[A-Z]/.test(rawEmail)) {
       return res.status(400).json({
@@ -307,6 +315,33 @@ exports.createSupermarket = async (req, res) => {
       return res.status(400).json({
         success: false,
         message: "Please enter a valid lowercase email address (e.g. store@example.com).",
+      });
+    }
+
+    const rawAdminEmail = (adminEmail || storeEmail).trim();
+    if (/[A-Z]/.test(rawAdminEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: "Admin email address cannot contain uppercase letters. Only lowercase letters are allowed.",
+      });
+    }
+    const cleanAdminEmail = rawAdminEmail.toLowerCase();
+    if (!emailRegex.test(cleanAdminEmail)) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter a valid lowercase admin email address.",
+      });
+    }
+
+    // Prevent colliding with Super Admin account email
+    const superAdminWithEmail = await User.findOne({
+      email: cleanAdminEmail,
+      role: "SUPER_ADMIN",
+    });
+    if (superAdminWithEmail) {
+      return res.status(400).json({
+        success: false,
+        message: "This email belongs to the Super Admin account. Please use a separate email for the Store Admin.",
       });
     }
 
@@ -329,21 +364,58 @@ exports.createSupermarket = async (req, res) => {
         existingCode = await Supermarket.findOne({ code: cleanCode });
         counter++;
       }
+      if (existingCode) {
+        return res.status(400).json({
+          success: false,
+          message: "Unable to generate a unique Supermarket ID. Please provide a custom Supermarket ID.",
+        });
+      }
     }
 
-    // 5. Admin Username Validation & Collision Prevention
-    let finalAdminUsername = (adminUsername || `${cleanCode.toLowerCase().replace(/[^a-z0-9]/g, "")}_admin`)
-      .trim()
-      .toLowerCase();
-    let existingUser = await User.findOne({ username: finalAdminUsername });
-    if (existingUser) {
-      const candidate = `${finalAdminUsername}_${cleanCode.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
-      const checkCandidate = await User.findOne({ username: candidate });
-      if (!checkCandidate) {
-        finalAdminUsername = candidate;
-      } else {
-        finalAdminUsername = `${finalAdminUsername}_${Math.floor(100 + Math.random() * 900)}`;
+    // 5. Admin Username & Password Validation (Strict Uniqueness - Never Overwrite Existing Users)
+    const RESERVED_USERNAMES = ["admin", "superadmin", "super_admin", "super admin"];
+    const hasExplicitUsername = typeof adminUsername === "string" && adminUsername.trim().length > 0;
+    let finalAdminUsername = hasExplicitUsername
+      ? adminUsername.trim().toLowerCase()
+      : `${cleanCode.toLowerCase().replace(/[^a-z0-9]/g, "")}_admin`;
+
+    if (finalAdminUsername.length < 3) {
+      return res.status(400).json({
+        success: false,
+        message: "Admin username must be at least 3 characters long.",
+      });
+    }
+
+    if (RESERVED_USERNAMES.includes(finalAdminUsername)) {
+      return res.status(400).json({
+        success: false,
+        message: `Username "${finalAdminUsername}" is reserved for the Super Admin. Please choose a different Store Admin username.`,
+      });
+    }
+
+    const existingUsernameUser = await User.findOne({ username: finalAdminUsername });
+    if (existingUsernameUser) {
+      if (hasExplicitUsername) {
+        return res.status(400).json({
+          success: false,
+          message: `Admin username "${finalAdminUsername}" is already taken. Please choose a different username.`,
+        });
       }
+      let suffixCounter = 0;
+      let candidate = `${finalAdminUsername}_${Math.floor(100 + Math.random() * 900)}`;
+      while (await User.findOne({ username: candidate }) && suffixCounter < 20) {
+        candidate = `${finalAdminUsername}_${Math.floor(100 + Math.random() * 900)}`;
+        suffixCounter++;
+      }
+      finalAdminUsername = candidate;
+    }
+
+    const finalAdminPassword = req.body.adminPassword === undefined ? "StoreAdmin@123" : String(req.body.adminPassword);
+    if (!finalAdminPassword || finalAdminPassword.trim().length < 6) {
+      return res.status(400).json({
+        success: false,
+        message: "Admin password is required and must be at least 6 characters long.",
+      });
     }
 
     // 6. Subscription Dates computation
@@ -377,6 +449,36 @@ exports.createSupermarket = async (req, res) => {
       }
     }
 
+    // Prepare unique delivery username if Online Delivery is enabled
+    let finalDeliveryUsername = "";
+    let finalDeliveryPassword = "";
+    let finalDeliveryStaffName = "";
+    let finalDeliveryPhone = "";
+    if (finalOnlineDeliveryAvailable) {
+      finalDeliveryUsername = (
+        deliveryUsername ||
+        deliveryCredentials?.username ||
+        `${cleanCode.toLowerCase().replace(/[^a-z0-9]/g, "")}_delivery`
+      )
+        .trim()
+        .toLowerCase();
+      if (
+        finalDeliveryUsername === finalAdminUsername ||
+        RESERVED_USERNAMES.includes(finalDeliveryUsername) ||
+        (await User.findOne({ username: finalDeliveryUsername }))
+      ) {
+        finalDeliveryUsername = `${finalDeliveryUsername}_${cleanCode.toLowerCase().replace(/[^a-z0-9]/g, "")}`;
+        let dCounter = 0;
+        while ((finalDeliveryUsername === finalAdminUsername || (await User.findOne({ username: finalDeliveryUsername }))) && dCounter < 20) {
+          finalDeliveryUsername = `${cleanCode.toLowerCase().replace(/[^a-z0-9]/g, "")}_delivery_${Math.floor(100 + Math.random() * 900)}`;
+          dCounter++;
+        }
+      }
+      finalDeliveryPassword = (deliveryPassword || deliveryCredentials?.password || "Delivery@123").trim();
+      finalDeliveryStaffName = (deliveryStaffName || deliveryCredentials?.staffName || `${trimmedName} Delivery Fleet`).trim();
+      finalDeliveryPhone = (deliveryPhone || deliveryCredentials?.phone || `+91 ${phone10}`).trim();
+    }
+
     // 8. Create Supermarket Record (Dedicated Tenant Isolation Boundary)
     const newSupermarket = await Supermarket.create({
       name: trimmedName,
@@ -393,8 +495,8 @@ exports.createSupermarket = async (req, res) => {
       gstNumber: gstNumber ? gstNumber.trim().toUpperCase() : "",
       logoUrl: logoUrl?.trim() || "",
       adminUsername: finalAdminUsername,
-      adminPassword: adminPassword,
-      adminName: adminName?.trim() || `${trimmedName} Manager`,
+      adminPassword: finalAdminPassword,
+      adminName: adminName?.trim() || `${trimmedName} Admin`,
       storeType: storeType || "Grocery & Supermarket",
       plan: plan || "Premium",
       billingCycle: billingCycle || "Monthly",
@@ -417,18 +519,10 @@ exports.createSupermarket = async (req, res) => {
       offlineAvailable: finalOfflineAvailable,
       deliveryBannerUrl: deliveryBannerUrl?.trim() || "",
       deliveryCredentials: {
-        username: finalOnlineDeliveryAvailable
-          ? (deliveryUsername || deliveryCredentials?.username || `${cleanCode.toLowerCase().replace(/[^a-z0-9]/g, "")}_delivery`).trim().toLowerCase()
-          : "",
-        password: finalOnlineDeliveryAvailable
-          ? (deliveryPassword || deliveryCredentials?.password || "Delivery@123").trim()
-          : "",
-        staffName: finalOnlineDeliveryAvailable
-          ? (deliveryStaffName || deliveryCredentials?.staffName || `${trimmedName} Delivery Fleet`).trim()
-          : "",
-        phone: finalOnlineDeliveryAvailable
-          ? (deliveryPhone || deliveryCredentials?.phone || `+91 ${phone10}`).trim()
-          : "",
+        username: finalDeliveryUsername,
+        password: finalDeliveryPassword,
+        staffName: finalDeliveryStaffName,
+        phone: finalDeliveryPhone,
         active: Boolean(finalOnlineDeliveryAvailable),
       },
       settings: {
@@ -442,32 +536,13 @@ exports.createSupermarket = async (req, res) => {
       },
     });
 
-    // 9. Create Store Admin User with Tenant Linkage (handles existing email/username gracefully)
-    const cleanAdminEmail = (adminEmail || storeEmail).trim().toLowerCase();
-    let existingUserWithEmail = await User.findOne({
-      $or: [{ username: finalAdminUsername }, { email: cleanAdminEmail }],
-    });
-
+    // 9. Create Dedicated Store Admin User with Tenant Linkage (Never overwrite existing users)
     let createdUser;
-    if (existingUserWithEmail) {
-      existingUserWithEmail.name = adminName?.trim() || `${trimmedName} Admin`;
-      existingUserWithEmail.username = finalAdminUsername;
-      existingUserWithEmail.password = adminPassword;
-      existingUserWithEmail.email = cleanAdminEmail;
-      existingUserWithEmail.role = "STORE_ADMIN";
-      existingUserWithEmail.supermarket = newSupermarket._id;
-      existingUserWithEmail.supermarketCode = newSupermarket.code;
-      existingUserWithEmail.supermarketName = newSupermarket.name;
-      existingUserWithEmail.phone = `+91 ${phone10}`;
-      existingUserWithEmail.forcePasswordChange = Boolean(forcePasswordChange);
-      existingUserWithEmail.status = status === "Inactive" || status === "Suspended" ? "Suspended" : "Active";
-      await existingUserWithEmail.save();
-      createdUser = existingUserWithEmail;
-    } else {
+    try {
       createdUser = await User.create({
         name: adminName?.trim() || `${trimmedName} Admin`,
         username: finalAdminUsername,
-        password: adminPassword,
+        password: finalAdminPassword,
         email: cleanAdminEmail,
         role: "STORE_ADMIN",
         supermarket: newSupermarket._id,
@@ -477,32 +552,36 @@ exports.createSupermarket = async (req, res) => {
         forcePasswordChange: Boolean(forcePasswordChange),
         status: status === "Inactive" || status === "Suspended" ? "Suspended" : "Active",
       });
+    } catch (userCreateErr) {
+      // Roll back supermarket creation so no orphan supermarket exists without an admin user
+      await Supermarket.findByIdAndDelete(newSupermarket._id).catch(() => {});
+      if (userCreateErr.code === 11000) {
+        const dupField = Object.keys(userCreateErr.keyPattern || {})[0] || "username or email";
+        return res.status(400).json({
+          success: false,
+          message: `Store Admin ${dupField} is already registered. Please use a different ${dupField}.`,
+        });
+      }
+      throw userCreateErr;
     }
 
     // 9b. Create Dedicated Delivery Staff Account if Online Delivery was enabled by Super Admin
     let createdDeliveryUser = null;
-    if (finalOnlineDeliveryAvailable) {
-      const dCreds = newSupermarket.deliveryCredentials;
-      if (dCreds?.username) {
-        try {
-          createdDeliveryUser = await User.findOneAndUpdate(
-            { username: dCreds.username },
-            {
-              name: dCreds.staffName || `${trimmedName} Delivery Fleet`,
-              username: dCreds.username,
-              password: dCreds.password,
-              role: "DELIVERY_STAFF",
-              supermarket: newSupermarket._id,
-              supermarketCode: newSupermarket.code,
-              supermarketName: newSupermarket.name,
-              phone: dCreds.phone || `+91 ${phone10}`,
-              status: status === "Inactive" || status === "Suspended" ? "Suspended" : "Active",
-            },
-            { upsert: true, new: true, setDefaultsOnInsert: true }
-          );
-        } catch (delivErr) {
-          console.warn("Notice: Delivery user auto-provisioning:", delivErr.message);
-        }
+    if (finalOnlineDeliveryAvailable && finalDeliveryUsername) {
+      try {
+        createdDeliveryUser = await User.create({
+          name: finalDeliveryStaffName || `${trimmedName} Delivery Fleet`,
+          username: finalDeliveryUsername,
+          password: finalDeliveryPassword,
+          role: "DELIVERY_STAFF",
+          supermarket: newSupermarket._id,
+          supermarketCode: newSupermarket.code,
+          supermarketName: newSupermarket.name,
+          phone: finalDeliveryPhone || `+91 ${phone10}`,
+          status: status === "Inactive" || status === "Suspended" ? "Suspended" : "Active",
+        });
+      } catch (delivErr) {
+        console.warn("Notice: Delivery user auto-provisioning:", delivErr.message);
       }
     }
 
@@ -579,7 +658,7 @@ exports.createSupermarket = async (req, res) => {
         supermarket: newSupermarket._id,
         supermarketName: newSupermarket.name,
         supermarketCode: newSupermarket.code,
-        sender: createdUser._id,
+        sender: req.user?._id || createdUser._id,
         senderName: "GrocerEase Super Admin",
         senderRole: "SUPER_ADMIN",
         message: `Welcome to GrocerEase SaaS, ${newSupermarket.name}! Your dedicated private support line with the Super Admin is now active. Feel free to send a message here whenever you need assistance with your subscription, turnstiles, or catalog.`,
@@ -612,7 +691,7 @@ exports.createSupermarket = async (req, res) => {
         supermarketId: newSupermarket.code,
         supermarketName: newSupermarket.name,
         adminUsername: finalAdminUsername,
-        adminPassword: adminPassword,
+        adminPassword: finalAdminPassword,
         adminEmail: createdUser.email,
         loginUrl: "/login",
       },
@@ -626,7 +705,8 @@ exports.createSupermarket = async (req, res) => {
     });
   } catch (error) {
     console.error("Create supermarket error:", error);
-    return res.status(500).json({
+    const isClientError = error.name === "ValidationError" || error.code === 11000;
+    return res.status(isClientError ? 400 : 500).json({
       success: false,
       message: error.message || "Failed to create supermarket.",
       error: error.message,
@@ -728,9 +808,21 @@ exports.updateSupermarket = async (req, res) => {
       };
 
       try {
-        await User.findOneAndUpdate(
-          { username: dUser },
-          {
+        const existingDeliveryUser = await User.findOne({ username: dUser });
+        if (
+          existingDeliveryUser &&
+          existingDeliveryUser.role === "DELIVERY_STAFF" &&
+          String(existingDeliveryUser.supermarket) === String(supermarket._id)
+        ) {
+          existingDeliveryUser.name = dStaff;
+          existingDeliveryUser.password = dPass;
+          existingDeliveryUser.supermarketCode = supermarket.code;
+          existingDeliveryUser.supermarketName = supermarket.name;
+          existingDeliveryUser.phone = dPhone;
+          existingDeliveryUser.status = supermarket.status === "Suspended" ? "Suspended" : "Active";
+          await existingDeliveryUser.save();
+        } else if (!existingDeliveryUser) {
+          await User.create({
             name: dStaff,
             username: dUser,
             password: dPass,
@@ -740,9 +832,8 @@ exports.updateSupermarket = async (req, res) => {
             supermarketName: supermarket.name,
             phone: dPhone,
             status: supermarket.status === "Suspended" ? "Suspended" : "Active",
-          },
-          { upsert: true, new: true, setDefaultsOnInsert: true }
-        );
+          });
+        }
       } catch (dErr) {
         console.warn("Delivery user sync notice:", dErr.message);
       }
@@ -919,9 +1010,10 @@ exports.updateSupermarket = async (req, res) => {
       }
     }
 
-    // Update associated User credentials if changed
+    // Update associated Store Admin User credentials if changed
     if (credentialsUpdated || adminName) {
       const user = await User.findOne({
+        role: { $in: ["STORE_ADMIN", "ADMIN"] },
         $or: [{ supermarket: supermarket._id }, { username: oldUsername }],
       });
       if (user) {
@@ -993,8 +1085,9 @@ exports.deleteSupermarket = async (req, res) => {
     const sCode = supermarket.code;
     const sName = supermarket.name;
 
-    // 1. Permanently delete all store admin and staff users from MongoDB
+    // 1. Permanently delete all store admin and staff users from MongoDB (never touch SUPER_ADMIN)
     await User.deleteMany({
+      role: { $ne: "SUPER_ADMIN" },
       $or: [
         { supermarket: sId },
         { supermarketCode: sCode },
@@ -1107,7 +1200,16 @@ exports.resetStorePassword = async (req, res) => {
     supermarket.adminPassword = newPassword;
     await supermarket.save();
 
-    let user = await User.findOne({ supermarket: supermarket._id });
+    let user = await User.findOne({
+      supermarket: supermarket._id,
+      role: { $in: ["STORE_ADMIN", "ADMIN"] },
+    });
+    if (!user && supermarket.adminUsername) {
+      user = await User.findOne({
+        username: supermarket.adminUsername,
+        role: { $in: ["STORE_ADMIN", "ADMIN"] },
+      });
+    }
     if (user) {
       user.password = newPassword; // Hashes via pre-save hook
       await user.save();
@@ -1115,6 +1217,7 @@ exports.resetStorePassword = async (req, res) => {
       await User.create({
         name: supermarket.adminName || `${supermarket.name} Admin`,
         username: supermarket.adminUsername,
+        email: supermarket.email || "",
         password: newPassword,
         role: "STORE_ADMIN",
         supermarket: supermarket._id,

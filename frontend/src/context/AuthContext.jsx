@@ -6,43 +6,65 @@ const AuthContext = createContext(null);
 
 export const INITIAL_SUPERMARKETS_CATALOG = [];
 
+function decodeJwtPayload(token) {
+  try {
+    if (!token || typeof token !== "string") return null;
+    const parts = token.split(".");
+    if (parts.length !== 3) return null;
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const jsonPayload = decodeURIComponent(
+      atob(base64)
+        .split("")
+        .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+        .join("")
+    );
+    return JSON.parse(jsonPayload);
+  } catch (_) {
+    return null;
+  }
+}
+
+function readStoredAuthState() {
+  try {
+    const savedToken = localStorage.getItem("grocerease_auth_token");
+    if (!savedToken || savedToken.startsWith("mock_")) {
+      localStorage.removeItem("grocerease_auth_token");
+      localStorage.removeItem("grocerease_user");
+      return { token: null, user: null };
+    }
+
+    const payload = decodeJwtPayload(savedToken);
+    if (payload?.exp && payload.exp * 1000 < Date.now()) {
+      localStorage.removeItem("grocerease_auth_token");
+      localStorage.removeItem("grocerease_user");
+      return { token: null, user: null };
+    }
+
+    const savedUserRaw = localStorage.getItem("grocerease_user");
+    let parsedUser = savedUserRaw ? JSON.parse(savedUserRaw) : null;
+
+    if (parsedUser?.role === "SUPER_ADMIN" && !savedToken.startsWith("eyJ")) {
+      localStorage.removeItem("grocerease_auth_token");
+      localStorage.removeItem("grocerease_user");
+      return { token: null, user: null };
+    }
+
+    // Keep cached user role aligned with the actual JWT role claim to prevent stale-role 403 errors
+    if (parsedUser && payload?.role && parsedUser.role !== payload.role) {
+      parsedUser = { ...parsedUser, role: payload.role };
+      localStorage.setItem("grocerease_user", JSON.stringify(parsedUser));
+    }
+
+    return { token: savedToken, user: parsedUser };
+  } catch (_) {
+    return { token: null, user: null };
+  }
+}
+
 export function AuthProvider({ children }) {
   // 1. Initial State from localStorage (Strictly requires real authentication; no auto-logged-in mock fallback)
-  const [token, setToken] = useState(() => {
-    try {
-      const savedToken = localStorage.getItem("grocerease_auth_token");
-      // Clean up legacy auto-assigned mock tokens
-      if (!savedToken || savedToken.startsWith("mock_")) {
-        localStorage.removeItem("grocerease_auth_token");
-        return null;
-      }
-      return savedToken;
-    } catch (_) {
-      return null;
-    }
-  });
-
-  const [user, setUser] = useState(() => {
-    try {
-      const savedToken = localStorage.getItem("grocerease_auth_token");
-      if (!savedToken || savedToken.startsWith("mock_")) {
-        localStorage.removeItem("grocerease_auth_token");
-        localStorage.removeItem("grocerease_user");
-        return null;
-      }
-      const savedUser = localStorage.getItem("grocerease_user");
-      if (savedUser) {
-        const parsed = JSON.parse(savedUser);
-        if (parsed?.role === "SUPER_ADMIN" && !savedToken.startsWith("eyJ")) {
-          localStorage.removeItem("grocerease_auth_token");
-          localStorage.removeItem("grocerease_user");
-          return null;
-        }
-        return parsed;
-      }
-    } catch (_) {}
-    return null;
-  });
+  const [token, setToken] = useState(() => readStoredAuthState().token);
+  const [user, setUser] = useState(() => readStoredAuthState().user);
 
   const [currentSupermarket, setCurrentSupermarket] = useState(() => {
     try {
@@ -83,12 +105,37 @@ export function AuthProvider({ children }) {
           }
         }
       } catch (err) {
-        console.warn("Session live profile sync notice:", err.message);
+        if (err.response?.status === 401) {
+          localStorage.removeItem("grocerease_auth_token");
+          localStorage.removeItem("grocerease_user");
+          setToken(null);
+          setUser(null);
+        } else {
+          console.warn("Session live profile sync notice:", err.message);
+        }
       }
     };
 
     syncLiveProfile();
   }, [token]);
+
+  // Synchronize auth session across browser tabs if another tab logs in/out
+  useEffect(() => {
+    const handleStorageSync = (e) => {
+      if (e.key === "grocerease_auth_token" || e.key === "grocerease_user" || e.key === null) {
+        const synced = readStoredAuthState();
+        setToken(synced.token);
+        setUser(synced.user);
+      }
+      if (e.key === "grocerease_current_supermarket") {
+        try {
+          setCurrentSupermarket(e.newValue ? JSON.parse(e.newValue) : null);
+        } catch (_) {}
+      }
+    };
+    window.addEventListener("storage", handleStorageSync);
+    return () => window.removeEventListener("storage", handleStorageSync);
+  }, []);
 
   // Load all supermarkets from backend
   const loadSupermarkets = useCallback(async () => {

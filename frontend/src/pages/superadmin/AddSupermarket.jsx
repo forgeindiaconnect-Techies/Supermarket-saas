@@ -434,11 +434,9 @@ export default function AddSupermarket() {
     setConfirmPassword(pwd);
     setSelectedPlanId("Premium");
     setBillingCycle("Monthly");
-    setOnlineAvailable(false);
-    setOfflineAvailable(false);
     setStoreType("Grocery & Supermarket");
-    setOnlineAvailable(true);
-    setOfflineAvailable(true);
+    setOnlineDeliveryAvailable(true);
+    setSelfPickupAvailable(true);
     setErrors({});
     setGeneralError("");
   };
@@ -496,8 +494,12 @@ export default function AddSupermarket() {
 
   const validateStep2 = () => {
     const newErr = {};
-    if (!adminUsername.trim() || adminUsername.trim().length < 3) {
+    const cleanUser = adminUsername.trim().toLowerCase();
+    const reservedUsernames = ["admin", "superadmin", "super_admin", "super admin"];
+    if (!cleanUser || cleanUser.length < 3) {
       newErr.adminUsername = "Admin username must be at least 3 characters.";
+    } else if (reservedUsernames.includes(cleanUser)) {
+      newErr.adminUsername = `"${cleanUser}" is reserved for the platform Super Admin. Please choose a store-specific username.`;
     }
 
     const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
@@ -684,7 +686,11 @@ export default function AddSupermarket() {
         });
 
         // Trigger global supermarkets reload in background so Manage & Registered tabs update immediately
-        if (loadSupermarkets) await loadSupermarkets();
+        if (loadSupermarkets) {
+          try {
+            await loadSupermarkets();
+          } catch (_) {}
+        }
 
         // Advance to Success screen (Step 6)
         setCurrentStep(6);
@@ -693,13 +699,18 @@ export default function AddSupermarket() {
         setGeneralError(res.data?.message || "Failed to register supermarket.");
       }
     } catch (err) {
+      const status = err.response?.status;
       const serverMsg =
         err.response?.data?.message ||
         err.response?.data?.error ||
         (typeof err.response?.data === "string" ? err.response.data : "") ||
         err.message ||
         "Server error while registering supermarket. Please check connection.";
-      setGeneralError(serverMsg);
+      if (status === 401 || status === 403) {
+        setGeneralError(`${serverMsg} If you logged in as a Store Admin in another tab, please sign in again as Super Admin.`);
+      } else {
+        setGeneralError(serverMsg);
+      }
     } finally {
       setSubmitting(false);
     }
@@ -1149,8 +1160,12 @@ export default function AddSupermarket() {
     setConfirmPassword(newPwd);
     setSelectedPlanId("Premium");
     setBillingCycle("Monthly");
-    setOnlineAvailable(false);
-    setOfflineAvailable(false);
+    setOnlineDeliveryAvailable(false);
+    setSelfPickupAvailable(true);
+    setDeliveryUsername("");
+    setDeliveryPassword("Delivery@123");
+    setDeliveryStaffName("");
+    setDeliveryPhone("");
     setCreatedData(null);
     setErrors({});
     setGeneralError("");
@@ -2125,7 +2140,7 @@ export default function AddSupermarket() {
                     type="email"
                     className="asm-input"
                     placeholder="e.g. admin@grocerease.store (lowercase only)"
-                    value={adminEmail || email}
+                    value={adminEmail}
                     onChange={(e) => {
                       const val = e.target.value.toLowerCase().replace(/[^a-z0-9@._+-]/g, "");
                       setAdminEmail(val);
@@ -3361,12 +3376,12 @@ export default function AddSupermarket() {
                       borderRadius: "6px",
                       fontSize: "0.8rem",
                       fontWeight: 700,
-                      backgroundColor: onlineAvailable ? "#dcfce7" : "#fee2e2",
-                      color: onlineAvailable ? "#166534" : "#991b1b",
-                      border: onlineAvailable ? "1px solid #86efac" : "1px solid #fca5a5",
+                      backgroundColor: (createdData.onlineDeliveryAvailable ?? onlineDeliveryAvailable) ? "#dcfce7" : "#fee2e2",
+                      color: (createdData.onlineDeliveryAvailable ?? onlineDeliveryAvailable) ? "#166534" : "#991b1b",
+                      border: (createdData.onlineDeliveryAvailable ?? onlineDeliveryAvailable) ? "1px solid #86efac" : "1px solid #fca5a5",
                     }}
                   >
-                    Online: {onlineAvailable ? "Available" : "Not Available"}
+                    Online Delivery: {(createdData.onlineDeliveryAvailable ?? onlineDeliveryAvailable) ? "Available" : "Not Available"}
                   </span>
                   <span
                     style={{
@@ -3374,12 +3389,12 @@ export default function AddSupermarket() {
                       borderRadius: "6px",
                       fontSize: "0.8rem",
                       fontWeight: 700,
-                      backgroundColor: offlineAvailable ? "#dcfce7" : "#fee2e2",
-                      color: offlineAvailable ? "#166534" : "#991b1b",
-                      border: offlineAvailable ? "1px solid #86efac" : "1px solid #fca5a5",
+                      backgroundColor: (createdData.selfPickupAvailable ?? selfPickupAvailable) ? "#dcfce7" : "#fee2e2",
+                      color: (createdData.selfPickupAvailable ?? selfPickupAvailable) ? "#166534" : "#991b1b",
+                      border: (createdData.selfPickupAvailable ?? selfPickupAvailable) ? "1px solid #86efac" : "1px solid #fca5a5",
                     }}
                   >
-                    Offline: {offlineAvailable ? "Available" : "Not Available"}
+                    Self Pickup: {(createdData.selfPickupAvailable ?? selfPickupAvailable) ? "Available" : "Not Available"}
                   </span>
                 </div>
               </div>
@@ -3393,7 +3408,7 @@ export default function AddSupermarket() {
               type="button"
               className="asm-btn-download"
               onClick={() => {
-                const text = `GrocerEase Supermarket Credentials\nSupermarket: ${createdData.name}\nTenant ID: ${createdData.code || supermarketId}\nAdmin Username: ${adminUsername}\nPassword: ${adminPassword}\nLogin: ${window.location.origin}/login`;
+                const text = `GrocerEase Supermarket Credentials\nSupermarket: ${createdData.name}\nTenant ID: ${createdData.code || supermarketId}\nAdmin Username: ${createdData.credentials?.adminUsername || adminUsername}\nPassword: ${createdData.credentials?.adminPassword || adminPassword}\nLogin: ${window.location.origin}/login`;
                 handleCopyText(text, "all");
               }}
             >

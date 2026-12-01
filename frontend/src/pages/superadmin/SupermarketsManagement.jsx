@@ -279,14 +279,50 @@ export default function SupermarketsManagement() {
     e.preventDefault();
     setFormError("");
 
-    if (!formValues.name.trim() || !formValues.code.trim() || !formValues.adminUsername.trim() || !formValues.adminPassword.trim()) {
+    const cleanName = formValues.name.trim();
+    const cleanCode = formValues.code.trim().toUpperCase();
+    const cleanAdminUsername = formValues.adminUsername.trim().toLowerCase();
+    const cleanAdminPassword = formValues.adminPassword;
+    const cleanEmail = (formValues.email || `${cleanAdminUsername || "store"}@grocerease.store`).trim().toLowerCase();
+    const phone10 = (formValues.phone || "").replace(/\D/g, "").slice(-10);
+
+    if (!cleanName || !cleanCode || !cleanAdminUsername || !cleanAdminPassword) {
       setFormError("Supermarket name, code, admin username, and password are required.");
+      return;
+    }
+    if (cleanAdminUsername.length < 3) {
+      setFormError("Admin username must be at least 3 characters long.");
+      return;
+    }
+    if (["admin", "superadmin", "super_admin", "super admin"].includes(cleanAdminUsername)) {
+      setFormError(`"${cleanAdminUsername}" is reserved for Super Admin. Please choose a different Store Admin username.`);
+      return;
+    }
+    if (cleanAdminPassword.trim().length < 6) {
+      setFormError("Admin password must be at least 6 characters long.");
+      return;
+    }
+    if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(cleanEmail)) {
+      setFormError("Please enter a valid lowercase store email address.");
+      return;
+    }
+    if (!phone10 || !/^[6-9]\d{9}$/.test(phone10)) {
+      setFormError("Store contact phone must be a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.");
       return;
     }
 
     try {
       setIsSubmitting(true);
-      const res = await API.post("/super-admin/supermarkets", formValues);
+      const res = await API.post("/super-admin/supermarkets", {
+        ...formValues,
+        name: cleanName,
+        code: cleanCode,
+        email: cleanEmail,
+        phone: phone10,
+        adminUsername: cleanAdminUsername,
+        adminEmail: cleanEmail,
+        adminPassword: cleanAdminPassword,
+      });
       if (res.data?.success) {
         showToast(`✓ Supermarket "${formValues.name}" created successfully with admin username "${formValues.adminUsername}"!`);
         setIsAddModalOpen(false);

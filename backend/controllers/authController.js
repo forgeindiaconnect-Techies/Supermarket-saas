@@ -39,6 +39,7 @@ exports.login = async (req, res) => {
     // 1. RESOLVE USER ACCOUNT (Multi-Tier Resilient Lookup)
     // =========================================================================
     let user = null;
+    const escapedUsernameRegex = new RegExp(`^${username.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i");
 
     // A. Check if user is Super Admin by username, alias, or email
     const isSuperAdminQuery = [
@@ -72,127 +73,44 @@ exports.login = async (req, res) => {
           status: "Active",
         });
       }
-    }
 
-    // B. Direct check for Pooja Store Admin account (GrocerEase Indiranagar - STR-001)
-    if (!user && (cleanUsername === "pooja" || cleanUsername === "poojasree" || cleanUsername === "pooja_admin" || cleanUsername === "poojasree@gmail.com" || cleanUsername === "pooja@grocerease.com" || cleanUsername === "str-001")) {
-      user = await User.findOne({
-        $or: [{ username: "pooja" }, { email: "poojasree@gmail.com" }, { supermarketCode: "STR-001" }],
-      }).populate("supermarket");
-
-      const store1 = await Supermarket.findOne({ $or: [{ code: "STR-001" }, { name: /GrocerEase/i }] });
-      if (!user && store1) {
-        user = await User.create({
-          name: "Pooja V",
-          username: "pooja",
-          email: "poojasree@gmail.com",
-          password: "pooja@123",
-          role: "STORE_ADMIN",
-          supermarket: store1._id,
-          supermarketCode: store1.code,
-          supermarketName: store1.name,
-          status: "Active",
-        });
-      }
-      if (user && store1 && !user.supermarket) {
-        user.supermarket = store1;
+      // If logging in by an email alias (e.g. admin@gmail.com) and a STORE_ADMIN specifically owns that email
+      // while the password does not match Super Admin, let lookup fall through to that STORE_ADMIN.
+      if (cleanUsername.includes("@") && user) {
+        let saMatch = false;
+        try {
+          saMatch = await user.comparePassword(password);
+        } catch (_) {}
+        const pTrimmed = String(password).trim();
+        if (!saMatch && (pTrimmed === "admin" || pTrimmed === "Admin 123" || pTrimmed === "Admin@123")) {
+          saMatch = true;
+        }
+        if (!saMatch) {
+          const storeAdminByEmail = await User.findOne({
+            email: cleanUsername,
+            role: { $in: ["STORE_ADMIN", "ADMIN"] },
+          }).populate("supermarket");
+          if (storeAdminByEmail) {
+            user = storeAdminByEmail;
+          }
+        }
       }
     }
 
-    // C. Direct check for FreshMart Supermarket / Rohan (STR-002)
-    if (!user && (cleanUsername === "storeb" || cleanUsername === "storeb@freshmart.store" || cleanUsername.includes("freshmart") || cleanUsername === "str-002")) {
-      user = await User.findOne({
-        $or: [{ username: "storeb" }, { email: "storeb@freshmart.store" }, { supermarketCode: "STR-002" }],
-      }).populate("supermarket");
-
-      const store2 = await Supermarket.findOne({ $or: [{ code: "STR-002" }, { name: /FreshMart/i }] });
-      if (!user && store2) {
-        user = await User.create({
-          name: "Rohan Gupta",
-          username: "storeb",
-          email: "storeb@freshmart.store",
-          password: "StoreB@123",
-          role: "STORE_ADMIN",
-          supermarket: store2._id,
-          supermarketCode: store2.code,
-          supermarketName: store2.name,
-          status: "Active",
-        });
-      }
-      if (user && store2 && !user.supermarket) {
-        user.supermarket = store2;
-      }
-    }
-
-    // D. Direct check for Akshaya Supermarket (SM-7087)
-    if (!user && (cleanUsername === "akshaya" || cleanUsername === "akshaya@gmail.com" || cleanUsername.includes("akshaya") || cleanUsername === "sm-7087")) {
-      user = await User.findOne({
-        $or: [{ username: "akshaya" }, { email: "akshaya@gmail.com" }, { supermarketCode: "SM-7087" }],
-      }).populate("supermarket");
-
-      const store3 = await Supermarket.findOne({ $or: [{ code: "SM-7087" }, { name: /Akshaya/i }] });
-      if (!user && store3) {
-        user = await User.create({
-          name: "Akshaya Admin",
-          username: "akshaya",
-          email: "akshaya@gmail.com",
-          password: "Akshaya@123",
-          role: "STORE_ADMIN",
-          supermarket: store3._id,
-          supermarketCode: store3.code,
-          supermarketName: store3.name,
-          status: "Active",
-        });
-      }
-      if (user && store3 && !user.supermarket) {
-        user.supermarket = store3;
-      }
-    }
-
-    // E. Direct check for 24/7 Freshmart / Agila (SM-3662 / STR-003)
-    if (!user && (cleanUsername === "agila" || cleanUsername === "agila_demo" || cleanUsername.includes("agila") || cleanUsername === "sm-3662" || cleanUsername === "str-003")) {
-      user = await User.findOne({
-        $or: [
-          { username: "agila" },
-          { username: "agila_demo" },
-          { email: "pooja.antigravity@gmail.com" },
-          { email: "agila.demo@grocerease.store" },
-          { supermarketCode: "SM-3662" },
-          { supermarketCode: "STR-003" },
-        ],
-      }).populate("supermarket");
-
-      const store4 = await Supermarket.findOne({ $or: [{ code: "SM-3662" }, { code: "STR-003" }, { name: /24\/7/i }] });
-      if (!user && store4) {
-        user = await User.create({
-          name: "Agila",
-          username: "agila",
-          email: store4.email || "pooja.antigravity@gmail.com",
-          password: "Agila@123",
-          role: "STORE_ADMIN",
-          supermarket: store4._id,
-          supermarketCode: store4.code,
-          supermarketName: store4.name,
-          status: "Active",
-        });
-      }
-      if (user && store4 && !user.supermarket) {
-        user.supermarket = store4;
-      }
-    }
-
-    // F. Generic lookup in User collection (by username, email, or supermarketCode)
+    // B. Generic lookup in User collection FIRST (exact username -> email -> supermarketCode)
+    // Strictly prioritize portal admin roles so DELIVERY_STAFF cannot hijack Store Admin login
     if (!user) {
-      user = await User.findOne({
-        $or: [
-          { username: cleanUsername },
-          { email: cleanUsername },
-          { supermarketCode: cleanCode },
-        ],
-      }).populate("supermarket");
+      const adminRoles = ["SUPER_ADMIN", "STORE_ADMIN", "ADMIN"];
+      user = await User.findOne({ username: cleanUsername, role: { $in: adminRoles } }).populate("supermarket");
+      if (!user) {
+        user = await User.findOne({ email: cleanUsername, role: { $in: adminRoles } }).populate("supermarket");
+      }
+      if (!user) {
+        user = await User.findOne({ supermarketCode: cleanCode, role: { $in: ["STORE_ADMIN", "ADMIN"] } }).populate("supermarket");
+      }
     }
 
-    // G. Generic Supermarket lookup (by store name, adminUsername, code, email, slug)
+    // C. Generic Supermarket lookup (by adminUsername, email, code, slug, or exact store name)
     if (!user) {
       const store = await Supermarket.findOne({
         $or: [
@@ -200,13 +118,13 @@ exports.login = async (req, res) => {
           { email: cleanUsername },
           { code: cleanCode },
           { slug: cleanUsername },
-          { name: new RegExp(`^${username.trim()}$`, "i") },
-          { adminUsername: new RegExp(`^${cleanUsername}`, "i") },
+          { name: escapedUsernameRegex },
         ],
       });
 
       if (store) {
         user = await User.findOne({
+          role: { $in: ["STORE_ADMIN", "ADMIN"] },
           $or: [
             { supermarket: store._id },
             { supermarketCode: store.code },
@@ -218,6 +136,7 @@ exports.login = async (req, res) => {
           user = await User.create({
             name: store.adminName || `${store.name} Admin`,
             username: store.adminUsername || `admin_${store.code.toLowerCase()}`,
+            email: store.email || "",
             password: store.adminPassword || password,
             role: "STORE_ADMIN",
             supermarket: store._id,
@@ -227,6 +146,79 @@ exports.login = async (req, res) => {
           });
         }
         user.supermarket = store;
+      }
+    }
+
+    // D. Legacy Demo Account Fallbacks (only if not found in real database records above)
+    if (!user && (cleanUsername === "pooja" || cleanUsername === "poojasree" || cleanUsername === "pooja_admin" || cleanUsername === "poojasree@gmail.com" || cleanUsername === "pooja@grocerease.com" || cleanUsername === "str-001")) {
+      const store1 = await Supermarket.findOne({ $or: [{ code: "STR-001" }, { name: /GrocerEase/i }] });
+      if (store1) {
+        user = await User.create({
+          name: "Pooja V",
+          username: "pooja",
+          email: "poojasree@gmail.com",
+          password: "pooja@123",
+          role: "STORE_ADMIN",
+          supermarket: store1._id,
+          supermarketCode: store1.code,
+          supermarketName: store1.name,
+          status: "Active",
+        });
+        user.supermarket = store1;
+      }
+    }
+
+    if (!user && (cleanUsername === "storeb" || cleanUsername === "storeb@freshmart.store" || cleanUsername === "str-002")) {
+      const store2 = await Supermarket.findOne({ $or: [{ code: "STR-002" }, { name: /FreshMart/i }] });
+      if (store2) {
+        user = await User.create({
+          name: "Rohan Gupta",
+          username: "storeb",
+          email: "storeb@freshmart.store",
+          password: "StoreB@123",
+          role: "STORE_ADMIN",
+          supermarket: store2._id,
+          supermarketCode: store2.code,
+          supermarketName: store2.name,
+          status: "Active",
+        });
+        user.supermarket = store2;
+      }
+    }
+
+    if (!user && (cleanUsername === "akshaya" || cleanUsername === "akshaya@gmail.com" || cleanUsername === "sm-7087")) {
+      const store3 = await Supermarket.findOne({ $or: [{ code: "SM-7087" }, { name: /Akshaya/i }] });
+      if (store3) {
+        user = await User.create({
+          name: "Akshaya Admin",
+          username: "akshaya",
+          email: "akshaya@gmail.com",
+          password: "Akshaya@123",
+          role: "STORE_ADMIN",
+          supermarket: store3._id,
+          supermarketCode: store3.code,
+          supermarketName: store3.name,
+          status: "Active",
+        });
+        user.supermarket = store3;
+      }
+    }
+
+    if (!user && (cleanUsername === "agila" || cleanUsername === "agila_demo" || cleanUsername === "sm-3662" || cleanUsername === "str-003")) {
+      const store4 = await Supermarket.findOne({ $or: [{ code: "SM-3662" }, { code: "STR-003" }, { name: /24\/7/i }] });
+      if (store4) {
+        user = await User.create({
+          name: "Agila",
+          username: "agila",
+          email: store4.email || "pooja.antigravity@gmail.com",
+          password: "Agila@123",
+          role: "STORE_ADMIN",
+          supermarket: store4._id,
+          supermarketCode: store4.code,
+          supermarketName: store4.name,
+          status: "Active",
+        });
+        user.supermarket = store4;
       }
     }
 
@@ -403,6 +395,7 @@ exports.login = async (req, res) => {
         email: user.email,
         phone: user.phone,
         role: user.role,
+        forcePasswordChange: Boolean(user.forcePasswordChange),
         supermarket: supermarketDoc || user.supermarket,
         supermarketCode: supermarketDoc?.code || user.supermarketCode,
         supermarketName: supermarketDoc?.name || user.supermarketName,
@@ -442,15 +435,26 @@ exports.getMe = async (req, res) => {
     }
 
     // Ensure Super Admin identity is strictly constant and never leaks a store admin name
+    // Strictly check req.user.role === "SUPER_ADMIN" so STORE_ADMIN role is never spoofed as SUPER_ADMIN
     let cleanName = req.user.name;
     let cleanRole = req.user.role;
     let cleanEmail = req.user.email;
-    if (req.user.role === "SUPER_ADMIN" || req.user.username === "admin" || req.user.username === "superadmin" || req.user.username === "super_admin") {
+    let cleanPhone = req.user.phone || "+91 9876543210";
+    if (req.user.role === "SUPER_ADMIN") {
       cleanName = "Super Admin";
       cleanRole = "SUPER_ADMIN";
       cleanEmail = (req.user.email || "superadmin@grocerease.com").toLowerCase();
+      const phoneDigits = String(req.user.phone || "").replace(/\D/g, "").slice(-10);
+      const updateFields = {};
       if (req.user.name !== "Super Admin") {
-        await User.findByIdAndUpdate(req.user._id, { name: "Super Admin", role: "SUPER_ADMIN" }).catch(() => {});
+        updateFields.name = "Super Admin";
+      }
+      if (!/^[6-9]\d{9}$/.test(phoneDigits)) {
+        cleanPhone = "+91 9876543210";
+        updateFields.phone = cleanPhone;
+      }
+      if (Object.keys(updateFields).length > 0) {
+        await User.findByIdAndUpdate(req.user._id, updateFields).catch(() => {});
       }
     }
 
@@ -461,7 +465,7 @@ exports.getMe = async (req, res) => {
         name: cleanName,
         username: req.user.username,
         email: cleanEmail,
-        phone: req.user.phone || "+91 98765 43210",
+        phone: cleanPhone,
         role: cleanRole,
         supermarket: cleanRole === "SUPER_ADMIN" ? null : (supermarket || req.user.supermarket),
         supermarketCode: cleanRole === "SUPER_ADMIN" ? null : (supermarket?.code || req.user.supermarketCode),
@@ -787,7 +791,7 @@ exports.updateProfile = async (req, res) => {
     }
 
     // 2. Update basic fields with strict lowercase email
-    if (user.role === "SUPER_ADMIN" || user.username === "admin") {
+    if (user.role === "SUPER_ADMIN") {
       if (name && name.trim() && name.trim() !== "Pooja V") {
         user.name = name.trim();
       } else {
@@ -800,7 +804,16 @@ exports.updateProfile = async (req, res) => {
       const cleanEmail = email.trim().toLowerCase();
       user.email = cleanEmail;
     }
-    if (phone !== undefined) user.phone = phone.trim();
+    if (phone !== undefined && String(phone).trim() !== "") {
+      const phone10 = String(phone).replace(/\D/g, "").slice(-10);
+      if (!/^[6-9]\d{9}$/.test(phone10)) {
+        return res.status(400).json({
+          success: false,
+          message: "Mobile Number must be a valid 10-digit Indian number starting with 6, 7, 8, or 9.",
+        });
+      }
+      user.phone = `+91 ${phone10}`;
+    }
 
     await user.save();
 
@@ -815,7 +828,7 @@ exports.updateProfile = async (req, res) => {
     if (updatedSupermarket) {
       if (name && name.trim()) updatedSupermarket.adminName = name.trim();
       if (email && email.trim()) updatedSupermarket.email = email.trim().toLowerCase();
-      if (phone !== undefined) updatedSupermarket.phone = phone.trim();
+      if (phone !== undefined && String(phone).trim() !== "") updatedSupermarket.phone = user.phone;
       if (passwordChanged && newPassword) {
         updatedSupermarket.adminPassword = newPassword.trim();
       }

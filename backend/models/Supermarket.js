@@ -211,7 +211,7 @@ const supermarketSchema = new mongoose.Schema(
   }
 );
 
-supermarketSchema.pre("save", function (next) {
+supermarketSchema.pre("save", async function () {
   if (this.email) {
     this.email = String(this.email).trim().toLowerCase();
   }
@@ -233,7 +233,6 @@ supermarketSchema.pre("save", function (next) {
   } else if (this.offlineAvailable !== undefined && this.offlineAvailable !== null) {
     this.selfPickupAvailable = Boolean(this.offlineAvailable);
   }
-  if (typeof next === "function") next();
 });
 
 supermarketSchema.index({ code: 1 }, { unique: true });
