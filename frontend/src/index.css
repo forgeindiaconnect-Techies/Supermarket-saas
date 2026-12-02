@@ -307,8 +307,32 @@ button {
 }
 
 /* ============================================================================
-   LAPTOP & MULTI-RESOLUTION RESPONSIVE SYSTEM (1280x720 to 1920x1080+)
+   ALL-DEVICE RESPONSIVE SYSTEM (320px Mobile -> 1920px+ Desktop)
    ============================================================================ */
+/* 1. Sidebar: keep bottom profile/logout always visible; scroll only nav list */
+.admin-sidebar,
+.sa-sidebar {
+  height: 100vh !important;
+  max-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.sidebar-nav,
+.sa-sidebar-nav {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.sidebar-footer,
+.sa-sidebar-footer {
+  flex-shrink: 0 !important;
+}
+
+/* 2. Prevent table left-edge clipping (e.g. Barcode Directory PRODUCT DETAILS) */
 .admin-main-content,
 .sa-main-content,
 .sa-page-container,
@@ -320,38 +344,32 @@ button {
   box-sizing: border-box;
 }
 
-/* Equal-height, aligned dashboard cards */
-.sa-kpi-card,
-.db-kpi-card,
-.db-card,
-.sa-section-card {
-  box-sizing: border-box;
-}
-
-/* Responsive table wrappers: scroll horizontally only when needed */
 .sa-sub-table-container,
 .orders-table-card,
 .console-ledger-table-wrapper,
 .pm-table-wrap,
+.bc-table-wrap,
 .del-table-wrap {
-  max-width: 100%;
-  overflow-x: auto;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
   -webkit-overflow-scrolling: touch;
+  text-align: left !important;
 }
 
-/* Responsive modals across all laptop heights (720px - 1080px) */
 .pm-modal-card,
 .sa-modal-card,
 .sa-modal-box,
 .del-modal-card,
 .pick-modal-card {
-  max-width: calc(100vw - 2rem);
+  max-width: calc(100vw - 1.5rem);
   max-height: 90vh;
   overflow-y: auto;
   box-sizing: border-box;
 }
 
-/* Medium Laptops (1281px - 1440px, e.g., 1366x768 & 1440x900) */
+/* Medium & Large Laptops (1280px - 1440px) */
 @media (max-width: 1440px) {
   .sa-page-container {
     padding: 1rem 1.25rem !important;
@@ -381,8 +399,8 @@ button {
   }
 }
 
-/* Small & Compact Laptops (<= 1280px, e.g., 1280x720 & 11"-13" displays) */
-@media (max-width: 1280px) {
+/* Small Laptops & Tablets Landscape (1024px - 1279px) */
+@media (max-width: 1279px) {
   .sa-kpi-grid,
   .db-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -402,20 +420,90 @@ button {
   }
 }
 
-/* Large Laptops & Full HD+ Displays (>= 1680px, e.g., 1920x1080+) */
-@media (min-width: 1680px) {
+/* Tablets Portrait (768px - 1023px) */
+@media (max-width: 1023px) {
+  .sa-detail-split-row-1,
+  .settings-form-row-2col,
+  .se-row-2col,
+  .asm-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Large Mobile (481px - 767px) */
+@media (max-width: 767px) {
+  .sa-page-container,
+  .pm-page-container,
+  .del-page-container,
+  .pick-page-container {
+    padding: 0.75rem 0.875rem !important;
+  }
+
+  .sa-kpi-grid,
+  .db-kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .sa-filter-btn-group,
+  .sa-action-btn-group {
+    flex-wrap: wrap !important;
+  }
+}
+
+/* Small Mobile (320px - 480px) */
+@media (max-width: 480px) {
+  .sa-page-container,
+  .pm-page-container,
+  .del-page-container,
+  .pick-page-container {
+    padding: 0.625rem 0.75rem !important;
+  }
+
+  .sa-page-header,
+  .db-card,
+  .sa-section-card {
+    padding: 0.875rem !important;
+  }
+}
+
+/* Desktop Monitors (>= 1920px) */
+@media (min-width: 1920px) {
   .sa-page-container,
   .db-page-container,
   .customer-content {
-    max-width: 1640px;
+    max-width: 1680px;
     margin-left: auto;
     margin-right: auto;
   }
 }
 
 /* ============================================================================
-   LAPTOP & MULTI-RESOLUTION RESPONSIVE SYSTEM (1280x720 to 1920x1080+)
+   ALL-DEVICE RESPONSIVE SYSTEM (320px Mobile -> 1920px+ Desktop)
    ============================================================================ */
+/* 1. Sidebar: keep bottom profile/logout always visible; scroll only nav list */
+.admin-sidebar,
+.sa-sidebar {
+  height: 100vh !important;
+  max-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.sidebar-nav,
+.sa-sidebar-nav {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.sidebar-footer,
+.sa-sidebar-footer {
+  flex-shrink: 0 !important;
+}
+
+/* 2. Prevent table left-edge clipping (e.g. Barcode Directory PRODUCT DETAILS) */
 .admin-main-content,
 .sa-main-content,
 .sa-page-container,
@@ -427,38 +515,32 @@ button {
   box-sizing: border-box;
 }
 
-/* Equal-height, aligned dashboard cards */
-.sa-kpi-card,
-.db-kpi-card,
-.db-card,
-.sa-section-card {
-  box-sizing: border-box;
-}
-
-/* Responsive table wrappers: scroll horizontally only when needed */
 .sa-sub-table-container,
 .orders-table-card,
 .console-ledger-table-wrapper,
 .pm-table-wrap,
+.bc-table-wrap,
 .del-table-wrap {
-  max-width: 100%;
-  overflow-x: auto;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
   -webkit-overflow-scrolling: touch;
+  text-align: left !important;
 }
 
-/* Responsive modals across all laptop heights (720px - 1080px) */
 .pm-modal-card,
 .sa-modal-card,
 .sa-modal-box,
 .del-modal-card,
 .pick-modal-card {
-  max-width: calc(100vw - 2rem);
+  max-width: calc(100vw - 1.5rem);
   max-height: 90vh;
   overflow-y: auto;
   box-sizing: border-box;
 }
 
-/* Medium Laptops (1281px - 1440px, e.g., 1366x768 & 1440x900) */
+/* Medium & Large Laptops (1280px - 1440px) */
 @media (max-width: 1440px) {
   .sa-page-container {
     padding: 1rem 1.25rem !important;
@@ -488,8 +570,8 @@ button {
   }
 }
 
-/* Small & Compact Laptops (<= 1280px, e.g., 1280x720 & 11"-13" displays) */
-@media (max-width: 1280px) {
+/* Small Laptops & Tablets Landscape (1024px - 1279px) */
+@media (max-width: 1279px) {
   .sa-kpi-grid,
   .db-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -509,12 +591,58 @@ button {
   }
 }
 
-/* Large Laptops & Full HD+ Displays (>= 1680px, e.g., 1920x1080+) */
-@media (min-width: 1680px) {
+/* Tablets Portrait (768px - 1023px) */
+@media (max-width: 1023px) {
+  .sa-detail-split-row-1,
+  .settings-form-row-2col,
+  .se-row-2col,
+  .asm-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Large Mobile (481px - 767px) */
+@media (max-width: 767px) {
+  .sa-page-container,
+  .pm-page-container,
+  .del-page-container,
+  .pick-page-container {
+    padding: 0.75rem 0.875rem !important;
+  }
+
+  .sa-kpi-grid,
+  .db-kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .sa-filter-btn-group,
+  .sa-action-btn-group {
+    flex-wrap: wrap !important;
+  }
+}
+
+/* Small Mobile (320px - 480px) */
+@media (max-width: 480px) {
+  .sa-page-container,
+  .pm-page-container,
+  .del-page-container,
+  .pick-page-container {
+    padding: 0.625rem 0.75rem !important;
+  }
+
+  .sa-page-header,
+  .db-card,
+  .sa-section-card {
+    padding: 0.875rem !important;
+  }
+}
+
+/* Desktop Monitors (>= 1920px) */
+@media (min-width: 1920px) {
   .sa-page-container,
   .db-page-container,
   .customer-content {
-    max-width: 1640px;
+    max-width: 1680px;
     margin-left: auto;
     margin-right: auto;
   }

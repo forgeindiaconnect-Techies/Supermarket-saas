@@ -1246,3 +1246,18 @@
   color: #eff6ff !important;
 }
 
+/* Keep View Details & action buttons consistently left-aligned in a straight column */
+.orders-table th.th-action,
+.orders-table td.td-action {
+  text-align: left !important;
+}
+
+.orders-table td.td-action .orders-actions-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+}
+

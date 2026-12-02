@@ -183,26 +183,12 @@ export default function AddSupermarket() {
   const [onlineDeliveryAvailable, setOnlineDeliveryAvailable] = useState(false);
   const [selfPickupAvailable, setSelfPickupAvailable] = useState(true);
 
-  // Dedicated Delivery Dashboard & Credentials (Online Delivery Only)
+  // Dedicated Delivery Dashboard & Credentials (Online Delivery Only — entered manually)
   const [deliveryUsername, setDeliveryUsername] = useState("");
-  const [deliveryPassword, setDeliveryPassword] = useState("Delivery@123");
+  const [deliveryPassword, setDeliveryPassword] = useState("");
   const [deliveryStaffName, setDeliveryStaffName] = useState("");
   const [deliveryPhone, setDeliveryPhone] = useState("");
   const [showDeliveryPassword, setShowDeliveryPassword] = useState(false);
-
-  // Synchronize delivery credentials defaults with supermarket name
-  useEffect(() => {
-    if (supermarketName && !deliveryUsername) {
-      const clean = supermarketName.toLowerCase().replace(/[^a-z0-9]/g, "");
-      setDeliveryUsername(`${clean}_delivery`);
-    }
-    if (supermarketName && !deliveryStaffName) {
-      setDeliveryStaffName(`${supermarketName} Delivery Fleet`);
-    }
-    if (mobileNumber && !deliveryPhone) {
-      setDeliveryPhone(mobileNumber);
-    }
-  }, [supermarketName, mobileNumber]);
 
   // ================= Step 2: Admin Credentials =================
   const [adminUsername, setAdminUsername] = useState("");
@@ -2486,12 +2472,15 @@ export default function AddSupermarket() {
               <span>Billing Details &amp; Period</span>
             </div>
 
-            <div className="asm-grid-3">
+            <div
+              className="asm-grid-3"
+              style={{ gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", alignItems: "end" }}
+            >
               {/* Custom Subscription Amount */}
               <div className="asm-form-group">
-                <label className="asm-label">
+                <label className="asm-label" style={{ whiteSpace: "nowrap" }}>
                   <span>Subscription Amount (₹)</span>
-                  <span className="asm-hint">Editable for discounts</span>
+                  <span className="asm-hint">Editable</span>
                 </label>
                 <div className="asm-input-box">
                   <div className="asm-badge-icon">
@@ -2558,7 +2547,7 @@ export default function AddSupermarket() {
               {/* Auto Renewal Toggle */}
               <div
                 className={`asm-toggle-box ${autoRenewal ? "checked" : ""}`}
-                style={{ gridColumn: "span 2" }}
+                style={{ gridColumn: "1 / -1" }}
                 onClick={() => setAutoRenewal((p) => !p)}
               >
                 <div className={`asm-switch ${autoRenewal ? "on" : ""}`}>

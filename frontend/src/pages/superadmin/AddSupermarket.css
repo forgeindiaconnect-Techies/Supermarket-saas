@@ -1857,3 +1857,21 @@ input[type="password"]::-ms-clear,
   border-color: rgba(248, 113, 113, 0.35);
   color: #fca5a5;
 }
+
+/* Keep Step navigation buttons side-by-side in the same row */
+.asm-form-footer {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
+}
+
+.asm-form-footer .asm-btn-prev,
+.asm-form-footer .asm-btn-next,
+.asm-form-footer .asm-btn-submit {
+  width: auto !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}

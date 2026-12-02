@@ -733,7 +733,17 @@ export default function PickupManagement() {
                         })()}
                       </td>
                       <td className="td-action">
-                        <div className="orders-actions-wrap">
+                        <div
+                          className="orders-actions-wrap"
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "flex-start",
+                            gap: "6px",
+                            flexWrap: "nowrap",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
                           <button
                             type="button"
                             className="order-action-view-btn"
