@@ -305,3 +305,217 @@ button {
     padding: 16px 12px 32px;
   }
 }
+
+/* ============================================================================
+   LAPTOP & MULTI-RESOLUTION RESPONSIVE SYSTEM (1280x720 to 1920x1080+)
+   ============================================================================ */
+.admin-main-content,
+.sa-main-content,
+.sa-page-container,
+.pm-page-container,
+.del-page-container,
+.pick-page-container,
+.customer-content {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Equal-height, aligned dashboard cards */
+.sa-kpi-card,
+.db-kpi-card,
+.db-card,
+.sa-section-card {
+  box-sizing: border-box;
+}
+
+/* Responsive table wrappers: scroll horizontally only when needed */
+.sa-sub-table-container,
+.orders-table-card,
+.console-ledger-table-wrapper,
+.pm-table-wrap,
+.del-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Responsive modals across all laptop heights (720px - 1080px) */
+.pm-modal-card,
+.sa-modal-card,
+.sa-modal-box,
+.del-modal-card,
+.pick-modal-card {
+  max-width: calc(100vw - 2rem);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Medium Laptops (1281px - 1440px, e.g., 1366x768 & 1440x900) */
+@media (max-width: 1440px) {
+  .sa-page-container {
+    padding: 1rem 1.25rem !important;
+  }
+
+  .sa-page-header,
+  .db-card,
+  .sa-section-card {
+    padding: 1rem 1.15rem !important;
+  }
+
+  .sa-kpi-grid,
+  .db-kpi-grid {
+    gap: 0.875rem !important;
+  }
+
+  .sa-kpi-number {
+    font-size: clamp(1.25rem, 1.8vw, 1.65rem) !important;
+  }
+
+  .sa-data-table th,
+  .sa-data-table td,
+  .orders-table th,
+  .orders-table td {
+    padding: 0.6875rem 0.75rem !important;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Small & Compact Laptops (<= 1280px, e.g., 1280x720 & 11"-13" displays) */
+@media (max-width: 1280px) {
+  .sa-kpi-grid,
+  .db-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .sa-page-header {
+    flex-wrap: wrap !important;
+    gap: 0.75rem !important;
+  }
+
+  .sa-page-header-content {
+    max-width: 100% !important;
+  }
+
+  .del-staff-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+  }
+}
+
+/* Large Laptops & Full HD+ Displays (>= 1680px, e.g., 1920x1080+) */
+@media (min-width: 1680px) {
+  .sa-page-container,
+  .db-page-container,
+  .customer-content {
+    max-width: 1640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ============================================================================
+   LAPTOP & MULTI-RESOLUTION RESPONSIVE SYSTEM (1280x720 to 1920x1080+)
+   ============================================================================ */
+.admin-main-content,
+.sa-main-content,
+.sa-page-container,
+.pm-page-container,
+.del-page-container,
+.pick-page-container,
+.customer-content {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Equal-height, aligned dashboard cards */
+.sa-kpi-card,
+.db-kpi-card,
+.db-card,
+.sa-section-card {
+  box-sizing: border-box;
+}
+
+/* Responsive table wrappers: scroll horizontally only when needed */
+.sa-sub-table-container,
+.orders-table-card,
+.console-ledger-table-wrapper,
+.pm-table-wrap,
+.del-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Responsive modals across all laptop heights (720px - 1080px) */
+.pm-modal-card,
+.sa-modal-card,
+.sa-modal-box,
+.del-modal-card,
+.pick-modal-card {
+  max-width: calc(100vw - 2rem);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Medium Laptops (1281px - 1440px, e.g., 1366x768 & 1440x900) */
+@media (max-width: 1440px) {
+  .sa-page-container {
+    padding: 1rem 1.25rem !important;
+  }
+
+  .sa-page-header,
+  .db-card,
+  .sa-section-card {
+    padding: 1rem 1.15rem !important;
+  }
+
+  .sa-kpi-grid,
+  .db-kpi-grid {
+    gap: 0.875rem !important;
+  }
+
+  .sa-kpi-number {
+    font-size: clamp(1.25rem, 1.8vw, 1.65rem) !important;
+  }
+
+  .sa-data-table th,
+  .sa-data-table td,
+  .orders-table th,
+  .orders-table td {
+    padding: 0.6875rem 0.75rem !important;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Small & Compact Laptops (<= 1280px, e.g., 1280x720 & 11"-13" displays) */
+@media (max-width: 1280px) {
+  .sa-kpi-grid,
+  .db-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .sa-page-header {
+    flex-wrap: wrap !important;
+    gap: 0.75rem !important;
+  }
+
+  .sa-page-header-content {
+    max-width: 100% !important;
+  }
+
+  .del-staff-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+  }
+}
+
+/* Large Laptops & Full HD+ Displays (>= 1680px, e.g., 1920x1080+) */
+@media (min-width: 1680px) {
+  .sa-page-container,
+  .db-page-container,
+  .customer-content {
+    max-width: 1640px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
