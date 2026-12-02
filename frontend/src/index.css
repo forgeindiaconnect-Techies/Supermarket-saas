@@ -358,15 +358,41 @@ button {
   text-align: left !important;
 }
 
+/* Responsive modals across all laptop heights (100dvh - 32px) */
+.pm-modal-overlay,
+.om-modal-overlay,
+.sa-modal-overlay,
+.del-modal-overlay,
+.pick-modal-overlay {
+  padding: 16px !important;
+  overflow-y: auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
 .pm-modal-card,
+.om-modal-card,
+.invoice-modal-card,
 .sa-modal-card,
 .sa-modal-box,
 .del-modal-card,
 .pick-modal-card {
-  max-width: calc(100vw - 1.5rem);
-  max-height: 90vh;
-  overflow-y: auto;
-  box-sizing: border-box;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100dvh - 32px) !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+
+.pm-modal-header,
+.pm-modal-footer,
+.sa-modal-header,
+.sa-modal-footer,
+.del-modal-header,
+.del-modal-footer,
+.pick-modal-header,
+.pick-modal-footer {
+  flex-shrink: 0 !important;
 }
 
 /* Medium & Large Laptops (1280px - 1440px) */
@@ -529,15 +555,41 @@ button {
   text-align: left !important;
 }
 
+/* Responsive modals across all laptop heights (100dvh - 32px) */
+.pm-modal-overlay,
+.om-modal-overlay,
+.sa-modal-overlay,
+.del-modal-overlay,
+.pick-modal-overlay {
+  padding: 16px !important;
+  overflow-y: auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
 .pm-modal-card,
+.om-modal-card,
+.invoice-modal-card,
 .sa-modal-card,
 .sa-modal-box,
 .del-modal-card,
 .pick-modal-card {
-  max-width: calc(100vw - 1.5rem);
-  max-height: 90vh;
-  overflow-y: auto;
-  box-sizing: border-box;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100dvh - 32px) !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+
+.pm-modal-header,
+.pm-modal-footer,
+.sa-modal-header,
+.sa-modal-footer,
+.del-modal-header,
+.del-modal-footer,
+.pick-modal-header,
+.pick-modal-footer {
+  flex-shrink: 0 !important;
 }
 
 /* Medium & Large Laptops (1280px - 1440px) */
