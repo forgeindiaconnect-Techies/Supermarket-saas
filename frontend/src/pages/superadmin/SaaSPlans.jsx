@@ -816,12 +816,12 @@ GrocerEase Platform Super Admin Operations`
                 </h3>
                 <span className="sa-kpi-label">Expiring Tomorrow / Expired</span>
                 <div
-                  className="sa-kpi-badge"
+                  className={`sa-kpi-badge ${metrics.urgent > 0 ? "" : "positive"}`}
                   style={{
                     color:
                       metrics.urgent > 0
                         ? isDark ? "#fca5a5" : "#b91c1c"
-                        : isDark ? "#bce3d3" : "#64748b",
+                        : isDark ? "#34d399" : "#059669",
                     fontWeight: 750,
                   }}
                 >

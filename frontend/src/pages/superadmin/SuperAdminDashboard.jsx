@@ -331,17 +331,6 @@ export default function SuperAdminDashboard() {
               </div>
             </div>
           </div>
-          {/* Green Smooth Upward Sparkline */}
-          <div className="sa-exact-kpi-spark">
-            <svg viewBox="0 0 90 40" fill="none" className="sa-sparkline-svg">
-              <path
-                d="M4,34 C25,32 35,22 55,24 C72,26 80,12 86,6"
-                stroke="#10b981"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
         </div>
 
         {/* Card 2: Active Subscriptions */}
@@ -364,17 +353,6 @@ export default function SuperAdminDashboard() {
                 </span>
               </div>
             </div>
-          </div>
-          {/* Blue Smooth Curve Sparkline */}
-          <div className="sa-exact-kpi-spark">
-            <svg viewBox="0 0 90 40" fill="none" className="sa-sparkline-svg">
-              <path
-                d="M4,32 C22,30 36,20 54,22 C70,24 78,14 86,8"
-                stroke="#0284c7"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-              />
-            </svg>
           </div>
         </div>
 
@@ -401,17 +379,6 @@ export default function SuperAdminDashboard() {
               </div>
             </div>
           </div>
-          {/* Orange Smooth Curve Sparkline derived from real trend */}
-          <div className="sa-exact-kpi-spark">
-            <svg viewBox="0 0 90 40" fill="none" className="sa-sparkline-svg">
-              <path
-                d={revenueSparkline}
-                stroke="#f97316"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
         </div>
 
         {/* Card 4: Platform Growth */}
@@ -436,17 +403,6 @@ export default function SuperAdminDashboard() {
                 </span>
               </div>
             </div>
-          </div>
-          {/* Purple Smooth Curve Sparkline */}
-          <div className="sa-exact-kpi-spark">
-            <svg viewBox="0 0 90 40" fill="none" className="sa-sparkline-svg">
-              <path
-                d="M4,32 C22,32 38,18 54,20 C70,22 78,8 86,6"
-                stroke="#a855f7"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-              />
-            </svg>
           </div>
         </div>
       </section>

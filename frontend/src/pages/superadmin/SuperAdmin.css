@@ -8764,3 +8764,27 @@ input[type="password"]::-ms-clear,
   z-index: 10 !important;
   opacity: 1 !important;
 }
+
+/* Dark Forest Emerald override for RegisteredSupermarkets store hero banner & KPI badges */
+.super-admin-container[data-theme="dark"] .sa-store-hero-banner-card,
+.super-admin-container[data-theme="dark"] .sa-store-hero-banner,
+.super-admin-container[data-theme="dark"] .sa-hero-banner-card {
+  background: #092017 !important;
+  border-color: rgba(52, 211, 153, 0.28) !important;
+}
+
+.super-admin-container[data-theme="dark"] .sa-hero-store-name {
+  color: #ecfdf5 !important;
+}
+
+.super-admin-container[data-theme="dark"] .sa-hero-store-tagline,
+.super-admin-container[data-theme="dark"] .sa-hero-meta-item {
+  color: #bce3d3 !important;
+}
+
+.super-admin-container[data-theme="dark"] .sa-detail-kpi-grid .sa-kpi-badge,
+.super-admin-container[data-theme="dark"] .sa-kpi-badge.positive {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.3) !important;
+}

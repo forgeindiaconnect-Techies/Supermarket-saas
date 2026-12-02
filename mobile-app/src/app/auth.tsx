@@ -606,7 +606,7 @@ export default function CustomerAuthScreen() {
                       hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                     >
                       <Text style={styles.toggleVisibilityText}>
-                        {showPassword ? "👁️ Hide" : "👁️ Show"}
+                        {showPassword ? "Hide" : "Show"}
                       </Text>
                     </TouchableOpacity>
                   </View>
@@ -659,7 +659,7 @@ export default function CustomerAuthScreen() {
                       hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                     >
                       <Text style={styles.toggleVisibilityText}>
-                        {showPassword ? "👁️ Hide" : "👁️ Show"}
+                        {showPassword ? "Hide" : "Show"}
                       </Text>
                     </TouchableOpacity>
                   </View>

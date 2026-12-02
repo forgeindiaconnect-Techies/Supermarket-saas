@@ -483,7 +483,7 @@ const styles = StyleSheet.create({
   finalPrice: {
     fontSize: 28,
     fontWeight: "900",
-    color: "#D90429", // Vivid red from reference
+    color: "#0F172A",
   },
   originalPrice: {
     fontSize: 17,

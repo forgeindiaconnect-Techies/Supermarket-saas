@@ -1121,6 +1121,11 @@ export default function SuperAdminSettings() {
                     onClick={handleClearDemoData}
                     disabled={clearingDemo}
                     className="sa-telemetry-action-btn danger"
+                    style={{
+                      background: "#dc2626",
+                      color: "#ffffff",
+                      border: "1px solid #ef4444",
+                    }}
                   >
                     <Trash2 size={15} />
                     <span>{clearingDemo ? "Cleaning Data..." : "Clear Transient Demo Data"}</span>

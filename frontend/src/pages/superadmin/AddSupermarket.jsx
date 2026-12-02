@@ -1328,7 +1328,7 @@ export default function AddSupermarket() {
               <span>Basic Store Identity</span>
             </div>
 
-            <div className="asm-grid-2">
+            <div className="asm-grid-2" style={{ alignItems: "end" }}>
               {/* Field: Supermarket Name */}
               <div className="asm-form-group">
                 <label className="asm-label">
@@ -1541,7 +1541,7 @@ export default function AddSupermarket() {
               <span>Owner &amp; Manager Contact</span>
             </div>
 
-            <div className="asm-grid-2">
+            <div className="asm-grid-2" style={{ alignItems: "end" }}>
               {/* Field: Owner Name */}
               <div className="asm-form-group">
                 <label className="asm-label">
@@ -1682,7 +1682,7 @@ export default function AddSupermarket() {
               <span>Physical Store Location &amp; Tax</span>
             </div>
 
-            <div className="asm-grid-2">
+            <div className="asm-grid-2" style={{ alignItems: "end" }}>
               {/* Field: Street Address (Full Width) */}
               <div className="asm-form-group asm-grid-full">
                 <label className="asm-label">
@@ -2191,7 +2191,7 @@ export default function AddSupermarket() {
               <span>Store Administrator Login</span>
             </div>
 
-            <div className="asm-grid-2">
+            <div className="asm-grid-2" style={{ alignItems: "end" }}>
               {/* Field: Admin Username */}
               <div className="asm-form-group">
                 <label className="asm-label">
@@ -2257,7 +2257,7 @@ export default function AddSupermarket() {
               <span>Temporary Admin Password</span>
             </div>
 
-            <div className="asm-grid-2">
+            <div className="asm-grid-2" style={{ alignItems: "end" }}>
               {/* Field: Temporary Password */}
               <div className="asm-form-group">
                 <label className="asm-label">
@@ -2596,7 +2596,7 @@ export default function AddSupermarket() {
               <span>Store Setup &amp; Regional Options</span>
             </div>
 
-            <div className="asm-grid-2">
+            <div className="asm-grid-2" style={{ alignItems: "end" }}>
               {/* Store Type */}
               <div className="asm-form-group">
                 <label className="asm-label">

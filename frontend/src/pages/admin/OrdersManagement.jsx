@@ -1848,7 +1848,13 @@ export default function OrdersManagement() {
               <div className="om-receipt-row">
                 <span>Transaction ID:</span>
                 <strong>
-                  {selectedOrder.paymentId || selectedOrder.transactionId || `TXN-${(selectedOrder.orderNumber || "").replace(/^ORD-/, "")}`}
+                  {(() => {
+                    const rawTxn = selectedOrder.paymentId || selectedOrder.transactionId || `TXN-${(selectedOrder.orderNumber || "").replace(/^ORD-/, "")}`;
+                    if ((selectedOrder.paymentStatus === "Completed" || selectedOrder.paymentStatus === "Approved") && String(rawTxn).startsWith("PENDING-")) {
+                      return String(rawTxn).replace(/^PENDING-/, "TXN-");
+                    }
+                    return rawTxn;
+                  })()}
                 </strong>
               </div>
               <div className="om-receipt-row">
@@ -1879,7 +1885,7 @@ export default function OrdersManagement() {
                     fontWeight: 800,
                   }}
                 >
-                  {selectedOrder.paymentStatus}
+                  {selectedOrder.paymentStatus === "Completed" ? "Paid" : selectedOrder.paymentStatus}
                 </span>
               </div>
 

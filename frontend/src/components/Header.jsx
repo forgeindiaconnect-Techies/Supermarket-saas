@@ -494,7 +494,7 @@ export default function Header({ onMenuClick }) {
           ).trim();
           const rawAmount = Number(o.totalAmount || 0);
           const formattedAmount = rawAmount % 1 === 0 ? rawAmount.toFixed(0) : rawAmount.toFixed(2);
-          const storeName = o.supermarketName || currentSupermarket?.name || "Family Foods Supermarket";
+          const storeName = o.supermarket?.name || o.supermarketName || currentSupermarket?.name || "Supermarket";
 
           const oType = String(o.orderType || "").toUpperCase();
           const fChoice = String(o.fulfillmentChoice || "").toUpperCase();

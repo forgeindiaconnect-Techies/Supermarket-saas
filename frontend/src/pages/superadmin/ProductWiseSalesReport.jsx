@@ -340,18 +340,18 @@ export default function ProductWiseSalesReport() {
 
         {/* 5. Product-Wise Sales Matrix Table */}
         <div className="sa-table-wrapper" style={{ overflowX: "auto" }}>
-          <table className="sa-data-table" style={{ width: "100%", minWidth: "1160px", tableLayout: "fixed" }}>
+          <table className="sa-data-table" style={{ width: "100%", minWidth: "960px", tableLayout: "fixed" }}>
             <thead>
               <tr>
-                <th style={{ width: "175px", padding: "12px 14px" }}>Supermarket Tenant</th>
-                <th style={{ width: "100px", padding: "12px 14px" }}>Branch Code</th>
-                <th style={{ width: "250px", padding: "12px 14px" }}>Product Item</th>
-                <th style={{ width: "150px", padding: "12px 14px" }}>Category</th>
-                <th style={{ width: "135px", padding: "12px 14px" }}>Barcode (EAN-13)</th>
-                <th style={{ width: "110px", padding: "12px 14px", textAlign: "center" }}>Units Sold</th>
-                <th style={{ width: "100px", padding: "12px 14px", textAlign: "right" }}>Unit Price</th>
-                <th style={{ width: "130px", padding: "12px 14px", textAlign: "right" }}>Total Revenue (&#8377;)</th>
-                <th style={{ width: "110px", padding: "12px 14px", textAlign: "center" }}>Shelf Stock</th>
+                <th style={{ width: "155px", padding: "10px 10px" }}>Supermarket Tenant</th>
+                <th style={{ width: "92px", padding: "10px 10px" }}>Branch Code</th>
+                <th style={{ width: "190px", padding: "10px 10px" }}>Product Item</th>
+                <th style={{ width: "125px", padding: "10px 10px" }}>Category</th>
+                <th style={{ width: "125px", padding: "10px 10px" }}>Barcode (EAN-13)</th>
+                <th style={{ width: "92px", padding: "10px 10px", textAlign: "center" }}>Units Sold</th>
+                <th style={{ width: "85px", padding: "10px 10px", textAlign: "right" }}>Unit Price</th>
+                <th style={{ width: "115px", padding: "10px 10px", textAlign: "right" }}>Total Revenue (&#8377;)</th>
+                <th style={{ width: "96px", padding: "10px 10px", textAlign: "center" }}>Shelf Stock</th>
               </tr>
             </thead>
             <tbody>

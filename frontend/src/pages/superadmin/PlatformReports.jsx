@@ -25,6 +25,7 @@ import {
 import API from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
+import { getPlanIdentity } from "../../utils/planIdentity";
 import "./SuperAdmin.css";
 
 // Fallback seed matrix for product-wise sales breakdown per supermarket
@@ -456,7 +457,7 @@ export default function PlatformReports() {
             value={storeFilter}
             onChange={(e) => setStoreFilter(e.target.value)}
             style={{
-              padding: "7px 12px",
+              padding: "7px 28px 7px 12px",
               borderRadius: "8px",
               border: isDark ? "1px solid rgba(52, 211, 153, 0.28)" : "1px solid #cbd5e1",
               fontSize: "0.82rem",
@@ -464,8 +465,10 @@ export default function PlatformReports() {
               color: isDark ? "#ecfdf5" : "#334155",
               fontWeight: 600,
               cursor: "pointer",
-              flex: "1 1 auto",
-              maxWidth: "100%",
+              flex: "0 0 auto",
+              width: "auto",
+              minWidth: "170px",
+              maxWidth: "220px",
             }}
           >
             <option value="all">All Supermarkets</option>
@@ -545,30 +548,55 @@ export default function PlatformReports() {
                           <td style={{ padding: "14px 18px", fontWeight: 700, color: isDark ? "#ecfdf5" : "#0f172a" }}>
                             {s.name}
                           </td>
-                          <td style={{ padding: "14px 18px", color: isDark ? "#34d399" : "#059669", fontWeight: 700 }}>
-                            {s.code}
+                          <td style={{ padding: "14px 18px" }}>
+                            <span
+                              style={{
+                                fontFamily: "monospace",
+                                fontSize: "0.8rem",
+                                fontWeight: 700,
+                                padding: "3px 8px",
+                                borderRadius: "6px",
+                                background: isDark ? "rgba(148, 163, 184, 0.16)" : "#f1f5f9",
+                                color: isDark ? "#cbd5e1" : "#334155",
+                                border: isDark ? "1px solid rgba(148, 163, 184, 0.28)" : "1px solid #e2e8f0",
+                              }}
+                            >
+                              {s.code}
+                            </span>
                           </td>
                           <td style={{ padding: "14px 18px", color: isDark ? "#bce3d3" : "#64748b" }}>
                             {s.city || "Bangalore"}
                           </td>
                           <td style={{ padding: "14px 18px" }}>
-                            <span
-                              style={{
-                                background: isDark ? "rgba(16, 185, 129, 0.18)" : "#dcfce7",
-                                color: isDark ? "#34d399" : "#15803d",
-                                padding: "3px 10px",
-                                borderRadius: "9999px",
-                                fontSize: "0.74rem",
-                                fontWeight: 750,
-                              }}
-                            >
-                              {s.plan || "Standard"}
-                            </span>
+                            {(() => {
+                              const planId = getPlanIdentity(s.plan || "Standard", isDark);
+                              const PlanIcon = planId.Icon;
+                              return (
+                                <span
+                                  style={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: "5px",
+                                    background: planId.bg,
+                                    color: planId.color,
+                                    border: `1px solid ${planId.border}`,
+                                    padding: "3px 10px",
+                                    borderRadius: "9999px",
+                                    fontSize: "0.74rem",
+                                    fontWeight: 750,
+                                    whiteSpace: "nowrap",
+                                  }}
+                                >
+                                  <PlanIcon size={12} strokeWidth={2.4} />
+                                  <span>{s.plan || "Standard"}</span>
+                                </span>
+                              );
+                            })()}
                           </td>
                           <td style={{ padding: "14px 18px", fontWeight: 700, color: isDark ? "#ecfdf5" : "#0f172a" }}>
                             {s.orders || 0}
                           </td>
-                          <td style={{ padding: "14px 18px", fontWeight: 800, color: isDark ? "#34d399" : "#16a34a" }}>
+                          <td style={{ padding: "14px 18px", fontWeight: 800, color: isDark ? "#fbbf24" : "#b45309" }}>
                             &#8377;{Number(s.sales || 0).toLocaleString("en-IN")}
                           </td>
                           <td style={{ padding: "14px 18px", minWidth: "140px" }}>

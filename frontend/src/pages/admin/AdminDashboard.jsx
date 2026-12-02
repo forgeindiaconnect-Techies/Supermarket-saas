@@ -928,6 +928,15 @@ export default function AdminDashboard() {
                             </span>
                             <span
                               className={`db-channel-badge ${ord.purchaseMode === "OFFLINE" ? "offline" : "online"}`}
+                              style={
+                                ord.purchaseMode !== "OFFLINE"
+                                  ? {
+                                      background: isDark ? "rgba(139, 92, 246, 0.22)" : "#f3e8ff",
+                                      color: isDark ? "#c4b5fd" : "#7c3aed",
+                                      border: isDark ? "1px solid rgba(167, 139, 250, 0.42)" : "1px solid #ddd6fe",
+                                    }
+                                  : undefined
+                              }
                             >
                               {ord.purchaseMode === "OFFLINE" ? "⚡ In-Store Scan" : "🌐 Online"}
                             </span>
@@ -1588,7 +1597,7 @@ export default function AdminDashboard() {
                   </span>
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", fontWeight: "700", color: isDark ? "#93c5fd" : "#64748b", opacity: isDark ? 0.78 : 1, textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "10px", fontWeight: "700", color: isDark ? "#93c5fd" : "#64748b", opacity: isDark ? 0.78 : 1, textTransform: "uppercase", display: "block", marginBottom: "4px" }}>
                     ORDER STATUS
                   </span>
                   <span
@@ -1631,7 +1640,7 @@ export default function AdminDashboard() {
                   ) : null}
                 </div>
                 <div>
-                  <span style={{ fontSize: "10px", fontWeight: "700", color: isDark ? "#93c5fd" : "#64748b", opacity: isDark ? 0.78 : 1, textTransform: "uppercase" }}>
+                  <span style={{ fontSize: "10px", fontWeight: "700", color: isDark ? "#93c5fd" : "#64748b", opacity: isDark ? 0.78 : 1, textTransform: "uppercase", display: "block", marginBottom: "4px" }}>
                     PAYMENT METHOD
                   </span>
                   <span

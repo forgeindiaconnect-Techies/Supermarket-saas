@@ -293,29 +293,45 @@ export default function DeliveryManagement() {
     }
   };
 
+  // Generate a unique login username & secure random password for each new driver
+  const generateUniqueDriverUsername = (name, storeCode) => {
+    const rawName = (name || "driver").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8) || "driver";
+    const storeSuffix = (storeCode || "sm").toLowerCase().replace(/[^a-z0-9]/g, "") || "sm";
+    const rand = Math.floor(1000 + Math.random() * 9000);
+    return `${rawName}_${storeSuffix}_${rand}`;
+  };
+
+  const generateSecureDriverPassword = () => {
+    const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+    const lower = "abcdefghjkmnpqrstuvwxyz";
+    const nums = "23456789";
+    const symbols = "@#$%&*!";
+    let pwd =
+      upper[Math.floor(Math.random() * upper.length)] +
+      lower[Math.floor(Math.random() * lower.length)] +
+      nums[Math.floor(Math.random() * nums.length)] +
+      symbols[Math.floor(Math.random() * symbols.length)];
+    const all = upper + lower + nums + symbols;
+    for (let i = 0; i < 6; i++) {
+      pwd += all[Math.floor(Math.random() * all.length)];
+    }
+    return pwd;
+  };
+
   // Open Staff Modal for Add or Edit
   const handleAutoGenerateUsername = (name) => {
-    const rawName = (name !== undefined ? name : staffForm.name) || "driver";
-    const base = rawName
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, "")
-      .slice(0, 10);
-    const storeSuffix = (currentSupermarket?.code || "sm")
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, "");
-    const gen = `${base || "driver"}_${storeSuffix || "delivery"}`;
+    const gen = generateUniqueDriverUsername(name !== undefined ? name : staffForm.name, currentSupermarket?.code);
     setStaffForm((prev) => ({ ...prev, username: gen }));
   };
 
   const handleOpenAddStaff = () => {
     setEditingStaff(null);
-    const storeSuffix = (currentSupermarket?.code || "sm").toLowerCase().replace(/[^a-z0-9]/g, "");
     setStaffForm({
       name: "",
       phone: "",
       email: "",
-      username: `driver_${storeSuffix}`,
-      password: "Delivery@123",
+      username: "",
+      password: "",
       status: "Active",
     });
     setStaffFormError("");
@@ -380,14 +396,14 @@ export default function DeliveryManagement() {
           phone: `+91 ${cleanP}`,
         });
         if (res.data?.success) {
-          const successMsg = res.data?.message || `✓ Delivery staff "${staffForm.name}" created successfully!`;
+          const successMsg = res.data?.message || `✓ Delivery staff "${staffForm.name}" created!`;
           if (res.data?.staff) {
             setStaffList((prev) => [
               { totalAssigned: 0, activeOrders: 0, deliveredOrders: 0, ...res.data.staff },
               ...prev.filter((s) => s._id !== res.data.staff._id),
             ]);
           }
-          showToast(successMsg);
+          showToast(`${successMsg} Username: ${staffForm.username} | Password: ${staffForm.password}`);
           setStaffModalOpen(false);
           fetchStaff();
         } else {

@@ -860,7 +860,11 @@ export default function ScanProductScreen() {
                   </Text>
                 </View>
                 <Text style={styles.checkoutBarTotalLabel}>Total Amount</Text>
-                <Text style={styles.checkoutBarTotalValue}>
+                <Text
+                  style={styles.checkoutBarTotalValue}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                >
                   ₹{Number(totalAmount || 0).toFixed(2)}
                 </Text>
               </View>
@@ -870,8 +874,8 @@ export default function ScanProductScreen() {
                 onPress={handleProceedToPayment}
                 activeOpacity={0.88}
               >
-                <Text style={styles.payNowBtnText}>
-                  Proceed to Payment (₹{Number(totalAmount || 0).toFixed(2)})
+                <Text style={styles.payNowBtnText} numberOfLines={1}>
+                  Proceed to Payment
                 </Text>
                 <Text style={styles.payNowBtnArrow}>➔</Text>
               </TouchableOpacity>
@@ -1568,7 +1572,7 @@ const styles = StyleSheet.create({
   },
   checkoutBarTotalValue: {
     color: "#FFFFFF",
-    fontSize: 19,
+    fontSize: 16,
     fontWeight: "900",
   },
   payNowBtn: {
@@ -1577,9 +1581,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 6,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderRadius: 14,
+    height: 42,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    flexShrink: 0,
     shadowColor: "#16A34A",
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.35,
@@ -1588,7 +1593,7 @@ const styles = StyleSheet.create({
   },
   payNowBtnText: {
     color: "#FFFFFF",
-    fontSize: 13.5,
+    fontSize: 13,
     fontWeight: "900",
   },
   payNowBtnArrow: {

@@ -111,16 +111,19 @@ export default function DeliveryLoginScreen() {
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 20}
     >
       <StatusBar style="light" />
 
       <SafeAreaView style={styles.safeArea} edges={["bottom"]}>
         <ScrollView
-          contentContainerStyle={styles.scrollContent}
+          style={{ flex: 1 }}
+          contentContainerStyle={[styles.scrollContent, { paddingBottom: 80 }]}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="on-drag"
           showsVerticalScrollIndicator={false}
-          bounces={false}
+          bounces={true}
         >
           {/* 1. Full-Bleed Top Hero Banner: High-res 3D Fleet Visual */}
           <View style={styles.heroBannerWrap}>

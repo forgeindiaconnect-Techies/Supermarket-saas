@@ -358,14 +358,16 @@ button {
   text-align: left !important;
 }
 
-/* Responsive modals across all laptop heights (100dvh - 32px) */
+/* Compact, centered modals across all laptop & desktop screens */
 .pm-modal-overlay,
 .om-modal-overlay,
 .sa-modal-overlay,
 .del-modal-overlay,
-.pick-modal-overlay {
-  padding: 16px !important;
+.pick-modal-overlay,
+.db-modal-backdrop {
+  padding: 20px !important;
   overflow-y: auto !important;
+  display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   box-sizing: border-box !important;
@@ -377,11 +379,27 @@ button {
 .sa-modal-card,
 .sa-modal-box,
 .del-modal-card,
-.pick-modal-card {
-  max-width: calc(100vw - 24px) !important;
-  max-height: calc(100dvh - 32px) !important;
+.pick-modal-card,
+.db-modal-card {
+  width: min(92vw, 620px) !important;
+  max-width: calc(100vw - 32px) !important;
+  height: auto !important;
+  max-height: calc(100dvh - 40px) !important;
+  display: flex !important;
+  flex-direction: column !important;
   overflow-y: auto !important;
+  overflow-x: hidden !important;
+  margin: auto !important;
   box-sizing: border-box !important;
+}
+
+.pm-modal-body,
+.sa-modal-body,
+.del-modal-body,
+.pick-modal-body {
+  overflow-y: auto !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
 }
 
 .pm-modal-header,
@@ -555,14 +573,16 @@ button {
   text-align: left !important;
 }
 
-/* Responsive modals across all laptop heights (100dvh - 32px) */
+/* Compact, centered modals across all laptop & desktop screens */
 .pm-modal-overlay,
 .om-modal-overlay,
 .sa-modal-overlay,
 .del-modal-overlay,
-.pick-modal-overlay {
-  padding: 16px !important;
+.pick-modal-overlay,
+.db-modal-backdrop {
+  padding: 20px !important;
   overflow-y: auto !important;
+  display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   box-sizing: border-box !important;
@@ -574,11 +594,27 @@ button {
 .sa-modal-card,
 .sa-modal-box,
 .del-modal-card,
-.pick-modal-card {
-  max-width: calc(100vw - 24px) !important;
-  max-height: calc(100dvh - 32px) !important;
+.pick-modal-card,
+.db-modal-card {
+  width: min(92vw, 620px) !important;
+  max-width: calc(100vw - 32px) !important;
+  height: auto !important;
+  max-height: calc(100dvh - 40px) !important;
+  display: flex !important;
+  flex-direction: column !important;
   overflow-y: auto !important;
+  overflow-x: hidden !important;
+  margin: auto !important;
   box-sizing: border-box !important;
+}
+
+.pm-modal-body,
+.sa-modal-body,
+.del-modal-body,
+.pick-modal-body {
+  overflow-y: auto !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
 }
 
 .pm-modal-header,

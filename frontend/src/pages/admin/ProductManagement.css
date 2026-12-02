@@ -5191,3 +5191,42 @@
   background: rgba(59, 130, 246, 0.18) !important;
   color: #bfdbfe !important;
 }
+
+/* Inventory & Product table rows in Dark Sapphire Blue */
+.admin-app-container[data-theme="dark"] table tbody tr,
+.admin-app-container[data-theme="dark"] .pm-page-container table tbody tr,
+.admin-app-container[data-theme="dark"] .pm-table tbody tr,
+.admin-app-container[data-theme="dark"] .orders-table tbody tr {
+  background: #0b1b3a !important;
+}
+
+.admin-app-container[data-theme="dark"] table tbody tr:hover,
+.admin-app-container[data-theme="dark"] table tbody tr:hover td,
+.admin-app-container[data-theme="dark"] .pm-page-container table tbody tr:hover,
+.admin-app-container[data-theme="dark"] .pm-table tbody tr:hover,
+.admin-app-container[data-theme="dark"] .orders-table tbody tr:hover {
+  background: #10254d !important;
+}
+
+.admin-app-container[data-theme="dark"] table tbody td,
+.admin-app-container[data-theme="dark"] .pm-page-container table tbody td,
+.admin-app-container[data-theme="dark"] .pm-table tbody td,
+.admin-app-container[data-theme="dark"] .orders-table tbody td {
+  background-color: transparent !important;
+  color: #e2e8f0 !important;
+  border-bottom-color: rgba(59, 130, 246, 0.16) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-restock-btn,
+.admin-app-container[data-theme="dark"] .action-pill-btn {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #dbeafe !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+}
+
+.admin-app-container[data-theme="dark"] .pm-status-pill.in-stock,
+.admin-app-container[data-theme="dark"] .pm-stock-pill.healthy {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+  border-color: rgba(52, 211, 153, 0.36) !important;
+}

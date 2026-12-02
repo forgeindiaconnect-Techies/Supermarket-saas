@@ -13,6 +13,8 @@ import {
   Dimensions,
   TextInput,
   Modal as RNModal,
+  BackHandler,
+  Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
@@ -43,6 +45,28 @@ export default function DeliveryDashboardScreen() {
   const [deliveryFilter, setDeliveryFilter] = useState<DeliveryFilter>("all");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedOrderDetails, setSelectedOrderDetails] = useState<any | null>(null);
+
+  // Handle Android hardware back button: return to previous view instead of Sign In
+  useEffect(() => {
+    const onBackPress = () => {
+      if (drawerOpen) {
+        setDrawerOpen(false);
+        return true;
+      }
+      if (selectedOrderDetails) {
+        setSelectedOrderDetails(null);
+        return true;
+      }
+      if (activeView !== "dashboard") {
+        setActiveView("dashboard");
+        return true;
+      }
+      // Stay on dashboard while logged in instead of popping back to Sign In
+      return true;
+    };
+    const sub = BackHandler.addEventListener("hardwareBackPress", onBackPress);
+    return () => sub.remove();
+  }, [drawerOpen, selectedOrderDetails, activeView]);
 
   // Data States
   const [loading, setLoading] = useState(true);
@@ -217,7 +241,14 @@ export default function DeliveryDashboardScreen() {
     });
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    if (Platform.OS === "web") {
+      setDrawerOpen(false);
+      await logoutDeliveryUser();
+      router.replace("/delivery-login");
+      return;
+    }
+    setDrawerOpen(false);
     Alert.alert(
       "Confirm Logout",
       "Are you sure you want to log out of the Delivery Driver Portal?",
@@ -227,7 +258,6 @@ export default function DeliveryDashboardScreen() {
           text: "Logout",
           style: "destructive",
           onPress: async () => {
-            setDrawerOpen(false);
             await logoutDeliveryUser();
             router.replace("/delivery-login");
           },
@@ -689,17 +719,8 @@ export default function DeliveryDashboardScreen() {
               </TouchableOpacity>
             </View>
 
-            {/* Profile Avatar Header with 🟢 Green Online Dot */}
+            {/* Profile Header */}
             <View style={styles.drawerProfileSection}>
-              <View style={styles.drawerAvatarWrap}>
-                <Image
-                  source={require("../../assets/images/driver-avatar.jpg")}
-                  style={styles.drawerAvatarImg}
-                  resizeMode="cover"
-                />
-                <View style={styles.drawerOnlineDot} />
-              </View>
-
               <Text style={styles.drawerDriverName}>
                 {deliveryUser?.name || "Ramesh Kumar"}
               </Text>
@@ -2092,16 +2113,6 @@ export default function DeliveryDashboardScreen() {
             </View>
           )}
         </View>
-
-        {/* Prominent Red Outlined Logout Button */}
-        <TouchableOpacity
-          style={styles.profileLogoutBtn}
-          onPress={handleLogout}
-          activeOpacity={0.8}
-        >
-          <Text style={styles.profileLogoutIcon}>🚪</Text>
-          <Text style={styles.profileLogoutText}>Logout</Text>
-        </TouchableOpacity>
       </View>
     );
   }
@@ -2985,38 +2996,38 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingTop: 8,
+    paddingTop: 2,
   },
   welcomeTextCol: {
     flex: 1,
   },
   welcomeSubtitle: {
-    fontSize: 12.5,
+    fontSize: 11.5,
     color: "#BFDBFE",
     fontWeight: "600",
-    marginBottom: 2,
+    marginBottom: 1,
   },
   welcomeDriverName: {
-    fontSize: 22,
+    fontSize: 19,
     fontWeight: "900",
     color: "#FFFFFF",
     letterSpacing: 0.3,
   },
   welcomeRole: {
-    fontSize: 12,
+    fontSize: 11.5,
     color: "#93C5FD",
     fontWeight: "700",
-    marginTop: 2,
+    marginTop: 1,
   },
   welcomeScooterGraphicBox: {
-    width: 90,
-    height: 80,
+    width: 64,
+    height: 56,
     alignItems: "center",
     justifyContent: "center",
   },
   welcomeScooterImg: {
-    width: 90,
-    height: 80,
+    width: 64,
+    height: 56,
   },
 
   // =========================================================================

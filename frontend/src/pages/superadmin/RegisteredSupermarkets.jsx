@@ -474,9 +474,29 @@ export default function RegisteredSupermarkets() {
         ) : store ? (
           <>
             {/* 1. Supermarket Profile Banner Card with Storefront Visual */}
-            <div className="sa-store-hero-banner-card">
+            <div
+              className="sa-store-hero-banner-card"
+              style={{
+                background: isDark ? "#092017" : "#ffffff",
+                backgroundImage: "none",
+                borderColor: isDark ? "rgba(52, 211, 153, 0.28)" : undefined,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "16px",
+                flexWrap: "wrap",
+              }}
+            >
               {/* Left Profile Details */}
-              <div className="sa-hero-profile-side">
+              <div
+                className="sa-hero-profile-side"
+                style={{
+                  background: "transparent",
+                  backgroundImage: "none",
+                  flex: "1 1 480px",
+                  minWidth: 0,
+                }}
+              >
                 <div className="sa-hero-avatar-box">
                   {store.logoUrl ? (
                     <img
@@ -624,7 +644,18 @@ export default function RegisteredSupermarkets() {
                           : "14 Nov 2026"}
                       </span>
                     </span>
-                    <span className="sa-hero-meta-item isolation">
+                    <span
+                      className="sa-hero-meta-item isolation"
+                      style={
+                        isDark
+                          ? {
+                              background: "rgba(16, 185, 129, 0.18)",
+                              color: "#6ee7b7",
+                              border: "1px solid rgba(52, 211, 153, 0.38)",
+                            }
+                          : undefined
+                      }
+                    >
                       <ShieldCheck size={14} color="#16a34a" />
                       <span>Tenant Isolation: <strong>Active &amp; Verified</strong></span>
                     </span>
@@ -633,8 +664,20 @@ export default function RegisteredSupermarkets() {
               </div>
 
               {/* Right Visual Side: Action Buttons */}
-              <div className="sa-hero-banner-visual-side" style={{ background: "transparent" }}>
-                <div className="sa-hero-banner-buttons" style={{ position: "relative", zIndex: 20, opacity: 1 }}>
+              <div
+                className="sa-hero-banner-visual-side"
+                style={{
+                  background: "transparent",
+                  position: "static",
+                  width: "auto",
+                  height: "auto",
+                  minHeight: 0,
+                  overflow: "visible",
+                  flexShrink: 0,
+                  alignSelf: "center",
+                }}
+              >
+                <div className="sa-hero-banner-buttons" style={{ position: "static", zIndex: 20, opacity: 1 }}>
                   <button
                     type="button"
                     className="sa-btn-hero-export"
