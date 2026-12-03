@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-02T10:23:55.167Z",
+  "timestamp": "2026-12-03T07:33:25.169Z",
   "sendersStatus": 401,
-  "sendersError": "We have detected you are using an unrecognised IP address 2409:40f4:3101:8544:98ed:bb:fd8e:2197. If you performed this action make sure to add the new IP address in this link: https://app.brevo.com/security/authorised_ips",
+  "sendersError": "We have detected you are using an unrecognised IP address 2409:40f4:3115:22f9:e4e0:4da9:31c1:e903. If you performed this action make sure to add the new IP address in this link: https://app.brevo.com/security/authorised_ips",
   "accountStatus": 401,
-  "accountError": "We have detected you are using an unrecognised IP address 2409:40f4:3101:8544:98ed:bb:fd8e:2197. If you performed this action make sure to add the new IP address in this link: https://app.brevo.com/security/authorised_ips",
+  "accountError": "We have detected you are using an unrecognised IP address 2409:40f4:3115:22f9:e4e0:4da9:31c1:e903. If you performed this action make sure to add the new IP address in this link: https://app.brevo.com/security/authorised_ips",
   "smtpRelayStatus": "FAILED",
   "smtpLoginsTest": [
     {

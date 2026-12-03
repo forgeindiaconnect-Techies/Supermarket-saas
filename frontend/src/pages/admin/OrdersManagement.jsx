@@ -1755,9 +1755,17 @@ export default function OrdersManagement() {
           <div
             className="pm-modal-card"
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: "520px", padding: "20px 24px" }}
+            style={{
+              width: "min(92vw, 680px)",
+              maxWidth: "680px",
+              maxHeight: "calc(100dvh - 32px)",
+              display: "flex",
+              flexDirection: "column",
+              overflow: "hidden",
+              padding: 0,
+            }}
           >
-            <div className="pm-modal-header" style={{ marginBottom: "12px" }}>
+            <div className="pm-modal-header" style={{ marginBottom: 0, padding: "16px 24px 12px", flexShrink: 0 }}>
               <div>
                 <h3 className="pm-modal-title">Customer Tax Invoice / Cash Memo</h3>
                 <span style={{ fontSize: "11px", color: "#64748B" }}>
@@ -1773,7 +1781,15 @@ export default function OrdersManagement() {
               </button>
             </div>
 
-            <div className="om-receipt-container">
+            <div
+              className="om-receipt-container"
+              style={{
+                overflowY: "auto",
+                flex: "1 1 auto",
+                minHeight: 0,
+                padding: "16px 24px 20px",
+              }}
+            >
               {/* Store Header */}
               <div className="om-receipt-header">
                 <h3>🛒 GROCEREASE SUPERMARKET</h3>
