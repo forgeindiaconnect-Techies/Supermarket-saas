@@ -1428,7 +1428,9 @@ export default function Header({ onMenuClick }) {
           </div>
           <div className="user-meta">
             <span className="user-name">{headerAdminName}</span>
-            <span className="user-role">{isSuperAdmin ? "Super Admin" : "Store Admin"}</span>
+            <span className="user-role">
+              {isSuperAdmin ? "Super Admin" : user?.role === "STORE_MANAGER" ? "Branch Manager" : "Store Admin"}
+            </span>
           </div>
           <ChevronDown size={13} className="user-chevron" />
 

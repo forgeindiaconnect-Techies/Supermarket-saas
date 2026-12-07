@@ -63,9 +63,15 @@ export default function Sidebar({ isOpen, isCollapsed, onClose }) {
   const showDelivery = isOnlineDelivery || isSelfPickup;
   const showPickup = isSelfPickup;
 
+  const isBranchManager = user?.role === "STORE_MANAGER";
+  const MANAGER_RESTRICTED_PATHS = ["/admin/add-product", "/admin/chat", "/admin/settings"];
+
   // Build dynamic navigation items
   const dynamicNavItems = [];
   navItems.forEach((item) => {
+    if (isBranchManager && MANAGER_RESTRICTED_PATHS.includes(item.path)) {
+      return;
+    }
     dynamicNavItems.push(item);
     if (item.path === "/admin/orders") {
       if (showDelivery) {

@@ -117,7 +117,14 @@ export default function App() {
           >
             <Route index element={<AdminDashboard />} />
             <Route path="products" element={<ProductManagement />} />
-            <Route path="add-product" element={<AddProduct />} />
+            <Route
+              path="add-product"
+              element={
+                <ProtectedRoute allowedRoles={["STORE_ADMIN", "SUPER_ADMIN"]}>
+                  <AddProduct />
+                </ProtectedRoute>
+              }
+            />
             <Route path="scan-enter" element={<ScanAndEnter />} />
             <Route path="inventory" element={<InventoryManagement />} />
             <Route path="barcodes" element={<BarcodeManagement />} />
@@ -128,7 +135,14 @@ export default function App() {
             <Route path="reports" element={<ReportsManagement />} />
             <Route path="analytics" element={<ReportsManagement />} />
             <Route path="notifications" element={<NotificationsManagement />} />
-            <Route path="chat" element={<StoreChat />} />
+            <Route
+              path="chat"
+              element={
+                <ProtectedRoute allowedRoles={["STORE_ADMIN", "SUPER_ADMIN"]}>
+                  <StoreChat />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="settings"
               element={
