@@ -72,6 +72,32 @@ const supermarketSchema = new mongoose.Schema(
       default: "Store Admin",
       trim: true,
     },
+    managerUsername: {
+      type: String,
+      default: "",
+      trim: true,
+      lowercase: true,
+    },
+    managerPassword: {
+      type: String,
+      default: "",
+    },
+    managerName: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+    managerEmail: {
+      type: String,
+      default: "",
+      trim: true,
+      lowercase: true,
+    },
+    managerPhone: {
+      type: String,
+      default: "",
+      trim: true,
+    },
     ownerName: {
       type: String,
       trim: true,

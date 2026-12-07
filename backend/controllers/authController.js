@@ -147,7 +147,7 @@ exports.login = async (req, res) => {
     // B. Generic lookup in User collection FIRST (exact username -> email -> supermarketCode)
     // Strictly prioritize portal admin roles so DELIVERY_STAFF cannot hijack Store Admin login
     if (!user) {
-      const adminRoles = ["SUPER_ADMIN", "STORE_ADMIN", "ADMIN"];
+      const adminRoles = ["SUPER_ADMIN", "STORE_ADMIN", "STORE_MANAGER", "ADMIN"];
       user = await User.findOne({ username: cleanUsername, role: { $in: adminRoles } }).populate("supermarket");
       if (!user) {
         const emailMatches = await User.find({ email: cleanUsername, role: { $in: adminRoles } }).populate("supermarket");

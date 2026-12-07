@@ -110,7 +110,7 @@ export default function App() {
           <Route
             path="/admin"
             element={
-              <ProtectedRoute allowedRoles={["STORE_ADMIN", "SUPER_ADMIN"]}>
+              <ProtectedRoute allowedRoles={["STORE_ADMIN", "STORE_MANAGER", "SUPER_ADMIN"]}>
                 <AdminLayout />
               </ProtectedRoute>
             }
@@ -129,7 +129,14 @@ export default function App() {
             <Route path="analytics" element={<ReportsManagement />} />
             <Route path="notifications" element={<NotificationsManagement />} />
             <Route path="chat" element={<StoreChat />} />
-            <Route path="settings" element={<SettingsManagement />} />
+            <Route
+              path="settings"
+              element={
+                <ProtectedRoute allowedRoles={["STORE_ADMIN", "SUPER_ADMIN"]}>
+                  <SettingsManagement />
+                </ProtectedRoute>
+              }
+            />
             <Route path="profile" element={<SettingsManagement />} />
             <Route path="settings/profile" element={<SettingsManagement />} />
             <Route path="my-profile" element={<SettingsManagement />} />

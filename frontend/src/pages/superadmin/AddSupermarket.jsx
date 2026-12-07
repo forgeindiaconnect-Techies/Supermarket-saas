@@ -190,7 +190,10 @@ export default function AddSupermarket() {
   const [deliveryPhone, setDeliveryPhone] = useState("");
   const [showDeliveryPassword, setShowDeliveryPassword] = useState(false);
 
-  // ================= Step 2: Admin Credentials =================
+  // ================= Step 2: Admin & Manager Credentials =================
+  // Section A: Store Admin Account
+  const [adminFullName, setAdminFullName] = useState("");
+  const [adminPhone, setAdminPhone] = useState("");
   const [adminUsername, setAdminUsername] = useState("");
   const [adminEmail, setAdminEmail] = useState("");
   const [adminPassword, setAdminPassword] = useState("");
@@ -200,6 +203,16 @@ export default function AddSupermarket() {
   const [showReviewPassword, setShowReviewPassword] = useState(false);
   const [sendCredentialsEmail, setSendCredentialsEmail] = useState(true);
   const [forcePasswordChange, setForcePasswordChange] = useState(true);
+
+  // Section B: Store Manager Account
+  const [managerName, setManagerName] = useState("");
+  const [managerEmail, setManagerEmail] = useState("");
+  const [managerPhone, setManagerPhone] = useState("");
+  const [managerUsername, setManagerUsername] = useState("");
+  const [managerPassword, setManagerPassword] = useState("");
+  const [managerConfirmPassword, setManagerConfirmPassword] = useState("");
+  const [showManagerPassword, setShowManagerPassword] = useState(false);
+  const [showManagerConfirmPassword, setShowManagerConfirmPassword] = useState(false);
 
   // Calculate password strength
   const getPasswordStrength = (pwd) => {
@@ -504,12 +517,56 @@ export default function AddSupermarket() {
       newErr.adminEmail = "Please enter a valid lowercase admin email address.";
     }
 
+    const cleanAdminPhone = (adminPhone || "").replace(/\D/g, "").slice(-10);
+    if (!cleanAdminPhone || !/^[6-9]\d{9}$/.test(cleanAdminPhone)) {
+      newErr.adminPhone = "Admin mobile number must be a valid 10-digit Indian number starting with 6, 7, 8, or 9.";
+    }
+
     const cleanPwd = (adminPassword || "").trim();
     if (!cleanPwd || cleanPwd.length < 6) {
       newErr.adminPassword = "Temporary password must be at least 6 characters long.";
     }
     if (adminPassword !== confirmPassword) {
       newErr.confirmPassword = "Passwords do not match.";
+    }
+
+    // Section B: Store Manager Account validation
+    if (!managerName.trim()) {
+      newErr.managerName = "Manager full name is required.";
+    }
+    const targetManagerEmail = managerEmail.trim().toLowerCase();
+    if (!targetManagerEmail) {
+      newErr.managerEmail = "Manager email address is required.";
+    } else if (/[A-Z]/.test(managerEmail)) {
+      newErr.managerEmail = "Uppercase letters are not allowed in email addresses. Use lowercase only.";
+    } else if (reservedSaEmails.includes(targetManagerEmail)) {
+      newErr.managerEmail = "This email is reserved for the platform Super Admin.";
+    } else if (!emailRegex.test(targetManagerEmail)) {
+      newErr.managerEmail = "Please enter a valid lowercase manager email address.";
+    } else if (targetManagerEmail === targetEmail) {
+      newErr.managerEmail = "Manager email must be different from Store Admin email.";
+    }
+
+    const cleanMPhone = (managerPhone || "").replace(/\D/g, "").slice(-10);
+    if (!cleanMPhone || !/^[6-9]\d{9}$/.test(cleanMPhone)) {
+      newErr.managerPhone = "Manager mobile number must be a valid 10-digit Indian number starting with 6, 7, 8, or 9.";
+    }
+
+    const cleanMUser = (managerUsername || "").trim().toLowerCase();
+    if (!cleanMUser || cleanMUser.length < 3) {
+      newErr.managerUsername = "Manager username must be at least 3 characters.";
+    } else if (["admin", "superadmin", "super_admin", "super admin"].includes(cleanMUser)) {
+      newErr.managerUsername = `Username "${cleanMUser}" is reserved for the Super Admin.`;
+    } else if (cleanMUser === (adminUsername || "").trim().toLowerCase()) {
+      newErr.managerUsername = "Manager username must be different from Store Admin username.";
+    }
+
+    const cleanMPwd = (managerPassword || "").trim();
+    if (!cleanMPwd || cleanMPwd.length < 6) {
+      newErr.managerPassword = "Manager password must be at least 6 characters long.";
+    }
+    if (managerPassword !== managerConfirmPassword) {
+      newErr.managerConfirmPassword = "Manager passwords do not match.";
     }
 
     setErrors(newErr);
@@ -612,13 +669,21 @@ export default function AddSupermarket() {
         gstNumber: gstNumber.trim().toUpperCase(),
         logoUrl: logoUrl.trim(),
 
-        // Admin Credentials
+        // Admin Credentials (Section A)
         adminUsername: adminUsername.trim().toLowerCase(),
         adminPassword: adminPassword.trim(),
         adminEmail: (adminEmail || email).trim().toLowerCase(),
-        adminName: `${supermarketName.trim()} Admin`,
+        adminName: adminFullName.trim() || `${supermarketName.trim()} Admin`,
+        adminPhone: adminPhone.replace(/\D/g, "").slice(-10),
         sendCredentialsEmail: Boolean(sendCredentialsEmail),
         forcePasswordChange: Boolean(forcePasswordChange),
+
+        // Manager Credentials (Section B)
+        managerName: managerName.trim(),
+        managerEmail: managerEmail.trim().toLowerCase(),
+        managerPhone: managerPhone.replace(/\D/g, "").slice(-10),
+        managerUsername: managerUsername.trim().toLowerCase(),
+        managerPassword: managerPassword.trim(),
 
         // Subscription Plan
         plan: selectedPlanId,
@@ -1328,7 +1393,7 @@ export default function AddSupermarket() {
               <span>Basic Store Identity</span>
             </div>
 
-            <div className="asm-grid-2" style={{ alignItems: "end" }}>
+            <div className="asm-grid-2" style={{ alignItems: "start" }}>
               {/* Field: Supermarket Name */}
               <div className="asm-form-group">
                 <label className="asm-label">
@@ -1541,7 +1606,7 @@ export default function AddSupermarket() {
               <span>Owner &amp; Manager Contact</span>
             </div>
 
-            <div className="asm-grid-2" style={{ alignItems: "end" }}>
+            <div className="asm-grid-2" style={{ alignItems: "start" }}>
               {/* Field: Owner Name */}
               <div className="asm-form-group">
                 <label className="asm-label">
@@ -1682,7 +1747,7 @@ export default function AddSupermarket() {
               <span>Physical Store Location &amp; Tax</span>
             </div>
 
-            <div className="asm-grid-2" style={{ alignItems: "end" }}>
+            <div className="asm-grid-2" style={{ alignItems: "start" }}>
               {/* Field: Street Address (Full Width) */}
               <div className="asm-form-group asm-grid-full">
                 <label className="asm-label">
@@ -2179,19 +2244,70 @@ export default function AddSupermarket() {
                 <KeyRound size={22} className="asm-header-icon" />
                 <span>Supermarket Admin Credentials</span>
               </h2>
-              <p>Set up dedicated store manager login details and initial security preferences</p>
+              <p>Create separate login credentials for Store Admin and Store Manager.</p>
             </div>
             <span className="asm-step-counter-tag">Step 2 of 5</span>
           </div>
 
-          {/* Section: Store Administrator Login */}
-          <div className="asm-form-section">
+          {/* SECTION A: Create Store Admin Account */}
+          <div className="asm-form-section" style={{ border: "1px solid #e2e8f0", borderRadius: "12px", padding: "20px", marginBottom: "20px", background: "#ffffff" }}>
             <div className="asm-section-title">
               <User size={16} />
-              <span>Store Administrator Login</span>
+              <span>SECTION A: Create Store Admin Account</span>
             </div>
 
-            <div className="asm-grid-2" style={{ alignItems: "end" }}>
+            <div className="asm-grid-2" style={{ alignItems: "start", marginBottom: "16px" }}>
+              {/* Field: Admin Full Name */}
+              <div className="asm-form-group">
+                <label className="asm-label">
+                  <span>Admin Full Name <span className="asm-req">*</span></span>
+                  <span className="asm-hint">Full name of the Store Admin</span>
+                </label>
+                <div className={`asm-input-box ${errors.adminFullName ? "error" : ""}`}>
+                  <div className="asm-badge-icon">
+                    <User size={18} />
+                  </div>
+                  <input
+                    type="text"
+                    className="asm-input"
+                    placeholder="e.g. Rajesh Kumar"
+                    value={adminFullName}
+                    onChange={(e) => {
+                      setAdminFullName(e.target.value);
+                      setErrors((p) => ({ ...p, adminFullName: "" }));
+                    }}
+                  />
+                </div>
+                {errors.adminFullName && <span className="asm-error-text">{errors.adminFullName}</span>}
+              </div>
+
+              {/* Field: Admin Mobile Number */}
+              <div className="asm-form-group">
+                <label className="asm-label">
+                  <span>Mobile Number <span className="asm-req">*</span></span>
+                  <span className="asm-hint">10-digit Indian mobile number</span>
+                </label>
+                <div className={`asm-input-box ${errors.adminPhone ? "error" : ""}`}>
+                  <div className="asm-badge-icon">
+                    <Phone size={18} />
+                  </div>
+                  <input
+                    type="tel"
+                    className="asm-input"
+                    placeholder="e.g. 9876543210"
+                    maxLength={10}
+                    value={adminPhone}
+                    onChange={(e) => {
+                      setAdminPhone(e.target.value.replace(/\D/g, "").slice(0, 10));
+                      setErrors((p) => ({ ...p, adminPhone: "" }));
+                    }}
+                  />
+                </div>
+                {errors.adminPhone && <span className="asm-error-text">{errors.adminPhone}</span>}
+              </div>
+            </div>
+
+            <div className="asm-grid-2" style={{ alignItems: "start" }}>
               {/* Field: Admin Username */}
               <div className="asm-form-group">
                 <label className="asm-label">
@@ -2248,16 +2364,15 @@ export default function AddSupermarket() {
                 {errors.adminEmail && <span className="asm-error-text">{errors.adminEmail}</span>}
               </div>
             </div>
-          </div>
 
-          {/* Section: Temporary Password & Security */}
-          <div className="asm-form-section">
-            <div className="asm-section-title">
-              <Lock size={16} />
-              <span>Temporary Admin Password</span>
-            </div>
+            {/* Divider: Temporary Password */}
+            <div style={{ borderTop: "1px solid #e2e8f0", marginTop: "20px", paddingTop: "20px" }}>
+              <div className="asm-section-title" style={{ marginBottom: "14px" }}>
+                <Lock size={16} />
+                <span>Temporary Admin Password</span>
+              </div>
 
-            <div className="asm-grid-2" style={{ alignItems: "end" }}>
+            <div className="asm-grid-2" style={{ alignItems: "start" }}>
               {/* Field: Temporary Password */}
               <div className="asm-form-group">
                 <label className="asm-label">
@@ -2300,7 +2415,7 @@ export default function AddSupermarket() {
 
               {/* Field: Confirm Password */}
               <div className="asm-form-group">
-                <label className="asm-label">
+                <label className="asm-label" style={{ minHeight: "28px" }}>
                   <span>Confirm Password <span className="asm-req">*</span></span>
                   {confirmPassword && confirmPassword === adminPassword && (
                     <span className="asm-hint" style={{ color: "#16a34a", fontWeight: 700 }}>
@@ -2335,8 +2450,15 @@ export default function AddSupermarket() {
               </div>
             </div>
 
-            {/* Security Checkbox Toggles */}
-            <div className="asm-toggle-grid" style={{ marginTop: "1rem" }}>
+            </div>
+
+            {/* Divider: Password & Security */}
+            <div style={{ borderTop: "1px solid #e2e8f0", marginTop: "20px", paddingTop: "20px" }}>
+              <div className="asm-section-title" style={{ marginBottom: "14px" }}>
+                <ShieldCheck size={16} />
+                <span>Password &amp; Security</span>
+              </div>
+              <div className="asm-toggle-grid">
               {/* Checkbox: Send Login Credentials */}
               <div
                 className={`asm-toggle-box ${sendCredentialsEmail ? "checked" : ""}`}
@@ -2364,9 +2486,239 @@ export default function AddSupermarket() {
                 <div className="asm-toggle-info">
                   <span className="asm-toggle-title">Force Password Change on First Login</span>
                   <span className="asm-toggle-desc">
-                    Require the store manager to set their personal secure password immediately upon first sign in
+                    Require the Store Admin to set a personal secure password immediately upon first sign-in.
                   </span>
                 </div>
+              </div>
+            </div>
+            </div>
+          </div>
+
+          {/* SECTION B: Create Store Manager Account */}
+          <div className="asm-form-section" style={{ border: "1px solid #e2e8f0", borderRadius: "12px", padding: "20px", marginTop: "8px", background: "#ffffff" }}>
+            <div className="asm-section-title">
+              <Users size={16} />
+              <span>SECTION B: Create Store Manager Account</span>
+            </div>
+
+            <div className="asm-grid-2" style={{ alignItems: "start", marginBottom: "16px" }}>
+              {/* Field: Manager Full Name */}
+              <div className="asm-form-group">
+                <label className="asm-label">
+                  <span>Manager Full Name <span className="asm-req">*</span></span>
+                  <span className="asm-hint">Full name of the Store Manager</span>
+                </label>
+                <div className={`asm-input-box ${errors.managerName ? "error" : ""}`}>
+                  <div className="asm-badge-icon">
+                    <User size={18} />
+                  </div>
+                  <input
+                    type="text"
+                    className="asm-input"
+                    placeholder="e.g. Priya Sharma"
+                    value={managerName}
+                    onChange={(e) => {
+                      setManagerName(e.target.value);
+                      setErrors((p) => ({ ...p, managerName: "" }));
+                    }}
+                  />
+                </div>
+                {errors.managerName && <span className="asm-error-text">{errors.managerName}</span>}
+              </div>
+
+              {/* Field: Manager Email Address */}
+              <div className="asm-form-group">
+                <label className="asm-label">
+                  <span>Manager Email Address <span className="asm-req">*</span></span>
+                  <span className="asm-hint">Lowercase email for manager login</span>
+                </label>
+                <div className={`asm-input-box ${errors.managerEmail ? "error" : ""}`}>
+                  <div className="asm-badge-icon">
+                    <Mail size={18} />
+                  </div>
+                  <input
+                    type="email"
+                    className="asm-input"
+                    placeholder="e.g. manager@grocerease.store"
+                    value={managerEmail}
+                    onChange={(e) => {
+                      const val = e.target.value.toLowerCase().replace(/[^a-z0-9@._+-]/g, "");
+                      setManagerEmail(val);
+                      setErrors((p) => ({ ...p, managerEmail: "" }));
+                    }}
+                  />
+                </div>
+                {errors.managerEmail && <span className="asm-error-text">{errors.managerEmail}</span>}
+              </div>
+            </div>
+
+            <div className="asm-grid-2" style={{ alignItems: "start", marginBottom: "16px" }}>
+              {/* Field: Manager Mobile Number */}
+              <div className="asm-form-group">
+                <label className="asm-label">
+                  <span>Mobile Number <span className="asm-req">*</span></span>
+                  <span className="asm-hint">10-digit Indian mobile number</span>
+                </label>
+                <div className={`asm-input-box ${errors.managerPhone ? "error" : ""}`}>
+                  <div className="asm-badge-icon">
+                    <Phone size={18} />
+                  </div>
+                  <input
+                    type="tel"
+                    className="asm-input"
+                    placeholder="e.g. 9876543210"
+                    maxLength={10}
+                    value={managerPhone}
+                    onChange={(e) => {
+                      setManagerPhone(e.target.value.replace(/\D/g, "").slice(0, 10));
+                      setErrors((p) => ({ ...p, managerPhone: "" }));
+                    }}
+                  />
+                </div>
+                {errors.managerPhone && <span className="asm-error-text">{errors.managerPhone}</span>}
+              </div>
+
+              {/* Field: Manager Username */}
+              <div className="asm-form-group">
+                <label className="asm-label">
+                  <span>Username <span className="asm-req">*</span></span>
+                  <span className="asm-hint">Used to login to Store Manager dashboard</span>
+                </label>
+                <div className={`asm-input-box ${errors.managerUsername ? "error" : ""}`}>
+                  <div className="asm-badge-icon">
+                    <User size={18} />
+                  </div>
+                  <input
+                    type="text"
+                    className="asm-input"
+                    placeholder="e.g. store_manager"
+                    value={managerUsername}
+                    onChange={(e) => {
+                      setManagerUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""));
+                      setErrors((p) => ({ ...p, managerUsername: "" }));
+                    }}
+                  />
+                </div>
+                {errors.managerUsername && <span className="asm-error-text">{errors.managerUsername}</span>}
+              </div>
+            </div>
+
+            <div className="asm-grid-2" style={{ alignItems: "start" }}>
+              {/* Field: Manager Password */}
+              <div className="asm-form-group">
+                <label className="asm-label">
+                  <span>Password <span className="asm-req">*</span></span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789!@#$";
+                      let pwd = "";
+                      for (let i = 0; i < 12; i++) pwd += chars[Math.floor(Math.random() * chars.length)];
+                      setManagerPassword(pwd);
+                      setManagerConfirmPassword(pwd);
+                      setErrors((p) => ({ ...p, managerPassword: "", managerConfirmPassword: "" }));
+                    }}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      color: "#16a34a",
+                      fontWeight: 700,
+                      fontSize: "0.78rem",
+                      cursor: "pointer",
+                      padding: 0,
+                    }}
+                  >
+                    Generate Password
+                  </button>
+                </label>
+                <div className={`asm-input-box ${errors.managerPassword ? "error" : ""}`}>
+                  <div className="asm-badge-icon">
+                    <Lock size={18} />
+                  </div>
+                  <input
+                    type={showManagerPassword ? "text" : "password"}
+                    className="asm-input"
+                    placeholder="Enter manager password"
+                    value={managerPassword}
+                    onChange={(e) => {
+                      setManagerPassword(e.target.value);
+                      setErrors((p) => ({ ...p, managerPassword: "" }));
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="asm-eye-btn"
+                    style={{
+                      background: "transparent",
+                      border: "none",
+                      color: "#64748b",
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "4px",
+                      outline: "none",
+                    }}
+                    onClick={() => setShowManagerPassword((p) => !p)}
+                    aria-label="Toggle manager password visibility"
+                  >
+                    {showManagerPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+                {errors.managerPassword && <span className="asm-error-text">{errors.managerPassword}</span>}
+              </div>
+
+              {/* Field: Manager Confirm Password */}
+              <div className="asm-form-group">
+                <label className="asm-label">
+                  <span>Confirm Password <span className="asm-req">*</span></span>
+                  {managerConfirmPassword && managerConfirmPassword === managerPassword ? (
+                    <span className="asm-hint" style={{ color: "#16a34a", fontWeight: 700 }}>
+                      ✓ Passwords match
+                    </span>
+                  ) : managerConfirmPassword && managerConfirmPassword !== managerPassword ? (
+                    <span className="asm-hint" style={{ color: "#ef4444", fontWeight: 700 }}>
+                      Passwords do not match
+                    </span>
+                  ) : (
+                    <span className="asm-hint">Re-enter manager password</span>
+                  )}
+                </label>
+                <div className={`asm-input-box ${errors.managerConfirmPassword ? "error" : ""}`}>
+                  <div className="asm-badge-icon">
+                    <Lock size={18} />
+                  </div>
+                  <input
+                    type={showManagerConfirmPassword ? "text" : "password"}
+                    className="asm-input"
+                    placeholder="Confirm manager password"
+                    value={managerConfirmPassword}
+                    onChange={(e) => {
+                      setManagerConfirmPassword(e.target.value);
+                      setErrors((p) => ({ ...p, managerConfirmPassword: "" }));
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="asm-eye-btn"
+                    style={{
+                      background: "transparent",
+                      border: "none",
+                      color: "#64748b",
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      padding: "4px",
+                      outline: "none",
+                    }}
+                    onClick={() => setShowManagerConfirmPassword((p) => !p)}
+                    aria-label="Toggle manager confirm password visibility"
+                  >
+                    {showManagerConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+                {errors.managerConfirmPassword && <span className="asm-error-text">{errors.managerConfirmPassword}</span>}
               </div>
             </div>
           </div>
@@ -2474,7 +2826,7 @@ export default function AddSupermarket() {
 
             <div
               className="asm-grid-3"
-              style={{ gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", alignItems: "end" }}
+              style={{ gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", alignItems: "start" }}
             >
               {/* Custom Subscription Amount */}
               <div className="asm-form-group">
@@ -2596,7 +2948,7 @@ export default function AddSupermarket() {
               <span>Store Setup &amp; Regional Options</span>
             </div>
 
-            <div className="asm-grid-2" style={{ alignItems: "end" }}>
+            <div className="asm-grid-2" style={{ alignItems: "start" }}>
               {/* Store Type */}
               <div className="asm-form-group">
                 <label className="asm-label">
@@ -2678,23 +3030,6 @@ export default function AddSupermarket() {
                     <option value="America/New_York">America/New_York (EST -05:00)</option>
                   </select>
                   <Sliders size={14} className="asm-select-arrow" />
-                </div>
-              </div>
-
-              {/* Number of Branches */}
-              <div className="asm-form-group">
-                <label className="asm-label">
-                  <span>Number of Allowed Branches</span>
-                </label>
-                <div className="asm-input-box">
-                  <input
-                    type="number"
-                    className="asm-input"
-                    min={1}
-                    max={50}
-                    value={branchesCount}
-                    onChange={(e) => setBranchesCount(Math.max(1, Number(e.target.value)))}
-                  />
                 </div>
               </div>
 
@@ -3204,6 +3539,43 @@ export default function AddSupermarket() {
                     </div>
                   </>
                 )}
+              </div>
+            </div>
+
+            {/* Card 2b: Store Manager Account */}
+            <div className="asm-review-card theme-blue">
+              <div className="asm-review-card-header">
+                <div className="asm-review-card-title">
+                  <div className="asm-card-icon-pill blue">
+                    <Users size={17} />
+                  </div>
+                  <span>2b. Store Manager Account</span>
+                </div>
+                <button type="button" className="asm-edit-btn" onClick={() => handleJumpToStep(2)}>
+                  <span>Edit</span>
+                </button>
+              </div>
+              <div className="asm-review-rows">
+                <div className="asm-review-row">
+                  <span className="asm-review-key"><User size={14} /> Full Name:</span>
+                  <span className="asm-review-val">{managerName || "—"}</span>
+                </div>
+                <div className="asm-review-row">
+                  <span className="asm-review-key"><Mail size={14} /> Email:</span>
+                  <span className="asm-review-val">{managerEmail || "—"}</span>
+                </div>
+                <div className="asm-review-row">
+                  <span className="asm-review-key"><Phone size={14} /> Mobile:</span>
+                  <span className="asm-review-val">{managerPhone ? `+91 ${managerPhone}` : "—"}</span>
+                </div>
+                <div className="asm-review-row">
+                  <span className="asm-review-key"><KeyRound size={14} /> Username:</span>
+                  <span className="asm-review-val">{managerUsername || "—"}</span>
+                </div>
+                <div className="asm-review-row">
+                  <span className="asm-review-key"><ShieldCheck size={14} /> Role:</span>
+                  <span className="asm-review-val">STORE_MANAGER</span>
+                </div>
               </div>
             </div>
 

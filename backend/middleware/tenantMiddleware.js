@@ -25,7 +25,7 @@ async function tenantMiddleware(req, res, next) {
   try {
     // 1. If user is authenticated as STORE_ADMIN, enforce their supermarket strictly from server-side identity
     // NEVER trust any tenant ID supplied in frontend headers, query params, or body
-    if (req.user && (req.user.role === "STORE_ADMIN" || req.user.role === "ADMIN")) {
+    if (req.user && (req.user.role === "STORE_ADMIN" || req.user.role === "STORE_MANAGER" || req.user.role === "ADMIN")) {
       if (!req.user.supermarket) {
         return res.status(403).json({
           success: false,

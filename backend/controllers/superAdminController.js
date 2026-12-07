@@ -230,6 +230,12 @@ exports.createSupermarket = async (req, res) => {
       adminPassword = "StoreAdmin@123",
       adminEmail,
       adminName,
+      adminPhone,
+      managerName,
+      managerEmail,
+      managerPhone,
+      managerUsername,
+      managerPassword,
       sendCredentialsEmail = true,
       forcePasswordChange = true,
       plan = "Premium",
@@ -419,6 +425,74 @@ exports.createSupermarket = async (req, res) => {
       });
     }
 
+    // 5b. Store Manager Validation (when Manager account fields are provided)
+    const hasManagerInput = Boolean(managerUsername || managerEmail || managerPassword || managerName);
+    let finalManagerUsername = "";
+    let cleanManagerEmail = "";
+    let finalManagerPassword = "";
+    let finalManagerPhone = `+91 ${phone10}`;
+    if (hasManagerInput) {
+      const rawManagerEmail = (managerEmail || "").trim();
+      if (!rawManagerEmail || /[A-Z]/.test(rawManagerEmail) || !emailRegex.test(rawManagerEmail)) {
+        return res.status(400).json({
+          success: false,
+          message: "Please enter a valid lowercase Store Manager email address.",
+        });
+      }
+      cleanManagerEmail = rawManagerEmail.toLowerCase();
+      if (cleanManagerEmail === cleanAdminEmail) {
+        return res.status(400).json({
+          success: false,
+          message: "Store Manager email must be different from Store Admin email.",
+        });
+      }
+      if (RESERVED_SA_EMAILS.includes(cleanManagerEmail) || (await User.findOne({ email: cleanManagerEmail }))) {
+        return res.status(400).json({
+          success: false,
+          message: "Store Manager email is already registered or reserved. Please use a different email.",
+        });
+      }
+
+      finalManagerUsername = (managerUsername || "").trim().toLowerCase();
+      if (!finalManagerUsername || finalManagerUsername.length < 3) {
+        return res.status(400).json({
+          success: false,
+          message: "Store Manager username must be at least 3 characters long.",
+        });
+      }
+      if (RESERVED_USERNAMES.includes(finalManagerUsername) || finalManagerUsername === finalAdminUsername) {
+        return res.status(400).json({
+          success: false,
+          message: "Store Manager username cannot match Store Admin or reserved usernames.",
+        });
+      }
+      if (await User.findOne({ username: finalManagerUsername })) {
+        return res.status(400).json({
+          success: false,
+          message: `Store Manager username "${finalManagerUsername}" is already taken. Please choose a different username.`,
+        });
+      }
+
+      finalManagerPassword = String(managerPassword || "").trim();
+      if (!finalManagerPassword || finalManagerPassword.length < 6) {
+        return res.status(400).json({
+          success: false,
+          message: "Store Manager password is required and must be at least 6 characters long.",
+        });
+      }
+
+      if (managerPhone) {
+        const mPhone10 = String(managerPhone).replace(/\D/g, "").slice(-10);
+        if (!/^[6-9]\d{9}$/.test(mPhone10)) {
+          return res.status(400).json({
+            success: false,
+            message: "Store Manager mobile number must be a valid 10-digit Indian number starting with 6, 7, 8, or 9.",
+          });
+        }
+        finalManagerPhone = `+91 ${mPhone10}`;
+      }
+    }
+
     // 6. Subscription Dates computation
     const now = (startDate && !isNaN(new Date(startDate))) ? new Date(startDate) : new Date();
     let calculatedExpiry = (expiryDate && !isNaN(new Date(expiryDate))) ? new Date(expiryDate) : null;
@@ -498,6 +572,11 @@ exports.createSupermarket = async (req, res) => {
       adminUsername: finalAdminUsername,
       adminPassword: finalAdminPassword,
       adminName: adminName?.trim() || `${trimmedName} Admin`,
+      managerUsername: finalManagerUsername || "",
+      managerPassword: finalManagerPassword || "",
+      managerName: managerName?.trim() || "",
+      managerEmail: cleanManagerEmail || "",
+      managerPhone: finalManagerPhone || "",
       storeType: storeType || "Grocery & Supermarket",
       plan: plan || "Premium",
       billingCycle: billingCycle || "Monthly",
@@ -549,7 +628,7 @@ exports.createSupermarket = async (req, res) => {
         supermarket: newSupermarket._id,
         supermarketCode: newSupermarket.code,
         supermarketName: newSupermarket.name,
-        phone: `+91 ${phone10}`,
+        phone: adminPhone ? `+91 ${String(adminPhone).replace(/\D/g, "").slice(-10)}` : `+91 ${phone10}`,
         forcePasswordChange: Boolean(forcePasswordChange),
         status: status === "Inactive" || status === "Suspended" ? "Suspended" : "Active",
       });
@@ -564,6 +643,37 @@ exports.createSupermarket = async (req, res) => {
         });
       }
       throw userCreateErr;
+    }
+
+    // 9a. Create Dedicated Store Manager User with Tenant Linkage (if provided)
+    let createdManagerUser = null;
+    if (hasManagerInput) {
+      try {
+        createdManagerUser = await User.create({
+          name: managerName?.trim() || `${trimmedName} Manager`,
+          username: finalManagerUsername,
+          password: finalManagerPassword,
+          email: cleanManagerEmail,
+          role: "STORE_MANAGER",
+          supermarket: newSupermarket._id,
+          supermarketCode: newSupermarket.code,
+          supermarketName: newSupermarket.name,
+          phone: finalManagerPhone,
+          forcePasswordChange: Boolean(forcePasswordChange),
+          status: status === "Inactive" || status === "Suspended" ? "Suspended" : "Active",
+        });
+      } catch (managerCreateErr) {
+        await User.findByIdAndDelete(createdUser._id).catch(() => {});
+        await Supermarket.findByIdAndDelete(newSupermarket._id).catch(() => {});
+        if (managerCreateErr.code === 11000) {
+          const dupField = Object.keys(managerCreateErr.keyPattern || {})[0] || "username or email";
+          return res.status(400).json({
+            success: false,
+            message: `Store Manager ${dupField} is already registered. Please use a different ${dupField}.`,
+          });
+        }
+        throw managerCreateErr;
+      }
     }
 
     // 9b. Create Dedicated Delivery Staff Account if Online Delivery was enabled by Super Admin

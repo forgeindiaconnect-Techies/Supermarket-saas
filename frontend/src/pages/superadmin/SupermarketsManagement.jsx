@@ -717,10 +717,75 @@ export default function SupermarketsManagement() {
                         }}
                         title={store.adminName || "Store Manager"}
                       >
-                        {store.adminName || "Store Manager"}
+                        {store.adminName || "Store Admin"}
                       </span>
                     </div>
                   </div>
+
+                  {/* Store Manager Login Credentials Box */}
+                  <div className="sa-credentials-pill-box" style={{ marginTop: "8px" }}>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "2px" }}>
+                        <span style={{ fontSize: "11px", fontWeight: 700, color: isDark ? "#34d399" : "#15803d", display: "flex", alignItems: "center", gap: "4px" }}>
+                          <Lock size={12} />
+                          STORE MANAGER LOGIN CREDENTIALS
+                        </span>
+                      </div>
+
+                      <div className="sa-cred-row">
+                        <span className="sa-cred-label">Username:</span>
+                        <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                          <span className="sa-cred-val">{store.managerUsername || "Not Assigned"}</span>
+                          {store.managerUsername && (
+                            <button
+                              type="button"
+                              onClick={() => copyToClipboard(store.managerUsername, `mu-${store.code}`)}
+                              style={{ background: "none", border: "none", color: isDark ? "#94b5a6" : "#64748b", cursor: "pointer", padding: "2px" }}
+                              title="Copy manager username"
+                            >
+                              {copiedKey === `mu-${store.code}` ? <Check size={12} color={isDark ? "#34d399" : "#16a34a"} /> : <Copy size={12} />}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="sa-cred-row">
+                        <span className="sa-cred-label">Password:</span>
+                        <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                          <span className="sa-cred-val">
+                            {showPass ? (store.managerPassword || "••••••••••••") : "••••••••••••"}
+                          </span>
+                          {store.managerPassword && (
+                            <button
+                              type="button"
+                              onClick={() => copyToClipboard(store.managerPassword, `mp-${store.code}`)}
+                              style={{ background: "none", border: "none", color: isDark ? "#94b5a6" : "#64748b", cursor: "pointer", padding: "2px" }}
+                              title="Copy manager password"
+                            >
+                              {copiedKey === `mp-${store.code}` ? <Check size={12} color={isDark ? "#34d399" : "#16a34a"} /> : <Copy size={12} />}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="sa-cred-row" style={{ paddingTop: "4px", borderTop: isDark ? "1px dashed rgba(52, 211, 153, 0.22)" : "1px dashed #cbd5e1" }}>
+                        <span className="sa-cred-label">Manager Name:</span>
+                        <span
+                          style={{
+                            fontSize: "11px",
+                            fontWeight: 600,
+                            color: isDark ? "#d1fae5" : "#334155",
+                            whiteSpace: "nowrap",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            maxWidth: "180px",
+                            textAlign: "right",
+                          }}
+                          title={store.managerName || "Not Assigned"}
+                        >
+                          {store.managerName || "Not Assigned"}
+                        </span>
+                      </div>
+                    </div>
 
                   {/* Purchase Channels Availability (Fixed & Controlled by Super Admin) */}
                   <div
