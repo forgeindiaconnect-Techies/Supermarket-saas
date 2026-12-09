@@ -1,10 +1,41 @@
 import React, { useEffect } from "react";
+import { View, Text, ScrollView } from "react-native";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { CartProvider } from "../context/CartContext";
 
 // Immediately dismiss any native splash screen so the app displays instantly
 SplashScreen.hideAsync().catch(() => {});
+
+class AppErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { error: Error | null }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <View style={{ flex: 1, padding: 24, justifyContent: "center", backgroundColor: "#fff" }}>
+          <Text style={{ fontSize: 18, fontWeight: "800", color: "#b91c1c", marginBottom: 8 }}>
+            App Startup Error
+          </Text>
+          <ScrollView style={{ maxHeight: 300 }}>
+            <Text style={{ fontSize: 13, color: "#0f172a" }}>
+              {this.state.error.message}
+            </Text>
+          </ScrollView>
+        </View>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 export default function RootLayout() {
   useEffect(() => {
@@ -14,7 +45,8 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <CartProvider>
+    <AppErrorBoundary>
+      <CartProvider>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="auth" />
@@ -34,5 +66,6 @@ export default function RootLayout() {
         <Stack.Screen name="delivery-dashboard" />
       </Stack>
     </CartProvider>
+    </AppErrorBoundary>
   );
 }
