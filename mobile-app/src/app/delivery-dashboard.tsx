@@ -2109,8 +2109,8 @@ export default function DeliveryDashboardScreen() {
 
     return (
       <View style={styles.profileContainer}>
-        {/* Profile Avatar Centered Over the Bottom of the Blue Curved Wave */}
-        <View style={styles.profileAvatarCenterWrap}>
+        {/* Profile Avatar Centered Below the Blue Curved Wave */}
+        <View style={[styles.profileAvatarCenterWrap, { marginTop: 14 }]}>
           <View style={styles.profileAvatarLargeContainer}>
             <Image
               source={require("../../assets/images/driver-avatar.jpg")}
@@ -2200,7 +2200,12 @@ export default function DeliveryDashboardScreen() {
               <Text style={styles.profileRowIcon}>🛵</Text>
               <Text style={styles.profileRowLabel}>Assigned Vehicle</Text>
             </View>
-            <Text style={styles.profileRowValue}>Two-Wheeler (TN-01-AB-1234)</Text>
+            <Text
+              style={[styles.profileRowValue, { flex: 1, textAlign: "right", marginLeft: 10 }]}
+              numberOfLines={2}
+            >
+              Two-Wheeler (TN-01-AB-1234)
+            </Text>
           </View>
 
           <View style={styles.profileDivider} />

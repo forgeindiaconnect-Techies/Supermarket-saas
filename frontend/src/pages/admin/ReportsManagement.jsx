@@ -1185,7 +1185,7 @@ export default function ReportsManagement() {
             <table className="rm-data-table">
               <thead>
                 <tr>
-                  <th>Order #</th>
+                  <th style={{ whiteSpace: "nowrap" }}>Order #</th>
                   <th>Customer Name & Phone</th>
                   <th>Payment Method</th>
                   <th>Payment Status</th>
@@ -1211,17 +1211,20 @@ export default function ReportsManagement() {
 
                     return (
                       <tr key={ord._id || ord.orderNumber}>
-                        <td>
-                          <strong>{ord.orderNumber}</strong>
-                          <button
-                            type="button"
-                            className="rm-copy-inline-btn"
-                            onClick={() => handleCopy(ord.orderNumber)}
-                            title="Copy Order ID"
-                          >
-                            <Copy size={11} />
-                            <span>{copiedId === ord.orderNumber ? "Copied" : "Copy"}</span>
-                          </button>
+                        <td style={{ whiteSpace: "nowrap" }}>
+                          <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", whiteSpace: "nowrap" }}>
+                            <strong style={{ whiteSpace: "nowrap" }}>{ord.orderNumber}</strong>
+                            <button
+                              type="button"
+                              className="rm-copy-inline-btn"
+                              style={{ whiteSpace: "nowrap", flexShrink: 0 }}
+                              onClick={() => handleCopy(ord.orderNumber)}
+                              title="Copy Order ID"
+                            >
+                              <Copy size={11} />
+                              <span>{copiedId === ord.orderNumber ? "Copied" : "Copy"}</span>
+                            </button>
+                          </div>
                         </td>
 
                         <td>

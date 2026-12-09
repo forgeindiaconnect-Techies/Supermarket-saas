@@ -725,7 +725,7 @@ export default function CustomerAuthScreen() {
                 activeOpacity={0.7}
               >
                 <Text style={styles.switchTabText}>
-                  Don't have an account? <Text style={{ color: "#7C3AED", fontWeight: "800" }}>Create an account / Register here →</Text>
+                  <Text style={{ color: "#7C3AED", fontWeight: "800" }}>Register here</Text>
                 </Text>
               </TouchableOpacity>
             )}

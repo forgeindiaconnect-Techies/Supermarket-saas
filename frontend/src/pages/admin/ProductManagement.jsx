@@ -749,14 +749,20 @@ export default function ProductManagement() {
                     </td>
 
                     {/* 7. Status Pill (Stock Low vs In Stock) */}
-                    <td>
+                    <td style={{ textAlign: "center" }}>
                       {isLow || isOut ? (
-                        <span className="pm-status-pill low">
+                        <span
+                          className="pm-status-pill low"
+                          style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", textAlign: "center", whiteSpace: "nowrap" }}
+                        >
                           <span className="pm-status-warn">▲</span>
                           <span>Stock Low</span>
                         </span>
                       ) : (
-                        <span className="pm-status-pill in-stock">
+                        <span
+                          className="pm-status-pill in-stock"
+                          style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", textAlign: "center", whiteSpace: "nowrap" }}
+                        >
                           In Stock
                         </span>
                       )}
