@@ -577,13 +577,15 @@ const styles = StyleSheet.create({
   stepperBtn: {
     width: 32,
     height: 32,
+    borderRadius: 10,
+    backgroundColor: "#3B0764",
     alignItems: "center",
     justifyContent: "center",
   },
   stepperBtnText: {
-    fontSize: 20,
-    fontWeight: "700",
-    color: "#1E293B",
+    fontSize: 18,
+    fontWeight: "800",
+    color: "#FFFFFF",
   },
   stepperValue: {
     fontSize: 16,

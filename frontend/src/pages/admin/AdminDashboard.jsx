@@ -1465,7 +1465,7 @@ export default function AdminDashboard() {
               background: isDark ? "#091836" : "#ffffff",
               borderRadius: "18px",
               width: "92%",
-              maxWidth: "560px",
+              maxWidth: "480px",
               maxHeight: "92vh",
               overflowY: "auto",
               boxShadow: isDark ? "0 24px 48px rgba(0, 0, 0, 0.6)" : "0 20px 44px rgba(15, 23, 42, 0.16)",
@@ -1549,17 +1549,17 @@ export default function AdminDashboard() {
             </div>
 
             {/* Modal Body */}
-            <div style={{ padding: "18px 22px" }}>
+            <div style={{ padding: "14px 18px" }}>
               {/* Receipt Info Card */}
               <div
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(2, 1fr)",
-                  gap: "12px",
+                  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                  gap: "10px",
                   background: isDark ? "#06122a" : "#f8fafc",
-                  padding: "14px 16px",
+                  padding: "12px 14px",
                   borderRadius: "12px",
-                  marginBottom: "16px",
+                  marginBottom: "14px",
                   border: isDark ? "1px solid rgba(59, 130, 246, 0.22)" : "1px solid #e2e8f0",
                 }}
               >
@@ -1596,7 +1596,7 @@ export default function AdminDashboard() {
                     {selectedOrder.purchaseMode === "OFFLINE" ? "⚡ OFFLINE (In-Store Barcode Scan)" : "🌐 ONLINE (App Checkout)"}
                   </span>
                 </div>
-                <div>
+                <div style={{ textAlign: "right", display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
                   <span style={{ fontSize: "10px", fontWeight: "700", color: isDark ? "#93c5fd" : "#64748b", opacity: isDark ? 0.78 : 1, textTransform: "uppercase", display: "block", marginBottom: "4px" }}>
                     ORDER STATUS
                   </span>
@@ -1639,7 +1639,7 @@ export default function AdminDashboard() {
                     </span>
                   ) : null}
                 </div>
-                <div>
+                <div style={{ textAlign: "right", display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
                   <span style={{ fontSize: "10px", fontWeight: "700", color: isDark ? "#93c5fd" : "#64748b", opacity: isDark ? 0.78 : 1, textTransform: "uppercase", display: "block", marginBottom: "4px" }}>
                     PAYMENT METHOD
                   </span>

@@ -3128,6 +3128,27 @@ export default function DeliveryDashboardScreen() {
           >
             <Text style={styles.trackLiveLocationBtnText}>✈ Track Live Location</Text>
           </TouchableOpacity>
+
+          {/* Turn-by-Turn Navigation Button */}
+          <TouchableOpacity
+            style={[
+              styles.trackLiveLocationBtn,
+              { backgroundColor: "#16A34A", marginTop: 10 },
+            ]}
+            onPress={() => {
+              const dest = customerLocation
+                ? `${customerLocation.latitude},${customerLocation.longitude}`
+                : encodeURIComponent(customerAddress || "");
+              if (!dest) {
+                Alert.alert("Address Missing", "Customer delivery address is not available.");
+                return;
+              }
+              Linking.openURL(`https://www.google.com/maps/dir/?api=1&destination=${dest}`);
+            }}
+            activeOpacity={0.88}
+          >
+            <Text style={styles.trackLiveLocationBtnText}>🧭 Navigate to Customer</Text>
+          </TouchableOpacity>
         </ScrollView>
       </View>
     );
@@ -3266,10 +3287,10 @@ const styles = StyleSheet.create({
     marginBottom: 1,
   },
   welcomeDriverName: {
-    fontSize: 19,
-    fontWeight: "900",
+    fontSize: 16,
+    fontWeight: "800",
     color: "#FFFFFF",
-    letterSpacing: 0.3,
+    letterSpacing: 0.2,
   },
   welcomeRole: {
     fontSize: 11.5,

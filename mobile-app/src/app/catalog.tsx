@@ -275,9 +275,13 @@ export default function OnlineCatalogScreen() {
                     </View>
                   )}
 
-                  {item.discount > 0 && (
+                  {(item.discount > 0 || mrp > effective) && (
                     <View style={styles.discountBadge}>
-                      <Text style={styles.discountBadgeText}>OFFER</Text>
+                      <Text style={styles.discountBadgeText}>
+                        {item.discount > 0
+                          ? `${item.discount}% OFF`
+                          : `${Math.max(1, Math.round(((mrp - effective) / mrp) * 100))}% OFF`}
+                      </Text>
                     </View>
                   )}
                 </TouchableOpacity>
@@ -487,7 +491,7 @@ const styles = StyleSheet.create({
   },
   productsList: {
     padding: 12,
-    paddingBottom: 90,
+    paddingBottom: 170,
   },
   rowWrapper: {
     justifyContent: "space-between",

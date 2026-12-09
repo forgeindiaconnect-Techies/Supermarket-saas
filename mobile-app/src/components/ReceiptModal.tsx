@@ -106,7 +106,9 @@ export default function ReceiptModal({ visible, order, onClose }: ReceiptModalPr
               {/* Top Serration / Decorative Header */}
               <View style={styles.storeBranding}>
                 <Text style={styles.storeIcon}>🛒</Text>
-                <Text style={styles.storeName}>GROCEREASE SUPERMARKET</Text>
+                <Text style={styles.storeName} numberOfLines={1} adjustsFontSizeToFit>
+                  GROCEREASE SUPERMARKET
+                </Text>
                 <Text style={styles.storeTagline}>Smart Autonomous Retail & Self-Checkout</Text>
                 <Text style={styles.storeAddress}>
                   Store #001 • 100 Feet Road, Indiranagar, Bengaluru

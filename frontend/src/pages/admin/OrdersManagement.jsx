@@ -1135,8 +1135,10 @@ export default function OrdersManagement() {
                 type="button"
                 className="pm-action-btn"
                 onClick={() => {
-                  const firstRev = orders.find((o) => o.review && o.review.rating);
-                  if (firstRev) setSelectedReviewOrder(firstRev);
+                  const allRev = orders.filter((o) => o.review && o.review.rating);
+                  if (allRev.length > 0) {
+                    setSelectedReviewOrder({ ...allRev[0], _allReviews: allRev });
+                  }
                 }}
                 style={{
                   display: "inline-flex",
@@ -1250,10 +1252,12 @@ export default function OrdersManagement() {
                                 fontWeight: 800,
                                 letterSpacing: "0.2px",
                                 color: isDark ? "#93c5fd" : "#1D4ED8",
-                                background: isDark ? "rgba(37, 99, 235, 0.22)" : "#EFF6FF",
+                                background: isDark ? "#1e293b" : "#0F172A",
+                                color: "#FFFFFF",
+                                fontWeight: 800,
                                 padding: "4px 9px",
                                 borderRadius: "6px",
-                                border: isDark ? "1px solid rgba(96, 165, 250, 0.35)" : "1px solid #DBEAFE",
+                                border: isDark ? "1px solid rgba(148, 163, 184, 0.3)" : "none",
                                 whiteSpace: "nowrap",
                                 display: "inline-block",
                               }}
@@ -1290,7 +1294,11 @@ export default function OrdersManagement() {
                                 background:
                                   ord.purchaseMode === "OFFLINE"
                                     ? isDark ? "rgba(245, 158, 11, 0.18)" : "#FEF3C7"
-                                    : isDark ? "rgba(37, 99, 235, 0.2)" : "#EFF6FF",
+                                    : isDark ? "rgba(16, 185, 129, 0.2)" : "#DCFCE7",
+                                color:
+                                  ord.purchaseMode === "OFFLINE"
+                                    ? isDark ? "#fcd34d" : "#B45309"
+                                    : isDark ? "#6ee7b7" : "#15803D",
                                 color:
                                   ord.purchaseMode === "OFFLINE"
                                     ? isDark ? "#fcd34d" : "#B45309"
@@ -1365,6 +1373,8 @@ export default function OrdersManagement() {
                                 fontWeight: 700,
                                 cursor: "pointer",
                                 width: "fit-content",
+                                maxWidth: "100%",
+                                whiteSpace: "nowrap",
                               }}
                             >
                               <span>⭐ {ord.review.rating}★</span>
@@ -1978,12 +1988,12 @@ export default function OrdersManagement() {
               {selectedOrder.discountAmount > 0 && (
                 <div
                   style={{
-                    background: isDark ? "rgba(37, 99, 235, 0.2)" : "#EFF6FF",
-                    border: isDark ? "1px dashed #60a5fa" : "1px dashed #3B82F6",
+                    background: isDark ? "rgba(16, 185, 129, 0.18)" : "#ECFDF5",
+                    border: isDark ? "1px dashed #34D399" : "1px dashed #10B981",
                     borderRadius: "8px",
                     padding: "8px 12px",
                     textAlign: "center",
-                    color: isDark ? "#dbeafe" : "#1D4ED8",
+                    color: isDark ? "#6EE7B7" : "#15803D",
                     fontWeight: 800,
                     fontSize: "12px",
                     margin: "12px 0 6px",
@@ -2387,6 +2397,35 @@ export default function OrdersManagement() {
                 ))}
               </div>
             </div>
+
+            {/* Additional Reviews when opened from Customer Reviews (N) */}
+            {Array.isArray(selectedReviewOrder._allReviews) && selectedReviewOrder._allReviews.length > 1 && (
+              <div style={{ marginBottom: "16px", maxHeight: "220px", overflowY: "auto", display: "flex", flexDirection: "column", gap: "10px" }}>
+                <span style={{ fontSize: "12px", fontWeight: 700, color: isDark ? "#fcd34d" : "#92400E", textTransform: "uppercase" }}>
+                  All Customer Reviews ({selectedReviewOrder._allReviews.length})
+                </span>
+                {selectedReviewOrder._allReviews.slice(1).map((revOrd) => (
+                  <div
+                    key={revOrd._id || revOrd.orderNumber}
+                    style={{
+                      padding: "10px 12px",
+                      borderRadius: "10px",
+                      background: isDark ? "rgba(245, 158, 11, 0.1)" : "#FFFBEB",
+                      border: isDark ? "1px solid rgba(251, 191, 36, 0.25)" : "1px solid #FDE68A",
+                      fontSize: "12.5px",
+                    }}
+                  >
+                    <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700 }}>
+                      <span>{revOrd.customer?.name || "Customer"} • #{revOrd.orderNumber}</span>
+                      <span style={{ color: "#D97706" }}>★ {revOrd.review?.rating || 5}.0 / 5</span>
+                    </div>
+                    <div style={{ fontStyle: "italic", marginTop: "4px" }}>
+                      "{revOrd.review?.comment || "Customer submitted star rating."}"
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {/* Footer */}
             <div style={{ display: "flex", justifyContent: "flex-end" }}>

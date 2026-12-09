@@ -484,7 +484,7 @@ export default function DeliveryManagement() {
     if (orderStatusFilter === "preparing" && norm !== "Preparing") return false;
     if (orderStatusFilter === "assigned" && norm !== "Assigned" && norm !== "Products Collected") return false;
     if (orderStatusFilter === "out_for_delivery" && norm !== "Out for Delivery") return false;
-    if (orderStatusFilter === "delivered" && !isDeliveredToday(o)) return false;
+    if (orderStatusFilter === "delivered" && norm !== "Delivered") return false;
     if (orderStatusFilter === "reviewed" && (!o.review || !o.review.rating)) return false;
     if (orderStatusFilter === "history") return false; // Handled separately by filteredHistoryOrders
 
@@ -680,7 +680,7 @@ export default function DeliveryManagement() {
               { id: "preparing", label: "Preparing", count: countPreparingOrders },
               { id: "assigned", label: "Assigned Orders", count: countAssignedOrders },
               { id: "out_for_delivery", label: "Out for Delivery", count: countOutOrders },
-              { id: "delivered", label: "Delivered", count: countDeliveredTodayOrders },
+              { id: "delivered", label: "Delivered", count: countDeliveredOrders },
               { id: "reviewed", label: "⭐ Customer Reviews", count: countReviewedOrders },
               { id: "history", label: "Order History", count: historyOrdersList.length },
             ].map((f) => (

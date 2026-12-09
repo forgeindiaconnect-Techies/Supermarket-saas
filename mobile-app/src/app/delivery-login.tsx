@@ -241,7 +241,6 @@ export default function DeliveryLoginScreen() {
                   <ActivityIndicator color="#FFFFFF" size="small" />
                 ) : (
                   <View style={styles.btnContentRow}>
-                    <Text style={styles.btnLeftGlyph}>➔</Text>
                     <Text style={styles.loginSubmitBtnText}>Login to Delivery Dashboard</Text>
                     <Text style={styles.btnRightArrow}>→</Text>
                   </View>

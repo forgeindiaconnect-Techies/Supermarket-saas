@@ -123,6 +123,58 @@ export default function SupermarketsManagement() {
   // Logo Edit Modal States
   const [isLogoModalOpen, setIsLogoModalOpen] = useState(false);
   const [selectedStoreForLogo, setSelectedStoreForLogo] = useState(null);
+
+  // Full Supermarket Edit Modal States
+  const [editStoreModal, setEditStoreModal] = useState(null);
+  const [editForm, setEditForm] = useState({
+    name: "",
+    ownerName: "",
+    contactPerson: "",
+    email: "",
+    phone: "",
+    address: "",
+    city: "",
+    state: "",
+    pincode: "",
+    gstNumber: "",
+    registeredBranchLimit: 1,
+  });
+  const [savingEdit, setSavingEdit] = useState(false);
+
+  const handleOpenEditStore = (store) => {
+    setEditStoreModal(store);
+    setEditForm({
+      name: store.name || "",
+      ownerName: store.ownerName || "",
+      contactPerson: store.contactPerson || "",
+      email: store.email || "",
+      phone: (store.phone || "").replace(/^\+91\s*/, ""),
+      address: store.address || "",
+      city: store.city || "",
+      state: store.state || "",
+      pincode: store.pincode || "",
+      gstNumber: store.gstNumber || "",
+      registeredBranchLimit: Number(store.registeredBranchLimit || store.branchesCount || 1),
+    });
+  };
+
+  const handleSaveEditStore = async (e) => {
+    e.preventDefault();
+    if (!editStoreModal) return;
+    try {
+      setSavingEdit(true);
+      const res = await API.put(`/super-admin/supermarkets/${editStoreModal._id || editStoreModal.code}`, editForm);
+      if (res.data?.success) {
+        showToast(`✅ "${editForm.name}" updated successfully!`);
+        setEditStoreModal(null);
+        loadSupermarkets();
+      }
+    } catch (err) {
+      showToast(`⚠️ Update failed: ${err.response?.data?.message || err.message}`);
+    } finally {
+      setSavingEdit(false);
+    }
+  };
   const [logoInputUrl, setLogoInputUrl] = useState("");
   const [logoPreviewError, setLogoPreviewError] = useState(false);
   const [isSavingLogo, setIsSavingLogo] = useState(false);
@@ -884,6 +936,28 @@ export default function SupermarketsManagement() {
                     >
                       <Sliders size={11} color={isDark ? "#38bdf8" : "#0284c7"} />
                       <span>Configure</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleOpenEditStore(store)}
+                      style={{
+                        background: isDark ? "#092017" : "#ffffff",
+                        border: isDark ? "1px solid rgba(52, 211, 153, 0.28)" : "1px solid #cbd5e1",
+                        borderRadius: "6px",
+                        padding: "3px 8px",
+                        fontSize: "11px",
+                        fontWeight: 600,
+                        color: isDark ? "#d1fae5" : "#1e293b",
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "4px",
+                        flexShrink: 0,
+                      }}
+                      title="Edit Supermarket Details"
+                    >
+                      <span>Edit</span>
                     </button>
                   </div>
 
@@ -1781,6 +1855,69 @@ export default function SupermarketsManagement() {
                 )}
               </button>
             </div>
+          </div>
+        </div>
+      )}
+      {/* Full Supermarket Edit Modal */}
+      {editStoreModal && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(15, 23, 42, 0.55)",
+            zIndex: 1200,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "16px",
+          }}
+          onClick={() => setEditStoreModal(null)}
+        >
+          <div
+            style={{
+              background: isDark ? "#092017" : "#ffffff",
+              borderRadius: "14px",
+              width: "100%",
+              maxWidth: "640px",
+              maxHeight: "90vh",
+              overflowY: "auto",
+              padding: "22px",
+              border: isDark ? "1px solid rgba(52, 211, 153, 0.28)" : "1px solid #e2e8f0",
+              color: isDark ? "#ecfdf5" : "#0f172a",
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
+              <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 800 }}>
+                Edit Supermarket: {editStoreModal.name} ({editStoreModal.code})
+              </h3>
+              <button type="button" onClick={() => setEditStoreModal(null)} style={{ background: "none", border: "none", color: "inherit", cursor: "pointer" }}>
+                <X size={20} />
+              </button>
+            </div>
+            <form onSubmit={handleSaveEditStore} style={{ display: "grid", gap: "12px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px" }}>
+                <input required placeholder="Supermarket Name" value={editForm.name} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} style={{ padding: "10px", borderRadius: "8px", border: "1px solid #cbd5e1" }} />
+                <input placeholder="Owner Name" value={editForm.ownerName} onChange={(e) => setEditForm({ ...editForm, ownerName: e.target.value })} style={{ padding: "10px", borderRadius: "8px", border: "1px solid #cbd5e1" }} />
+                <input placeholder="Contact Person" value={editForm.contactPerson} onChange={(e) => setEditForm({ ...editForm, contactPerson: e.target.value })} style={{ padding: "10px", borderRadius: "8px", border: "1px solid #cbd5e1" }} />
+                <input type="email" placeholder="Official Email" value={editForm.email} onChange={(e) => setEditForm({ ...editForm, email: e.target.value.toLowerCase() })} style={{ padding: "10px", borderRadius: "8px", border: "1px solid #cbd5e1" }} />
+                <input placeholder="Mobile Number" maxLength={10} value={editForm.phone} onChange={(e) => setEditForm({ ...editForm, phone: e.target.value.replace(/\D/g, "").slice(0, 10) })} style={{ padding: "10px", borderRadius: "8px", border: "1px solid #cbd5e1" }} />
+                <input placeholder="GST Number" value={editForm.gstNumber} onChange={(e) => setEditForm({ ...editForm, gstNumber: e.target.value.toUpperCase() })} style={{ padding: "10px", borderRadius: "8px", border: "1px solid #cbd5e1" }} />
+                <input placeholder="Address" value={editForm.address} onChange={(e) => setEditForm({ ...editForm, address: e.target.value })} style={{ padding: "10px", borderRadius: "8px", border: "1px solid #cbd5e1" }} />
+                <input placeholder="City" value={editForm.city} onChange={(e) => setEditForm({ ...editForm, city: e.target.value })} style={{ padding: "10px", borderRadius: "8px", border: "1px solid #cbd5e1" }} />
+                <input placeholder="State" value={editForm.state} onChange={(e) => setEditForm({ ...editForm, state: e.target.value })} style={{ padding: "10px", borderRadius: "8px", border: "1px solid #cbd5e1" }} />
+                <input placeholder="Pincode" maxLength={6} value={editForm.pincode} onChange={(e) => setEditForm({ ...editForm, pincode: e.target.value.replace(/\D/g, "").slice(0, 6) })} style={{ padding: "10px", borderRadius: "8px", border: "1px solid #cbd5e1" }} />
+                <input type="number" min={1} placeholder="Registered Branch Limit" value={editForm.registeredBranchLimit} onChange={(e) => setEditForm({ ...editForm, registeredBranchLimit: Math.max(1, Number(e.target.value) || 1) })} style={{ padding: "10px", borderRadius: "8px", border: "1px solid #cbd5e1" }} />
+              </div>
+              <div style={{ display: "flex", justifyContent: "flex-end", gap: "10px", marginTop: "8px" }}>
+                <button type="button" onClick={() => setEditStoreModal(null)} style={{ padding: "9px 16px", borderRadius: "8px", border: "1px solid #cbd5e1", background: "transparent", color: "inherit", cursor: "pointer" }}>
+                  Cancel
+                </button>
+                <button type="submit" disabled={savingEdit} style={{ padding: "9px 18px", borderRadius: "8px", border: "none", background: "#16a34a", color: "#fff", fontWeight: 700, cursor: "pointer" }}>
+                  {savingEdit ? "Saving..." : "Save Changes"}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

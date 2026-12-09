@@ -798,3 +798,13 @@ a svg {
 .super-admin-container[data-theme="dark"] .sa-chevron-plain {
   color: #ecfdf5 !important;
 }
+
+.modal-card {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.del-table tbody tr,
+.del-orders-table tbody tr {
+  background-color: transparent !important;
+}

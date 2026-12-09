@@ -691,7 +691,7 @@ export default function ProductManagement() {
                         <div className="pm-details-text">
                           <span className="pm-name-main">{p.name}</span>
                           <span className="pm-name-sub">
-                            {p.brand || "Zero Sugar"}
+                            {p.brand || "General"}
                           </span>
                         </div>
                       </div>
@@ -893,7 +893,11 @@ export default function ProductManagement() {
       {/* ========================================================================= */}
       {viewProduct && (
         <div className="modal-backdrop" onClick={() => setViewProduct(null)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="modal-card"
+            style={{ maxHeight: "90vh", overflowY: "auto" }}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="modal-header">
               <h3>Product Details: {viewProduct.name}</h3>
               <button
@@ -1015,7 +1019,11 @@ export default function ProductManagement() {
       {/* ========================================================================= */}
       {editingProduct && (
         <div className="modal-backdrop" onClick={() => setEditingProduct(null)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="modal-card"
+            style={{ maxHeight: "90vh", overflowY: "auto" }}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="modal-header">
               <h3>Edit Product: {editingProduct.name}</h3>
               <button
