@@ -303,6 +303,35 @@ const orderSchema = new mongoose.Schema(
       default: "",
       trim: true,
     },
+    liveLocation: {
+      latitude: {
+        type: Number,
+        default: null,
+      },
+      longitude: {
+        type: Number,
+        default: null,
+      },
+      accuracy: {
+        type: Number,
+        default: null,
+      },
+      updatedAt: {
+        type: Date,
+        default: null,
+      },
+    },
+    branch: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Branch",
+      default: null,
+      index: true,
+    },
+    branchCode: {
+      type: String,
+      default: "",
+      trim: true,
+    },
     deliveryAcceptedAt: {
       type: Date,
     },

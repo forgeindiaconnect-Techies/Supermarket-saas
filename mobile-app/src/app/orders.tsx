@@ -9,6 +9,8 @@ import {
   ActivityIndicator,
   RefreshControl,
   Modal,
+  TextInput,
+  Alert,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
@@ -30,6 +32,126 @@ export default function MyOrdersScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<OrderRecord | null>(null);
   const [receiptOrder, setReceiptOrder] = useState<OrderRecord | null>(null);
+
+  // Customer Queries & Complaints states
+  const [myComplaints, setMyComplaints] = useState<any[]>([]);
+  const [showQueriesModal, setShowQueriesModal] = useState(false);
+  const [reportOrder, setReportOrder] = useState<OrderRecord | null>(null);
+  const [problemType, setProblemType] = useState("Product Damaged");
+  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
+  const [complaintDesc, setComplaintDesc] = useState("");
+  const [requestedResolution, setRequestedResolution] = useState("Refund Request");
+  const [submittingComplaint, setSubmittingComplaint] = useState(false);
+
+  const PROBLEM_TYPES = [
+    "Product Damaged",
+    "Defective Product",
+    "Expired Product",
+    "Already Opened / Used Product",
+    "Wrong Product Delivered",
+    "Missing Product",
+    "Quantity Mismatch",
+    "Poor Product Quality",
+    "Packaging Damaged",
+    "Delivery Problem",
+    "Other",
+  ];
+
+  const RESOLUTION_OPTIONS = [
+    "Refund Request",
+    "Replacement Request",
+    "Return Request",
+    "Store Assistance",
+    "Other / Contact Me",
+  ];
+
+  const fetchMyComplaints = async () => {
+    try {
+      if (!API_URL || !customerUser?.token) return;
+      const res = await safeFetch(
+        `${API_URL}/complaints/my`,
+        { headers: { Authorization: `Bearer ${customerUser.token}` } },
+        8000
+      );
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.success && Array.isArray(data.complaints)) {
+          setMyComplaints(data.complaints);
+        }
+      }
+    } catch (_) {}
+  };
+
+  useEffect(() => {
+    fetchMyComplaints();
+  }, [customerUser?.token]);
+
+  const handleOpenReportProblem = (ord: OrderRecord) => {
+    setSelectedOrder(null);
+    setReportOrder(ord);
+    setProblemType("Product Damaged");
+    setSelectedProducts(ord.items?.[0]?.name ? [ord.items[0].name] : []);
+    setComplaintDesc("");
+    setRequestedResolution("Refund Request");
+  };
+
+  const handleSubmitComplaint = async () => {
+    if (!reportOrder || !customerUser?.token) {
+      Alert.alert("Login Required", "Please sign in to submit a complaint.");
+      return;
+    }
+    if (!complaintDesc.trim()) {
+      Alert.alert("Description Required", "Please describe the issue with your product.");
+      return;
+    }
+    const affected = (reportOrder.items || [])
+      .filter((it) => selectedProducts.includes(it.name))
+      .map((it) => ({
+        product: (it as any).product || (it as any)._id || null,
+        name: it.name,
+        imageUrl: (it as any).imageUrl || "",
+        quantity: it.quantity || 1,
+        price: it.price || 0,
+      }));
+
+    try {
+      setSubmittingComplaint(true);
+      const res = await safeFetch(
+        `${API_URL}/complaints`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${customerUser.token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            orderId: reportOrder._id,
+            affectedProducts: affected,
+            problemType,
+            description: complaintDesc.trim(),
+            evidenceImages: [],
+            requestedResolution,
+          }),
+        },
+        10000
+      );
+      const data = await res.json();
+      if (res.ok && data?.success) {
+        setReportOrder(null);
+        fetchMyComplaints();
+        Alert.alert(
+          "Complaint Submitted",
+          `Complaint ID: ${data.complaint?.complaintId}\nStatus: ${data.complaint?.status || "Submitted"}`
+        );
+      } else {
+        Alert.alert("Error", data?.message || "Failed to submit complaint.");
+      }
+    } catch {
+      Alert.alert("Error", "Network error while submitting complaint.");
+    } finally {
+      setSubmittingComplaint(false);
+    }
+  };
 
   const fetchOrders = async () => {
     try {
@@ -295,6 +417,18 @@ export default function MyOrdersScreen() {
                 </TouchableOpacity>
               );
             })}
+            <TouchableOpacity
+              style={[styles.filterPill, { backgroundColor: "#EEF2FF", borderColor: "#BFDBFE" }]}
+              onPress={() => {
+                fetchMyComplaints();
+                setShowQueriesModal(true);
+              }}
+              activeOpacity={0.8}
+            >
+              <Text style={[styles.filterPillText, { color: "#1D4ED8" }]}>
+                Queries ({myComplaints.length})
+              </Text>
+            </TouchableOpacity>
           </View>
 
           {loading ? (
@@ -571,6 +705,48 @@ export default function MyOrdersScreen() {
               <Text style={styles.modalReceiptBtnText}>⤓ Open & Download PDF Receipt</Text>
             </TouchableOpacity>
 
+            {selectedOrder &&
+              (String((selectedOrder as any).deliveryStatus || "").toLowerCase() === "delivered" ||
+                String(selectedOrder.status || "").toLowerCase() === "completed") && (
+                <TouchableOpacity
+                  style={{
+                    backgroundColor: "#FEF2F2",
+                    borderWidth: 1,
+                    borderColor: "#FCA5A5",
+                    borderRadius: 12,
+                    paddingVertical: 12,
+                    alignItems: "center",
+                    marginTop: 10,
+                  }}
+                  onPress={() => handleOpenReportProblem(selectedOrder)}
+                  activeOpacity={0.85}
+                >
+                  <Text style={{ color: "#B91C1C", fontWeight: "700", fontSize: 14 }}>
+                    ⚠ Report a Problem / Raise a Query
+                  </Text>
+                </TouchableOpacity>
+              )}
+
+            <TouchableOpacity
+              style={{
+                backgroundColor: "#EEF2FF",
+                borderRadius: 12,
+                paddingVertical: 11,
+                alignItems: "center",
+                marginTop: 10,
+              }}
+              onPress={() => {
+                setSelectedOrder(null);
+                fetchMyComplaints();
+                setShowQueriesModal(true);
+              }}
+              activeOpacity={0.85}
+            >
+              <Text style={{ color: "#1D4ED8", fontWeight: "700", fontSize: 13.5 }}>
+                📋 My Queries &amp; Complaints ({myComplaints.length})
+              </Text>
+            </TouchableOpacity>
+
             <TouchableOpacity
               style={styles.modalCloseBtn}
               onPress={() => setSelectedOrder(null)}
@@ -588,6 +764,178 @@ export default function MyOrdersScreen() {
         order={receiptOrder}
         onClose={() => setReceiptOrder(null)}
       />
+
+      {/* Report a Problem / Raise a Query Modal */}
+      <Modal visible={!!reportOrder} transparent animationType="slide">
+        <View style={styles.modalBackdrop}>
+          <View style={[styles.modalSheet, { maxHeight: "88%" }]}>
+            <View style={styles.modalHandle} />
+            <Text style={styles.modalTitle}>Report a Problem</Text>
+            <Text style={styles.modalSub}>Order #{reportOrder?.orderNumber}</Text>
+
+            <ScrollView style={{ marginTop: 12 }}>
+              <Text style={{ fontWeight: "700", marginBottom: 6 }}>Select Affected Product(s)</Text>
+              {(reportOrder?.items || []).map((it, idx) => {
+                const checked = selectedProducts.includes(it.name);
+                return (
+                  <TouchableOpacity
+                    key={idx}
+                    onPress={() =>
+                      setSelectedProducts((prev) =>
+                        prev.includes(it.name) ? prev.filter((x) => x !== it.name) : [...prev, it.name]
+                      )
+                    }
+                    style={{
+                      padding: 10,
+                      borderRadius: 10,
+                      borderWidth: 1,
+                      borderColor: checked ? "#2563EB" : "#E2E8F0",
+                      backgroundColor: checked ? "#EFF6FF" : "#FFFFFF",
+                      marginBottom: 6,
+                      flexDirection: "row",
+                      justifyContent: "space-between",
+                    }}
+                  >
+                    <Text style={{ fontWeight: "600", flex: 1 }}>{it.name} (Qty: {it.quantity})</Text>
+                    <Text style={{ fontWeight: "700", color: checked ? "#2563EB" : "#94A3B8" }}>
+                      {checked ? "✓ Selected" : "Select"}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+
+              <Text style={{ fontWeight: "700", marginTop: 10, marginBottom: 6 }}>Select Problem Type</Text>
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+                {PROBLEM_TYPES.map((pt) => (
+                  <TouchableOpacity
+                    key={pt}
+                    onPress={() => setProblemType(pt)}
+                    style={{
+                      paddingHorizontal: 10,
+                      paddingVertical: 6,
+                      borderRadius: 999,
+                      borderWidth: 1,
+                      borderColor: problemType === pt ? "#2563EB" : "#CBD5E1",
+                      backgroundColor: problemType === pt ? "#DBEAFE" : "#F8FAFC",
+                    }}
+                  >
+                    <Text style={{ fontSize: 12, fontWeight: "600", color: problemType === pt ? "#1D4ED8" : "#334155" }}>
+                      {pt}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+
+              <Text style={{ fontWeight: "700", marginTop: 12, marginBottom: 6 }}>
+                Problem Description *
+              </Text>
+              <TextInput
+                multiline
+                numberOfLines={3}
+                placeholder="Please describe the issue with your product."
+                value={complaintDesc}
+                onChangeText={setComplaintDesc}
+                style={{
+                  borderWidth: 1,
+                  borderColor: "#CBD5E1",
+                  borderRadius: 10,
+                  padding: 10,
+                  minHeight: 76,
+                  textAlignVertical: "top",
+                }}
+              />
+
+              <Text style={{ fontWeight: "700", marginTop: 12, marginBottom: 6 }}>Requested Resolution</Text>
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6, marginBottom: 14 }}>
+                {RESOLUTION_OPTIONS.map((opt) => (
+                  <TouchableOpacity
+                    key={opt}
+                    onPress={() => setRequestedResolution(opt)}
+                    style={{
+                      paddingHorizontal: 10,
+                      paddingVertical: 6,
+                      borderRadius: 999,
+                      borderWidth: 1,
+                      borderColor: requestedResolution === opt ? "#16A34A" : "#CBD5E1",
+                      backgroundColor: requestedResolution === opt ? "#DCFCE7" : "#F8FAFC",
+                    }}
+                  >
+                    <Text style={{ fontSize: 12, fontWeight: "600", color: requestedResolution === opt ? "#15803D" : "#334155" }}>
+                      {opt}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </ScrollView>
+
+            <TouchableOpacity
+              style={[styles.modalTrackBtn, { marginTop: 8 }]}
+              onPress={handleSubmitComplaint}
+              disabled={submittingComplaint}
+            >
+              <Text style={styles.modalTrackBtnText}>
+                {submittingComplaint ? "Submitting..." : "Submit Problem Report"}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.modalCloseBtn} onPress={() => setReportOrder(null)}>
+              <Text style={styles.modalCloseBtnText}>Cancel</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
+      {/* My Queries & Complaints Modal */}
+      <Modal visible={showQueriesModal} transparent animationType="slide">
+        <View style={styles.modalBackdrop}>
+          <View style={[styles.modalSheet, { maxHeight: "85%" }]}>
+            <View style={styles.modalHandle} />
+            <Text style={styles.modalTitle}>My Queries &amp; Complaints</Text>
+            <ScrollView style={{ marginVertical: 12 }}>
+              {myComplaints.length === 0 ? (
+                <Text style={{ textAlign: "center", color: "#64748B", paddingVertical: 24 }}>
+                  You have not submitted any queries or complaints yet.
+                </Text>
+              ) : (
+                myComplaints.map((c) => (
+                  <View
+                    key={c._id}
+                    style={{
+                      padding: 12,
+                      borderRadius: 12,
+                      borderWidth: 1,
+                      borderColor: "#E2E8F0",
+                      marginBottom: 10,
+                      backgroundColor: "#F8FAFC",
+                    }}
+                  >
+                    <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 4 }}>
+                      <Text style={{ fontWeight: "800", color: "#1D4ED8" }}>{c.complaintId}</Text>
+                      <Text style={{ fontWeight: "700", color: "#0369A1" }}>{c.status}</Text>
+                    </View>
+                    <Text style={{ fontSize: 12, color: "#475569" }}>
+                      Order #{c.orderNumber} &bull; {c.problemType}
+                    </Text>
+                    <Text style={{ fontSize: 12.5, marginTop: 4 }}>{c.description}</Text>
+                    {Array.isArray(c.responses) && c.responses.length > 0 && (
+                      <View style={{ marginTop: 8, padding: 8, borderRadius: 8, backgroundColor: "#EFF6FF" }}>
+                        <Text style={{ fontSize: 11, fontWeight: "700", color: "#1E40AF" }}>
+                          Store Response ({c.responses[c.responses.length - 1].senderName}):
+                        </Text>
+                        <Text style={{ fontSize: 12, marginTop: 2 }}>
+                          {c.responses[c.responses.length - 1].message}
+                        </Text>
+                      </View>
+                    )}
+                  </View>
+                ))
+              )}
+            </ScrollView>
+            <TouchableOpacity style={styles.modalCloseBtn} onPress={() => setShowQueriesModal(false)}>
+              <Text style={styles.modalCloseBtnText}>Close</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }

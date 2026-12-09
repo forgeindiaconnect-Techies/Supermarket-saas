@@ -836,3 +836,72 @@ exports.getDeliveryAnalytics = async (req, res) => {
   }
 };
 
+
+// Update real-time delivery GPS location
+exports.updateDeliveryLocation = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { latitude, longitude, accuracy } = req.body;
+
+    if (req.user.role !== "DELIVERY_STAFF") {
+      return res.status(403).json({
+        success: false,
+        message: "Only assigned delivery staff can update GPS location.",
+      });
+    }
+
+    const lat = Number(latitude);
+    const lng = Number(longitude);
+    const acc = accuracy == null ? null : Number(accuracy);
+
+    if (
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lng) ||
+      lat < -90 || lat > 90 ||
+      lng < -180 || lng > 180 ||
+      (acc !== null && (!Number.isFinite(acc) || acc < 0))
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid GPS coordinates are required.",
+      });
+    }
+
+    const supermarketId =
+      req.user.supermarket?._id || req.user.supermarket;
+
+    const order = await Order.findOne({
+      _id: id,
+      supermarket: supermarketId,
+      assignedStaff: req.user._id,
+    });
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Assigned delivery order not found.",
+      });
+    }
+
+    order.liveLocation = {
+      latitude: lat,
+      longitude: lng,
+      accuracy: acc,
+      updatedAt: new Date(),
+    };
+
+    await order.save();
+
+    return res.json({
+      success: true,
+      message: "GPS location updated successfully.",
+      liveLocation: order.liveLocation,
+    });
+  } catch (error) {
+    console.error("Update delivery GPS error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update GPS location.",
+    });
+  }
+};

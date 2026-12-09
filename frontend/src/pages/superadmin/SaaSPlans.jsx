@@ -1189,8 +1189,6 @@ GrocerEase Platform Super Admin Operations`
                                   disabled={sendingEmailStoreId === (store._id || store.code)}
                                   title={`Automatically identify plan & send professional email to ${store.name}`}
                                   style={{
-                                    borderTopRightRadius: "0",
-                                    borderBottomRightRadius: "0",
                                     opacity: sendingEmailStoreId === (store._id || store.code) ? 0.75 : 1,
                                     cursor: sendingEmailStoreId === (store._id || store.code) ? "wait" : "pointer",
                                   }}
@@ -1209,7 +1207,7 @@ GrocerEase Platform Super Admin Operations`
                                 </button>
                                 <button
                                   type="button"
-                                  className="sa-btn-email"
+                                  className="sa-chevron-plain"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     const rect = e.currentTarget.getBoundingClientRect();

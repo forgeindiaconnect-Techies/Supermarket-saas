@@ -151,6 +151,12 @@ const supermarketSchema = new mongoose.Schema(
       type: Number,
       default: 1,
     },
+    registeredBranchLimit: {
+      type: Number,
+      required: true,
+      default: 1,
+      min: 1,
+    },
     maxStaffUsers: {
       type: Number,
       default: 15,

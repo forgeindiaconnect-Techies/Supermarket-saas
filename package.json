@@ -7,6 +7,9 @@
     "tunnel": "npm --prefix mobile-app run tunnel",
     "mobile": "npm --prefix mobile-app start",
     "mobile:clean": "npm --prefix mobile-app run start:clean"
+  },
+  "dependencies": {
+    "@vis.gl/react-google-maps": "^1.10.2",
+    "socket.io-client": "^4.8.4"
   }
 }
-

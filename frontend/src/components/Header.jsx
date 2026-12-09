@@ -1429,7 +1429,13 @@ export default function Header({ onMenuClick }) {
           <div className="user-meta">
             <span className="user-name">{headerAdminName}</span>
             <span className="user-role">
-              {isSuperAdmin ? "Super Admin" : user?.role === "STORE_MANAGER" ? "Branch Manager" : "Store Admin"}
+              {isSuperAdmin
+                ? "Super Admin"
+                : user?.role === "STORE_MANAGER"
+                ? "Branch Manager"
+                : user?.role === "BRANCH_USER"
+                ? (user?.branchName ? `Branch: ${user.branchName}` : "Branch User")
+                : "Store Admin"}
             </span>
           </div>
           <ChevronDown size={13} className="user-chevron" />

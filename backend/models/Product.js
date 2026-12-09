@@ -90,6 +90,19 @@ const productSchema = new mongoose.Schema(
       trim: true,
       index: true,
     },
+
+    branch: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Branch",
+      default: null,
+      index: true,
+    },
+
+    branchCode: {
+      type: String,
+      default: "",
+      trim: true,
+    },
   },
   {
     timestamps: true,

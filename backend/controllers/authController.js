@@ -147,7 +147,7 @@ exports.login = async (req, res) => {
     // B. Generic lookup in User collection FIRST (exact username -> email -> supermarketCode)
     // Strictly prioritize portal admin roles so DELIVERY_STAFF cannot hijack Store Admin login
     if (!user) {
-      const adminRoles = ["SUPER_ADMIN", "STORE_ADMIN", "STORE_MANAGER", "ADMIN"];
+      const adminRoles = ["SUPER_ADMIN", "STORE_ADMIN", "STORE_MANAGER", "BRANCH_USER", "ADMIN"];
       user = await User.findOne({ username: cleanUsername, role: { $in: adminRoles } }).populate("supermarket");
       if (!user) {
         const emailMatches = await User.find({ email: cleanUsername, role: { $in: adminRoles } }).populate("supermarket");
@@ -375,12 +375,25 @@ exports.login = async (req, res) => {
     }
 
 
-    // 3. Check status
-    if (user.status === "Suspended") {
+    // 3. Check user status (Active required)
+    if (user.status !== "Active") {
       return res.status(403).json({
         success: false,
-        message: "Your account has been suspended. Please contact the platform Super Admin.",
+        message: "Your account is inactive or suspended. Please contact your administrator.",
       });
+    }
+
+    // 3b. If branch user, verify branch is Active
+    let branchDoc = null;
+    if (user.role === "BRANCH_USER") {
+      const Branch = require("../models/Branch");
+      branchDoc = await Branch.findById(user.branch);
+      if (!branchDoc || branchDoc.status !== "Active") {
+        return res.status(403).json({
+          success: false,
+          message: "Your branch is currently deactivated. Please contact your Store Admin.",
+        });
+      }
     }
 
     // 4. If store admin, check if supermarket itself is suspended
@@ -432,6 +445,10 @@ exports.login = async (req, res) => {
         supermarket: supermarketDoc || user.supermarket,
         supermarketCode: supermarketDoc?.code || user.supermarketCode,
         supermarketName: supermarketDoc?.name || user.supermarketName,
+        branch: branchDoc || user.branch || null,
+        branchId: branchDoc?._id || user.branch?._id || user.branch || null,
+        branchCode: branchDoc?.code || user.branchCode || "",
+        branchName: branchDoc?.name || user.branchName || "",
       },
       supermarket: supermarketDoc || null,
     });

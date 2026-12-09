@@ -39,6 +39,8 @@ import ReportsManagement from "./pages/admin/ReportsManagement";
 import SettingsManagement from "./pages/admin/SettingsManagement";
 import NotificationsManagement from "./pages/admin/NotificationsManagement";
 import StoreChat from "./pages/admin/StoreChat";
+import BranchesManagement from "./pages/admin/BranchesManagement";
+import ComplaintsManagement from "./pages/admin/ComplaintsManagement";
 
 // Customer Self-Checkout Web Mirror
 import CustomerLayout from "./layouts/CustomerLayout";
@@ -110,21 +112,14 @@ export default function App() {
           <Route
             path="/admin"
             element={
-              <ProtectedRoute allowedRoles={["STORE_ADMIN", "STORE_MANAGER", "SUPER_ADMIN"]}>
+              <ProtectedRoute allowedRoles={["STORE_ADMIN", "STORE_MANAGER", "BRANCH_USER", "SUPER_ADMIN"]}>
                 <AdminLayout />
               </ProtectedRoute>
             }
           >
             <Route index element={<AdminDashboard />} />
             <Route path="products" element={<ProductManagement />} />
-            <Route
-              path="add-product"
-              element={
-                <ProtectedRoute allowedRoles={["STORE_ADMIN", "SUPER_ADMIN"]}>
-                  <AddProduct />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="add-product" element={<AddProduct />} />
             <Route path="scan-enter" element={<ScanAndEnter />} />
             <Route path="inventory" element={<InventoryManagement />} />
             <Route path="barcodes" element={<BarcodeManagement />} />
@@ -132,7 +127,16 @@ export default function App() {
             <Route path="delivery" element={<DeliveryManagement />} />
             <Route path="pickup" element={<PickupManagement />} />
             <Route path="customers" element={<CustomersManagement />} />
+            <Route
+              path="branches"
+              element={
+                <ProtectedRoute allowedRoles={["STORE_ADMIN", "SUPER_ADMIN"]}>
+                  <BranchesManagement />
+                </ProtectedRoute>
+              }
+            />
             <Route path="reports" element={<ReportsManagement />} />
+            <Route path="complaints" element={<ComplaintsManagement />} />
             <Route path="analytics" element={<ReportsManagement />} />
             <Route path="notifications" element={<NotificationsManagement />} />
             <Route

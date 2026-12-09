@@ -57,9 +57,13 @@ async function authMiddleware(req, res, next) {
     }
 
     // B. Resolve Staff & Admin Token (User collection)
-    const user = await User.findById(decoded.id).select("-password").populate("supermarket");
+    const user = await User.findById(decoded.id).select("-password").populate("supermarket").populate("branch");
 
     if (user && user.status === "Active") {
+      // Reject deactivated branch users
+      if (user.role === "BRANCH_USER" && (!user.branch || user.branch.status !== "Active")) {
+        return next();
+      }
       // Validate that token role matches current database role to prevent role escalation
       if (decoded.role && user.role !== decoded.role) {
         return next();
@@ -70,6 +74,11 @@ async function authMiddleware(req, res, next) {
         req.supermarketId = user.supermarket._id.toString();
         req.supermarket = user.supermarket;
         req.supermarketCode = user.supermarket.code;
+      }
+      if (user.branch) {
+        req.branchId = user.branch._id ? user.branch._id.toString() : user.branch.toString();
+        req.branch = user.branch;
+        req.branchCode = user.branch.code || user.branchCode || "";
       }
     }
 

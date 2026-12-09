@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import {
   View,
   Text,
@@ -15,7 +15,34 @@ import {
   Modal as RNModal,
   BackHandler,
   Platform,
+  TurboModuleRegistry,
 } from "react-native";
+import * as Location from "expo-location";
+let MapLibreMap: any = null;
+let MapLibreCamera: any = null;
+let MapLibreMarker: any = null;
+if (TurboModuleRegistry.get("MLRNCameraModule")) {
+  try {
+    const maplibre = require("@maplibre/maplibre-react-native");
+    MapLibreMap = maplibre.Map;
+    MapLibreCamera = maplibre.Camera;
+    MapLibreMarker = maplibre.Marker;
+  } catch {
+    // Native MapLibre module not present
+  }
+}
+
+let RNMapView: any = null;
+let RNMarker: any = null;
+let RNUrlTile: any = null;
+try {
+  const rnMaps = require("react-native-maps");
+  RNMapView = rnMaps.default;
+  RNMarker = rnMaps.Marker;
+  RNUrlTile = rnMaps.UrlTile;
+} catch {
+  // react-native-maps not available
+}
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -38,6 +65,15 @@ export type DeliveryFilter = "all" | "active" | "completed" | "failed";
 
 export default function DeliveryDashboardScreen() {
   const router = useRouter();
+  const trackingSubscription = useRef<Location.LocationSubscription | null>(null);
+  const [driverLocation, setDriverLocation] = useState<{
+    latitude: number;
+    longitude: number;
+  } | null>(null);
+  const [customerLocation, setCustomerLocation] = useState<{
+    latitude: number;
+    longitude: number;
+  } | null>(null);
   const { deliveryUser, logoutDeliveryUser } = useCart();
 
   // Navigation and View States
@@ -45,6 +81,61 @@ export default function DeliveryDashboardScreen() {
   const [deliveryFilter, setDeliveryFilter] = useState<DeliveryFilter>("all");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedOrderDetails, setSelectedOrderDetails] = useState<any | null>(null);
+
+  // Geocode or read real customer delivery coordinates when Order Details opens
+  useEffect(() => {
+    let cancelled = false;
+    const resolveCustomerLocation = async () => {
+      if (!selectedOrderDetails) {
+        setCustomerLocation(null);
+        return;
+      }
+
+      const savedLat = Number(
+        selectedOrderDetails?.customerLocation?.latitude ??
+          selectedOrderDetails?.deliveryLocation?.latitude ??
+          selectedOrderDetails?.latitude
+      );
+      const savedLng = Number(
+        selectedOrderDetails?.customerLocation?.longitude ??
+          selectedOrderDetails?.deliveryLocation?.longitude ??
+          selectedOrderDetails?.longitude
+      );
+      if (Number.isFinite(savedLat) && Number.isFinite(savedLng) && (savedLat !== 0 || savedLng !== 0)) {
+        setCustomerLocation({ latitude: savedLat, longitude: savedLng });
+        return;
+      }
+
+      const addr = String(
+        selectedOrderDetails?.deliveryAddress ||
+          selectedOrderDetails?.customerAddress ||
+          ""
+      ).trim();
+      if (!addr) {
+        setCustomerLocation(null);
+        return;
+      }
+
+      try {
+        const results = await Location.geocodeAsync(addr);
+        if (!cancelled && Array.isArray(results) && results.length > 0) {
+          setCustomerLocation({
+            latitude: results[0].latitude,
+            longitude: results[0].longitude,
+          });
+        } else if (!cancelled) {
+          setCustomerLocation(null);
+        }
+      } catch {
+        if (!cancelled) setCustomerLocation(null);
+      }
+    };
+
+    resolveCustomerLocation();
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedOrderDetails]);
 
   // Handle Android hardware back button: return to previous view instead of Sign In
   useEffect(() => {
@@ -444,6 +535,64 @@ export default function DeliveryDashboardScreen() {
       isTerminal: false,
       canFail: false,
     };
+  };
+
+  const handleStartLiveTracking = async (order: any) => {
+    if (!deliveryUser?.token || !API_URL || !order?._id) {
+      Alert.alert("Error", "Delivery order details are missing.");
+      return;
+    }
+
+    try {
+      const permission = await Location.requestForegroundPermissionsAsync();
+
+      if (!permission.granted) {
+        Alert.alert("Location Permission", "Please allow location access.");
+        return;
+      }
+
+      trackingSubscription.current?.remove();
+
+      const subscription = await Location.watchPositionAsync(
+        {
+          accuracy: Location.Accuracy.High,
+          timeInterval: 5000,
+          distanceInterval: 10,
+        },
+        async (position) => {
+          setDriverLocation({
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+          });
+
+          try {
+            await safeFetch(
+              `${API_URL}/delivery/orders/${order._id}/location`,
+              {
+                method: "PUT",
+                headers: {
+                  Authorization: `Bearer ${deliveryUser.token}`,
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  latitude: position.coords.latitude,
+                  longitude: position.coords.longitude,
+                  accuracy: position.coords.accuracy,
+                }),
+              },
+              8000
+            );
+          } catch (error) {
+            console.log("GPS update failed:", error);
+          }
+        }
+      );
+
+      trackingSubscription.current = subscription;
+      Alert.alert("Live Tracking", "GPS tracking started successfully.");
+    } catch (error) {
+      Alert.alert("Error", "Unable to start GPS tracking.");
+    }
   };
 
   const handleReportFailedDelivery = (orderId: string) => {
@@ -2857,15 +3006,119 @@ export default function DeliveryDashboardScreen() {
             )}
           </View>
 
+          {(customerLocation || driverLocation) && MapLibreMap && MapLibreCamera && MapLibreMarker ? (
+            <MapLibreMap
+              style={{
+                height: 280,
+                width: "100%",
+                marginBottom: 15,
+              }}
+              mapStyle="https://tiles.openfreemap.org/styles/liberty"
+            >
+              <MapLibreCamera
+                initialViewState={{
+                  center: [
+                    (customerLocation || driverLocation)!.longitude,
+                    (customerLocation || driverLocation)!.latitude,
+                  ],
+                  zoom: 14,
+                }}
+              />
+
+              {customerLocation && (
+                <MapLibreMarker
+                  id="customer"
+                  lngLat={[
+                    customerLocation.longitude,
+                    customerLocation.latitude,
+                  ]}
+                >
+                  <View
+                    style={{
+                      width: 22,
+                      height: 22,
+                      borderRadius: 11,
+                      backgroundColor: "#DC2626",
+                      borderWidth: 3,
+                      borderColor: "#FFFFFF",
+                    }}
+                  />
+                </MapLibreMarker>
+              )}
+
+              {driverLocation && (
+                <MapLibreMarker
+                  id="driver"
+                  lngLat={[
+                    driverLocation.longitude,
+                    driverLocation.latitude,
+                  ]}
+                >
+                  <View
+                    style={{
+                      width: 20,
+                      height: 20,
+                      borderRadius: 10,
+                      backgroundColor: "#2563EB",
+                      borderWidth: 3,
+                      borderColor: "#FFFFFF",
+                    }}
+                  />
+                </MapLibreMarker>
+              )}
+            </MapLibreMap>
+          ) : (customerLocation || driverLocation) && RNMapView ? (
+            <RNMapView
+              style={{
+                height: 280,
+                width: "100%",
+                marginBottom: 15,
+                borderRadius: 12,
+              }}
+              initialRegion={{
+                ...(customerLocation || driverLocation)!,
+                latitudeDelta: 0.02,
+                longitudeDelta: 0.02,
+              }}
+              region={{
+                ...(customerLocation || driverLocation)!,
+                latitudeDelta: 0.02,
+                longitudeDelta: 0.02,
+              }}
+            >
+              {RNMarker && customerLocation && (
+                <RNMarker
+                  coordinate={customerLocation}
+                  title="Customer Delivery Location"
+                  description={customerAddress}
+                  pinColor="red"
+                />
+              )}
+              {RNMarker && driverLocation && (
+                <RNMarker
+                  coordinate={driverLocation}
+                  title="Delivery Staff"
+                  description="Current GPS Location"
+                  pinColor="blue"
+                />
+              )}
+            </RNMapView>
+          ) : (customerLocation || driverLocation) ? (
+            <View style={{ height: 100, justifyContent: "center", alignItems: "center" }}>
+              <Text>
+                Location: {(customerLocation || driverLocation)!.latitude.toFixed(5)}, {(customerLocation || driverLocation)!.longitude.toFixed(5)}
+              </Text>
+            </View>
+          ) : (
+            <View style={{ height: 100, justifyContent: "center", alignItems: "center" }}>
+              <Text>Loading delivery location...</Text>
+            </View>
+          )}
+
           {/* Solid Blue 'Track Live Location' Button matching Image 2 */}
           <TouchableOpacity
             style={styles.trackLiveLocationBtn}
-            onPress={() =>
-              Alert.alert(
-                "Live Location Tracking",
-                `Routing active for ${order.orderNumber}. Navigating to ${customerAddress}.`
-              )
-            }
+            onPress={() => handleStartLiveTracking(order)}
             activeOpacity={0.88}
           >
             <Text style={styles.trackLiveLocationBtnText}>✈ Track Live Location</Text>

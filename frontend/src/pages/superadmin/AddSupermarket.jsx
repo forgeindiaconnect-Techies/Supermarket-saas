@@ -530,43 +530,53 @@ export default function AddSupermarket() {
       newErr.confirmPassword = "Passwords do not match.";
     }
 
-    // Section B: Store Manager Account validation
-    if (!managerName.trim()) {
-      newErr.managerName = "Manager full name is required.";
-    }
-    const targetManagerEmail = managerEmail.trim().toLowerCase();
-    if (!targetManagerEmail) {
-      newErr.managerEmail = "Manager email address is required.";
-    } else if (/[A-Z]/.test(managerEmail)) {
-      newErr.managerEmail = "Uppercase letters are not allowed in email addresses. Use lowercase only.";
-    } else if (reservedSaEmails.includes(targetManagerEmail)) {
-      newErr.managerEmail = "This email is reserved for the platform Super Admin.";
-    } else if (!emailRegex.test(targetManagerEmail)) {
-      newErr.managerEmail = "Please enter a valid lowercase manager email address.";
-    } else if (targetManagerEmail === targetEmail) {
-      newErr.managerEmail = "Manager email must be different from Store Admin email.";
-    }
+    // Section B: Store Manager Account validation (Optional - only validate if any field is entered)
+    const hasManagerInput = Boolean(
+      managerName.trim() ||
+        managerEmail.trim() ||
+        managerPhone.trim() ||
+        managerUsername.trim() ||
+        managerPassword.trim() ||
+        managerConfirmPassword.trim()
+    );
+    if (hasManagerInput) {
+      if (!managerName.trim()) {
+        newErr.managerName = "Manager full name is required.";
+      }
+      const targetManagerEmail = managerEmail.trim().toLowerCase();
+      if (!targetManagerEmail) {
+        newErr.managerEmail = "Manager email address is required.";
+      } else if (/[A-Z]/.test(managerEmail)) {
+        newErr.managerEmail = "Uppercase letters are not allowed in email addresses. Use lowercase only.";
+      } else if (reservedSaEmails.includes(targetManagerEmail)) {
+        newErr.managerEmail = "This email is reserved for the platform Super Admin.";
+      } else if (!emailRegex.test(targetManagerEmail)) {
+        newErr.managerEmail = "Please enter a valid lowercase manager email address.";
+      } else if (targetManagerEmail === targetEmail) {
+        newErr.managerEmail = "Manager email must be different from Store Admin email.";
+      }
 
-    const cleanMPhone = (managerPhone || "").replace(/\D/g, "").slice(-10);
-    if (!cleanMPhone || !/^[6-9]\d{9}$/.test(cleanMPhone)) {
-      newErr.managerPhone = "Manager mobile number must be a valid 10-digit Indian number starting with 6, 7, 8, or 9.";
-    }
+      const cleanMPhone = (managerPhone || "").replace(/\D/g, "").slice(-10);
+      if (!cleanMPhone || !/^[6-9]\d{9}$/.test(cleanMPhone)) {
+        newErr.managerPhone = "Manager mobile number must be a valid 10-digit Indian number starting with 6, 7, 8, or 9.";
+      }
 
-    const cleanMUser = (managerUsername || "").trim().toLowerCase();
-    if (!cleanMUser || cleanMUser.length < 3) {
-      newErr.managerUsername = "Manager username must be at least 3 characters.";
-    } else if (["admin", "superadmin", "super_admin", "super admin"].includes(cleanMUser)) {
-      newErr.managerUsername = `Username "${cleanMUser}" is reserved for the Super Admin.`;
-    } else if (cleanMUser === (adminUsername || "").trim().toLowerCase()) {
-      newErr.managerUsername = "Manager username must be different from Store Admin username.";
-    }
+      const cleanMUser = (managerUsername || "").trim().toLowerCase();
+      if (!cleanMUser || cleanMUser.length < 3) {
+        newErr.managerUsername = "Manager username must be at least 3 characters.";
+      } else if (["admin", "superadmin", "super_admin", "super admin"].includes(cleanMUser)) {
+        newErr.managerUsername = `Username "${cleanMUser}" is reserved for the Super Admin.`;
+      } else if (cleanMUser === (adminUsername || "").trim().toLowerCase()) {
+        newErr.managerUsername = "Manager username must be different from Store Admin username.";
+      }
 
-    const cleanMPwd = (managerPassword || "").trim();
-    if (!cleanMPwd || cleanMPwd.length < 6) {
-      newErr.managerPassword = "Manager password must be at least 6 characters long.";
-    }
-    if (managerPassword !== managerConfirmPassword) {
-      newErr.managerConfirmPassword = "Manager passwords do not match.";
+      const cleanMPwd = (managerPassword || "").trim();
+      if (!cleanMPwd || cleanMPwd.length < 6) {
+        newErr.managerPassword = "Manager password must be at least 6 characters long.";
+      }
+      if (managerPassword !== managerConfirmPassword) {
+        newErr.managerConfirmPassword = "Manager passwords do not match.";
+      }
     }
 
     setErrors(newErr);
@@ -703,7 +713,8 @@ export default function AddSupermarket() {
           rate: Number(taxRate),
           gstNumber: gstNumber.trim().toUpperCase(),
         },
-        branchesCount: Number(branchesCount) || 1,
+        branchesCount: Math.max(1, Number(branchesCount) || 1),
+        registeredBranchLimit: Math.max(1, Number(branchesCount) || 1),
         maxStaffUsers: Number(maxStaffUsers) || 15,
         timeZone: timeZone,
         status: accountStatus,
@@ -1740,6 +1751,54 @@ export default function AddSupermarket() {
             </div>
           </div>
 
+          {/* Section B2: Registered Branch Limit */}
+          <div className="asm-form-section">
+            <div className="asm-section-title">
+              <Building2 size={16} />
+              <span>Branch Registration Limit</span>
+            </div>
+
+            <div className="asm-grid-2" style={{ alignItems: "start" }}>
+              <div className="asm-form-group">
+                <label className="asm-label">
+                  <span>Registered Branch Limit <span className="asm-req">*</span></span>
+                  <span className="asm-hint">Maximum branches this supermarket can create</span>
+                </label>
+                <div className="asm-input-box">
+                  <div className="asm-badge-icon">
+                    <Building2 size={18} />
+                  </div>
+                  <input
+                    type="number"
+                    min={1}
+                    max={100}
+                    className="asm-input"
+                    value={branchesCount}
+                    onChange={(e) => setBranchesCount(Math.max(1, Number(e.target.value) || 1))}
+                  />
+                </div>
+              </div>
+
+              <div
+                style={{
+                  padding: "12px 16px",
+                  borderRadius: "10px",
+                  background: isDark ? "rgba(16, 185, 129, 0.1)" : "#f0fdf4",
+                  border: isDark ? "1px solid rgba(52, 211, 153, 0.3)" : "1px solid #bbf7d0",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "4px",
+                  fontSize: "13px",
+                  color: isDark ? "#d1fae5" : "#166534",
+                }}
+              >
+                <div><strong>Registered Branch Limit:</strong> {Math.max(1, Number(branchesCount) || 1)}</div>
+                <div><strong>Branches Created:</strong> 0</div>
+                <div><strong>Branches Remaining:</strong> {Math.max(1, Number(branchesCount) || 1)}</div>
+              </div>
+            </div>
+          </div>
+
           {/* Section C: Store Location & Tax Details */}
           <div className="asm-form-section">
             <div className="asm-section-title">
@@ -2498,7 +2557,7 @@ export default function AddSupermarket() {
           <div className="asm-form-section" style={{ border: "1px solid #e2e8f0", borderRadius: "12px", padding: "20px", marginTop: "8px", background: "#ffffff" }}>
             <div className="asm-section-title">
               <Users size={16} />
-              <span>SECTION B: Create Store Manager Account</span>
+              <span>SECTION B: Create Store Manager Account (Optional)</span>
             </div>
 
             <div className="asm-grid-2" style={{ alignItems: "start", marginBottom: "16px" }}>

@@ -21,7 +21,7 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["SUPER_ADMIN", "STORE_ADMIN", "STORE_MANAGER", "ADMIN", "DELIVERY_STAFF", "DELIVERY_ADMIN"],
+      enum: ["SUPER_ADMIN", "STORE_ADMIN", "STORE_MANAGER", "BRANCH_USER", "ADMIN", "DELIVERY_STAFF", "DELIVERY_ADMIN"],
       default: "STORE_ADMIN",
     },
     supermarket: {
@@ -34,6 +34,19 @@ const userSchema = new mongoose.Schema(
       default: "",
     },
     supermarketName: {
+      type: String,
+      default: "",
+    },
+    branch: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Branch",
+      default: null,
+    },
+    branchCode: {
+      type: String,
+      default: "",
+    },
+    branchName: {
       type: String,
       default: "",
     },

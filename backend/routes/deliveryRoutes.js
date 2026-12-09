@@ -4,6 +4,7 @@ const {
   getDeliveryProfile,
   getDeliveryOrders,
   updateDeliveryOrderStatus,
+  updateDeliveryLocation,
   getDeliveryAnalytics,
   getDeliveryStaff,
   createDeliveryStaff,
@@ -15,7 +16,7 @@ const { authMiddleware, requireAuth } = require("../middleware/authMiddleware");
 
 // Middleware to ensure user is an authorized delivery or store admin personnel
 const requireDeliveryOrStoreAdmin = (req, res, next) => {
-  const allowedRoles = ["DELIVERY_STAFF", "DELIVERY_ADMIN", "STORE_ADMIN", "ADMIN", "SUPER_ADMIN"];
+  const allowedRoles = ["DELIVERY_STAFF", "DELIVERY_ADMIN", "STORE_ADMIN", "STORE_MANAGER", "ADMIN", "SUPER_ADMIN"];
   if (!req.user || !allowedRoles.includes(req.user.role)) {
     return res.status(403).json({
       success: false,
@@ -31,6 +32,7 @@ router.use(authMiddleware, requireAuth, requireDeliveryOrStoreAdmin);
 router.get("/profile", getDeliveryProfile);
 router.get("/orders", getDeliveryOrders);
 router.put("/orders/:id/status", updateDeliveryOrderStatus);
+router.put("/orders/:id/location", updateDeliveryLocation);
 router.post("/orders/:id/assign", assignOrderToStaff);
 router.get("/analytics", getDeliveryAnalytics);
 

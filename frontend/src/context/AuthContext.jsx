@@ -78,6 +78,7 @@ function readStoredAuthState() {
         (portalScope === "STORE_ADMIN" &&
           (tabSession.user?.role === "STORE_ADMIN" ||
             tabSession.user?.role === "STORE_MANAGER" ||
+            tabSession.user?.role === "BRANCH_USER" ||
             tabSession.user?.role === "ADMIN" ||
             tabSession.user?.role === "SUPER_ADMIN"))
       ) {
@@ -452,7 +453,7 @@ export function AuthProvider({ children }) {
         setToken(receivedToken);
         setUser(authenticatedUser);
 
-        if (authenticatedUser.role === "STORE_ADMIN" || authenticatedUser.role === "STORE_MANAGER" || authenticatedUser.role === "ADMIN") {
+        if (authenticatedUser.role === "STORE_ADMIN" || authenticatedUser.role === "STORE_MANAGER" || authenticatedUser.role === "BRANCH_USER" || authenticatedUser.role === "ADMIN") {
           localStorage.setItem("grocerease_store_admin_token", receivedToken);
           localStorage.setItem("grocerease_store_admin_user", JSON.stringify(authenticatedUser));
 
@@ -500,7 +501,7 @@ export function AuthProvider({ children }) {
     if (activeRole === "SUPER_ADMIN") {
       localStorage.removeItem("grocerease_super_admin_token");
       localStorage.removeItem("grocerease_super_admin_user");
-    } else if (activeRole === "STORE_ADMIN" || activeRole === "STORE_MANAGER" || activeRole === "ADMIN") {
+    } else if (activeRole === "STORE_ADMIN" || activeRole === "STORE_MANAGER" || activeRole === "BRANCH_USER" || activeRole === "ADMIN") {
       localStorage.removeItem("grocerease_store_admin_token");
       localStorage.removeItem("grocerease_store_admin_user");
     } else {

@@ -16,6 +16,8 @@ import {
   X,
   Truck,
   Store,
+  Building2,
+  AlertTriangle,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
@@ -29,6 +31,8 @@ const navItems = [
   { path: "/admin/barcodes", label: "Barcodes", icon: Barcode },
   { path: "/admin/orders", label: "Orders", icon: ShoppingCart },
   { path: "/admin/customers", label: "Offline Customers", icon: Users },
+  { path: "/admin/branches", label: "Branches", icon: Building2 },
+  { path: "/admin/complaints", label: "Customer Complaints", icon: AlertTriangle },
   { path: "/admin/reports", label: "Reports", icon: BarChart2 },
   { path: "/admin/chat", label: "Super Admin Chat", icon: MessageSquare },
   { path: "/admin/settings", label: "Settings", icon: Settings },
@@ -64,12 +68,17 @@ export default function Sidebar({ isOpen, isCollapsed, onClose }) {
   const showPickup = isSelfPickup;
 
   const isBranchManager = user?.role === "STORE_MANAGER";
-  const MANAGER_RESTRICTED_PATHS = ["/admin/add-product", "/admin/chat", "/admin/settings"];
+  const isBranchUser = user?.role === "BRANCH_USER";
+  const MANAGER_RESTRICTED_PATHS = ["/admin/add-product", "/admin/branches", "/admin/chat", "/admin/settings"];
+  const BRANCH_USER_RESTRICTED_PATHS = ["/admin/branches", "/admin/chat", "/admin/settings"];
 
   // Build dynamic navigation items
   const dynamicNavItems = [];
   navItems.forEach((item) => {
     if (isBranchManager && MANAGER_RESTRICTED_PATHS.includes(item.path)) {
+      return;
+    }
+    if (isBranchUser && BRANCH_USER_RESTRICTED_PATHS.includes(item.path)) {
       return;
     }
     dynamicNavItems.push(item);

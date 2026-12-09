@@ -735,3 +735,66 @@ button {
     margin-right: auto;
   }
 }
+
+/* ================= Global Laptop & Compact Screen Responsive Safeguards ================= */
+.admin-main-content,
+.sa-main-content,
+.admin-page-content,
+.sa-page-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+img,
+svg,
+canvas {
+  max-width: 100%;
+}
+
+/* Prevent flex/grid children from forcing horizontal page overflow */
+.sa-card,
+.admin-card,
+.dashboard-card,
+.sa-table-wrap,
+.admin-table-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.sa-table-wrap,
+.admin-table-wrap,
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1280px) {
+  .sa-sidebar {
+    width: 230px;
+  }
+  .sa-sidebar.collapsed {
+    margin-left: -230px;
+  }
+}
+
+button svg,
+a svg {
+  flex-shrink: 0;
+}
+
+.sa-chevron-plain {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 6px !important;
+  color: #334155 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.super-admin-container[data-theme="dark"] .sa-chevron-plain {
+  color: #ecfdf5 !important;
+}

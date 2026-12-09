@@ -433,6 +433,8 @@ app.get("/api/login-bg", (req, res) => {
 
 // Standard REST API Routes (with /api prefix)
 app.use("/api/auth", authRoutes);
+app.use("/api/branches", require("./routes/branchRoutes"));
+app.use("/api/complaints", require("./routes/complaintRoutes"));
 app.use("/api/supermarkets", supermarketRoutes);
 app.use("/api/super-admin", superAdminRoutes);
 app.use("/api/chat", chatRoutes);
@@ -447,6 +449,8 @@ app.use("/api/upload", uploadRoutes);
 app.use("/supermarkets", supermarketRoutes);
 app.use("/super-admin", superAdminRoutes);
 app.use("/auth", authRoutes);
+app.use("/branches", require("./routes/branchRoutes"));
+app.use("/complaints", require("./routes/complaintRoutes"));
 app.use("/chat", chatRoutes);
 app.use("/products", productRoutes);
 app.use("/orders", orderRoutes);
