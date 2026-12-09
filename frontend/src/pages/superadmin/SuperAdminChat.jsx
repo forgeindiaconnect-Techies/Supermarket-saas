@@ -140,17 +140,26 @@ export default function SuperAdminChat() {
         // Mark incoming messages as read in database
         API.put(`/chat/read/${store.supermarketId}`).catch(() => {});
 
-        // Clear local unread badge and refresh status
+        // Clear local unread badge and sync status in both list and active header
         setConversations((prev) =>
           prev.map((c) =>
             c.supermarketId === store.supermarketId
               ? {
                   ...c,
                   unreadCount: 0,
-                  chatStatus: c.chatStatus === "Unread" ? "Replied" : c.chatStatus,
+                  chatStatus: c.chatStatus === "Unread" ? "Read" : c.chatStatus,
                 }
               : c
           )
+        );
+        setSelectedStore((prev) =>
+          prev && prev.supermarketId === store.supermarketId
+            ? {
+                ...prev,
+                unreadCount: 0,
+                chatStatus: prev.chatStatus === "Unread" ? "Read" : prev.chatStatus,
+              }
+            : prev
         );
       }
     } catch (err) {

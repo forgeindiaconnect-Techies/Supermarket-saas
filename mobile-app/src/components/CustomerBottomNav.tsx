@@ -54,7 +54,13 @@ export default function CustomerBottomNav({ activeTab }: { activeTab: TabName })
             style={styles.tabItem}
             onPress={() => {
               if (activeTab !== tab.id) {
-                router.replace(tab.route as any);
+                if (tab.id === "home") {
+                  router.replace(tab.route as any);
+                } else if (activeTab === "home") {
+                  router.push(tab.route as any);
+                } else {
+                  router.replace(tab.route as any);
+                }
               }
             }}
             activeOpacity={0.7}

@@ -214,19 +214,74 @@ export default function BranchesManagement() {
 
   return (
     <div style={{ padding: "20px", maxWidth: "1400px", margin: "0 auto", color: textMain }}>
-      {/* Header */}
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: "22px", fontWeight: 800, display: "flex", alignItems: "center", gap: "8px" }}>
-            <Building2 size={22} color="#2563eb" />
-            <span>Branches Management</span>
-          </h1>
-          <p style={{ margin: "4px 0 0 0", fontSize: "13px", color: textMuted }}>
-            Create, monitor, and control individual branches within your registered supermarket limit
-          </p>
+      {/* Store Admin Hero Banner */}
+      <div
+        style={{
+          background: isDark
+            ? "linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%)"
+            : "linear-gradient(135deg, #93c5fd 0%, #dbeafe 55%, #eff6ff 100%)",
+          borderRadius: "18px",
+          padding: "20px 26px",
+          marginBottom: "20px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "20px",
+          flexWrap: "wrap",
+          boxShadow: "0 4px 18px rgba(37, 99, 235, 0.08)",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "16px", flex: 1, minWidth: "260px" }}>
+          <div
+            style={{
+              width: "46px",
+              height: "46px",
+              borderRadius: "12px",
+              background: "#1d4ed8",
+              color: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+            }}
+          >
+            <Building2 size={22} />
+          </div>
+          <div>
+            <h1 style={{ margin: 0, fontSize: "22px", fontWeight: 800, color: isDark ? "#f8fafc" : "#0f2756" }}>
+              Branches Management
+            </h1>
+            <p style={{ margin: "4px 0 10px 0", fontSize: "13px", color: isDark ? "#cbd5e1" : "#334155" }}>
+              Create, monitor, and control individual branches within your registered supermarket limit
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+              {["Limit Enforced", "Branch-Wise Isolation", "Live Metrics"].map((tag) => (
+                <span
+                  key={tag}
+                  style={{
+                    padding: "4px 10px",
+                    borderRadius: "9999px",
+                    background: isDark ? "rgba(255,255,255,0.12)" : "#ffffff",
+                    color: isDark ? "#e2e8f0" : "#0f2756",
+                    fontSize: "11.5px",
+                    fontWeight: 700,
+                  }}
+                >
+                  ✓ {tag}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
+        <img
+          src="/supermarket_cart_produce_hero.jpg"
+          alt="Supermarket"
+          style={{ width: "130px", height: "86px", objectFit: "cover", borderRadius: "12px", flexShrink: 0 }}
+        />
+      </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+      {/* Action Bar */}
+      <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: "10px", marginBottom: "16px" }}>
           <button
             type="button"
             onClick={fetchBranches}
@@ -267,7 +322,6 @@ export default function BranchesManagement() {
             <PlusCircle size={16} />
             <span>Add Branch</span>
           </button>
-        </div>
       </div>
 
       {/* Limit Reached Banner */}

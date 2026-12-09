@@ -11,6 +11,7 @@ import {
   Modal,
   TextInput,
   Alert,
+  BackHandler,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
@@ -85,6 +86,36 @@ export default function MyOrdersScreen() {
   useEffect(() => {
     fetchMyComplaints();
   }, [customerUser?.token]);
+
+  // Handle Android hardware Back button cleanly (close modals first, then return to Customer Home)
+  useEffect(() => {
+    const onBack = () => {
+      if (reportOrder) {
+        setReportOrder(null);
+        return true;
+      }
+      if (showQueriesModal) {
+        setShowQueriesModal(false);
+        return true;
+      }
+      if (receiptOrder) {
+        setReceiptOrder(null);
+        return true;
+      }
+      if (selectedOrder) {
+        setSelectedOrder(null);
+        return true;
+      }
+      if (router.canGoBack()) {
+        router.back();
+      } else {
+        router.replace(customerUser?.token ? "/catalog" : "/");
+      }
+      return true;
+    };
+    const sub = BackHandler.addEventListener("hardwareBackPress", onBack);
+    return () => sub.remove();
+  }, [reportOrder, showQueriesModal, receiptOrder, selectedOrder, customerUser?.token]);
 
   const handleOpenReportProblem = (ord: OrderRecord) => {
     setSelectedOrder(null);
@@ -367,7 +398,13 @@ export default function MyOrdersScreen() {
           <View style={styles.headerRow}>
             <TouchableOpacity
               style={styles.headerBtn}
-              onPress={() => router.replace("/")}
+              onPress={() => {
+                if (router.canGoBack()) {
+                  router.back();
+                } else {
+                  router.replace(customerUser?.token ? "/catalog" : "/");
+                }
+              }}
               activeOpacity={0.7}
             >
               <Text style={styles.headerBackArrow}>‹</Text>
@@ -633,8 +670,9 @@ export default function MyOrdersScreen() {
       {/* Order Details & Gate Pass Modal Sheet */}
       <Modal visible={!!selectedOrder} transparent animationType="slide">
         <View style={styles.modalBackdrop}>
-          <View style={styles.modalSheet}>
+          <View style={[styles.modalSheet, { maxHeight: "86%" }]}>
             <View style={styles.modalHandle} />
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 16 }}>
             <Text style={styles.modalTitle}>Order #{selectedOrder?.orderNumber}</Text>
             <Text style={styles.modalSub}>{formatDate(selectedOrder?.createdAt)}</Text>
 
@@ -754,6 +792,7 @@ export default function MyOrdersScreen() {
             >
               <Text style={styles.modalCloseBtnText}>Close</Text>
             </TouchableOpacity>
+            </ScrollView>
           </View>
         </View>
       </Modal>

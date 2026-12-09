@@ -149,17 +149,73 @@ export default function ComplaintsManagement() {
 
   return (
     <div style={{ padding: "20px", maxWidth: "1400px", margin: "0 auto", color: textMain }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "20px" }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: "22px", fontWeight: 800, display: "flex", alignItems: "center", gap: "8px" }}>
-            <AlertTriangle size={22} color="#2563eb" />
-            <span>Customer Complaints &amp; Queries</span>
-          </h1>
-          <p style={{ margin: "4px 0 0 0", fontSize: "13px", color: textMuted }}>
-            Private branch-isolated customer product issues, evidence, and resolution tracking
-          </p>
+      {/* Store Admin Hero Banner */}
+      <div
+        style={{
+          background: isDark
+            ? "linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%)"
+            : "linear-gradient(135deg, #93c5fd 0%, #dbeafe 55%, #eff6ff 100%)",
+          borderRadius: "18px",
+          padding: "20px 26px",
+          marginBottom: "20px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "20px",
+          flexWrap: "wrap",
+          boxShadow: "0 4px 18px rgba(37, 99, 235, 0.08)",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "16px", flex: 1, minWidth: "260px" }}>
+          <div
+            style={{
+              width: "46px",
+              height: "46px",
+              borderRadius: "12px",
+              background: "#1d4ed8",
+              color: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
+            }}
+          >
+            <AlertTriangle size={22} />
+          </div>
+          <div>
+            <h1 style={{ margin: 0, fontSize: "22px", fontWeight: 800, color: isDark ? "#f8fafc" : "#0f2756" }}>
+              Customer Complaints &amp; Queries
+            </h1>
+            <p style={{ margin: "4px 0 10px 0", fontSize: "13px", color: isDark ? "#cbd5e1" : "#334155" }}>
+              Private branch-isolated customer product issues, evidence, and resolution tracking
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+              {["Private Feedback Only", "Branch-Wise Isolation", "Resolution Tracking"].map((tag) => (
+                <span
+                  key={tag}
+                  style={{
+                    padding: "4px 10px",
+                    borderRadius: "9999px",
+                    background: isDark ? "rgba(255,255,255,0.12)" : "#ffffff",
+                    color: isDark ? "#e2e8f0" : "#0f2756",
+                    fontSize: "11.5px",
+                    fontWeight: 700,
+                  }}
+                >
+                  ✓ {tag}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
+        <img
+          src="/supermarket_cart_produce_hero.jpg"
+          alt="Supermarket"
+          style={{ width: "130px", height: "86px", objectFit: "cover", borderRadius: "12px", flexShrink: 0 }}
+        />
+      </div>
 
+      <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", marginBottom: "14px" }}>
         <button
           type="button"
           onClick={fetchComplaints}

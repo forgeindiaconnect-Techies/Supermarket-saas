@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -24,10 +24,18 @@ export default function WelcomeHomeScreen() {
     customerUser,
     selectedSupermarket,
     setSelectedSupermarket,
+    purchaseMode,
     setPurchaseMode,
     clearCart,
     startFreshOfflineSession,
   } = useCart();
+
+  // Restore authenticated online customer directly to Customer Home (/catalog)
+  useEffect(() => {
+    if (customerUser && customerUser.token && purchaseMode !== "offline") {
+      router.replace("/catalog");
+    }
+  }, [customerUser?.token, purchaseMode]);
 
   const [verifying] = useState(false);
   const [unavailableModal, setUnavailableModal] = useState<{
