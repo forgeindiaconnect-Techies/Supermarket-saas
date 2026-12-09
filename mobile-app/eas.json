@@ -11,11 +11,21 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://supermarket-saas-hprw.onrender.com/api",
+        "EXPO_PUBLIC_BACKEND_URL": "https://supermarket-saas-hprw.onrender.com",
+        "EXPO_PUBLIC_SOCKET_URL": "https://supermarket-saas-hprw.onrender.com"
       }
     },
     "production": {
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://supermarket-saas-hprw.onrender.com/api",
+        "EXPO_PUBLIC_BACKEND_URL": "https://supermarket-saas-hprw.onrender.com",
+        "EXPO_PUBLIC_SOCKET_URL": "https://supermarket-saas-hprw.onrender.com"
       }
     }
   },
