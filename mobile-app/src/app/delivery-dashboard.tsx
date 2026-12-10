@@ -3018,7 +3018,7 @@ export default function DeliveryDashboardScreen() {
                 width: "100%",
                 marginBottom: 15,
               }}
-              mapStyle="https://tiles.openfreemap.org/styles/liberty"
+              mapStyle="https://tiles.openfreemap.org/styles/bright"
             >
               <MapLibreCamera
                 initialViewState={{

@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useCart } from "../context/CartContext";
 import { Theme } from "../constants/colors";
 
@@ -14,6 +15,7 @@ export type TabName =
 
 export default function CustomerBottomNav({ activeTab }: { activeTab: TabName }) {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { totalCount, customerUser, purchaseMode } = useCart();
 
   // In Offline Shopping Mode (physical in-store supermarket checkout) or Scanner screen,
@@ -43,7 +45,7 @@ export default function CustomerBottomNav({ activeTab }: { activeTab: TabName })
   ];
 
   return (
-    <View style={styles.navBar}>
+    <View style={[styles.navBar, { paddingBottom: Math.max(insets.bottom, 8) }]}>
       {tabs.map((tab, idx) => {
         const isActive = activeTab === tab.id;
         const isCart = tab.id === "cart";
