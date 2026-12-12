@@ -36,6 +36,7 @@ import {
   Truck,
 } from "lucide-react";
 import API from "../../services/api";
+import KycDocumentsSection from "../../components/KycDocumentsSection";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
 import "./AddSupermarket.css";
@@ -198,6 +199,11 @@ export default function AddSupermarket() {
   const [adminEmail, setAdminEmail] = useState("");
   const [adminPassword, setAdminPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [kycDocs, setKycDocs] = useState({
+    AADHAAR: { documentNumber: "", status: "MISSING" },
+    PAN: { documentNumber: "", status: "MISSING" },
+    VOTER_ID: { documentNumber: "", status: "MISSING" },
+  });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [showReviewPassword, setShowReviewPassword] = useState(false);
@@ -530,6 +536,14 @@ export default function AddSupermarket() {
       newErr.confirmPassword = "Passwords do not match.";
     }
 
+    const missingKyc = ["AADHAAR", "PAN", "VOTER_ID"].filter(
+      (k) => kycDocs[k]?.status !== "UPLOADED" || !kycDocs[k]?._id
+    );
+    if (missingKyc.length > 0) {
+      newErr.kycDocs =
+        "Please upload all three mandatory KYC documents (Aadhaar Card, PAN Card, and Voter ID).";
+    }
+
     // Section B: Store Manager Account validation (Optional - only validate if any field is entered)
     const hasManagerInput = Boolean(
       managerName.trim() ||
@@ -740,6 +754,18 @@ export default function AddSupermarket() {
 
       if (res.data?.success) {
         const created = res.data.supermarket || payload;
+        const documentIds = ["AADHAAR", "PAN", "VOTER_ID"]
+          .map((k) => kycDocs[k]?._id)
+          .filter(Boolean);
+        if (documentIds.length > 0 && created._id) {
+          try {
+            await API.post("/kyc/link", {
+              documentIds,
+              supermarketId: created._id,
+              storeAdminId: res.data.adminUser?._id || created.adminUserId || created._id,
+            });
+          } catch (_) {}
+        }
         const creds = res.data.credentials || {
           supermarketId: created.code,
           supermarketName: created.name,
@@ -2782,6 +2808,13 @@ export default function AddSupermarket() {
             </div>
           </div>
 
+          <KycDocumentsSection kycDocs={kycDocs} setKycDocs={setKycDocs} />
+          {errors.kycDocs && (
+            <span className="asm-error-text" style={{ display: "block", marginTop: "8px" }}>
+              {errors.kycDocs}
+            </span>
+          )}
+
           <div className="asm-form-footer">
             <button type="button" className="asm-btn-prev" onClick={handlePrevStep}>
               <ArrowLeft size={16} />
@@ -2974,6 +3007,13 @@ export default function AddSupermarket() {
             </div>
           </div>
 
+          <KycDocumentsSection kycDocs={kycDocs} setKycDocs={setKycDocs} />
+          {errors.kycDocs && (
+            <span className="asm-error-text" style={{ display: "block", marginTop: "8px" }}>
+              {errors.kycDocs}
+            </span>
+          )}
+
           <div className="asm-form-footer">
             <button type="button" className="asm-btn-prev" onClick={handlePrevStep}>
               <ArrowLeft size={16} />
@@ -3112,6 +3152,13 @@ export default function AddSupermarket() {
               </div>
             </div>
           </div>
+
+          <KycDocumentsSection kycDocs={kycDocs} setKycDocs={setKycDocs} />
+          {errors.kycDocs && (
+            <span className="asm-error-text" style={{ display: "block", marginTop: "8px" }}>
+              {errors.kycDocs}
+            </span>
+          )}
 
           <div className="asm-form-footer">
             <button type="button" className="asm-btn-prev" onClick={handlePrevStep}>

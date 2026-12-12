@@ -121,17 +121,11 @@ export default function SecurePaymentScreen() {
   ).trim();
   const effectiveCustomerId = customerId || (isOffline ? undefined : customerUser?._id);
 
-  const [paymentMethod, setPaymentMethod] = useState<"UPI" | "Card" | "Cash">(
-    method === "Card" ? "Card" : method === "Cash" ? "Cash" : "UPI"
+  const [paymentMethod, setPaymentMethod] = useState<"UPI" | "Cash">(
+    method === "Cash" ? "Cash" : "UPI"
   );
   const [secondsLeft, setSecondsLeft] = useState(300); // 5 minutes countdown
   const [processing, setProcessing] = useState(false);
-
-  // Card form state
-  const [cardHolder, setCardHolder] = useState(effectiveName || "");
-  const [cardNumber, setCardNumber] = useState("4532 •••• •••• 8821");
-  const [expiry, setExpiry] = useState("08/28");
-  const [cvv, setCvv] = useState("•••");
 
   // Constant Rule: Customer Name & 10-digit Phone must be validated before displaying payment options
   useEffect(() => {
@@ -378,25 +372,6 @@ export default function SecurePaymentScreen() {
                 ]}
               >
                 UPI QR
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[
-                styles.methodPillBtn,
-                paymentMethod === "Card" && styles.methodPillBtnActive,
-              ]}
-              onPress={() => setPaymentMethod("Card")}
-              activeOpacity={0.8}
-            >
-              <Text style={styles.methodPillIcon}>💳</Text>
-              <Text
-                style={[
-                  styles.methodPillText,
-                  paymentMethod === "Card" && styles.methodPillTextActive,
-                ]}
-              >
-                Card
               </Text>
             </TouchableOpacity>
 

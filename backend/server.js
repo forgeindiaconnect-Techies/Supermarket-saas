@@ -444,6 +444,7 @@ app.use("/api/customers", customerRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/delivery", deliveryRoutes);
 app.use("/api/upload", uploadRoutes);
+app.use("/api/kyc", require("./routes/kycRoutes"));
 
 // Fallback Route Aliases (Supports requests without /api prefix for production resilience)
 app.use("/supermarkets", supermarketRoutes);
