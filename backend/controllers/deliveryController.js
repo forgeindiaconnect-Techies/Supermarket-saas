@@ -37,8 +37,10 @@ exports.getDeliveryProfile = async (req, res) => {
         _id: req.user._id,
         name: req.user.name,
         username: req.user.username,
+        email: req.user.email || "",
         role: req.user.role,
         phone: req.user.phone || store.phone,
+        photoUrl: req.user.photoUrl || "",
         supermarketId: store._id,
         supermarketCode: store.code,
         supermarketName: store.name,
@@ -95,16 +97,9 @@ exports.getDeliveryOrders = async (req, res) => {
       ],
     };
 
-    // If logged in as delivery staff, only see orders assigned to themselves or unassigned new/pending orders
+    // Strict driver-level isolation: delivery staff only see orders assigned to their own account
     if (req.user.role === "DELIVERY_STAFF") {
-      query.$and = [
-        {
-          $or: [
-            { assignedStaff: req.user._id },
-            { deliveryStatus: { $in: ["New", "Pending", "Order Confirmed", "Preparing", "Assigned"] } },
-          ],
-        },
-      ];
+      query.assignedStaff = req.user._id;
     }
 
     const statusNorm = String(status).toLowerCase().trim();
@@ -598,6 +593,8 @@ exports.createDeliveryStaff = async (req, res) => {
       supermarketCode: store?.code || "",
       supermarketName: store?.name || "",
       status: status === "Inactive" ? "Inactive" : "Active",
+      photoUrl: req.body.photoUrl ? String(req.body.photoUrl).trim() : "",
+      photoPublicId: req.body.photoPublicId ? String(req.body.photoPublicId).trim() : "",
     });
 
     // Send Welcome Email with credentials and supermarket details if email is provided
@@ -637,6 +634,7 @@ exports.createDeliveryStaff = async (req, res) => {
         phone: newStaff.phone,
         email: newStaff.email,
         status: newStaff.status,
+        photoUrl: newStaff.photoUrl || "",
       },
     });
   } catch (error) {

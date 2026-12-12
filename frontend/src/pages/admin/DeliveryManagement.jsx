@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import { io } from "socket.io-client";
 import API, { SOCKET_URL } from "../../services/api";
+import DriverPhotoUpload from "../../components/DriverPhotoUpload";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
 import ErpPageBanner from "../../components/ErpPageBanner";
@@ -108,6 +109,8 @@ export default function DeliveryManagement() {
     username: "",
     password: "",
     status: "Active",
+    photoUrl: "",
+    photoPublicId: "",
   });
   const [isSavingStaff, setIsSavingStaff] = useState(false);
   const [staffFormError, setStaffFormError] = useState("");
@@ -372,6 +375,10 @@ export default function DeliveryManagement() {
     }
     if (!editingStaff && (!staffForm.password || staffForm.password.length < 4)) {
       setStaffFormError("Password must be at least 4 characters long.");
+      return;
+    }
+    if (!editingStaff && !staffForm.photoUrl) {
+      setStaffFormError("Driver Photo is mandatory. Please upload a JPG, JPEG, or PNG photo.");
       return;
     }
 
@@ -2548,6 +2555,13 @@ export default function DeliveryManagement() {
                     <span>{staffFormError}</span>
                   </div>
                 )}
+
+                <DriverPhotoUpload
+                  photoUrl={staffForm.photoUrl}
+                  onChange={({ photoUrl, photoPublicId }) =>
+                    setStaffForm((prev) => ({ ...prev, photoUrl, photoPublicId }))
+                  }
+                />
 
                 <div className="del-form-group">
                   <label className="del-form-label">Staff Full Name *</label>

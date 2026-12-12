@@ -35,14 +35,14 @@ router.get("/notifications", async (req, res) => {
   try {
     const customerId = req.user._id;
     const supermarketId = req.user.supermarket;
-    const filter = { customerId };
+    const filter = { customerId, isRead: false };
     if (supermarketId) filter.supermarketId = supermarketId;
 
     const notifications = await CustomerNotification.find(filter)
       .sort({ createdAt: -1 })
       .limit(50)
       .lean();
-    const unreadCount = notifications.filter((n) => !n.isRead).length;
+    const unreadCount = notifications.length;
     return res.json({ success: true, notifications, unreadCount });
   } catch (err) {
     return res.status(500).json({ success: false, message: "Failed to fetch notifications." });

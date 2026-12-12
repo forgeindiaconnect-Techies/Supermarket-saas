@@ -74,6 +74,14 @@ const userSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    photoUrl: {
+      type: String,
+      default: "",
+    },
+    photoPublicId: {
+      type: String,
+      default: "",
+    },
   },
   {
     timestamps: true,

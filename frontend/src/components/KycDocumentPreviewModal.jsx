@@ -46,70 +46,151 @@ export default function KycDocumentPreviewModal({ docId, title, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 p-4 backdrop-blur-sm"
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 9999,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "rgba(15, 23, 42, 0.72)",
+        padding: "16px",
+        backdropFilter: "blur(4px)",
+      }}
       onClick={onClose}
     >
       <div
-        className="relative flex w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
-        style={{ maxHeight: "90vh" }}
+        style={{
+          position: "relative",
+          display: "flex",
+          flexDirection: "column",
+          width: "100%",
+          maxWidth: "780px",
+          maxHeight: "90vh",
+          overflow: "hidden",
+          borderRadius: "16px",
+          background: "#ffffff",
+          boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.35)",
+        }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-          <div className="flex items-center gap-2.5">
-            <FileText className="h-5 w-5 text-emerald-600" />
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderBottom: "1px solid #e2e8f0",
+            padding: "14px 20px",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <FileText size={20} color="#059669" />
             <div>
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700, color: "#0f172a" }}>
                 {title || "KYC Document Preview"}
               </h3>
               {docData?.originalFileName && (
-                <p className="text-xs text-slate-500">{docData.originalFileName}</p>
+                <p style={{ margin: "2px 0 0 0", fontSize: "12px", color: "#64748b" }}>
+                  {docData.originalFileName}
+                </p>
               )}
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
             aria-label="Close document preview"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: "8px",
+              border: "none",
+              background: "#f1f5f9",
+              padding: "6px",
+              color: "#475569",
+              cursor: "pointer",
+            }}
           >
-            <X className="h-5 w-5" />
+            <X size={18} />
           </button>
         </div>
 
-        <div className="flex flex-1 items-center justify-center overflow-auto bg-slate-100 p-4">
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            overflow: "auto",
+            background: "#f1f5f9",
+            padding: "16px",
+            minHeight: "300px",
+          }}
+        >
           {loading ? (
-            <div className="flex flex-col items-center gap-2 py-12 text-slate-600">
-              <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
-              <span className="text-sm font-medium">Loading secure document...</span>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", padding: "40px 0", color: "#475569" }}>
+              <Loader2 size={32} color="#059669" />
+              <span style={{ fontSize: "14px", fontWeight: 600 }}>Loading secure document...</span>
             </div>
           ) : error ? (
-            <div className="flex flex-col items-center gap-2 py-12 text-center text-red-600">
-              <AlertCircle className="h-8 w-8" />
-              <span className="text-sm font-semibold">{error}</span>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", padding: "40px 0", textAlign: "center", color: "#dc2626" }}>
+              <AlertCircle size={32} />
+              <span style={{ fontSize: "14px", fontWeight: 600 }}>{error}</span>
             </div>
           ) : isPdf ? (
             <iframe
               src={docData.signedUrl}
               title={title || "KYC PDF Preview"}
-              className="h-[70vh] w-full rounded-lg border border-slate-200 bg-white"
+              style={{
+                width: "100%",
+                height: "70vh",
+                borderRadius: "8px",
+                border: "1px solid #cbd5e1",
+                background: "#ffffff",
+              }}
             />
           ) : (
             <img
               src={docData.signedUrl}
               alt={title || "KYC Document"}
-              className="max-h-[72vh] max-w-full rounded-lg object-contain shadow-md"
+              style={{
+                maxHeight: "70vh",
+                maxWidth: "100%",
+                borderRadius: "8px",
+                objectFit: "contain",
+                boxShadow: "0 4px 12px rgba(0, 0, 0, 0.12)",
+              }}
             />
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-5 py-3">
-          <span className="text-xs text-slate-500">
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderTop: "1px solid #e2e8f0",
+            background: "#f8fafc",
+            padding: "12px 20px",
+          }}
+        >
+          <span style={{ fontSize: "12px", color: "#64748b" }}>
             Private, time-limited access (expires in 5 minutes)
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-slate-800 px-4 py-1.5 text-xs font-semibold text-white hover:bg-slate-900"
+            style={{
+              borderRadius: "8px",
+              border: "none",
+              background: "#1e293b",
+              padding: "8px 16px",
+              fontSize: "12px",
+              fontWeight: 700,
+              color: "#ffffff",
+              cursor: "pointer",
+            }}
           >
             Close
           </button>
