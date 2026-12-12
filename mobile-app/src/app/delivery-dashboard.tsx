@@ -1281,6 +1281,7 @@ export default function DeliveryDashboardScreen() {
             <Text style={styles.quickOpBtnText}>Store Pickup</Text>
           </TouchableOpacity>
 
+
           <TouchableOpacity
             style={styles.quickOpBtn}
             onPress={() => setActiveView("support")}
@@ -3011,7 +3012,7 @@ export default function DeliveryDashboardScreen() {
             )}
           </View>
 
-          {(customerLocation || driverLocation) && MapLibreMap && MapLibreCamera && MapLibreMarker ? (
+          {(customerLocation || driverLocation) && RNMapView ? (
             <MapLibreMap
               style={{
                 height: 280,
@@ -3072,7 +3073,7 @@ export default function DeliveryDashboardScreen() {
                 </MapLibreMarker>
               )}
             </MapLibreMap>
-          ) : (customerLocation || driverLocation) && RNMapView ? (
+          ) : (customerLocation || driverLocation) && MapLibreMap && MapLibreCamera && MapLibreMarker ? (
             <RNMapView
               style={{
                 height: 280,

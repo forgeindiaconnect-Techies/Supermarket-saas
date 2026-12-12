@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { View, Text, ScrollView } from "react-native";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import { CartProvider } from "../context/CartContext";
 
 // Immediately dismiss any native splash screen so the app displays instantly
@@ -45,27 +46,29 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <AppErrorBoundary>
-      <CartProvider>
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="auth" />
-        <Stack.Screen name="catalog" />
-        <Stack.Screen name="scanner" />
-        <Stack.Screen name="product-details" />
-        <Stack.Screen name="cart" />
-        <Stack.Screen name="checkout" />
-        <Stack.Screen name="customer-details" />
-        <Stack.Screen name="payment" />
-        <Stack.Screen name="payment-success" />
-        <Stack.Screen name="order-tracking" />
-        <Stack.Screen name="orders" />
-        <Stack.Screen name="profile" />
-        <Stack.Screen name="receipt" />
-        <Stack.Screen name="delivery-login" />
-        <Stack.Screen name="delivery-dashboard" />
-      </Stack>
-    </CartProvider>
-    </AppErrorBoundary>
+    <SafeAreaProvider>
+      <AppErrorBoundary>
+        <CartProvider>
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="index" />
+            <Stack.Screen name="auth" />
+            <Stack.Screen name="catalog" />
+            <Stack.Screen name="scanner" />
+            <Stack.Screen name="product-details" />
+            <Stack.Screen name="cart" />
+            <Stack.Screen name="checkout" />
+            <Stack.Screen name="customer-details" />
+            <Stack.Screen name="payment" />
+            <Stack.Screen name="payment-success" />
+            <Stack.Screen name="order-tracking" />
+            <Stack.Screen name="orders" />
+            <Stack.Screen name="profile" />
+            <Stack.Screen name="receipt" />
+            <Stack.Screen name="delivery-login" />
+            <Stack.Screen name="delivery-dashboard" />
+          </Stack>
+        </CartProvider>
+      </AppErrorBoundary>
+    </SafeAreaProvider>
   );
 }

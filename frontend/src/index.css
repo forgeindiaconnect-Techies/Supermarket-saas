@@ -808,3 +808,39 @@ a svg {
 .del-orders-table tbody tr {
   background-color: transparent !important;
 }
+
+/* ================= Universal Cross-Device Responsive Breakpoints ================= */
+@media (max-width: 1023px) {
+  .pm-kpi-grid,
+  .rm-kpi-grid-6,
+  .sa-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .asm-grid-2,
+  .sa-exact-qa-grid-2x2,
+  .pm-kpi-grid,
+  .rm-kpi-grid-6,
+  .sa-kpi-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .modal-card,
+  .db-modal-card {
+    width: 95vw !important;
+    max-width: 95vw !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+  }
+
+  .pm-table-wrapper,
+  .rm-table-responsive,
+  .db-orders-table-wrap,
+  .sa-table-wrap {
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}

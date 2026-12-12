@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 18,
     paddingTop: 18,
-    paddingBottom: 30,
+    paddingBottom: 110,
   },
   emptyCartBox: {
     alignItems: "center",

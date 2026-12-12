@@ -386,7 +386,7 @@ export default function ProfileScreen() {
           </View>
         )}
 
-        <View style={{ height: 40 }} />
+        <View style={{ height: 100 }} />
       </ScrollView>
 
       {/* Customer Bottom Navigation Bar */}

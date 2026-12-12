@@ -6,20 +6,23 @@ import {
   TouchableOpacity,
   ScrollView,
   StyleSheet,
-  Dimensions,
+  useWindowDimensions,
   ActivityIndicator,
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { useCart, SupermarketInfo } from "../context/CartContext";
 import ModeUnavailableModal from "../components/ModeUnavailableModal";
 import SupermarketSearchModal from "../components/SupermarketSearchModal";
 
-const { width, height } = Dimensions.get("window");
-
 export default function WelcomeHomeScreen() {
   const router = useRouter();
+  const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const isCompact = width < 360;
+  const heroHeight = Math.max(135, Math.min(Math.round(Math.min(height * 0.22, width * 0.44)), 190));
+  const promoHeight = Math.max(110, Math.min(Math.round(width * 0.31), 135));
   const {
     customerUser,
     selectedSupermarket,
@@ -166,31 +169,34 @@ export default function WelcomeHomeScreen() {
 
       {/* 2. Main Scroll Content */}
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: Math.max(insets.bottom + 24, 36) },
+        ]}
         showsVerticalScrollIndicator={false}
         bounces={false}
       >
         {/* Hero Banner Card with Shopper & Modern Typography */}
-        <View style={styles.heroCardContainer}>
+        <View style={[styles.heroCardContainer, { height: heroHeight, marginHorizontal: isCompact ? 12 : 16 }]}>
           <Image
             source={require("../../assets/images/purple-hero-card.jpg")}
             style={styles.heroCardImage}
             resizeMode="cover"
           />
           {/* Left Text Overlay */}
-          <View style={styles.heroTextOverlay}>
-            <Text style={styles.heroWelcomeSub}>WELCOME TO</Text>
+          <View style={[styles.heroTextOverlay, isCompact && { left: 14, width: "62%" }]}>
+            <Text style={[styles.heroWelcomeSub, isCompact && { fontSize: 10.5 }]}>WELCOME TO</Text>
             <View style={{ flexDirection: "row", alignItems: "baseline" }}>
-              <Text style={styles.heroTitleSuper}>Super</Text>
-              <Text style={styles.heroTitleMart}>Mart</Text>
+              <Text style={[styles.heroTitleSuper, isCompact && { fontSize: 21 }]}>Super</Text>
+              <Text style={[styles.heroTitleMart, isCompact && { fontSize: 21 }]}>Mart</Text>
             </View>
             <View style={styles.heroUnderlineBar} />
-            <Text style={styles.heroTagline}>Smart Shopping. Better Living.</Text>
+            <Text style={[styles.heroTagline, isCompact && { fontSize: 11 }]}>Smart Shopping. Better Living.</Text>
           </View>
         </View>
 
         {/* Action Cards Section (1. ONLINE, 2. OFFLINE, 3. CUSTOMER SIGN IN, 4. DELIVERY) */}
-        <View style={styles.cardsSection}>
+        <View style={[styles.cardsSection, isCompact && { paddingHorizontal: 12, gap: 10 }]}>
           {verifying ? (
             <View style={styles.verifyingBox}>
               <ActivityIndicator color="#7C3AED" size="small" />
@@ -200,7 +206,7 @@ export default function WelcomeHomeScreen() {
             <>
               {/* Card 1: ONLINE */}
               <TouchableOpacity
-                style={[styles.actionCard, styles.onlineCardBorder]}
+                style={[styles.actionCard, styles.onlineCardBorder, isCompact && { paddingVertical: 11, paddingHorizontal: 12 }]}
                 onPress={handleSelectOnline}
                 activeOpacity={0.88}
               >
@@ -230,7 +236,7 @@ export default function WelcomeHomeScreen() {
 
               {/* Card 2: OFFLINE */}
               <TouchableOpacity
-                style={[styles.actionCard, styles.offlineCardBorder]}
+                style={[styles.actionCard, styles.offlineCardBorder, isCompact && { paddingVertical: 11, paddingHorizontal: 12 }]}
                 onPress={handleSelectOffline}
                 activeOpacity={0.88}
               >
@@ -317,7 +323,7 @@ export default function WelcomeHomeScreen() {
 
           {/* 5. Promotional Offer Banner: Fresh Products, Better Life */}
           <TouchableOpacity
-            style={styles.promoBannerContainer}
+            style={[styles.promoBannerContainer, { height: promoHeight }]}
             onPress={handleSelectOnline}
             activeOpacity={0.92}
           >
@@ -327,9 +333,9 @@ export default function WelcomeHomeScreen() {
               resizeMode="cover"
             />
             {/* Promo Left Content */}
-            <View style={styles.promoOverlayCol}>
-              <Text style={styles.promoSmallTitle}>Fresh Products</Text>
-              <Text style={styles.promoBigTitle}>Better Life</Text>
+            <View style={[styles.promoOverlayCol, isCompact && { left: 14 }]}>
+              <Text style={[styles.promoSmallTitle, isCompact && { fontSize: 13 }]}>Fresh Products</Text>
+              <Text style={[styles.promoBigTitle, isCompact && { fontSize: 19 }]}>Better Life</Text>
               <View style={styles.shopNowBtn}>
                 <Text style={styles.shopNowBtnText}>Shop Now →</Text>
               </View>
@@ -484,7 +490,7 @@ const styles = StyleSheet.create({
   // Hero Card Container
   heroCardContainer: {
     marginHorizontal: 16,
-    height: Math.min(Math.round(height * 0.22), 175),
+    minHeight: 135,
     borderRadius: 22,
     overflow: "hidden",
     backgroundColor: "#FFFFFF",
@@ -823,8 +829,10 @@ const styles = StyleSheet.create({
   // Trust Bar Card
   trustBarCard: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "space-between",
+    rowGap: 10,
     backgroundColor: "#FFFFFF",
     borderRadius: 18,
     paddingVertical: 12,
