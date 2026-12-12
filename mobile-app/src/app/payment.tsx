@@ -301,11 +301,7 @@ export default function SecurePaymentScreen() {
             </TouchableOpacity>
 
             <Text style={styles.headerTitle}>
-              {paymentMethod === "Card"
-                ? "Card Payment"
-                : paymentMethod === "Cash"
-                ? "Cash Payment"
-                : "Secure Payment"}
+              {paymentMethod === "Cash" ? "Cash Payment" : "Secure Payment"}
             </Text>
 
             <View style={{ width: 38 }} />
@@ -396,85 +392,7 @@ export default function SecurePaymentScreen() {
           </View>
         </View>
 
-        {paymentMethod === "Card" ? (
-          /* Card Payment Layout */
-          <View style={styles.cardSection}>
-            {/* Virtual Credit/Debit Card Mockup */}
-            <View style={styles.creditCardBox}>
-              <View style={styles.cardTopRow}>
-                <Text style={styles.cardBankTitle}>Smart Supermarket Card</Text>
-                <Text style={styles.cardTypeBadge}>VISA</Text>
-              </View>
-
-              <View style={styles.cardChip} />
-
-              <Text style={styles.cardDigits}>{cardNumber}</Text>
-
-              <View style={styles.cardBottomRow}>
-                <View>
-                  <Text style={styles.cardMiniLabel}>CARD HOLDER</Text>
-                  <Text style={styles.cardMiniValue}>{cardHolder || "NAME ON CARD"}</Text>
-                </View>
-                <View>
-                  <Text style={styles.cardMiniLabel}>EXPIRES</Text>
-                  <Text style={styles.cardMiniValue}>{expiry || "MM/YY"}</Text>
-                </View>
-              </View>
-            </View>
-
-            {/* Input Form */}
-            <View style={styles.formGroup}>
-              <Text style={styles.inputLabel}>Cardholder Name</Text>
-              <TextInput
-                style={styles.textInput}
-                value={cardHolder}
-                onChangeText={setCardHolder}
-                placeholder="Name on card"
-                placeholderTextColor="#94A3B8"
-              />
-            </View>
-
-            <View style={styles.formGroup}>
-              <Text style={styles.inputLabel}>Card Number</Text>
-              <TextInput
-                style={styles.textInput}
-                value={cardNumber}
-                onChangeText={setCardNumber}
-                keyboardType="numeric"
-                maxLength={19}
-                placeholder="4532 0000 0000 0000"
-                placeholderTextColor="#94A3B8"
-              />
-            </View>
-
-            <View style={styles.formRowTwo}>
-              <View style={[styles.formGroup, { flex: 1 }]}>
-                <Text style={styles.inputLabel}>Expiry</Text>
-                <TextInput
-                  style={styles.textInput}
-                  value={expiry}
-                  onChangeText={setExpiry}
-                  maxLength={5}
-                  placeholder="MM/YY"
-                  placeholderTextColor="#94A3B8"
-                />
-              </View>
-
-              <View style={[styles.formGroup, { flex: 1 }]}>
-                <Text style={styles.inputLabel}>CVV</Text>
-                <TextInput
-                  style={styles.textInput}
-                  value={cvv}
-                  onChangeText={setCvv}
-                  secureTextEntry
-                  maxLength={4}
-                  placeholder="•••"
-                  placeholderTextColor="#94A3B8"
-                />
-              </View>
-            </View>
-          </View>
-        ) : paymentMethod === "Cash" ? (
+        {paymentMethod === "Cash" ? (
           /* Cash Payment Layout */
           <View style={styles.cashCard}>
             <Text style={styles.cashCardTitle}>💵 Cash Payment at Exit Counter</Text>
@@ -539,9 +457,7 @@ export default function SecurePaymentScreen() {
             <ActivityIndicator color={Theme.white} />
           ) : (
             <Text style={styles.confirmBtnText}>
-              {paymentMethod === "Card"
-                ? `Pay ₹${totalAmount} via Card ➔`
-                : paymentMethod === "Cash"
+              {paymentMethod === "Cash"
                 ? `Confirm Cash Order • ₹${totalAmount} ➔`
                 : `Confirm & Pay ₹${totalAmount} ➔`}
             </Text>
