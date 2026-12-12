@@ -16,7 +16,7 @@ const kycDocumentSchema = new mongoose.Schema(
     },
     documentType: {
       type: String,
-      enum: ["AADHAAR", "PAN", "VOTER_ID"],
+      enum: ["AADHAAR", "PAN", "VOTER_ID", "SHOP_LICENSE"],
       required: true,
     },
     documentNumber: {
@@ -58,6 +58,24 @@ const kycDocumentSchema = new mongoose.Schema(
       type: String,
       enum: ["UPLOADED", "MISSING", "FAILED"],
       default: "UPLOADED",
+    },
+    verificationStatus: {
+      type: String,
+      enum: ["PENDING", "APPROVED", "REJECTED"],
+      default: "PENDING",
+    },
+    rejectionRemarks: {
+      type: String,
+      default: "",
+    },
+    verifiedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+    verifiedAt: {
+      type: Date,
+      default: null,
     },
     uploadedBy: {
       type: mongoose.Schema.Types.ObjectId,

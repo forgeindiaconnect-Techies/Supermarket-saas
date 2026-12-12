@@ -205,6 +205,7 @@ export default function DeliveryDashboardScreen() {
   const [changePasswordOpen, setChangePasswordOpen] = useState(false);
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
+  const [driverProfile, setDriverProfile] = useState<any>(null);
 
   // Authentication Guard
   useEffect(() => {
@@ -222,6 +223,15 @@ export default function DeliveryDashboardScreen() {
       const headers = {
         Authorization: `Bearer ${deliveryUser.token}`,
       };
+
+      // 0. Fetch Authenticated Driver Profile (photoUrl, email, etc.)
+      try {
+        const profileRes = await safeFetch(`${API_URL}/delivery/profile`, { headers }, 8000);
+        const profileData = await profileRes.json();
+        if (profileData?.success && profileData?.user) {
+          setDriverProfile(profileData.user);
+        }
+      } catch (_) {}
 
       // 1. Fetch Orders for this isolated supermarket
       const ordersRes = await safeFetch(`${API_URL}/delivery/orders`, { headers }, 8000);
@@ -2114,7 +2124,11 @@ export default function DeliveryDashboardScreen() {
         <View style={[styles.profileAvatarCenterWrap, { marginTop: 14 }]}>
           <View style={styles.profileAvatarLargeContainer}>
             <Image
-              source={require("../../assets/images/driver-avatar.jpg")}
+              source={
+                (driverProfile?.photoUrl || deliveryUser?.photoUrl)
+                  ? { uri: driverProfile?.photoUrl || deliveryUser?.photoUrl }
+                  : require("../../assets/images/driver-avatar.jpg")
+              }
               style={styles.profileAvatarLarge}
               resizeMode="cover"
             />
@@ -2173,7 +2187,7 @@ export default function DeliveryDashboardScreen() {
               <Text style={styles.profileRowLabel}>Email</Text>
             </View>
             <Text style={styles.profileRowValue}>
-              {deliveryUser?.email || "ramesh@supermart.com"}
+              {driverProfile?.email || deliveryUser?.email || "Not Provided"}
             </Text>
           </View>
 
@@ -3000,7 +3014,23 @@ export default function DeliveryDashboardScreen() {
                 {actionInfo.canFail && (
                   <TouchableOpacity
                     style={styles.modalFailActionBtn}
-                    onPress={() => handleReportFailedDelivery(order._id)}
+                    onPress={() =>
+                      Alert.alert(
+                        "Report Failed Delivery",
+                        "Why could this order not be delivered?",
+                        [
+                          { text: "Cancel", style: "cancel" },
+                          {
+                            text: "Customer Refused",
+                            onPress: () => handleUpdateStatus(order._id, "Failed"),
+                          },
+                          {
+                            text: "Wrong Address / Unreachable",
+                            onPress: () => handleUpdateStatus(order._id, "Failed"),
+                          },
+                        ]
+                      )
+                    }
                     activeOpacity={0.8}
                   >
                     <Text style={styles.modalFailActionBtnText}>
@@ -3012,7 +3042,7 @@ export default function DeliveryDashboardScreen() {
             )}
           </View>
 
-          {(customerLocation || driverLocation) && RNMapView ? (
+          {(customerLocation || driverLocation) && MapLibreMap && MapLibreCamera && MapLibreMarker ? (
             <MapLibreMap
               style={{
                 height: 280,
@@ -3073,7 +3103,7 @@ export default function DeliveryDashboardScreen() {
                 </MapLibreMarker>
               )}
             </MapLibreMap>
-          ) : (customerLocation || driverLocation) && MapLibreMap && MapLibreCamera && MapLibreMarker ? (
+          ) : (customerLocation || driverLocation) && RNMapView && RNMarker ? (
             <RNMapView
               style={{
                 height: 280,
@@ -3189,9 +3219,9 @@ const styles = StyleSheet.create({
   },
   profileHeaderWave: {
     backgroundColor: "#1D4ED8",
-    borderBottomLeftRadius: 36,
-    borderBottomRightRadius: 36,
-    paddingBottom: 48,
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
+    paddingBottom: 22,
     shadowColor: "#1D4ED8",
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.35,
@@ -3200,9 +3230,9 @@ const styles = StyleSheet.create({
   },
   standardHeaderBar: {
     backgroundColor: "#1D4ED8",
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
-    paddingBottom: 16,
+    borderBottomLeftRadius: 22,
+    borderBottomRightRadius: 22,
+    paddingBottom: 10,
     shadowColor: "#1D4ED8",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.25,
@@ -3216,7 +3246,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingVertical: 12,
+    paddingVertical: 6,
   },
   headerTitle: {
     fontSize: 18,
@@ -4624,7 +4654,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingVertical: 12,
+    paddingVertical: 6,
   },
   profileRowLeft: {
     flexDirection: "row",

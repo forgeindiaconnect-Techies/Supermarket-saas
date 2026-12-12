@@ -529,7 +529,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: 6,
     left: 6,
-    backgroundColor: "#DC2626",
+    backgroundColor: "#16A34A",
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,

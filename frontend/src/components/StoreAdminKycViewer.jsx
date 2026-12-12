@@ -7,6 +7,7 @@ const LABELS = {
   AADHAAR: "Aadhaar Card",
   PAN: "PAN Card",
   VOTER_ID: "Voter ID",
+  SHOP_LICENSE: "Shop License",
 };
 
 export default function StoreAdminKycViewer({ supermarketId }) {

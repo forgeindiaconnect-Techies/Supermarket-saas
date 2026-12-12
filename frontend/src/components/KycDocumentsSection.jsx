@@ -7,6 +7,7 @@ const DOC_TYPES = [
   { key: "AADHAAR", label: "Aadhaar Card", placeholder: "Enter 12-digit Aadhaar Number" },
   { key: "PAN", label: "PAN Card", placeholder: "Enter 10-character PAN Number" },
   { key: "VOTER_ID", label: "Voter ID", placeholder: "Enter Voter ID Number" },
+  { key: "SHOP_LICENSE", label: "Shop License", placeholder: "Enter Shop License Number" },
 ];
 
 const ALLOWED_TYPES = ["image/jpeg", "image/jpg", "image/png", "application/pdf"];
@@ -136,7 +137,7 @@ export default function KycDocumentsSection({ kycDocs, setKycDocs }) {
             fontWeight: 700,
           }}
         >
-          All 3 Documents Mandatory (JPG, PNG, PDF • Max 5 MB)
+          All 4 Documents Mandatory (JPG, PNG, PDF • Max 5 MB)
         </span>
       </div>
 

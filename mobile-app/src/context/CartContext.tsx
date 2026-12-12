@@ -35,6 +35,7 @@ export type DeliveryUser = {
   username: string;
   email?: string;
   phone?: string;
+  photoUrl?: string;
   role: string;
   supermarketId: string;
   supermarketCode: string;

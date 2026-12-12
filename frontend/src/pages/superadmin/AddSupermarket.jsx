@@ -203,6 +203,7 @@ export default function AddSupermarket() {
     AADHAAR: { documentNumber: "", status: "MISSING" },
     PAN: { documentNumber: "", status: "MISSING" },
     VOTER_ID: { documentNumber: "", status: "MISSING" },
+    SHOP_LICENSE: { documentNumber: "", status: "MISSING" },
   });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -536,12 +537,12 @@ export default function AddSupermarket() {
       newErr.confirmPassword = "Passwords do not match.";
     }
 
-    const missingKyc = ["AADHAAR", "PAN", "VOTER_ID"].filter(
+    const missingKyc = ["AADHAAR", "PAN", "VOTER_ID", "SHOP_LICENSE"].filter(
       (k) => kycDocs[k]?.status !== "UPLOADED" || !kycDocs[k]?._id
     );
     if (missingKyc.length > 0) {
       newErr.kycDocs =
-        "Please upload all three mandatory KYC documents (Aadhaar Card, PAN Card, and Voter ID).";
+        "Please upload all four mandatory KYC documents (Aadhaar Card, PAN Card, Voter ID, and Shop License).";
     }
 
     // Section B: Store Manager Account validation (Optional - only validate if any field is entered)
@@ -754,7 +755,7 @@ export default function AddSupermarket() {
 
       if (res.data?.success) {
         const created = res.data.supermarket || payload;
-        const documentIds = ["AADHAAR", "PAN", "VOTER_ID"]
+        const documentIds = ["AADHAAR", "PAN", "VOTER_ID", "SHOP_LICENSE"]
           .map((k) => kycDocs[k]?._id)
           .filter(Boolean);
         if (documentIds.length > 0 && created._id) {

@@ -152,6 +152,14 @@ export default function Sidebar({ isOpen, isCollapsed, onClose }) {
       </div>
 
       {/* 2. Dynamic Navigation Items */}
+      <style>{`
+        .sidebar-nav a.active,
+        .sidebar-nav .active {
+          background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+          color: #ffffff !important;
+          box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
+        }
+      `}</style>
       <nav className="sidebar-nav">
         {dynamicNavItems.map((item) => {
           const Icon = item.icon;
@@ -163,6 +171,15 @@ export default function Sidebar({ isOpen, isCollapsed, onClose }) {
             <NavLink
               key={item.path}
               to={item.path}
+              style={({ isActive: active }) =>
+                active
+                  ? {
+                      background: "linear-gradient(135deg, #2563eb, #1d4ed8)",
+                      color: "#ffffff",
+                      boxShadow: "0 4px 12px rgba(37, 99, 235, 0.35)",
+                    }
+                  : undefined
+              }
               end={item.end}
               onClick={onClose}
               className={`nav-item ${isActive ? "active" : ""}`}

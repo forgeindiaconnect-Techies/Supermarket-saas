@@ -55,10 +55,10 @@ router.post("/upload", authMiddleware, requireSuperAdmin, (req, res) => {
       const { documentType, documentNumber, supermarketId, storeAdminId } = req.body;
       const normalizedType = String(documentType || "").trim().toUpperCase();
 
-      if (!["AADHAAR", "PAN", "VOTER_ID"].includes(normalizedType)) {
+      if (!["AADHAAR", "PAN", "VOTER_ID", "SHOP_LICENSE"].includes(normalizedType)) {
         return res.status(400).json({
           success: false,
-          message: "Invalid documentType. Must be AADHAAR, PAN, or VOTER_ID.",
+          message: "Invalid documentType. Must be AADHAAR, PAN, VOTER_ID, or SHOP_LICENSE.",
         });
       }
 
@@ -162,6 +162,7 @@ router.get("/supermarket/:supermarketId", authMiddleware, async (req, res) => {
       AADHAAR: null,
       PAN: null,
       VOTER_ID: null,
+      SHOP_LICENSE: null,
     };
 
     for (const d of docs) {
@@ -171,6 +172,8 @@ router.get("/supermarket/:supermarketId", authMiddleware, async (req, res) => {
           documentType: d.documentType,
           maskedNumber: maskDocumentNumber(d.documentNumber),
           status: d.status || "UPLOADED",
+          verificationStatus: d.verificationStatus || "PENDING",
+          rejectionRemarks: d.rejectionRemarks || "",
           mimeType: d.mimeType,
           originalFileName: d.originalFileName,
           fileSize: d.fileSize,
@@ -179,13 +182,15 @@ router.get("/supermarket/:supermarketId", authMiddleware, async (req, res) => {
       }
     }
 
-    const summary = ["AADHAAR", "PAN", "VOTER_ID"].map((type) => {
+    const summary = ["AADHAAR", "PAN", "VOTER_ID", "SHOP_LICENSE"].map((type) => {
       if (byType[type]) return byType[type];
       return {
         _id: null,
         documentType: type,
         maskedNumber: "Not provided",
         status: "MISSING",
+        verificationStatus: "PENDING",
+        rejectionRemarks: "",
         mimeType: "",
         originalFileName: "",
         fileSize: 0,
@@ -243,6 +248,40 @@ router.get("/:docId/view", authMiddleware, async (req, res) => {
     });
   } catch (err) {
     return res.status(500).json({ success: false, message: "Failed to generate document access URL." });
+  }
+});
+
+// PUT /api/kyc/:docId/verify - Super Admin Approve or Reject KYC document
+router.put("/:docId/verify", authMiddleware, requireSuperAdmin, async (req, res) => {
+  try {
+    const { verificationStatus, rejectionRemarks } = req.body;
+    const statusNorm = String(verificationStatus || "").toUpperCase();
+    if (!["APPROVED", "REJECTED"].includes(statusNorm)) {
+      return res.status(400).json({
+        success: false,
+        message: "verificationStatus must be APPROVED or REJECTED.",
+      });
+    }
+
+    const updated = await KycDocument.findByIdAndUpdate(
+      req.params.docId,
+      {
+        $set: {
+          verificationStatus: statusNorm,
+          rejectionRemarks: statusNorm === "REJECTED" ? String(rejectionRemarks || "").trim() : "",
+          verifiedBy: req.user._id,
+          verifiedAt: new Date(),
+        },
+      },
+      { new: true }
+    ).lean();
+
+    if (!updated) {
+      return res.status(404).json({ success: false, message: "KYC document not found." });
+    }
+    return res.json({ success: true, document: updated });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: "Failed to verify KYC document." });
   }
 });
 
