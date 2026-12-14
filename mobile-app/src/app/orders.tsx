@@ -29,6 +29,8 @@ export default function MyOrdersScreen() {
 
   const [orders, setOrders] = useState<OrderRecord[]>([]);
   const [activeFilter, setActiveFilter] = useState<"All" | "Pending" | "Completed">("All");
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<OrderRecord | null>(null);
@@ -364,10 +366,16 @@ export default function MyOrdersScreen() {
 
   const filteredOrders = orders.filter((o) => {
     const isCompleted = isOrderFullyCompleted(o);
-    if (activeFilter === "All") return true;
-    if (activeFilter === "Completed") return isCompleted;
-    if (activeFilter === "Pending") return !isCompleted;
-    return true;
+    if (activeFilter === "Completed" && !isCompleted) return false;
+    if (activeFilter === "Pending" && isCompleted) return false;
+
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return true;
+    const orderNum = String(o.orderNumber || o._id || "").toLowerCase();
+    const itemMatch = Array.isArray(o.items)
+      ? o.items.some((it: any) => String(it?.name || "").toLowerCase().includes(q))
+      : false;
+    return orderNum.includes(q) || itemMatch;
   });
 
   const formatDate = (isoString?: string) => {
@@ -412,7 +420,16 @@ export default function MyOrdersScreen() {
 
             <Text style={styles.headerTitle}>My Orders</Text>
 
-            <TouchableOpacity style={styles.headerBtn} activeOpacity={0.7}>
+            <TouchableOpacity
+              style={styles.headerBtn}
+              onPress={() => {
+                setSearchOpen((prev) => {
+                  if (prev) setSearchQuery("");
+                  return !prev;
+                });
+              }}
+              activeOpacity={0.7}
+            >
               <Text style={styles.searchIcon}>🔍</Text>
             </TouchableOpacity>
           </View>
@@ -421,6 +438,27 @@ export default function MyOrdersScreen() {
 
       {/* Main Curved White Sheet Container matching Screen 8 */}
       <View style={styles.whiteSheet}>
+        {searchOpen && (
+          <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 4 }}>
+            <TextInput
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              placeholder="Search by Order ID or product name..."
+              placeholderTextColor="#94A3B8"
+              autoFocus
+              style={{
+                backgroundColor: "#F1F5F9",
+                borderRadius: 12,
+                paddingHorizontal: 14,
+                paddingVertical: 10,
+                fontSize: 13.5,
+                color: "#0F172A",
+                borderWidth: 1,
+                borderColor: "#E2E8F0",
+              }}
+            />
+          </View>
+        )}
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}

@@ -555,13 +555,40 @@ export default function BranchesManagement() {
                 <X size={20} />
               </button>
             </div>
-            <div style={{ fontSize: "13px", display: "grid", gap: "8px", marginBottom: "16px" }}>
-              <div><strong>Responsible Person:</strong> {viewingBranch.managerName}</div>
-              <div><strong>Username:</strong> @{viewingBranch.username}</div>
-              <div><strong>Login Email:</strong> {viewingBranch.managerEmail}</div>
-              <div><strong>Location:</strong> {[viewingBranch.address, viewingBranch.city, viewingBranch.state, viewingBranch.pincode].filter(Boolean).join(", ") || "—"}</div>
-              <div><strong>Today's Revenue:</strong> ₹{Number(viewingBranch.metrics?.todayRevenue || 0).toLocaleString("en-IN")}</div>
-              <div><strong>Total Customers:</strong> {viewingBranch.metrics?.totalCustomers || 0}</div>
+            <div
+              style={{
+                fontSize: "13px",
+                display: "flex",
+                flexDirection: "column",
+                border: `1px solid ${borderCol}`,
+                borderRadius: "10px",
+                overflow: "hidden",
+                marginBottom: "18px",
+              }}
+            >
+              {[
+                ["Responsible Person", viewingBranch.managerName || "—"],
+                ["Username", `@${viewingBranch.username || ""}`],
+                ["Login Email", viewingBranch.managerEmail || "—"],
+                ["Location", [viewingBranch.address, viewingBranch.city, viewingBranch.state, viewingBranch.pincode].filter(Boolean).join(", ") || "—"],
+                ["Today's Revenue", `₹${Number(viewingBranch.metrics?.todayRevenue || 0).toLocaleString("en-IN")}`],
+                ["Total Customers", viewingBranch.metrics?.totalCustomers || 0],
+              ].map(([label, value], i, arr) => (
+                <div
+                  key={label}
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "155px 1fr",
+                    gap: "12px",
+                    alignItems: "center",
+                    padding: "10px 14px",
+                    borderBottom: i < arr.length - 1 ? `1px solid ${borderCol}` : "none",
+                  }}
+                >
+                  <strong style={{ color: textMuted, fontWeight: 600 }}>{label}</strong>
+                  <span style={{ color: textMain, fontWeight: 600, wordBreak: "break-word" }}>{value}</span>
+                </div>
+              ))}
             </div>
             <div style={{ fontWeight: 700, fontSize: "13px", marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
               <Activity size={15} /> Activity History

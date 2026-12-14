@@ -595,6 +595,32 @@ export default function CheckoutScreen() {
                 </View>
               )}
             </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[
+                styles.methodOption,
+                selectedMethod === "Card" && styles.methodOptionActive,
+              ]}
+              onPress={() => {
+                setSelectedMethod("Card");
+                router.push({
+                  pathname: "/card-payment" as any,
+                  params: { totalAmount: String(totalAmount) },
+                });
+              }}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.methodEmoji}>💳</Text>
+              <View style={styles.methodInfo}>
+                <Text style={styles.methodTitle}>Debit Card / Credit Card</Text>
+                <Text style={styles.methodSub}>Visa, MasterCard, RuPay</Text>
+              </View>
+              {selectedMethod === "Card" && (
+                <View style={styles.radioDot}>
+                  <View style={styles.radioDotInner} />
+                </View>
+              )}
+            </TouchableOpacity>
           </View>
         </View>
 

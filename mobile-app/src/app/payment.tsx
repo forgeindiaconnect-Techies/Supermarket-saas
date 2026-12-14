@@ -121,8 +121,8 @@ export default function SecurePaymentScreen() {
   ).trim();
   const effectiveCustomerId = customerId || (isOffline ? undefined : customerUser?._id);
 
-  const [paymentMethod, setPaymentMethod] = useState<"UPI" | "Cash">(
-    method === "Cash" ? "Cash" : "UPI"
+  const [paymentMethod, setPaymentMethod] = useState<"UPI" | "Card" | "Cash">(
+    method === "Card" ? "Card" : method === "Cash" ? "Cash" : "UPI"
   );
   const [secondsLeft, setSecondsLeft] = useState(300); // 5 minutes countdown
   const [processing, setProcessing] = useState(false);
@@ -301,7 +301,11 @@ export default function SecurePaymentScreen() {
             </TouchableOpacity>
 
             <Text style={styles.headerTitle}>
-              {paymentMethod === "Cash" ? "Cash Payment" : "Secure Payment"}
+              {paymentMethod === "Card"
+                ? "Card Payment"
+                : paymentMethod === "Cash"
+                ? "Cash Payment"
+                : "Secure Payment"}
             </Text>
 
             <View style={{ width: 38 }} />
@@ -392,7 +396,14 @@ export default function SecurePaymentScreen() {
           </View>
         </View>
 
-        {paymentMethod === "Cash" ? (
+        {paymentMethod === "Card" ? (
+          <View style={styles.cashCard}>
+            <Text style={styles.cashCardTitle}>💳 Debit / Credit Card Gateway</Text>
+            <Text style={styles.cashCardSub}>
+              Live card checkout requires a configured payment gateway (Razorpay or Stripe) in backend/.env. No card details are stored in the app.
+            </Text>
+          </View>
+        ) : paymentMethod === "Cash" ? (
           /* Cash Payment Layout */
           <View style={styles.cashCard}>
             <Text style={styles.cashCardTitle}>💵 Cash Payment at Exit Counter</Text>
